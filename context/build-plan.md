@@ -1,459 +1,145 @@
-> [!WARNING]
-> **TEMPLATE FILE (JobPilot) — Scheduled for Portfolio Rewrite in Phase 2.** Kept intact as a structural template; do not apply JobPilot specifications below to `my-portfolio`.
+# Master Build Plan — `my-portfolio`
 
-# Build Plan
+## Core Delivery Philosophy
 
-## Core Principle
-
-Full page UI built with mock data first — verified visually before any logic is written. Then functionality is built and wired to the UI step by step. Every feature must be visible and testable before moving to the next. No invisible backend phases.
-
----
-
-## Phase 1 — Foundation
-
-### 01 Homepage
-
-Build the complete homepage UI.
-
-**UI:**
-
-- Navbar — logo, Dashboard, Find Jobs, Profile links, Start for free button
-- Hero section — headline, subheadline, Get Started CTA and Find Your First Match CTA
-- Dashboard preview screenshot embedded below hero
-- Features section — three value props with descriptions
-- Testimonial section
-- Bottom CTA section
-- Footer
-
-**Logic:**
-
-- Get Started and Start for free → /login if not authenticated, /dashboard if authenticated
+1. **UI & OS Physics First (Demo Placeholders):** Build and visually verify every macOS/iOS surface against Figma using typed demo placeholders before coupling external APIs or waiting on final video shoots.
+2. **One Testable Vertical Step at a Time:** Every step below must compile cleanly (`format:check`, `typecheck`, `lint`, `build`) and be visually verifiable in the browser before advancing `context/progress-tracker.md`.
+3. **Zero Bundle Regressions:** Enforce dynamic imports (`next/dynamic`) from day one whenever adding 3D (`R3F`), scroll choreography (`GSAP`/`Lenis`), or `PostHog`.
 
 ---
 
-### 02 Auth
+## Phase 1 — Core macOS & iOS Foundation (Figma Base + Demo Placeholders)
 
-InsForge authentication — Google and GitHub OAuth.
+### 01 Design Tokens, Dark-First Theme & Typed Demo Data Config
 
-**UI:**
+- Update `src/app/globals.css` with the full Apple Liquid Glass `@theme` tokens (`context/ui-tokens.md`) and `prefers-reduced-transparency` / `prefers-reduced-motion` rules.
+- Configure `ThemeProvider` (`defaultTheme="dark"`), add `Instrument Serif` display font alongside `GeistSans` & `GeistMono`, and install `zustand`.
+- Create `src/config/portfolio-data.ts` holding strictly typed demo placeholder projects, tech stack, socials, blog posts, gallery items, and window metadata.
 
-- Login page — Google OAuth button, GitHub OAuth button
+### 02 Dynamic Shader Wallpaper & Desktop Shortcut Canvas
 
-**Logic:**
+- Build `src/features/desktop` wallpaper substrate: lightweight Dark/Light GPU/canvas aurora-silk shader that auto-pauses when hidden/covered and falls back to `public/assets/wallpapers/wallpaper-default.png` under reduced motion.
+- Render Desktop center hero typography + draggable/clickable Desktop file & project folder icons (`Resume.pdf`, demo Project folders).
 
-- Google OAuth via InsForge
-- GitHub OAuth via InsForge
-- OAuth callback handler
-- Session management
-- Middleware protecting /dashboard, /profile, /find-jobs, /find-jobs/[id]
-- After login → redirect to /dashboard
+### 03 Zustand Window Manager & `WindowFrame` Liquid-Glass Chrome
 
----
+- Build `src/features/window-manager`: Zustand store (`openWindow`, `closeWindow`, `minimizeWindow`, `toggleMaximize`, `focusWindow`, window payload state).
+- Implement `WindowFrame` with `1:1` pointer-captured title-bar dragging, viewport bounds clamping, authentic traffic lights (`×`, `–`, `+` on group hover), critically-damped `apple-design` springs, and `Escape` handling.
 
-### 03 PostHog Initialization
+### 04 macOS Menu Bar, Working Control Center & Spring-Magnified Dock
 
-Set up PostHog before any events fire. Must be done before any agent features.
+- Build the `36px` translucent `MenuBar` (Apple menu, active app title, quick nav links, live clock, `🔍` Spotlight trigger, Editorial View switch, Control Center trigger).
+- Build `ControlCenter` popover (Dark/Light toggle, Wallpaper preset selector, UI Sound FX toggle, Editorial Mode toggle).
+- Build the bottom `Dock` with cursor-proximity Gaussian spring magnification, active-open indicator dots, tooltips, and bounce-on-launch feedback.
 
-**Logic:**
+### 05 Core Figma App Windows (Demo Data)
 
-- Create lib/posthog-client.ts — PostHog browser client, initialized with NEXT_PUBLIC_POSTHOG_KEY and NEXT_PUBLIC_POSTHOG_HOST
-- Create lib/posthog-server.ts — PostHog server client with flushAt: 1 and flushInterval: 0
-- Initialize PostHog in root app layout — wraps entire app
-- posthog.identify() called after successful login with user ID
-- posthog.reset() called on logout
+- Build the initial Figma-faithful window views wired to `portfolio-data.ts`:
+  - `Finder` (`Work`, `About`, `Resume`, `Archive` sidebar + Project folder drill-down + `Screenshot` & `TLDR.txt` Quick Look windows).
+  - `Resume` viewer window (structured preview + PDF download button).
+  - `About Me` window (sidebar tabs + developer story).
+  - `Photos` Bento gallery window + click-to-zoom lightbox.
+  - `Safari` Developer Blog list & article reader.
 
----
+### 06 Adaptive Mobile iOS Shell (`< 768px`)
 
-### 04 Database Schema
-
-All InsForge tables and storage bucket created before any data is written.
-
-**Logic:**
-
-- Create `profiles` table with all columns from architecture.md
-- Create `agent_runs` table
-- Create `jobs` table with all columns including:
-  - tailored fields
-  - company_research jsonb column
-  - source values: 'search' | 'url'
-- Create `agent_logs` table
-- Create `resumes` storage bucket with authenticated access only
-- Row level security policies on all four tables — always filter by user_id
+- Build `src/features/mobile-shell` matching Figma Row 4 (`402×874`): iOS Status Bar, squircle App Icon grid, frosted bottom Tab Bar, and velocity-aware swipe-to-dismiss spring sheets (`Finder/Projects`, `About`, `Tech Stack`, `Photos`, `Contact`, `Resume`).
 
 ---
 
-## Phase 2 — Profile Page
+## Phase 2 — Dual-Route Case Studies, 3-Tier Video System & Scroll Storytelling
 
-### 05 Profile Page — Full UI
+### 07 Sonoma Desktop Showreel Widget & QuickTime X Glass Player
 
-Build the complete profile page UI with mock data. No save logic yet.
+- Add the floating `ShowreelWidget` (`6s` silent loop + `"▶ Showreel"` pill) on Desktop & Mobile iOS Home Screen.
+- Implement `layoutId` shared-element expansion into the frameless `16:9` `QuickTimePlayer` modal (`30–45s` Showreel with sound, scrub bar, `.vtt` caption toggle, and chapter pills), backed by `src/lib/media/cloudinary.ts` with local placeholder fallback.
 
-**UI:**
+### 08 Finder Split Preview Pane with Silent `5–8s` Micro UI Loops
 
-- Profile needs attention banner at top — completion percentage ring, missing field tags highlighted (e.g. PHONE, LOCATION, EDUCATION)
-- Resume section — drag and drop upload area, "Click to upload or drag and drop" text, PDF only note, Select Resume button, Generate Resume from Profile button below
-- Profile Information form with clearly labeled sections:
-  - Personal Info — Full Name, Email (pre-filled, not editable), Phone Number, Location, LinkedIn URL, Portfolio/GitHub, Work Authorization dropdown
-  - Professional Info — Current Job Title, Experience Level dropdown, Years of Experience, Skills tag input with Add button, Industries tag input with Add button
-  - Work Experience — up to 3 roles, each with Company Name, Job Title, Start Date, End Date, Currently working here checkbox, Key Responsibilities textarea. Add role button.
-  - Education — Highest Degree dropdown, Field of Study, Institution Name, Graduation Year
-  - Job Preferences — Job Titles Seeking, Remote Preference dropdown, Salary Expectation, Preferred Locations, Cover Letter Tone dropdown
-- Save Profile button at bottom
+- Add Finder toolbar toggle between **Icon Grid** and **Split Preview Mode**, autoplaying the selected project's silent `5–8s` Micro UI Loop (with automatic image fallback if a project has no loop yet).
 
----
+### 09 `/projects/[slug]` Dual Routes, Editorial Scroll View & `Lenis` + `GSAP` Case Study Reader
 
-### 06 Profile Save Logic
-
-Wire profile form to InsForge DB.
-
-**Logic:**
-
-- Server Action in actions/profile.ts saves all form fields to profiles table
-- Resume PDF uploaded to InsForge Storage at resumes/{user_id}/resume.pdf with upsert: true
-- resume_pdf_url saved to profiles table after upload
-- is_complete set to true when all required fields are filled
-- Completion percentage and missing fields calculated and saved
-- Form pre-fills with existing data on return visits
-- revalidatePath('/profile') called after save
+- Install `gsap` + `lenis` behind dynamic imports.
+- Build `CaseStudyReader` (usable both inside a maximized macOS window and at standalone `/projects/[slug]`): hero metrics, `90–150s` Walkthrough Video player that docks into **macOS Picture-in-Picture (PiP)** on scroll, SVG architecture reveals, and next-project navigation.
+- Build the 1-click **Editorial Scroll View** (`/` alternate recruiter layout) reusing the same typed project data & scroll choreography.
 
 ---
 
-### 07 AI Profile Extraction from Resume
+## Phase 3 — Lazy 3D `.glb` Scenes & Senior Signature Upgrades
 
-Extract from Resume button — GPT-4o reads uploaded PDF and auto-fills profile form fields.
+### 10 Lazy `React Three Fiber` Infrastructure & 3D Contact Globe
 
-**UI:**
+- Install `three`, `@types/three`, `@react-three/fiber`, `@react-three/drei` strictly behind `next/dynamic` (`ssr: false`).
+- Build the upgraded split `Contact.app` UI (left message composer + quick action cards; right interactive **3D Location/Timezone Globe** with live PKT clock & remote availability badge).
 
-- Extract from Resume button appears after resume is uploaded
-- Loading state while processing
-- Form fields populate automatically after extraction
-- User reviews and edits if needed before saving
+### 11 3D Interactive Showcase / `.glb` Quick Look Slot
 
-**Logic:**
+- Add an on-demand 3D interactive slot (e.g., interactive 3D developer pass in `About Me` and/or `.glb` Quick Look file preview inside `Finder`) enforcing the single-active-WebGL-canvas rule.
 
-- pdf-parse extracts raw text from uploaded PDF buffer
-- If extracted text is empty or too short — return error: "Could not extract text from this PDF. Please try a different file."
-- GPT-4o reads extracted text and returns structured JSON matching all profile field names
-- Form fields populated with extracted data
-- User saves manually after reviewing
+### 12 Real Interactive `Terminal.app` + Cached GitHub Stats
 
----
+- Upgrade `Terminal.app` (`@awais %`): renders Figma's clean Tech Stack matrix immediately on open, plus interactive command execution (`help`, `stack`, `projects`, `open <slug>`, `github`, `showreel`, `contact`, `whoami`, `clear`) backed by cached `GET /api/github`.
 
-### 08 Resume PDF Generation from Profile
+### 13 `Cmd+K` Spotlight Command Palette + Streaming "Ask Awais AI"
 
-Generate a clean professional PDF resume from current profile data using GPT-4o.
-
-**Logic:**
-
-- POST /api/resume/generate
-- Reads current profile data from profiles table
-- GPT-4o generates professional resume content:
-  - Professional summary paragraph
-  - Polished work experience bullet points
-  - Clean professional language throughout
-- @react-pdf/renderer renders GPT-4o output into clean single-page PDF using renderToBuffer()
-- Buffer uploaded to InsForge Storage at resumes/{user_id}/resume.pdf with upsert: true
-- resume_pdf_url updated in profiles table
+- Build `Spotlight` (`Cmd+K` / `Ctrl+K` / Menu Bar `🔍`): instant fuzzy search across projects, apps, and theme/resume actions.
+- Wire **"Ask Awais AI"** mode using Vercel AI SDK (`ai` + `@ai-sdk/google` Gemini Flash Free Tier) via `POST /api/ai/ask` grounded strictly on portfolio markdown.
 
 ---
 
-## Phase 3 — Find Jobs Page
+## Phase 4 — Full-Stack Supabase Backend, Custom-Domain Email & Rate Limiting
 
-### 09 Find Jobs Page — Full UI
+### 14 Restore Supabase (`my-portfolio`), Apply Schema/RLS & Keep-Alive Cron
 
-Build the complete Find Jobs page UI with mock data. No logic yet.
+- Restore Supabase project `srkeqfibxaalkruubwlq` (`ACTIVE_HEALTHY`), apply SQL migration creating `contact_messages`, `project_metrics`, and `rate_limit_buckets` + `check_rate_limit` RPC with strict RLS.
+- Configure `/api/cron/keep-alive` + `vercel.json` schedule (every 3 days) so Free Tier never auto-pauses.
 
-**UI:**
+### 15 End-to-End Contact Pipeline (`Supabase` + `Resend`/SMTP + Auto-Reply)
 
-- Search controls card at top:
-  - JOB TITLE label + input with search icon placeholder "Frontend Engineer"
-  - LOCATION label + input placeholder "Remote, New York..."
-  - Find Jobs button with search icon
-  - Success message area below controls — green banner: "Found 8 jobs and saved 4 strong matches."
-- Job list section below:
-  - Filter bar: text search input "Filter by company or role...", All Matches dropdown, Match Score sort dropdown
-  - Jobs table with columns: COMPANY, ROLE, MATCH SCORE (color coded progress bar + percentage), SALARY EST., SOURCE (Search/URL badge), DATE FOUND
-  - Pagination — "Showing 1 to 6 of 24 results", Previous, page numbers, Next
+- Implement `src/lib/email/` adapter (`resend` or `nodemailer` SMTP) + `POST /api/contact` (Zod validation, honeypot, elapsed-time check, IP rate limit, Postgres insert, inbox notification with `replyTo`, and sender confirmation receipt).
+
+### 16 Subtle Case-Study View & Appreciation Counters
+
+- Wire `GET/POST /api/projects/[slug]/metrics` to display real view & appreciation counts inside `CaseStudyReader` and `Finder` preview panes with optimistic UI updates.
 
 ---
 
-### 10 Adzuna Job Discovery
+## Phase 5 — Real Portfolio Content, Showreel & Case Study Asset Swap
 
-Agent calls Adzuna API to find jobs matching user's search criteria, scores them against user profile, saves to DB.
+### 17 Real Flagship Projects, Case Studies, Blogs & Resume Swap
 
-**Logic:**
+- Replace demo placeholders in `src/config/portfolio-data.ts` and MDX case studies with Muhammad Awais Latif's finalized project lineup, architecture write-ups, verified metrics, social/calendar URLs, and real `public/assets/documents/resume.pdf`.
 
-- POST /api/agent/find receives jobTitle and location from client
-- Call Adzuna API:
-  - GET https://api.adzuna.com/v1/api/jobs/{country}/search/1
-  - params: what={jobTitle}, where={location}, results_per_page=10, app_id, app_key
-  - Detect country from location input — default to 'us'
-- For each job returned:
-  - Extract title, company, location, salary, description snippet, redirect_url
-  - GPT-4o scores job against user profile:
-    - matchScore — integer 0-100
-    - matchReason — one paragraph explanation
-    - matchedSkills — skills user has that job requires
-    - missingSkills — skills job requires that user lacks
-  - Save complete record to jobs table:
-    - source: 'search'
-    - run_id from agent_runs record
-    - All structured fields saved
-- Create agent_run record in DB
-- After all jobs saved — update agent_run with total count, return success message to frontend
+### 18 Cloudinary Video Masters, `.glb` Models & Personal Gallery Assets
 
-**PostHog events:** `job_search_started`, `job_found`
+- Upload Saif's Master Showreel (`1A` + `1B`), Micro UI Loops (`2`), and Case Study Walkthroughs (`3` + `.vtt` captions) to Cloudinary, wire public IDs, and add final `.glb` assets and gallery photos.
 
 ---
 
-### 11 Filter + Sort + Pagination
+## Phase 6 — Legal Pages, Security Hardening, Custom Domain & DNS
 
-Wire filter tabs, sort dropdown, text search, and pagination to real InsForge DB data.
+### 19 Legal Routes (`/privacy`, `/terms`), Proprietary Notice & Security Headers
 
-**Logic:**
+- Build `/privacy` and `/terms` (plus `About This Portfolio` legal sheet inside macOS Apple menu) aligned with `LICENSE`.
+- Configure `Content-Security-Policy`, `Permissions-Policy`, `X-Content-Type-Options`, and `Referrer-Policy` in `next.config.ts`.
 
-- All Matches tab — all jobs for current user
-- High Match filter — jobs with match_score >= 70
-- Low Match filter — jobs with match_score < 70
-- Sort by Match Score — order by match_score descending
-- Sort by Newest — order by found_at descending
-- Sort by Oldest — order by found_at ascending
-- Text search — filter by company name or job title (case insensitive)
-- Pagination — 20 jobs per page, total count shown
+### 20 Custom Domain (Name.com / `.tech`) & Email Deliverability Verification
+
+- Attach custom domain to Vercel project `prj_ofejdIHjnYY6wJEP31VvKwlFkrJ6` and verify `MX`, `SPF`, `DKIM`, and `DMARC` records for `contact@<domain>`.
 
 ---
 
-## Phase 4 — Job Details Page
+## Phase 7 — Performance, SEO, AIO (`/llms.txt`), Analytics & `95–100` Lighthouse
 
-### 12 Job Details Page — Full UI
+### 21 Vercel Analytics, Speed Insights & Lazy Cookieless PostHog
 
-Build the complete job details page UI. Job data from DB is already available from Phase 3 — wire real data for all job info and match sections immediately. Company research section shows empty state only.
+- Wire `@vercel/analytics`, `@vercel/speed-insights`, and `requestIdleCallback` cookieless `posthog-js` OS event tracking (`trackOsEvent`).
 
-**UI:**
+### 22 Full SEO & AIO (`/llms.txt`, JSON-LD, Dynamic OG, Sitemap)
 
-- Back to Jobs link
-- Job header — company logo placeholder, job title, company name, match score badge with percentage, View Job Post button (links to redirect_url)
-- Info cards row — Salary Est., Location, Job Type, Date Found
-- AI Match Reasoning section — match reason paragraph from GPT-4o
-- Required Skills vs Your Profile — matched skills as green badges, missing skills as red/orange badges
-- Job Description section — description content from Adzuna
-- Company Research card — empty state with Research Company button. After research: structured dossier with company overview, tech stack, culture, why this role, interview prep
-- Apply Now button (links to redirect_url, opens in new tab)
+- Implement `sitemap.ts`, `robots.ts`, dynamic OpenGraph images (`opengraph-image.tsx`), JSON-LD (`Person`, `ProfilePage`, `VideoObject`, `SoftwareSourceCode`), and `/llms.txt` + `/llms-full.txt` for AI search crawlers.
 
----
+### 23 Final Lighthouse (`95–100`), Bundle & Accessibility Audit
 
-# Feature 13 — Company Research Agent (Updated)
-
-Agent researches the company using their public website and builds a structured dossier using a single Browserbase session. Three data sources fused together: company website content, job description from DB, user profile from DB.
-
-**Logic:**
-
-- POST /api/agent/research receives jobId
-- Load job data from DB — extract company_name, job description, matched_skills, missing_skills
-- Load user profile from DB — skills, experience, work history
-- Derive company homepage URL by following the Adzuna redirect with server-side fetch() — no browser needed for this step:
-  - fetch(redirect_url, { redirect: "follow" }) follows HTTP redirects natively before the browser opens
-  - Use response.url as the real employer job page URL
-  - Strip subdomain from response.url hostname (e.g. jobs.stripe.com → stripe.com)
-  - Construct homepage URL as https://{rootDomain}
-  - If response.url still contains "adzuna.com" or fetch throws — fall back to https://www.{company}.com (company name from DB)
-  - If Stagehand gets no meaningful content (oneLiner and productSummary empty) — skip browser research entirely, proceed to GPT-4o synthesis with job description and profile only
-- Open single Browserbase session with Stagehand
-  **Stagehand homepage extraction:**
-
-```typescript
-const homepage = await stagehand.extract({
-  instruction:
-    "This is a company's homepage. Capture what the company actually does, who it's for, and any concrete signals (funding, customers, scale, mission, recent launches). Then find the internal links most worth visiting to research them as an employer.",
-  schema: z.object({
-    oneLiner: z.string().describe("What the company does in one sentence"),
-    productSummary: z
-      .string()
-      .describe("What they build/sell and who it's for"),
-    signals: z
-      .array(z.string())
-      .describe("Funding, notable customers, scale, mission, recent news"),
-    pageLinks: z
-      .array(
-        z.object({
-          url: z.string(),
-          kind: z.enum([
-            "about",
-            "careers",
-            "blog",
-            "engineering",
-            "product",
-            "team",
-            "other",
-          ]),
-        }),
-      )
-      .describe("Internal links worth visiting"),
-  }),
-});
-```
-
-If oneLiner and productSummary are empty — bail to synthesis with job description and profile only.
-
-**Stagehand sub-page extraction (max 3 pages — prefer about/blog/engineering/product over careers):**
-
-```typescript
-const page = await stagehand.extract({
-  instruction:
-    "Extract substance that helps a candidate understand this company before applying: what they do, their values and how they work, the specific technologies and tools they use, notable projects or customers, and how the team operates. Ignore nav, footers, cookie banners, and generic marketing copy.",
-  schema: z.object({
-    keyPoints: z.array(z.string()),
-    technologies: z
-      .array(z.string())
-      .describe("Specific languages, frameworks, tools, platforms"),
-    valuesOrCulture: z
-      .array(z.string())
-      .describe("Stated values, working style, team norms"),
-    notable: z
-      .array(z.string())
-      .describe("Customers, funding, scale, projects, awards"),
-  }),
-});
-```
-
-- Close Browserbase session after homepage + max 3 sub-pages
-  **GPT-4o synthesis (runs after browser closes):**
-
-System prompt:
-
-```
-You are a sharp career strategist preparing a candidate to apply for a specific role.
-You are given (a) research collected from the company's own website, (b) the job posting,
-and (c) the candidate's profile. Produce a concise, concrete briefing that gives this
-specific candidate an edge for this specific role.
-
-Rules:
-- Ground every company claim in the provided research or job posting. Never invent
-  funding, customers, headcount, or facts. If research was thin, infer carefully from
-  the job posting and say what's inferred.
-- Be specific to THIS candidate. Connect their actual skills and past work to this
-  company's stack, product, and values. No generic advice that would apply to anyone.
-- Turn the candidate's missing skills into a strategy: how to frame the gap honestly
-  and what adjacent experience to lean on.
-- Talking points and questions must reference real things from the research, the kind
-  of detail that signals the candidate did their homework.
-- Keep every item tight: one or two sentences. No fluff.
-
-Return ONLY valid JSON.
-```
-
-User prompt feeds three data sources:
-
-```
-COMPANY RESEARCH (from their website): {companyResearch}
-JOB POSTING: title, company, description, matched_skills, missing_skills
-CANDIDATE PROFILE: current_title, years_experience, experience_level, skills, work_experience
-```
-
-Temperature: 0.4
-
-**Dossier shape saved to jobs.company_research jsonb:**
-
-```json
-{
-  "companyOverview": "string",
-  "techStack": ["string"],
-  "culture": ["string"],
-  "whyThisRole": "string",
-  "yourEdge": ["string"],
-  "gapsToAddress": ["string"],
-  "smartQuestions": ["string"],
-  "interviewPrep": ["string"],
-  "sources": ["string"]
-}
-```
-
-- Save complete dossier to jobs.company_research jsonb column
-- Always return a dossier — never fail silently. If browser research failed, GPT-4o synthesizes from job description and profile alone.
-  **PostHog event:** `company_researched` — { userId, jobId, company }
-
----
-
-## Job Details UI — Company Research Card (Updated)
-
-The Company Research card on the job details page must render all 9 fields:
-
-- **Company Overview** — paragraph
-- **Tech Stack** — tag list
-- **Culture** — bullet list
-- **Why This Role** — paragraph
-- **Your Edge** — bullet list (highlight — specific to this candidate)
-- **Gaps to Address** — bullet list (reframed as strategy, not weaknesses)
-- **Smart Questions** — bullet list (questions to ask in interview)
-- **Interview Prep** — bullet list
-- **Sources** — small text, links to pages researched
-
-## Phase 5 — Dashboard
-
-### 14 Dashboard Page — Full UI
-
-Build the complete dashboard UI with mock data.
-**UI:**
-
-- Four stat cards: Total Jobs Found, Avg. Match Rate, Companies Researched, Cover Letters Generated — all showing mock numbers with trend indicators
-- Recent Activity card — list of 5 activity entries with colored dots and timestamps
-- Resume Tailoring Activity — bar chart (mock data, days of week)
-- Jobs Found Over Time — line chart (mock data, days of week)
-- Match Score Distribution — bar chart (mock data, score ranges 50-60%, 60-70%, 70-80%, 80-90%, 90-100%)
-- Incomplete profile banner at top if profile not complete
-
----
-
-### 15 Stats Bar — Real Data
-
-Wire four stat cards to real InsForge DB data for current user.
-
-**Logic:**
-
-- Total Jobs Found — COUNT of jobs where user_id = current user
-- Avg. Match Rate — AVG of match_score across all user jobs
-- Companies Researched — COUNT of jobs where company_research IS NOT NULL and user_id = current user
-- Jobs This Week — COUNT of jobs found in last 7 days
-
----
-
-### 16 Recent Activity — Real Data
-
-Wire recent activity list to real InsForge DB data for current user.
-
-**Logic:**
-
-- Query agent_runs table — most recent runs for current user
-- Query jobs table — most recent company research entries for current user
-- Merge and sort all by created_at descending — take last 5-10 entries
-- Format each into human readable string:
-  - agent_run completed → "Found X jobs for [jobTitle] — [time ago]"
-  - company_research populated → "Researched [company] — [time ago]"
-- Color coded dot per entry type — info blue, success green
-
----
-
-### 17 Analytics Charts — PostHog Data
-
-Wire three dashboard charts to real PostHog event data for current user.
-
-**Logic:**
-
-- Jobs Found Over Time — query PostHog for job_found events where distinctId = current userId, last 30 days, group by day
-- Match Score Distribution — query PostHog for job_found events, extract matchScore property, group into ranges: 50-60, 60-70, 70-80, 80-90, 90-100
-- Company Research Activity — query PostHog for company_researched events where distinctId = current userId, last 7 days, group by day
-- All three charts rendered with recharts
-- Empty state shown for each chart when no data exists yet
-
----
-
-## Feature Count
-
-| Phase                 | Features |
-| --------------------- | -------- |
-| Phase 1 — Foundation  | 4        |
-| Phase 2 — Profile     | 4        |
-| Phase 3 — Find Jobs   | 3        |
-| Phase 4 — Job Details | 2        |
-| Phase 5 — Dashboard   | 4        |
-| **Total**             | **17**   |
+- Run bundle analysis, keyboard/screen-reader sweep, cross-browser check (Desktop macOS + Mobile iOS), and Lighthouse audits across `/` and `/projects/[slug]`, resolving every bottleneck until all four Lighthouse categories score `95–100`.

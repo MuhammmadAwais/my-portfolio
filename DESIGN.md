@@ -1,314 +1,131 @@
 ---
-name: Deep Dark Charcoal & Lavender
+name: Apple Liquid Glass — Sequoia Dark-First Portfolio System
+defaultTheme: dark
 colors:
-  surface: '#0d0d0d'
-  surface-dim: '#080808'
-  surface-bright: '#1c1c1c'
-  surface-container-lowest: '#000000'
-  surface-container-low: '#111111'
-  surface-container: '#171717'
-  surface-container-high: '#1f1f1f'
-  surface-container-highest: '#272727'
-  on-surface: '#ffffff'
-  on-surface-variant: '#d6e0ff'
-  inverse-surface: '#f5f6ff'
-  inverse-on-surface: '#000000'
-  outline: '#2d2d2d'
-  outline-variant: '#1e1e1e'
-  surface-tint: '#cac5fe'
-  primary: '#cac5fe'
-  on-primary: '#000000'
-  primary-container: '#171532'
-  on-primary-container: '#dddfff'
-  inverse-primary: '#5d58b0'
-  secondary: '#d6e0ff'
-  on-secondary: '#000000'
-  secondary-container: '#24273a'
-  on-secondary-container: '#d6e0ff'
-  tertiary: '#6870a6'
-  on-tertiary: '#ffffff'
-  tertiary-container: '#4f557d'
-  on-tertiary-container: '#dddfff'
-  error: '#f75353'
-  on-error: '#ffffff'
-  error-container: '#341416'
-  on-error-container: '#ffb4ab'
-  success: '#49de50'
-  on-success: '#000000'
-  success-container: '#0e2b13'
-  on-success-container: '#8cf291'
-  primary-fixed: '#dddfff'
-  primary-fixed-dim: '#cac5fe'
-  on-primary-fixed: '#000000'
-  on-primary-fixed-variant: '#242250'
-  secondary-fixed: '#d6e0ff'
-  secondary-fixed-dim: '#6870a6'
-  on-secondary-fixed: '#000000'
-  on-secondary-fixed-variant: '#1e223b'
-  tertiary-fixed: '#4f557d'
-  tertiary-fixed-dim: '#24273a'
-  on-tertiary-fixed: '#ffffff'
-  on-tertiary-fixed-variant: '#d6e0ff'
-  background: '#000000'
-  on-background: '#ffffff'
-  surface-variant: '#242633'
+  dark:
+    canvas: "#07080d"
+    window-bg: "rgba(22, 22, 26, 0.78)"
+    window-solid: "#16161a"
+    window-header: "rgba(38, 38, 44, 0.82)"
+    sidebar-bg: "rgba(28, 28, 34, 0.68)"
+    dock-bg: "rgba(255, 255, 255, 0.12)"
+    menubar-bg: "rgba(18, 18, 24, 0.56)"
+    surface-elevated: "#222228"
+    surface-muted: "#1b1b21"
+    text-primary: "#f5f5f7"
+    text-secondary: "#a1a1aa"
+    text-muted: "#71717a"
+    glass-border: "rgba(255, 255, 255, 0.14)"
+    glass-highlight: "rgba(255, 255, 255, 0.22)"
+    divider: "rgba(255, 255, 255, 0.08)"
+  light:
+    canvas: "#eef2f9"
+    window-bg: "rgba(255, 255, 255, 0.82)"
+    window-solid: "#ffffff"
+    window-header: "rgba(236, 236, 240, 0.88)"
+    sidebar-bg: "rgba(234, 234, 238, 0.74)"
+    dock-bg: "rgba(255, 255, 255, 0.38)"
+    menubar-bg: "rgba(255, 255, 255, 0.58)"
+    surface-elevated: "#ffffff"
+    surface-muted: "#f4f5f7"
+    text-primary: "#1d1d1f"
+    text-secondary: "#515154"
+    text-muted: "#86868b"
+    glass-border: "rgba(0, 0, 0, 0.10)"
+    glass-highlight: "rgba(255, 255, 255, 0.65)"
+    divider: "rgba(0, 0, 0, 0.08)"
+  system:
+    accent: "#0a84ff"
+    accent-light: "#007aff"
+    accent-soft: "rgba(10, 132, 255, 0.18)"
+    traffic-close: "#ff5f57"
+    traffic-minimize: "#febc2e"
+    traffic-maximize: "#28c840"
+    terminal-green: "#30d158"
+    warning: "#ffd60a"
+    danger: "#ff453a"
 typography:
-  display:
-    fontFamily: Mona Sans
-    fontSize: 48px
-    fontWeight: '800'
-    lineHeight: 56px
-    letterSpacing: -0.03em
-  headline-lg:
-    fontFamily: Mona Sans
-    fontSize: 32px
-    fontWeight: '700'
-    lineHeight: 40px
-    letterSpacing: -0.02em
-  headline-lg-mobile:
-    fontFamily: Mona Sans
-    fontSize: 26px
-    fontWeight: '700'
-    lineHeight: 34px
-    letterSpacing: -0.015em
-  headline-md:
-    fontFamily: Mona Sans
-    fontSize: 24px
-    fontWeight: '600'
-    lineHeight: 32px
-    letterSpacing: -0.015em
-  headline-sm:
-    fontFamily: Mona Sans
-    fontSize: 18px
-    fontWeight: '600'
-    lineHeight: 26px
-    letterSpacing: -0.01em
-  body-lg:
-    fontFamily: Mona Sans
-    fontSize: 16px
-    fontWeight: '400'
-    lineHeight: 24px
-    letterSpacing: 0em
-  body-md:
-    fontFamily: Mona Sans
-    fontSize: 14px
-    fontWeight: '400'
-    lineHeight: 22px
-    letterSpacing: 0em
-  body-sm:
-    fontFamily: Mona Sans
-    fontSize: 12px
-    fontWeight: '400'
-    lineHeight: 18px
-    letterSpacing: 0.01em
-  label-lg:
-    fontFamily: Mona Sans
-    fontSize: 14px
-    fontWeight: '700'
-    lineHeight: 20px
-    letterSpacing: 0.01em
-  label-md:
-    fontFamily: Mona Sans
-    fontSize: 12px
-    fontWeight: '600'
-    lineHeight: 16px
-    letterSpacing: 0.02em
-  label-sm:
-    fontFamily: Mona Sans
-    fontSize: 10px
-    fontWeight: '600'
-    lineHeight: 14px
-    letterSpacing: 0.04em
-  code-lg:
-    fontFamily: JetBrains Mono
-    fontSize: 14px
-    fontWeight: '500'
-    lineHeight: 22px
-    letterSpacing: -0.01em
-  code-md:
-    fontFamily: JetBrains Mono
-    fontSize: 13px
-    fontWeight: '400'
-    lineHeight: 20px
-    letterSpacing: -0.005em
-  code-sm:
-    fontFamily: JetBrains Mono
-    fontSize: 11px
-    fontWeight: '400'
-    lineHeight: 16px
-    letterSpacing: 0em
-rounded:
-  sm: 0.375rem
-  DEFAULT: 0.625rem
-  md: 0.75rem
-  lg: 1rem
-  xl: 1.5rem
-  full: 9999px
-spacing:
-  gutter: 1.5rem
-  gutter-mobile: 1rem
-  margin: 3rem
-  margin-mobile: 1rem
-  space-xs: 0.25rem
-  space-sm: 0.5rem
-  space-md: 1rem
-  space-lg: 1.5rem
-  space-xl: 2.5rem
+  sans: "Geist Sans, -apple-system, BlinkMacSystemFont, SF Pro Text, sans-serif"
+  display: "Instrument Serif, Georgia, serif"
+  mono: "Geist Mono, SFMono-Regular, ui-monospace, monospace"
+radii:
+  menubar-pill: "0.375rem"
+  control: "0.5rem"
+  window: "0.875rem"
+  widget: "1.25rem"
+  dock: "1.375rem"
+  ios-sheet: "1.75rem"
 ---
 
-> [!WARNING]
-> **TEMPLATE FILE (PrepWise) — Scheduled for Portfolio Rewrite in Phase 2.** Kept intact as a structural template; do not apply PrepWise tokens below until `DESIGN.md` is rewritten for `my-portfolio`.
+# Design System — Apple Liquid Glass (`my-portfolio`)
 
-## Design Philosophy & Identity
+## 1. Visual Philosophy & Anti-Clone Identity
 
-Obsidian Slate & Lavender is a dark digital canvas engineered for high focus, clarity, and visual depth. Rather than adopting cold monochrome grays or aggressive neon contrasts, this system builds on a true pitch-black background foundation (`#000000`), moody midnight indigo layers (`#171532`), and soft, luminous lavender-periwinkle accents (`#CAC5FE` / `#DDDFFF`).
+This portfolio translates **macOS Sequoia / iOS 18 Human Interface Craft** to the web for **Muhammad Awais Latif (Senior Frontend Engineer & Full-Stack AI-Assisted Web Developer)**.
 
-The tactile feel stems from subtle gradient borders (`border-gradient`), dual-layer glass containers (`dark-gradient`), and soft ambient lighting. Text maintains exceptional legibility with pure white (`#FFFFFF`) for display hierarchy and soft sky slate (`#D6E0FF`) for reading surfaces, preventing visual fatigue across extended sessions.
+While anchored in the layout architecture of the `MacOS Portfolio` Figma reference (`Ckc3mQpX1w8g1oz7TrBHf6`), it deliberately elevates beyond tutorial clones through four signature decisions:
+
+1. **Dark-First Liquid Glass:** Opens in Dark Mode by default (`#16161A/78%` frosted acrylic, `backdrop-filter: blur(40px) saturate(180%)`, `1px` top specular highlight) so the **Sonoma Showreel Video Widget**, **Dynamic Shader Wallpaper**, **3D Globe**, and **Interactive Terminal** command immediate visual depth. Full Light Mode remains 1-click away in the Menu Bar / Control Center.
+2. **Precision Typography Trinity:** Replaces casual script/novelty fonts with self-hosted **Geist Sans** (optical UI clarity), **Geist Mono** (Terminal, `Cmd+K` shortcuts, tabular metrics), and an optional crisp **Instrument Serif Italic** editorial accent for hero display moments.
+3. **Physical Apple Springs (`apple-design`):** Every interactive element responds on `pointerdown`, tracks `1:1` during drag, and animates with critically-damped springs (`bounce: 0` for windows/menus; `bounce: 0.18` only for momentum gestures like Dock magnification or sheet flicks).
+4. **Dual-Mode Restraint:** Desktop windows stay compact, scannable, and faithful to macOS chrome, while opening a **`Full Case Study` (`/projects/[slug]`)** or **Editorial Scroll View** unlocks spacious Apple-product-page scroll storytelling.
 
 ---
 
-## Colors
+## 2. Material & Depth Hierarchy
 
-The palette divides cleanly into functional tiers: true black canvas, structural slate midtones, high-contrast lavender action triggers, and unambiguous semantic indicators.
+Never stack two light translucent layers directly on top of one another. Hierarchy is encoded by **material thickness + specular edge**:
 
-### 1. Foundational Canvas & Structural Layers
-- **True Black Canvas (`#000000` - `background`):** Pure pitch black backdrop providing infinite contrast and zero glare.
-- **Card Gradient (`#1A1C20` → `#08090D` - `dark-gradient`):** Directional vertical gradient used across cards, modals, and preview panes to provide tangible surface curvature against the black canvas.
-- **Midnight Indigo Core (`#171532` → `#08090D` - `blue-gradient-dark`):** Saturated deep indigo base reserved for high-prominence banners, call-to-action blocks, and live interviewer frames.
-- **Interactive Elevated Fill (`#27282F` - `dark-200`):** Used on pill inputs, secondary buttons, and active interactive controls.
-- **Sub-panel Neutral (`#242633` - `dark-300`):** Secondary container surface for nested data lists and compact cards.
-
-### 2. Primary Action System & Accents
-- **Key Primary (`#CAC5FE` - `primary-200`):** Soft, luminous lavender that commands instant visual priority without harsh glare.
-- **On-Primary Contrast (`#000000` - `on-primary`):** Pure black text applied directly on primary buttons to guarantee strict WCAG AAA (12.4:1) readability.
-- **Primary Ice Accent (`#DDDFFF` - `primary-100`):** High-key pale lilac used for brand wordmarks, hero headings, and key status highlights.
-- **Lavender Wash Gradient (`#FFFFFF` → `#CAC5FE` - `blue-gradient`):** Horizontal gradient applied to user avatars and glowing indicator elements.
-
-### 3. Supporting Slate Hierarchy
-- **Secondary Sky Slate (`#D6E0FF` - `light-100`):** High-legibility neutral tint for body copy, paragraph text, and input placeholders.
-- **Muted Periwinkle (`#6870A6` - `light-400`):** Mid-tone slate for supporting subtitles, timestamps, and behavioral taxonomy badges.
-- **Twilight Steel (`#4F557D` - `light-600`):** Intermediate neutral for mixed-category badges and divider lines.
-- **Dark Night Slate (`#24273A` - `light-800`):** Deep charcoal-slate used for technical difficulty tags and muted counter boxes.
-
-### 4. Semantic & Diagnostic Diagnostics
-- **Success Positive (`#49DE50` - `success-100` / Hover `#42C748` - `success-200`):** Clean emerald green dedicated to active call states, positive feedback scores, and successful completions.
-- **Destructive Alert (`#F75353` - `destructive-100` / Hover `#C44141` - `destructive-200`):** Coral crimson reserved for disconnect actions, critical errors, and validation warnings.
-- **Hairline Outline (`#4B4D4F` → `rgba(75, 77, 79, 0.2)` - `border-gradient`):** 1px structural framing that separates dark panels cleanly from the deep canvas without harsh borders.
+| Surface                               | Blur & Saturation           | Border Treatment                                                  | Shadow                                                      |
+| :------------------------------------ | :-------------------------- | :---------------------------------------------------------------- | :---------------------------------------------------------- |
+| **Menu Bar (`36px` h)**               | `blur(28px) saturate(180%)` | Bottom `1px` `var(--divider)`                                     | None                                                        |
+| **Desktop Showreel Widget**           | `blur(32px) saturate(180%)` | `1px` `var(--glass-border)` + subtle top `var(--glass-highlight)` | `0 16px 36px rgba(0,0,0,0.32)`                              |
+| **Inactive OS Window**                | `blur(36px) saturate(160%)` | `1px` `var(--glass-border)`                                       | `0 18px 40px rgba(0,0,0,0.28)`                              |
+| **Focused OS Window**                 | `blur(48px) saturate(190%)` | `1px` `var(--glass-highlight)`                                    | `0 28px 70px rgba(0,0,0,0.50), 0 0 0 0.5px rgba(0,0,0,0.4)` |
+| **Floating Dock & `Cmd+K` Spotlight** | `blur(48px) saturate(200%)` | `1px` `var(--glass-highlight)`                                    | `0 24px 60px rgba(0,0,0,0.48)`                              |
 
 ---
 
-## Typography
+## 3. Typography Scale & Optical Tracking
 
-The typography pairs **Mona Sans** (contemporary grotesque with geometric ink traps and crisp screen rendering) with **JetBrains Mono** (precision monospaced partner for technical metrics and structured code).
+Following Apple WWDC typography rules, tracking tightens as font size grows and loosens at micro label sizes:
 
-### 1. Mona Sans (Primary Interface System)
-- **Headlines & Display (700 Bold & 800 Extra-Bold):** Tight negative tracking (`-0.03em` to `-0.015em`) creates authoritative, modern headlines that command structure without visual clutter.
-- **Labels & Interactive Triggers (600 & 700 Bold):** Slight positive tracking (`+0.01em` to `+0.04em`) ensures immediate legibility on pill buttons, navigation links, and compact category tags.
-- **Body & Paragraphs (400 Regular):** Open apertures and balanced line heights (`22px` to `24px`) rendered in `#D6E0FF` ensure zero eye fatigue across extended reading.
-
-### 2. JetBrains Mono (Technical & Data Partner)
-- Strict monospace alignment reserved for score ratios (e.g. `92/100`), execution timers, JSON logs, code samples, and telemetry readouts.
-- Increased x-height and clear glyph distinction prevents misreading critical numbers and punctuation.
-
----
-
-## Layout & Spacing
-
-A disciplined layout rhythm structured on an 8pt base grid:
-
-- **Desktop (≥ 1280px):** Max container width `1280px` (`max-w-7xl`), centered with `3rem` (`px-16`) horizontal gutter and `2.5rem` to `3rem` section gaps.
-- **Tablet (768px – 1279px):** 2-column wrapping grid with `1.5rem` gutters.
-- **Mobile (< 768px):** Single-column stacked stream with `1rem` (`px-4`) canvas margin, ensuring all buttons and cards stretch comfortably to full width.
-- **Micro-Spacing Hierarchy:**
-  - `space-xs` (4px): Icon-to-text inline gap
-  - `space-sm` (8px): Badge padding, chip gaps, helper text spacing
-  - `space-md` (16px): Card internal cell gaps, form input vertical stacking
-  - `space-lg` (24px): Card header-to-content separation
-  - `space-xl` (40px): Section-to-section layout intervals
+| Token Role                  | Font                                            | Size                          | Weight                     | Line Height | Tracking   |
+| :-------------------------- | :---------------------------------------------- | :---------------------------- | :------------------------- | :---------- | :--------- |
+| **Desktop Hero Display**    | `Geist Sans` (+ `Instrument Serif` italic word) | `clamp(2.5rem, 5vw, 4.25rem)` | `600` (`400` italic serif) | `1.06`      | `-0.03em`  |
+| **Case Study H1**           | `Geist Sans`                                    | `clamp(2rem, 4vw, 3.25rem)`   | `700`                      | `1.10`      | `-0.025em` |
+| **Window / Section H2**     | `Geist Sans`                                    | `1.25rem` (`20px`)            | `600`                      | `1.30`      | `-0.015em` |
+| **Window Title Bar**        | `Geist Sans`                                    | `0.8125rem` (`13px`)          | `600`                      | `1.25`      | `-0.005em` |
+| **Menu Bar & Sidebar Item** | `Geist Sans`                                    | `0.8125rem` (`13px`)          | `500`                      | `1.25`      | `0em`      |
+| **Body Copy (Case Study)**  | `Geist Sans`                                    | `1rem` (`16px`)               | `400`                      | `1.65`      | `0em`      |
+| **Body Compact (OS Panes)** | `Geist Sans`                                    | `0.875rem` (`14px`)           | `400`                      | `1.50`      | `0em`      |
+| **Micro Badge / Shortcut**  | `Geist Mono`                                    | `0.6875rem` (`11px`)          | `500`                      | `1.20`      | `+0.02em`  |
+| **Terminal / Code Readout** | `Geist Mono`                                    | `0.8125rem` (`13px`)          | `400`                      | `1.60`      | `0em`      |
 
 ---
 
-## Elevation & Depth
+## 4. Core Component Specifications
 
-Depth is established through layered gradients and dual-frame borders rather than heavy blur drop shadows:
+### A. Window Chrome (`WindowFrame`)
 
-1. **Dual-Border Framing:**
-   - Cards sit inside a wrapper with a 0.5px or 1px gradient stroke:
-     `background: linear-gradient(180deg, #4B4D4F 0%, rgba(75, 77, 79, 0.2) 100%)`
-   - Inside the border, the card body applies `dark-gradient` (`#1A1C20` to `#08090D`), creating a beveled metallic glass aesthetic.
+- **Radius:** `14px` (`rounded-[14px]`), `overflow-hidden`.
+- **Title Bar (`40px` height):** Left traffic lights (`12px` circles with `8px` gap: Close `#FF5F57`, Minimize `#FEBC2E`, Maximize `#28C840`; hover reveals subtle `×`, `–`, `+` glyphs inside all three dots simultaneously), centered window title (`13px` semibold), optional right toolbar actions (Finder view switcher, Quick Look button, external link).
+- **Interactions:** Drag via Pointer Events on title bar (`1:1` grab-offset preserved, bounded so title bar never escapes below Menu Bar), click anywhere inside window promotes its `zIndex` to top of stack, double-click title bar or click green button toggles maximized workspace fill (`top: 36px` to above Dock).
 
-2. **Ambient Lavender Glows:**
-   - Active interactive states (focused inputs, hovered primary buttons, speaking AI avatars) cast soft lavender light:
-     `box-shadow: 0 0 20px -2px rgba(202, 197, 254, 0.35)`
-   - AI avatar speaking pulse: `animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite` using `#CAC5FE` at 75% opacity.
+### B. Sonoma Desktop Showreel Widget & QuickTime X Player
 
-3. **Background Substrate:**
-   - Subtle geometric SVG pattern overlay (`/pattern.png`) positioned top-center with no-repeat, blending seamlessly into the `#000000` base.
+- **Desktop Widget (`280px × 176px`):** Anchored cleanly on the Desktop (`rounded-[20px]` glass frame), playing Saif's silent `6s` teaser loop (`object-cover`) with a frosted pill `"▶ Showreel · 0:40"` in the bottom-left.
+- **QuickTime Expansion:** Clicking the widget morphs (`layoutId="showreel-player"`) into a centered `16:9` frameless QuickTime X window (`max-w-4xl`) playing the full `30–45s` Showreel with sound enabled, auto-hiding floating glass scrubber, chapter pills, and `Esc` / close button.
 
----
+### C. Finder (`Work` Explorer + Live Micro-Loop Preview)
 
-## Shapes & Geometry
+- **Layout:** Left frosted sidebar (`192px` w: `Favorites` & `Projects`) + Right content workspace supporting **Icon Grid View** (matching Figma `02` & `03`) and **Split Preview View** (where selecting a project plays Saif's silent `5–8s` Micro UI Loop above tech tags, TL;DR, Live URL, and `"Open Full Case Study →"` CTA).
 
-- **Pills (`rounded-full` / 9999px):** Standard for all interactive CTA buttons, input fields, and inline status badges. This softens the technical aesthetic and creates a warm, approachable modern feel.
-- **Cards & Primary Modules (`rounded-2xl` / 16px):** Used for interview cards, auth panels, and dashboard containers.
-- **Feature Banners & Hero Wrappers (`rounded-3xl` / 24px):** Reserved for hero callout blocks and prominent call banners.
-- **Sub-elements & Category Flags (`rounded-bl-lg` / 8px):** Corner flags anchored to the top-right of cards.
+### D. `Cmd+K` Spotlight + "Ask Awais AI"
 
----
+- **Container:** Centered top-third modal (`max-w-[620px]`, `rounded-2xl`, heavy `blur(48px)` glass), instant input autofocus, keyboard arrow navigation (`↑`/`↓`/`Enter`/`Esc`), switching seamlessly to streaming **"Ask Awais AI"** mode when the user types a natural-language question or clicks `"Ask AI"`.
 
-## Component Specifications
+### E. Adaptive Mobile iOS Shell (`< 768px`)
 
-### Buttons
-- **Primary CTA:**
-  - Background: `#CAC5FE` (`primary-200`)
-  - Text: `#000000` (`on-primary`), `font-bold`, `label-lg`
-  - Shape: `rounded-full`, min-height `40px` (`min-h-10`), padding `0 20px`
-  - Hover: `background: rgba(202, 197, 254, 0.85)`, scale lift `1.01`
-  - Active: `background: #DDDFFF`
-
-- **Secondary / Ghost:**
-  - Background: `#27282F` (`dark-200`)
-  - Text: `#CAC5FE` (`primary-200`), `font-bold`
-  - Shape: `rounded-full`, min-height `40px`, padding `0 20px`
-  - Hover: `background: rgba(39, 40, 47, 0.8)`
-
-- **Call Action (Connect):**
-  - Background: `#49DE50` (`success-100`)
-  - Text: `#FFFFFF`, `font-bold`, `label-lg`
-  - Shape: `rounded-full`, min-width `112px`, padding `12px 28px`
-  - Hover: `#42C748` (`success-200`)
-  - Connecting State: Animated ping ring around the button container.
-
-- **Disconnect / End Call:**
-  - Background: `#F75353` (`destructive-100`)
-  - Text: `#FFFFFF`, `font-bold`, `label-lg`
-  - Shape: `rounded-full`, min-width `112px`, padding `12px 28px`
-  - Hover: `#C44141` (`destructive-200`)
-
-### Form Inputs & Text Fields
-- Container: `rounded-full`, min-height `48px` (`min-h-12`), padding `0 20px`
-- Background: `#27282F` (`dark-200`)
-- Border: `1px solid rgba(75, 77, 79, 0.4)`
-- Typography: Mona Sans 14px (`body-md`), text color `#FFFFFF`
-- Placeholder: `#D6E0FF` (`light-100`) with 70% opacity
-- Focus State: Border color shifts to `#CAC5FE` with subtle `0 0 0 2px rgba(202, 197, 254, 0.25)` ring.
-
-### Cards & Container Panels
-- **Dual-Layer Interview Card:**
-  - Outer Wrapper: `p-0.5 rounded-2xl` with `border-gradient` (`#4B4D4F` to `rgba(75, 77, 79, 0.2)`)
-  - Inner Body: `dark-gradient` (`#1A1C20` to `#08090D`), `rounded-2xl`, padding `24px`
-  - Top-Right Badge: `rounded-bl-lg`, padding `8px 16px`, typography `label-md`
-- **CTA Hero Card:**
-  - Background: `blue-gradient-dark` (`#171532` to `#08090D`), `rounded-3xl`, padding `24px 64px`
-
-### Category & Status Badges
-- **Behavioral:** Background `#6870A6` (`light-400`), text `#FFFFFF`
-- **Mixed:** Background `#4F557D` (`light-600`), text `#FFFFFF`
-- **Technical:** Background `#24273A` (`light-800`), text `#D6E0FF`
-- Shape: Pill or corner-docked tag with `font-semibold`, `text-xs`
-
-### Realtime AI Transcripts & Audio Viewports
-- Outer border gradient wrapper with inner `dark-gradient` fill.
-- Smooth transition on incoming transcript text:
-  `opacity-0` → `opacity-100` via `keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }`
-- Text rendered in `#FFFFFF`, size 18px (`text-lg`), center aligned.
+- **Home Screen:** Top iOS Status Bar (`54px`: live time + status icons), Sonoma Showreel Widget card at top of grid, crisp `4-column` squircle app icons (`rounded-[18px]`), and frosted bottom Dock / Tab Bar (`83px` height).
+- **App Presentation:** Tapping an app opens an interruptible iOS spring sheet (`damping ~0.85, response 0.32`) with swipe-down rubber-band dismissal and a persistent `"Go back"` header matching Figma Row 4 (`402×874`).
