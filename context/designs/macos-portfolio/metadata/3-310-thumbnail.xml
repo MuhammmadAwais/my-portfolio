@@ -1,0 +1,57 @@
+<canvas id="3:310" name="🖼️ Thumbnail" x="0" y="0" width="0" height="0">
+  <frame id="166018:224" name="Thumbnail" x="0" y="0" width="1280" height="720">
+    <instance id="168003:59" name="Desktop Wallpaper" x="-80" y="-90" width="1440" height="900" />
+    <frame id="168001:3798" name="intro" x="311.5" y="213" width="657" height="240">
+      <text id="168001:3799" name="Name" x="155.5" y="0" width="346" height="70" />
+      <text id="168001:3800" name="Name" x="0" y="80" width="657" height="160" />
+    </frame>
+    <frame id="168001:3802" name="Menu Bar" x="0" y="0" width="1280" height="36">
+      <frame id="168001:3803" name="Group - Leading" x="4" y="5" width="500" height="26">
+        <frame id="168001:3804" name="name" x="4" y="0" width="176" height="26">
+          <instance id="168001:3805" name="Apple Logo" x="0" y="1" width="37" height="24" />
+          <instance id="168001:3806" name="App Name" x="31" y="0" width="145" height="26" />
+        </frame>
+        <frame id="168001:3807" name="nnav" x="190" y="2" width="306" height="22">
+          <instance id="168001:3808" name="Menu Item - Leading" x="0" y="0" width="71" height="22" />
+          <instance id="168001:3809" name="Menu Item - Leading" x="71" y="0" width="97" height="22" />
+          <instance id="168001:3810" name="Menu Item - Leading" x="168" y="0" width="69" height="22" />
+          <instance id="168001:3811" name="Menu Item - Leading" x="237" y="0" width="69" height="22" />
+        </frame>
+      </frame>
+      <frame id="168001:3812" name="Frame - Trailing" x="961" y="5" width="311" height="26">
+        <instance id="168001:3813" name="Menu Item - Trailing" x="0" y="1" width="40" height="24" />
+        <instance id="168001:3814" name="Menu Item - Trailing" x="38" y="1" width="38" height="24" />
+        <instance id="168001:3815" name="Menu Item - Trailing" x="74" y="1" width="38" height="24" />
+        <instance id="168001:3816" name="Menu Item - Trailing" x="110" y="1" width="38" height="24" />
+        <instance id="168001:3817" name="Menu Item - Trailing" x="146" y="0" width="165" height="26" />
+      </frame>
+    </frame>
+    <frame id="168001:3818" name="Item - 1" x="45" y="106" width="193.34329223632812" height="136.97015380859375">
+      <frame id="168001:3819" name="File" x="8.671645164489746" y="14.865670204162598" width="176" height="107.23880767822266">
+        <instance id="168001:3820" name="Files/Folder" x="50.835819244384766" y="0" width="74.32836151123047" height="74.32836151123047" />
+        <text id="168001:3821" name="Name" x="0" y="84.23880767822266" width="176" height="23" />
+      </frame>
+    </frame>
+    <frame id="168001:3822" name="Item - 2" x="1037" y="70" width="194.34329223632812" height="136.97015380859375">
+      <frame id="168001:3823" name="File" x="8.671636581420898" y="14.86567211151123" width="177" height="107.23880767822266">
+        <instance id="168001:3824" name="Files/Folder" x="51.335819244384766" y="0" width="74.32836151123047" height="74.32836151123047" />
+        <text id="168001:3825" name="Name" x="0" y="84.23880767822266" width="177" height="23" />
+      </frame>
+    </frame>
+    <frame id="168001:3826" name="Item - 3" x="990" y="505" width="194.34329223632812" height="136.97015380859375">
+      <frame id="168001:3827" name="File" x="8.671696662902832" y="14.86566162109375" width="177" height="107.23880767822266">
+        <instance id="168001:3828" name="Files/Folder" x="51.335819244384766" y="0" width="74.32836151123047" height="74.32836151123047" />
+        <text id="168001:3829" name="Name" x="0" y="84.23880767822266" width="177" height="23" />
+      </frame>
+    </frame>
+    <frame id="168001:3830" name="Item - 4" x="83.58197021484375" y="494" width="127.36065673828125" height="160.3934326171875">
+      <frame id="168001:3831" name="File" x="9.18032455444336" y="15.73770523071289" width="109" height="128.91802978515625">
+        <frame id="168001:3832" name="_System App Icon" x="7.286884307861328" y="0" width="94.42623138427734" height="94.42623138427734">
+          <rectangle id="168001:3833" name="Doc" x="0" y="0" width="94.42623138427734" height="94.42623138427734" />
+        </frame>
+        <text id="168001:3834" name="Name" x="-0.0000035020170798816252" y="104.91803741455078" width="109" height="24" />
+      </frame>
+    </frame>
+    <instance id="168001:3835" name="Default" x="721" y="451" width="50" height="50" />
+  </frame>
+</canvas>

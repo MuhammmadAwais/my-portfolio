@@ -7,3 +7,7 @@ package-lock.json
 next-env.d.ts
 LICENSE
 AGENTS.md
+DESIGN.md
+memory.md
+context/
+.agents/

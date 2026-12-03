@@ -1,0 +1,63 @@
+{
+  "skills": {
+    "animation-vocabulary": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "42df33f1583483cc441fcd76693b3399148602705d2e9b8a26665d6b1951cd0b",
+      "skillPath": "skills/animation-vocabulary/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "apple-design": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "7fbacf928637e136da6d475358d0639667a3637ba772f03f8e815bb4c0b86946",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "architect": {
+      "computedHash": "669d81f0acfdc5f530a9f1dde8cb305c4563dcf841fd7b36a8080d74e921cd5c",
+      "skillPath": "skills/architect/SKILL.md",
+      "source": "JavaScript-Mastery-Pro/jsm-agent-skill",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "computedHash": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "imprint": {
+      "computedHash": "",
+      "skillPath": "skills/imprint/SKILL.md",
+      "source": "JavaScript-Mastery-Pro/jsm-agent-skill",
+      "sourceType": "github"
+    },
+    "recover": {
+      "computedHash": "",
+      "skillPath": "skills/recover/SKILL.md",
+      "source": "JavaScript-Mastery-Pro/jsm-agent-skill",
+      "sourceType": "github"
+    },
+    "remember": {
+      "computedHash": "",
+      "skillPath": "skills/remember/SKILL.md",
+      "source": "JavaScript-Mastery-Pro/jsm-agent-skill",
+      "sourceType": "github"
+    },
+    "review": {
+      "computedHash": "0f149fce50334f8663916fd497d1bc517f92ed5cb39c908c890feaa5ec1e9894",
+      "skillPath": "skills/review/SKILL.md",
+      "source": "JavaScript-Mastery-Pro/jsm-agent-skill",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
