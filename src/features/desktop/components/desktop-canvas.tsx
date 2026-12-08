@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useEffect } from "react";
 import Image from "next/image";
-import { ArrowUpRight, FolderKanban, FileText, Monitor } from "lucide-react";
+import { ArrowUpRight, Monitor } from "lucide-react";
 import { DEMO_PROJECTS } from "@/config/portfolio-data";
 import { useWindowStore } from "@/features/window-manager";
 import { cn } from "@/lib/utils";
@@ -93,26 +93,6 @@ export function DesktopCanvas() {
             </span>
           </button>
         ))}
-      </div>
-
-      {/* Temporary Compact Mobile Bar (<768px until Sub-Phase 1.3 iOS Shell) */}
-      <div className="fixed inset-x-4 bottom-4 z-[910] flex items-center justify-center gap-2 md:hidden">
-        <button
-          type="button"
-          onClick={() => openWindow("finder")}
-          className="border-glass-highlight bg-dock text-text-primary shadow-dock focus-visible:outline-ring flex items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-medium backdrop-blur-2xl focus-visible:outline-2"
-        >
-          <FolderKanban className="size-4" aria-hidden="true" />
-          Projects
-        </button>
-        <button
-          type="button"
-          onClick={() => openWindow("resume")}
-          className="border-glass-highlight bg-dock text-text-primary shadow-dock focus-visible:outline-ring flex items-center gap-2 rounded-full border px-4 py-2.5 text-xs font-medium backdrop-blur-2xl focus-visible:outline-2"
-        >
-          <FileText className="size-4" aria-hidden="true" />
-          Resume
-        </button>
       </div>
 
       {/* Editorial View Quick Index (Full Editorial Scroll View builds in 2.2) */}

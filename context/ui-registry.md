@@ -101,3 +101,35 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | :------------- | :------------------------------------------------------------------------------------------------------------------------------- |
 | Viewer Toolbar | `border-divider bg-surface-muted/75 text-text-secondary flex h-10 shrink-0 items-center justify-between border-b px-3.5 text-xs` |
 | Document Sheet | `border-divider bg-surface text-text-primary shadow-window mx-auto max-w-[520px] origin-top rounded-xl border p-6`               |
+
+### SafariToolbar
+
+- **File:** `src/features/safari/components/safari-window.tsx`
+- **Last updated:** 2026-12-08
+- **Role:** macOS Safari address bar toolbar (`headerContent`) inside `WindowFrame` with navigation chevrons, shield icon, centered search input, and share/tab icons.
+
+| Property     | Classes                                                                                                                                                |
+| :----------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Search Field | `border-divider bg-surface/65 text-text-primary placeholder:text-text-muted focus-visible:outline-ring h-7 w-full rounded-lg border pr-3 pl-8 text-xs` |
+
+### TerminalMatrix
+
+- **File:** `src/features/terminal/components/terminal-window.tsx`
+- **Last updated:** 2026-12-08
+- **Role:** Monospaced CLI tech stack matrix (`@awais % show techstack`) with green checkmarks and tabular render-time footer.
+
+| Property    | Classes                                                                                 |
+| :---------- | :-------------------------------------------------------------------------------------- |
+| Body        | `bg-window-solid/90 p-5 font-mono text-[13px] text-text-primary`                        |
+| Status Line | `text-terminal-green flex items-center gap-2` + `border-divider border-t border-dashed` |
+
+### IosSpringSheet
+
+- **File:** `src/features/mobile-shell/components/ios-spring-sheet.tsx`
+- **Last updated:** 2026-12-08
+- **Role:** Interruptible `<768px` iOS modal sheet (`z-[945]`) with swipe-down velocity dismissal, top grabber pill, and `< Go back` navigation bar.
+
+| Property    | Classes                                                                                                                                                                                 |
+| :---------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sheet Shell | `rounded-t-ios-sheet border-glass-highlight bg-window text-text-primary shadow-window-focused max-h-[88dvh] min-h-[78dvh] flex-col overflow-hidden border-x border-t backdrop-blur-2xl` |
+| Back Link   | `text-os-accent focus-visible:outline-ring inline-flex items-center gap-0.5 rounded-lg px-1.5 py-1 text-sm font-medium`                                                                 |

@@ -7,9 +7,9 @@
 
 ## Live Status
 
-- **Active Phase:** Phase 1 — Pixel-Faithful Figma macOS & iOS Replica
-- **Last Completed:** `1.2` — macOS `MenuBar` + `ControlCenter`, Spring-Magnified `Dock`, Desktop Icons, `Finder` (`02–04` + Quick Look) & `Resume` (`02`)
-- **Next Command to Run:** `Execute 1.3` → `context/prompts/1.3.md`
+- **Active Phase:** Phase 2 — Video Containers, Dual-Route Case Studies & Scroll Storytelling
+- **Last Completed:** `1.3` — `Photos` (`05`), `About` (`06`), `Contact` (`07`), `Safari` Blog (`08`), Baseline `Terminal` (`09`) & `<768px` Mobile iOS Shell
+- **Next Command to Run:** `Execute 2.1` → `context/prompts/2.1.md`
 
 ---
 
@@ -24,7 +24,7 @@
 
 - [x] `1.1` **`Execute 1.1`** (`context/prompts/1.1.md`) — Liquid-Glass `@theme` Tokens, Dark-First + `Instrument Serif`, Typed Demo Data, `zustand` Window Engine & Dynamic/Static Wallpaper
 - [x] `1.2` **`Execute 1.2`** (`context/prompts/1.2.md`) — macOS `MenuBar` + `ControlCenter`, Spring-Magnified `Dock`, Desktop Icons, `Finder` (`02–04` + Quick Look) & `Resume` (`02`)
-- [ ] `1.3` **`Execute 1.3`** (`context/prompts/1.3.md`) — `Photos` (`05`), `About` (`06`), `Contact` (`07`), `Safari` Blog (`08`), Baseline `Terminal` (`09`) & `<768px` **Mobile iOS Shell**
+- [x] `1.3` **`Execute 1.3`** (`context/prompts/1.3.md`) — `Photos` (`05`), `About` (`06`), `Contact` (`07`), `Safari` Blog (`08`), Baseline `Terminal` (`09`) & `<768px` **Mobile iOS Shell**
 
 ### Phase 2 — Video Containers, Dual-Route Case Studies & Scroll Storytelling
 
