@@ -28,6 +28,8 @@ export interface WindowSize {
   height: number;
 }
 
+export type FinderLocationId = "work" | "about" | "resume" | "archive";
+
 export type WindowPayload =
   | {
       kind: "txt";
@@ -45,6 +47,10 @@ export type WindowPayload =
   | {
       kind: "project";
       slug: string;
+    }
+  | {
+      kind: "finder-location";
+      location: FinderLocationId;
     }
   | null;
 

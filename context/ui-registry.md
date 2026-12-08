@@ -56,3 +56,48 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | :------- | :---------------------------------------------------------------------------- |
 | Wrapper  | `bg-canvas pointer-events-none fixed inset-0 z-0 overflow-hidden select-none` |
 | Canvas   | `absolute inset-0 h-full w-full opacity-95 transition-opacity duration-500`   |
+
+### MenuBar & ControlCenter
+
+- **Files:** `src/features/desktop/components/menu-bar.tsx`, `src/features/desktop/components/control-center.tsx`
+- **Last updated:** 2026-12-08
+- **Role:** Fixed `36px` top macOS MenuBar (`z-[940]`, active app switcher, nav shortcuts, `Editorial`/`macOS` pill, Spotlight trigger, `tabular-nums` clock) + anchored Control Center glass popover (`z-[950]`, theme, view mode, wallpaper presets, UI Sound FX switch).
+
+| Property              | Classes                                                                                                                                                   |
+| :-------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| MenuBar Container     | `fixed inset-x-0 top-0 z-[940] flex h-9 items-center justify-between border-b border-divider bg-menubar px-3.5 backdrop-blur-xl`                          |
+| ControlCenter Popover | `fixed top-11 right-3 z-[950] w-76 origin-top-right rounded-widget border border-glass-highlight bg-window p-3.5 shadow-window-focused backdrop-blur-2xl` |
+
+### MacosDock
+
+- **File:** `src/features/desktop/components/macos-dock.tsx`
+- **Last updated:** 2026-12-08
+- **Role:** Floating frosted bottom dock (`z-[920]`) with Gaussian pointer-distance spring magnification, hover tooltips, and open-window active dots.
+
+| Property      | Classes                                                                                                                                                    |
+| :------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Dock Pill     | `flex h-[72px] items-end gap-2.5 rounded-dock border border-glass-highlight bg-dock px-3 pt-2 pb-1.5 shadow-dock backdrop-blur-2xl`                        |
+| Tooltip & Dot | Tooltip: `rounded-lg border border-glass-border bg-window px-2.5 py-1 text-xs shadow-window backdrop-blur-xl` / Dot: `size-1 rounded-full bg-text-primary` |
+
+### FinderWindow & Quick Look
+
+- **Files:** `src/features/finder/components/finder-window.tsx`, `src/features/finder/components/quick-look-windows.tsx`
+- **Last updated:** 2026-12-08
+- **Role:** Portfolio Finder workspace with frosted left sidebar (`Work`, `About me`, `Resume`, `Archive` + Projects list), back/forward history, live search filter, and Quick-Look child windows (`ImgFileWindow`, `TxtFileWindow`).
+
+| Property         | Classes                                                                                                                                   |
+| :--------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| Finder Sidebar   | `border-divider bg-sidebar flex shrink-0 border-b p-3 sm:w-48 sm:flex-col sm:border-r sm:border-b-0`                                      |
+| Active/Idle Item | Active: `bg-os-accent-soft text-os-accent font-medium` / Idle: `text-text-secondary hover:bg-surface-elevated/55 hover:text-text-primary` |
+| Workspace Grid   | `bg-window-solid/55 flex-1 overflow-y-auto p-5` with `grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4`                               |
+
+### ResumeWindow
+
+- **File:** `src/features/resume/components/resume-window.tsx`
+- **Last updated:** 2026-12-08
+- **Role:** Executive Preview-style Resume window with page indicator, `85%–115%` zoom toolbar, PDF download/placeholder notice, and 2-column token-styled sheet.
+
+| Property       | Classes                                                                                                                          |
+| :------------- | :------------------------------------------------------------------------------------------------------------------------------- |
+| Viewer Toolbar | `border-divider bg-surface-muted/75 text-text-secondary flex h-10 shrink-0 items-center justify-between border-b px-3.5 text-xs` |
+| Document Sheet | `border-divider bg-surface text-text-primary shadow-window mx-auto max-w-[520px] origin-top rounded-xl border p-6`               |

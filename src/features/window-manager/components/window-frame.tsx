@@ -253,18 +253,21 @@ export function WindowFrame({
             </div>
 
             {headerContent ? (
-              <div className="mx-3 flex min-w-0 flex-1 items-center justify-center">
+              <div className="mx-0 ml-3 flex min-w-0 flex-1 items-center">
                 {headerContent}
               </div>
-            ) : showTitle ? (
-              <h2 className="text-text-secondary truncate px-3 text-[13px] font-semibold tracking-[-0.005em]">
-                {win.title}
-              </h2>
             ) : (
-              <span />
+              <>
+                {showTitle ? (
+                  <h2 className="text-text-secondary truncate px-3 text-[13px] font-semibold tracking-[-0.005em]">
+                    {win.title}
+                  </h2>
+                ) : (
+                  <span />
+                )}
+                <div className="w-13 shrink-0" aria-hidden="true" />
+              </>
             )}
-
-            <div className="w-13 shrink-0" aria-hidden="true" />
           </header>
 
           <div
