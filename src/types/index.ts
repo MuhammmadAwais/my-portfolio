@@ -11,4 +11,203 @@ export type AppWindowId =
   | "resume"
   | "about"
   | "txtfile"
-  | "imgfile";
+  | "imgfile"
+  | "casestudy";
+
+export type WallpaperId = "aurora" | "sequoia" | "figma";
+
+export type ViewMode = "os" | "editorial";
+
+export interface WindowPosition {
+  x: number;
+  y: number;
+}
+
+export interface WindowSize {
+  width: number;
+  height: number;
+}
+
+export type WindowPayload =
+  | {
+      kind: "txt";
+      title: string;
+      subtitle?: string;
+      image?: string;
+      paragraphs: readonly string[];
+    }
+  | {
+      kind: "img";
+      title: string;
+      imageUrl: string;
+      caption?: string;
+    }
+  | {
+      kind: "project";
+      slug: string;
+    }
+  | null;
+
+export interface WindowState {
+  id: AppWindowId;
+  title: string;
+  isOpen: boolean;
+  isMinimized: boolean;
+  isMaximized: boolean;
+  zIndex: number;
+  position: WindowPosition;
+  size: WindowSize;
+  data: WindowPayload;
+}
+
+export interface NavLinkItem {
+  id: string;
+  label: string;
+  windowId: AppWindowId;
+}
+
+export interface DockAppItem {
+  id: AppWindowId | "trash";
+  name: string;
+  icon: string;
+  canOpen: boolean;
+}
+
+export interface WallpaperOption {
+  id: WallpaperId;
+  label: string;
+  description: string;
+  previewImage: string;
+}
+
+export type ProjectFileKind = "txt" | "url" | "img" | "fig" | "casestudy";
+
+export interface ProjectFileItem {
+  id: string;
+  name: string;
+  icon: string;
+  fileType: ProjectFileKind;
+  href?: string;
+  imageUrl?: string;
+  paragraphs?: readonly string[];
+}
+
+export interface CaseStudyMetric {
+  label: string;
+  value: string;
+}
+
+export interface ProjectCaseStudy {
+  summary: string;
+  problem: string;
+  solution: string;
+  highlights: readonly string[];
+  metrics: readonly CaseStudyMetric[];
+}
+
+export interface PortfolioProject {
+  id: string;
+  slug: string;
+  name: string;
+  shortName: string;
+  tagline: string;
+  role: string;
+  year: string;
+  icon: string;
+  posterImage: string;
+  microLoopUrl: string | null;
+  walkthroughUrl: string | null;
+  walkthroughCaptionsUrl: string | null;
+  liveUrl: string;
+  githubUrl: string;
+  stack: readonly string[];
+  files: readonly ProjectFileItem[];
+  caseStudy: ProjectCaseStudy;
+}
+
+export interface TechStackGroup {
+  category: string;
+  items: readonly string[];
+}
+
+export interface BlogPostItem {
+  id: string;
+  date: string;
+  title: string;
+  excerpt: string;
+  readTime: string;
+  image: string;
+  link: string;
+}
+
+export interface PhotoSidebarLink {
+  id: string;
+  title: string;
+  icon: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  category: string;
+  title: string;
+  img: string;
+}
+
+export interface SocialLinkItem {
+  id: string;
+  label: string;
+  handle: string;
+  icon: string;
+  accentToken: string;
+  href: string;
+}
+
+export interface ShowreelChapter {
+  label: string;
+  timestampSeconds: number;
+}
+
+export interface ShowreelConfig {
+  title: string;
+  durationLabel: string;
+  previewLoopUrl: string | null;
+  fullVideoUrl: string | null;
+  captionsUrl: string | null;
+  posterImage: string;
+  chapters: readonly ShowreelChapter[];
+}
+
+export interface ResumeExperienceItem {
+  role: string;
+  company: string;
+  period: string;
+  highlights: readonly string[];
+}
+
+export interface ResumeData {
+  name: string;
+  title: string;
+  location: string;
+  email: string;
+  website: string;
+  summary: string;
+  pdfUrl: string | null;
+  skills: readonly string[];
+  experience: readonly ResumeExperienceItem[];
+  education: readonly {
+    degree: string;
+    institution: string;
+    period: string;
+  }[];
+}
+
+export interface AboutProfile {
+  name: string;
+  role: string;
+  headline: string;
+  location: string;
+  timezone: string;
+  avatarImage: string;
+  bio: readonly string[];
+  highlights: readonly string[];
+}

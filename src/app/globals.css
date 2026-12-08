@@ -4,40 +4,169 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Light Mode Tokens (macOS Sequoia Light) */
 :root {
-  --background: #fafafa;
-  --foreground: #09090b;
+  --canvas: #eef2f9;
+  --background: #f5f5f7;
+  --foreground: #1d1d1f;
+
   --surface: #ffffff;
-  --muted: #f4f4f5;
-  --muted-foreground: #52525b;
-  --border: #e4e4e7;
-  --ring: #18181b;
+  --surface-elevated: #ffffff;
+  --surface-muted: #f4f5f7;
+
+  --window: rgba(255, 255, 255, 0.82);
+  --window-solid: #ffffff;
+  --window-header: rgba(236, 236, 240, 0.88);
+  --sidebar: rgba(234, 234, 238, 0.74);
+  --menubar: rgba(255, 255, 255, 0.58);
+  --dock: rgba(255, 255, 255, 0.38);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #515154;
+  --text-muted: #86868b;
+
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.65);
+  --border: rgba(0, 0, 0, 0.1);
+  --divider: rgba(0, 0, 0, 0.08);
+  --ring: #007aff;
+
+  --os-accent: #007aff;
+  --os-accent-foreground: #ffffff;
+  --os-accent-soft: rgba(0, 122, 255, 0.14);
+
+  --traffic-close: #ff5f57;
+  --traffic-minimize: #febc2e;
+  --traffic-maximize: #28c840;
+  --terminal-green: #248a3d;
+  --os-warning: #d97706;
+  --os-danger: #ff3b30;
+
+  --shadow-window:
+    0 18px 40px rgba(0, 0, 0, 0.16), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  --shadow-window-focused:
+    0 28px 70px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(0, 0, 0, 0.14);
+  --shadow-dock: 0 20px 50px rgba(0, 0, 0, 0.22);
 }
 
+/* Default Dark Mode Tokens (macOS Sequoia Dark Liquid Glass) */
 .dark {
+  --canvas: #07080d;
   --background: #09090b;
-  --foreground: #fafafa;
-  --surface: #111113;
-  --muted: #18181b;
-  --muted-foreground: #a1a1aa;
-  --border: #27272a;
-  --ring: #e4e4e7;
+  --foreground: #f5f5f7;
+
+  --surface: #16161a;
+  --surface-elevated: #222228;
+  --surface-muted: #1b1b21;
+
+  --window: rgba(22, 22, 26, 0.78);
+  --window-solid: #16161a;
+  --window-header: rgba(38, 38, 44, 0.82);
+  --sidebar: rgba(28, 28, 34, 0.68);
+  --menubar: rgba(18, 18, 24, 0.56);
+  --dock: rgba(255, 255, 255, 0.12);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --border: rgba(255, 255, 255, 0.12);
+  --divider: rgba(255, 255, 255, 0.08);
+  --ring: #0a84ff;
+
+  --os-accent: #0a84ff;
+  --os-accent-foreground: #ffffff;
+  --os-accent-soft: rgba(10, 132, 255, 0.18);
+
+  --traffic-close: #ff5f57;
+  --traffic-minimize: #febc2e;
+  --traffic-maximize: #28c840;
+  --terminal-green: #30d158;
+  --os-warning: #ffd60a;
+  --os-danger: #ff453a;
+
+  --shadow-window:
+    0 18px 40px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --shadow-window-focused:
+    0 28px 70px rgba(0, 0, 0, 0.58), 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+  --shadow-dock: 0 24px 60px rgba(0, 0, 0, 0.5);
 }
 
 @theme inline {
+  --color-canvas: var(--canvas);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-muted: var(--surface-muted);
+  --color-muted-foreground: var(--text-secondary);
+
+  --color-window: var(--window);
+  --color-window-solid: var(--window-solid);
+  --color-window-header: var(--window-header);
+  --color-sidebar: var(--sidebar);
+  --color-menubar: var(--menubar);
+  --color-dock: var(--dock);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-glass-border: var(--glass-border);
+  --color-glass-highlight: var(--glass-highlight);
   --color-border: var(--border);
+  --color-divider: var(--divider);
   --color-ring: var(--ring);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-os-accent: var(--os-accent);
+  --color-os-accent-foreground: var(--os-accent-foreground);
+  --color-os-accent-soft: var(--os-accent-soft);
+
+  --color-traffic-close: var(--traffic-close);
+  --color-traffic-minimize: var(--traffic-minimize);
+  --color-traffic-maximize: var(--traffic-maximize);
+  --color-terminal-green: var(--terminal-green);
+  --color-os-warning: var(--os-warning);
+  --color-os-danger: var(--os-danger);
+
+  --font-sans:
+    var(--font-geist-sans), -apple-system, BlinkMacSystemFont, system-ui,
+    sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-window: 0.875rem;
+  --radius-widget: 1.25rem;
+  --radius-dock: 1.375rem;
+  --radius-ios-sheet: 1.75rem;
+
+  --shadow-window: var(--shadow-window);
+  --shadow-window-focused: var(--shadow-window-focused);
+  --shadow-dock: var(--shadow-dock);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root,
+  .dark {
+    --window: var(--window-solid);
+    --window-header: var(--surface-elevated);
+    --sidebar: var(--surface-muted);
+    --menubar: var(--window-solid);
+    --dock: var(--surface-elevated);
+  }
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {

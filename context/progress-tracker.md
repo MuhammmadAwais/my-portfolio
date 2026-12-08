@@ -8,8 +8,8 @@
 ## Live Status
 
 - **Active Phase:** Phase 1 — Pixel-Faithful Figma macOS & iOS Replica
-- **Last Completed:** Phase 0 — Workspace Architecture, Figma Archive, Skills & Context Engine (`[x]`)
-- **Next Command to Run:** `Execute 1.1` → `context/prompts/1.1.md`
+- **Last Completed:** `1.1` — Liquid-Glass `@theme` Tokens, Dark-First Theme, `Instrument Serif`, Typed Demo Data, `zustand` Window Engine & `DesktopWallpaper`
+- **Next Command to Run:** `Execute 1.2` → `context/prompts/1.2.md`
 
 ---
 
@@ -22,7 +22,7 @@
 
 ### Phase 1 — Pixel-Faithful Figma macOS & iOS Replica _(Priority 1: 100% Figma Base)_
 
-- [ ] `1.1` **`Execute 1.1`** (`context/prompts/1.1.md`) — Liquid-Glass `@theme` Tokens, Dark-First + `Instrument Serif`, Typed Demo Data, `zustand` Window Engine & Dynamic/Static Wallpaper
+- [x] `1.1` **`Execute 1.1`** (`context/prompts/1.1.md`) — Liquid-Glass `@theme` Tokens, Dark-First + `Instrument Serif`, Typed Demo Data, `zustand` Window Engine & Dynamic/Static Wallpaper
 - [ ] `1.2` **`Execute 1.2`** (`context/prompts/1.2.md`) — macOS `MenuBar` + `ControlCenter`, Spring-Magnified `Dock`, Desktop Icons, `Finder` (`02–04` + Quick Look) & `Resume` (`02`)
 - [ ] `1.3` **`Execute 1.3`** (`context/prompts/1.3.md`) — `Photos` (`05`), `About` (`06`), `Contact` (`07`), `Safari` Blog (`08`), Baseline `Terminal` (`09`) & `<768px` **Mobile iOS Shell**
 

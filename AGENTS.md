@@ -14,7 +14,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 1. Check `context/progress-tracker.md` → open **ONLY** the active shard `context/prompts/<id>.md`.
 2. **Strict Read Budget:** Read *only* the files & line ranges listed under `READ ONLY` in that shard. Never scan `0-1-design-canvas.xml`, other `context/prompts/*.md`, or unrelated docs.
 3. **Orchestrator Split:** Keep visual craft, Liquid Glass materials, and `apple-design` springs on the main model; offload routine types, static data, barrel exports, parallel sibling views, and build checks to fast executors.
-4. **Single-Pass Closeout:** Run `npm run format`, `npm run typecheck`, `npm run lint`, and `npm run build` once at the end, append new UI component classes inline to `context/ui-registry.md`, and mark `[x] <id>` in `context/progress-tracker.md`.
+4. **Single-Pass Closeout:** Run `npm run format`, `npm run typecheck`, `npm run lint`, and `npm run build` once at the end, append new UI component classes inline to `context/ui-registry.md`, mark `[x] <id>` in `context/progress-tracker.md`, and `git commit` all changes with a clean descriptive message.
 
 ## Non-Negotiable Invariants
 - **Tokens Only:** Zero hardcoded hex/rgba or raw Tailwind palette classes (`bg-zinc-900`) — use `@theme` utilities from `context/ui-tokens.md`.
