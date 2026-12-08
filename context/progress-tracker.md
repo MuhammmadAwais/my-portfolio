@@ -1,75 +1,46 @@
-# Progress Tracker — `my-portfolio`
+# Progress Tracker — `my-portfolio` (`Orchestrator` Zero-Waste Engine)
 
-Update this file immediately after completing and verifying every step. Any AI agent reading this file knows the exact current state of the build.
-
----
-
-## Current Status
-
-- **Current Phase:** Phase 1 — Core macOS & iOS Foundation (Ready to Start)
-- **Last Completed:** Phase 0 — Workspace Architecture, Figma Archive, Curated Skills & Context Rewrite
-- **Next Up:** Step `01` — Design Tokens (`globals.css`), Dark-First Theme, `Instrument Serif` Font & Typed Demo Data Config
+> **How You Run Any Sub-Phase:** Simply send **`Execute <id>`** (e.g. `Execute 1.1`) or **`Execute next`**.  
+> **Agent Rule:** Read **ONLY** the single linked prompt shard (`context/prompts/<id>.md`) and its `READ ONLY` files — never load other shards.
 
 ---
 
-## Checklist
+## Live Status
 
-### Phase 0 — Workspace, Figma & Architecture Foundation
-
-- [x] Initialize Next.js 16.4, React 19.3, TypeScript strict, Tailwind CSS v4, `motion`, `lucide-react`, `next-themes`, `geist`, and proprietary `LICENSE`
-- [x] Verify Figma (`Ckc3mQpX1w8g1oz7TrBHf6`), Vercel (`prj_ofejdIHjnYY6wJEP31VvKwlFkrJ6`), and Supabase (`srkeqfibxaalkruubwlq`) connections
-- [x] Organize Feature-Sliced `src/`, archive Figma screens/XML/tokens (`context/designs/macos-portfolio/`), separate `public/assets/`, and curate 10 workspace skills in `.agents/skills/`
-- [x] Finalize architecture scenarios (`docs/architecture/`), Saif's video brief (`docs/references/video-brief-for-saif.md`), and rewrite `AGENTS.md`, `DESIGN.md`, `memory.md`, and all `context/*.md` files
-
-### Phase 1 — Core macOS & iOS Foundation (Figma Base + Demo Placeholders)
-
-- [ ] `01` Design Tokens (`globals.css`), Dark-First Theme, `Instrument Serif` Display Font & Typed Demo Data Config
-- [ ] `02` Dynamic Shader Wallpaper & Desktop Shortcut Canvas
-- [ ] `03` Zustand Window Manager & `WindowFrame` Liquid-Glass Chrome
-- [ ] `04` macOS Menu Bar, Working Control Center & Spring-Magnified Dock
-- [ ] `05` Core Figma App Windows (`Finder`, `Resume`, `About Me`, `Photos`, `Safari`, static-ready `Terminal`)
-- [ ] `06` Adaptive Mobile iOS Shell (`< 768px` Home Screen, Tab Bar & Spring Sheets)
-
-### Phase 2 — Dual-Route Case Studies, 3-Tier Video System & Scroll Storytelling
-
-- [ ] `07` Sonoma Desktop Showreel Widget (`6s` loop) → Shared-Element `QuickTime X` Glass Player (`30–45s` Showreel)
-- [ ] `08` Finder Split Preview Pane with Silent `5–8s` Project Micro UI Loops
-- [ ] `09` `/projects/[slug]` Dual Routes, 1-Click Editorial Scroll View & `Lenis` + `GSAP` Case Study Reader w/ PiP
-
-### Phase 3 — Lazy 3D `.glb` Scenes & Senior Signature Upgrades
-
-- [ ] `10` Lazy `React Three Fiber` Infrastructure & Interactive 3D Globe in `Contact.app`
-- [ ] `11` 3D Interactive Showcase / `.glb` Quick Look Slot (`About Me` / `Finder`)
-- [ ] `12` Real Interactive `Terminal.app` (`@awais %` CLI + Cached GitHub Stats)
-- [ ] `13` `Cmd+K` Spotlight Command Palette + Streaming "Ask Awais AI" (Gemini Flash Free Tier)
-
-### Phase 4 — Full-Stack Supabase Backend, Custom-Domain Email & Rate Limiting
-
-- [ ] `14` Restore Supabase (`srkeqfibxaalkruubwlq`), Apply Schema/RLS & 3-Day Keep-Alive Cron
-- [ ] `15` End-to-End Contact Pipeline (`Supabase` + `Resend`/SMTP Custom-Domain Email & Auto-Reply)
-- [ ] `16` Subtle Case-Study View & Appreciation Counters
-
-### Phase 5 — Real Portfolio Content, Showreel & Case Study Asset Swap
-
-- [ ] `17` Real Flagship Projects, Case Studies, Blogs & `resume.pdf` Swap
-- [ ] `18` Cloudinary Video Masters (Saif's Showreel, Loops & Walkthroughs), `.glb` Models & Gallery Photos
-
-### Phase 6 — Legal Pages, Security Hardening, Custom Domain & DNS
-
-- [ ] `19` Legal Routes (`/privacy`, `/terms`), Proprietary Notice & Security Headers
-- [ ] `20` Custom Domain (Name.com / `.tech`) & `MX` / `SPF` / `DKIM` / `DMARC` Verification
-
-### Phase 7 — Performance, SEO, AIO (`/llms.txt`), Analytics & `95–100` Lighthouse
-
-- [ ] `21` Vercel Analytics, Speed Insights & Lazy Cookieless PostHog OS Telemetry
-- [ ] `22` Full SEO & AIO Suite (`sitemap.ts`, `robots.ts`, Dynamic OG, JSON-LD, `/llms.txt` & `/llms-full.txt`)
-- [ ] `23` Final Lighthouse (`95–100`), Bundle & Accessibility Audit
+- **Active Phase:** Phase 1 — Pixel-Faithful Figma macOS & iOS Replica
+- **Last Completed:** Phase 0 — Workspace Architecture, Figma Archive, Skills & Context Engine (`[x]`)
+- **Next Command to Run:** `Execute 1.1` → `context/prompts/1.1.md`
 
 ---
 
-## Architectural Decisions Locked
+## Sub-Phase Command Board (`10` Balanced Runs Total)
 
-- **Entry & Routing:** Direct-to-macOS Desktop (`>=768px`) + Adaptive iOS Shell (`<768px`) + `/projects/[slug]` crawlable routes + 1-click Editorial Scroll View.
-- **3-Tier Video System ($0 Cloudinary CDN):** `1` Master Showreel (`30–45s` w/ sound in QuickTime + `6s` silent Sonoma Desktop Widget cut), `1` silent `5–8s` Micro UI Loop per project in Finder/Cards, and `90–150s` Voice-Over Walkthroughs w/ PiP inside top Case Studies.
-- **Motion & 3D Budget (`95+` Lighthouse):** `motion/react` critically-damped springs on critical path; `three`/`R3F`, `gsap`/`lenis`, and `posthog-js` strictly code-split / deferred.
-- **$0 Backend Stack:** Git-backed TS/MDX content + Supabase (`srkeqfibxaalkruubwlq`) operational tables + 3-day keep-alive schedule + unified `Resend`/SMTP custom-domain email adapter + Gemini Flash Free Tier for `Cmd+K` "Ask Awais AI".
+### Phase 0 — Foundation, Figma Archive & Zero-Waste Prompt Engine
+
+- [x] `0.1` Next.js 16.4 + Tailwind v4 + Proprietary `LICENSE` + Feature-Sliced `src/` + Figma Archive + 10 Curated Skills
+- [x] `0.2` Master Architecture Pack, `DESIGN.md`, `AGENTS.md`, Saif Video Handbook & 10 Sharded `Orchestrator` Prompts
+
+### Phase 1 — Pixel-Faithful Figma macOS & iOS Replica _(Priority 1: 100% Figma Base)_
+
+- [ ] `1.1` **`Execute 1.1`** (`context/prompts/1.1.md`) — Liquid-Glass `@theme` Tokens, Dark-First + `Instrument Serif`, Typed Demo Data, `zustand` Window Engine & Dynamic/Static Wallpaper
+- [ ] `1.2` **`Execute 1.2`** (`context/prompts/1.2.md`) — macOS `MenuBar` + `ControlCenter`, Spring-Magnified `Dock`, Desktop Icons, `Finder` (`02–04` + Quick Look) & `Resume` (`02`)
+- [ ] `1.3` **`Execute 1.3`** (`context/prompts/1.3.md`) — `Photos` (`05`), `About` (`06`), `Contact` (`07`), `Safari` Blog (`08`), Baseline `Terminal` (`09`) & `<768px` **Mobile iOS Shell**
+
+### Phase 2 — Video Containers, Dual-Route Case Studies & Scroll Storytelling
+
+- [ ] `2.1` **`Execute 2.1`** (`context/prompts/2.1.md`) — Sonoma Desktop `ShowreelWidget` → `QuickTimePlayer` (`layoutId`) & Finder Split Live-Preview Pane (w/ graceful poster fallbacks)
+- [ ] `2.2` **`Execute 2.2`** (`context/prompts/2.2.md`) — `/projects/[slug]` Dual-Route `CaseStudyReader` (Scoped `Lenis` + `GSAP ScrollTrigger` + Sticky PiP) & 1-Click `EditorialView`
+
+### Phase 3 — Senior Signature Upgrades: Lazy 3D & Interactive CLI/AI
+
+- [ ] `3.1` **`Execute 3.1`** (`context/prompts/3.1.md`) — Lazy `React Three Fiber` Boundary (`ssr: false`), Split `Contact.app` w/ **3D Location/Timezone Globe** & `.glb` Quick Look
+- [ ] `3.2` **`Execute 3.2`** (`context/prompts/3.2.md`) — Live `@awais %` `Terminal` (`/api/github` cached stats) & `Cmd+K` Spotlight w/ Streaming **"Ask Awais AI"** (Gemini Flash Free)
+
+### Phase 4 — Full-Stack Supabase Backend & Custom-Domain Email
+
+- [ ] `4.1` **`Execute 4.1`** (`context/prompts/4.1.md`) — Restore/Migrate Supabase (`srkeqfibxaalkruubwlq` RLS + Rate-Limit RPC + 3-Day Keep-Alive Cron), `Resend`/SMTP `/api/contact` + Auto-Reply & Project Metrics
+
+### Phase 5 — Production Hardening, SEO/AIO, `95+` Lighthouse & Final Content Swap
+
+- [ ] `5.1` **`Execute 5.1`** (`context/prompts/5.1.md`) — `/privacy` & `/terms`, CSP Security Headers, Vercel Analytics + Lazy Cookieless PostHog, Dynamic OG, JSON-LD, `/llms.txt` & `95–100` Lighthouse Audit
+- [ ] `5.2` **`Execute 5.2`** (`context/prompts/5.2.md`) — Swap Demo Placeholders for Real Projects, `resume.pdf`, Custom Domain DNS (`contact@<domain>`) & Saif's Cloudinary Videos

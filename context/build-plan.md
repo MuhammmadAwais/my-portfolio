@@ -1,145 +1,42 @@
-# Master Build Plan — `my-portfolio`
+# Master Build Plan — `my-portfolio` (5 Phases / 10 `Orchestrator` Sub-Phases)
 
-## Core Delivery Philosophy
+## Core Delivery & Token-Efficiency Principles
 
-1. **UI & OS Physics First (Demo Placeholders):** Build and visually verify every macOS/iOS surface against Figma using typed demo placeholders before coupling external APIs or waiting on final video shoots.
-2. **One Testable Vertical Step at a Time:** Every step below must compile cleanly (`format:check`, `typecheck`, `lint`, `build`) and be visually verifiable in the browser before advancing `context/progress-tracker.md`.
-3. **Zero Bundle Regressions:** Enforce dynamic imports (`next/dynamic`) from day one whenever adding 3D (`R3F`), scroll choreography (`GSAP`/`Lenis`), or `PostHog`.
-
----
-
-## Phase 1 — Core macOS & iOS Foundation (Figma Base + Demo Placeholders)
-
-### 01 Design Tokens, Dark-First Theme & Typed Demo Data Config
-
-- Update `src/app/globals.css` with the full Apple Liquid Glass `@theme` tokens (`context/ui-tokens.md`) and `prefers-reduced-transparency` / `prefers-reduced-motion` rules.
-- Configure `ThemeProvider` (`defaultTheme="dark"`), add `Instrument Serif` display font alongside `GeistSans` & `GeistMono`, and install `zustand`.
-- Create `src/config/portfolio-data.ts` holding strictly typed demo placeholder projects, tech stack, socials, blog posts, gallery items, and window metadata.
-
-### 02 Dynamic Shader Wallpaper & Desktop Shortcut Canvas
-
-- Build `src/features/desktop` wallpaper substrate: lightweight Dark/Light GPU/canvas aurora-silk shader that auto-pauses when hidden/covered and falls back to `public/assets/wallpapers/wallpaper-default.png` under reduced motion.
-- Render Desktop center hero typography + draggable/clickable Desktop file & project folder icons (`Resume.pdf`, demo Project folders).
-
-### 03 Zustand Window Manager & `WindowFrame` Liquid-Glass Chrome
-
-- Build `src/features/window-manager`: Zustand store (`openWindow`, `closeWindow`, `minimizeWindow`, `toggleMaximize`, `focusWindow`, window payload state).
-- Implement `WindowFrame` with `1:1` pointer-captured title-bar dragging, viewport bounds clamping, authentic traffic lights (`×`, `–`, `+` on group hover), critically-damped `apple-design` springs, and `Escape` handling.
-
-### 04 macOS Menu Bar, Working Control Center & Spring-Magnified Dock
-
-- Build the `36px` translucent `MenuBar` (Apple menu, active app title, quick nav links, live clock, `🔍` Spotlight trigger, Editorial View switch, Control Center trigger).
-- Build `ControlCenter` popover (Dark/Light toggle, Wallpaper preset selector, UI Sound FX toggle, Editorial Mode toggle).
-- Build the bottom `Dock` with cursor-proximity Gaussian spring magnification, active-open indicator dots, tooltips, and bounce-on-launch feedback.
-
-### 05 Core Figma App Windows (Demo Data)
-
-- Build the initial Figma-faithful window views wired to `portfolio-data.ts`:
-  - `Finder` (`Work`, `About`, `Resume`, `Archive` sidebar + Project folder drill-down + `Screenshot` & `TLDR.txt` Quick Look windows).
-  - `Resume` viewer window (structured preview + PDF download button).
-  - `About Me` window (sidebar tabs + developer story).
-  - `Photos` Bento gallery window + click-to-zoom lightbox.
-  - `Safari` Developer Blog list & article reader.
-
-### 06 Adaptive Mobile iOS Shell (`< 768px`)
-
-- Build `src/features/mobile-shell` matching Figma Row 4 (`402×874`): iOS Status Bar, squircle App Icon grid, frosted bottom Tab Bar, and velocity-aware swipe-to-dismiss spring sheets (`Finder/Projects`, `About`, `Tech Stack`, `Photos`, `Contact`, `Resume`).
+1. **Balanced Vertical Consolidation (`10` Runs, Not `23`):** Grouped into 10 high-cohesion vertical sub-phases (`1.1` → `5.2`) so cold-start context and `next build` overhead drop by >55% without overloading any single session.
+2. **Sharded Micro-Prompts (`context/prompts/<id>.md`):** Detailed execution instructions, Figma visual targets, `design-specs.md` line ranges, and `Orchestrator` Architect-vs-Executor splits live inside isolated ~40-line shards so the AI never reads unused prompts.
+3. **Complete App First, Real Videos Last:** Sub-Phases `1.1`–`5.1` ship a 100% functional, `95+` Lighthouse portfolio using typed demo placeholders and poster fallbacks; Sub-Phase `5.2` hot-swaps real case studies, custom domain DNS, and Saif's Cloudinary videos once ready.
 
 ---
 
-## Phase 2 — Dual-Route Case Studies, 3-Tier Video System & Scroll Storytelling
+## Phase 1 — Pixel-Faithful Figma macOS & iOS Replica (`1.1` – `1.3`)
 
-### 07 Sonoma Desktop Showreel Widget & QuickTime X Glass Player
-
-- Add the floating `ShowreelWidget` (`6s` silent loop + `"▶ Showreel"` pill) on Desktop & Mobile iOS Home Screen.
-- Implement `layoutId` shared-element expansion into the frameless `16:9` `QuickTimePlayer` modal (`30–45s` Showreel with sound, scrub bar, `.vtt` caption toggle, and chapter pills), backed by `src/lib/media/cloudinary.ts` with local placeholder fallback.
-
-### 08 Finder Split Preview Pane with Silent `5–8s` Micro UI Loops
-
-- Add Finder toolbar toggle between **Icon Grid** and **Split Preview Mode**, autoplaying the selected project's silent `5–8s` Micro UI Loop (with automatic image fallback if a project has no loop yet).
-
-### 09 `/projects/[slug]` Dual Routes, Editorial Scroll View & `Lenis` + `GSAP` Case Study Reader
-
-- Install `gsap` + `lenis` behind dynamic imports.
-- Build `CaseStudyReader` (usable both inside a maximized macOS window and at standalone `/projects/[slug]`): hero metrics, `90–150s` Walkthrough Video player that docks into **macOS Picture-in-Picture (PiP)** on scroll, SVG architecture reveals, and next-project navigation.
-- Build the 1-click **Editorial Scroll View** (`/` alternate recruiter layout) reusing the same typed project data & scroll choreography.
+- **`1.1` (`context/prompts/1.1.md`):** Apple Liquid Glass `@theme` tokens (`globals.css`), Dark-First `ThemeProvider` + `Instrument Serif`, typed demo `portfolio-data.ts`, `zustand` Window Manager + `WindowFrame`, and Dynamic/Static Wallpaper.
+- **`1.2` (`context/prompts/1.2.md`):** `MenuBar` + `ControlCenter`, spring-magnified `Dock`, Desktop shortcuts, `Finder` (`02–04` screens + Quick-Look Screenshot/Notes windows), and `Resume` viewer (`02`).
+- **`1.3` (`context/prompts/1.3.md`):** `Photos` (`05`), `About Me` (`06`), `Contact` (`07`), `Safari` Blog (`08`), baseline `Terminal` (`09`), and `<768px` **Mobile iOS Home Screen & Spring Sheets**.
 
 ---
 
-## Phase 3 — Lazy 3D `.glb` Scenes & Senior Signature Upgrades
+## Phase 2 — Video Containers, Dual-Route Case Studies & Scroll Motion (`2.1` – `2.2`)
 
-### 10 Lazy `React Three Fiber` Infrastructure & 3D Contact Globe
-
-- Install `three`, `@types/three`, `@react-three/fiber`, `@react-three/drei` strictly behind `next/dynamic` (`ssr: false`).
-- Build the upgraded split `Contact.app` UI (left message composer + quick action cards; right interactive **3D Location/Timezone Globe** with live PKT clock & remote availability badge).
-
-### 11 3D Interactive Showcase / `.glb` Quick Look Slot
-
-- Add an on-demand 3D interactive slot (e.g., interactive 3D developer pass in `About Me` and/or `.glb` Quick Look file preview inside `Finder`) enforcing the single-active-WebGL-canvas rule.
-
-### 12 Real Interactive `Terminal.app` + Cached GitHub Stats
-
-- Upgrade `Terminal.app` (`@awais %`): renders Figma's clean Tech Stack matrix immediately on open, plus interactive command execution (`help`, `stack`, `projects`, `open <slug>`, `github`, `showreel`, `contact`, `whoami`, `clear`) backed by cached `GET /api/github`.
-
-### 13 `Cmd+K` Spotlight Command Palette + Streaming "Ask Awais AI"
-
-- Build `Spotlight` (`Cmd+K` / `Ctrl+K` / Menu Bar `🔍`): instant fuzzy search across projects, apps, and theme/resume actions.
-- Wire **"Ask Awais AI"** mode using Vercel AI SDK (`ai` + `@ai-sdk/google` Gemini Flash Free Tier) via `POST /api/ai/ask` grounded strictly on portfolio markdown.
+- **`2.1` (`context/prompts/2.1.md`):** Cloudinary media helper (with graceful poster fallback), Sonoma Desktop `ShowreelWidget` → `layoutId` `QuickTimePlayer`, and Finder Split Preview pane (`5–8s` silent Micro-Loop slot).
+- **`2.2` (`context/prompts/2.2.md`):** `/projects/[slug]` static/cached route + shared `CaseStudyReader` (dynamically imported `Lenis` + `GSAP ScrollTrigger` + sticky PiP walkthrough slot) + 1-click Menu Bar `EditorialView`.
 
 ---
 
-## Phase 4 — Full-Stack Supabase Backend, Custom-Domain Email & Rate Limiting
+## Phase 3 — Senior Signature Upgrades: Lazy 3D & Interactive CLI/AI (`3.1` – `3.2`)
 
-### 14 Restore Supabase (`my-portfolio`), Apply Schema/RLS & Keep-Alive Cron
-
-- Restore Supabase project `srkeqfibxaalkruubwlq` (`ACTIVE_HEALTHY`), apply SQL migration creating `contact_messages`, `project_metrics`, and `rate_limit_buckets` + `check_rate_limit` RPC with strict RLS.
-- Configure `/api/cron/keep-alive` + `vercel.json` schedule (every 3 days) so Free Tier never auto-pauses.
-
-### 15 End-to-End Contact Pipeline (`Supabase` + `Resend`/SMTP + Auto-Reply)
-
-- Implement `src/lib/email/` adapter (`resend` or `nodemailer` SMTP) + `POST /api/contact` (Zod validation, honeypot, elapsed-time check, IP rate limit, Postgres insert, inbox notification with `replyTo`, and sender confirmation receipt).
-
-### 16 Subtle Case-Study View & Appreciation Counters
-
-- Wire `GET/POST /api/projects/[slug]/metrics` to display real view & appreciation counts inside `CaseStudyReader` and `Finder` preview panes with optimistic UI updates.
+- **`3.1` (`context/prompts/3.1.md`):** Dynamic `React Three Fiber` single-WebGL boundary (`ssr: false`), upgraded split `Contact.app` (message composer UI + interactive **3D Location/Timezone Globe**), and `.glb` Quick Look / 3D badge viewer.
+- **`3.2` (`context/prompts/3.2.md`):** Interactive `@awais %` `Terminal.app` + cached `GET /api/github` telemetry, and `Cmd+K` Spotlight command palette with streaming **"Ask Awais AI"** (`Vercel AI SDK` + Gemini Flash Free Tier).
 
 ---
 
-## Phase 5 — Real Portfolio Content, Showreel & Case Study Asset Swap
+## Phase 4 — Full-Stack Supabase Backend & Custom-Domain Email (`4.1`)
 
-### 17 Real Flagship Projects, Case Studies, Blogs & Resume Swap
-
-- Replace demo placeholders in `src/config/portfolio-data.ts` and MDX case studies with Muhammad Awais Latif's finalized project lineup, architecture write-ups, verified metrics, social/calendar URLs, and real `public/assets/documents/resume.pdf`.
-
-### 18 Cloudinary Video Masters, `.glb` Models & Personal Gallery Assets
-
-- Upload Saif's Master Showreel (`1A` + `1B`), Micro UI Loops (`2`), and Case Study Walkthroughs (`3` + `.vtt` captions) to Cloudinary, wire public IDs, and add final `.glb` assets and gallery photos.
+- **`4.1` (`context/prompts/4.1.md`):** Restore & migrate Supabase (`srkeqfibxaalkruubwlq`: `contact_messages`, `project_metrics`, `rate_limit_buckets` + `check_rate_limit` RPC + RLS), 3-day `/api/cron/keep-alive`, unified `Resend`/SMTP email adapter + `POST /api/contact` + auto-reply, and Case Study view/appreciation counters.
 
 ---
 
-## Phase 6 — Legal Pages, Security Hardening, Custom Domain & DNS
+## Phase 5 — Production Hardening, SEO/AIO, `95+` Lighthouse & Content Swap (`5.1` – `5.2`)
 
-### 19 Legal Routes (`/privacy`, `/terms`), Proprietary Notice & Security Headers
-
-- Build `/privacy` and `/terms` (plus `About This Portfolio` legal sheet inside macOS Apple menu) aligned with `LICENSE`.
-- Configure `Content-Security-Policy`, `Permissions-Policy`, `X-Content-Type-Options`, and `Referrer-Policy` in `next.config.ts`.
-
-### 20 Custom Domain (Name.com / `.tech`) & Email Deliverability Verification
-
-- Attach custom domain to Vercel project `prj_ofejdIHjnYY6wJEP31VvKwlFkrJ6` and verify `MX`, `SPF`, `DKIM`, and `DMARC` records for `contact@<domain>`.
-
----
-
-## Phase 7 — Performance, SEO, AIO (`/llms.txt`), Analytics & `95–100` Lighthouse
-
-### 21 Vercel Analytics, Speed Insights & Lazy Cookieless PostHog
-
-- Wire `@vercel/analytics`, `@vercel/speed-insights`, and `requestIdleCallback` cookieless `posthog-js` OS event tracking (`trackOsEvent`).
-
-### 22 Full SEO & AIO (`/llms.txt`, JSON-LD, Dynamic OG, Sitemap)
-
-- Implement `sitemap.ts`, `robots.ts`, dynamic OpenGraph images (`opengraph-image.tsx`), JSON-LD (`Person`, `ProfilePage`, `VideoObject`, `SoftwareSourceCode`), and `/llms.txt` + `/llms-full.txt` for AI search crawlers.
-
-### 23 Final Lighthouse (`95–100`), Bundle & Accessibility Audit
-
-- Run bundle analysis, keyboard/screen-reader sweep, cross-browser check (Desktop macOS + Mobile iOS), and Lighthouse audits across `/` and `/projects/[slug]`, resolving every bottleneck until all four Lighthouse categories score `95–100`.
+- **`5.1` (`context/prompts/5.1.md`):** `/privacy` & `/terms` (+ macOS `About This Portfolio`), CSP/security headers, Vercel Analytics + Speed Insights + lazy cookieless PostHog, Dynamic OG images, `sitemap.ts`, `robots.ts`, JSON-LD, `/llms.txt` + `/llms-full.txt`, and final `95–100` Lighthouse & a11y audit.
+- **`5.2` (`context/prompts/5.2.md`):** Final swap of demo placeholders for real project case studies, `resume.pdf`, Name.com / `.tech` custom domain DNS (`MX`/`SPF`/`DKIM`/`DMARC`), and Saif's Cloudinary videos.

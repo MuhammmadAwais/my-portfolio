@@ -19,11 +19,11 @@ It does not fix anything. It reports what it finds and lets the developer decide
 
 Before reviewing anything, establish the benchmark.
 
-Read in this order:
+Read in this order (strictly token-scoped — never dump unrelated files):
 
-- The implementation plan from `/architect` if one exists
-- The feature description or task that was given
-- Any relevant context files — architecture boundaries, code standards, design rules
+- The active sub-phase prompt shard (`context/prompts/<id>.md`) or `/architect` plan if one exists
+- Only the files created or modified in this sub-phase (`git diff --name-only` / `git status -s`)
+- Only the 1–2 relevant rule files (`context/ui-rules.md` + `context/ui-registry.md` for UI; `context/architecture.md` + `context/code-standards.md` for logic/API)
 
 If no plan exists, ask the developer to describe what the feature was supposed to do before reviewing. You cannot verify correctness without knowing what correct looks like.
 

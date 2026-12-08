@@ -1,40 +1,37 @@
-# Memory — Architecture Alignment, Video Spec & Complete Context Rewrite
+# Memory — Foundation Locked, Video Production Deferred & Ready for Phase 1 Build
 
-Last updated: 2026-12-03 23:05:00
+Last updated: 2026-12-08 16:07:00
 
 ## What was built
 
-1. **Workspace Restructuring & Figma Extraction (Commit `d0f266c`):**
-   - Cleaned all duplicate PDFs, foreign AutoNexa/JobPilot/PrepWise clutter, and `__MACOSX` zip junk.
-   - Extracted the `MacOS Portfolio (Copy)` Figma project (`Ckc3mQpX1w8g1oz7TrBHf6`) into `context/designs/macos-portfolio/` (10 native `1440×900` / `1280×720` PNG screens, 3,320-line XML hierarchy, 32-frame `design-specs.md`, `figma-variables.json`, UI vectors, and isolated reference `index.css` / `constants.reference.js`) and sorted clean icons/wallpapers/placeholders into `public/assets/`.
-   - Pruned 13 bloated/conflicting skills and locked 10 curated skills in `.agents/skills/` (`architect`, `imprint`, `recover`, `remember`, `review`, `tailwind-patterns`, `frontend-design`, `web-design-guidelines`, `apple-design`, `animation-vocabulary`).
-2. **Full Architecture Pack, Saif Video Brief & Context Suite Rewrite:**
-   - Authored `docs/architecture/{README,01-navigation-and-3d-scenarios,02-backend-media-email-scenarios,MASTER-ARCHITECTURE}.md` and `docs/references/video-brief-for-saif.md`.
-   - Rewrote `AGENTS.md`, `DESIGN.md`, and all `context/*.md` files (`project-overview.md`, `architecture.md`, `ui-tokens.md`, `ui-rules.md`, `ui-registry.md`, `code-standards.md`, `library-docs.md`, `build-plan.md`, `progress-tracker.md`) from scratch for Muhammad Awais Latif's flagship portfolio.
+1. **Feature-Sliced Workspace, Figma Archive & Curated Skills (`d0f266c`):**
+   - Cleaned duplicate PDFs, foreign project files, and macOS zip artifacts; scaffolded `src/features/*`, `src/config/`, `src/hooks/`, `src/lib/`, `src/types/`, `public/assets/*`, and `docs/*`.
+   - Archived `MacOS Portfolio (Copy)` (`Ckc3mQpX1w8g1oz7TrBHf6`) into `context/designs/macos-portfolio/` (10 native PNG renders, 3,320-line XML hierarchy, 32-frame `design-specs.md`, `figma-variables.json`, UI vectors, and isolated starter `index.css` / `constants.reference.js`).
+   - Pruned 13 bloated skills and locked 10 curated skills in `.agents/skills/` (`architect`, `imprint`, `recover`, `remember`, `review`, `tailwind-patterns`, `frontend-design`, `web-design-guidelines`, `apple-design`, `animation-vocabulary`).
+2. **Master Architecture Pack, Context Suite & Saif Video Handbook (`c6c556e`, `dc08a56`):**
+   - Wrote `docs/architecture/{README,01-navigation-and-3d-scenarios,02-backend-media-email-scenarios,MASTER-ARCHITECTURE}.md`, `AGENTS.md`, `DESIGN.md`, and all 9 `context/*.md` files (`project-overview.md`, `architecture.md`, `ui-tokens.md`, `ui-rules.md`, `ui-registry.md`, `code-standards.md`, `library-docs.md`, `build-plan.md`, `progress-tracker.md`).
+   - Expanded `docs/references/video-brief-for-saif.md` into an 8-section Master Video Production, Self-Capture & Brand Requirements Handbook (`Downloads/Welcome-261204.md` was verified to be an outdated v1 draft with a stray typo and should not be sent).
 
 ## Decisions made
 
-- **Adaptive Apple Ecosystem + Dual Routes:** Instant `100dvh` macOS Sequoia Desktop on `>=768px`, native-feeling iOS Home Screen + spring sheets on `<768px`, plus crawlable `/projects/[slug]` routes and a 1-click **Editorial Scroll View** toggle for busy recruiters and `100/100` SEO/AIO.
-- **3-Tier Video System ($0 Cloudinary Free Tier):** `1` Master Showreel (`30–45s` w/ audio in QuickTime + `6s` silent Sonoma Desktop Widget cut), `5–8s` silent Micro UI Loops in Finder's Split Preview pane, and `90–150s` Voice-Over Case Study Walkthroughs with sticky Picture-in-Picture on scroll.
-- **Code-Split 3D & Scroll Suite (`95+` Lighthouse):** `motion/react` handles initial OS springs; `React Three Fiber` (`.glb` slots like the 3D Contact Globe), `GSAP ScrollTrigger + Lenis` (inside Case Studies / Editorial View), and cookieless `PostHog` load strictly via dynamic imports / idle callbacks.
-- **Signature Anti-Clone Upgrades:** Dark-First Apple Liquid Glass (`Geist Sans` + `Instrument Serif` italic display accent + `Geist Mono`), `Cmd+K` Spotlight with streaming **"Ask Awais AI"** (`@ai-sdk/google` Gemini Flash Free Tier), interactive `@awais %` Terminal + cached GitHub stats, working Control Center, and split `Contact.app` (`Resend` Free / custom-domain SMTP + Supabase `srkeqfibxaalkruubwlq` with a 3-day keep-alive cron).
-- **Demo Placeholders First:** Phases 1–4 use typed demo placeholders so UI/backend engineering proceeds immediately while real project copy, videos, and custom domain assets are prepared for Phase 5.
+- **Defer Video Production With Saif Until Portfolio Is Complete:** All video editing/production with Saif (Master Showreel, Micro UI Loops, and Case Study Walkthroughs) is parked until the portfolio application itself is finished. Phases 1–4 will build with typed demo placeholders and graceful image fallbacks; once the portfolio is complete (Phase 5), remove the temporary "3-Day Vacation Split" wording in Section 4 of `docs/references/video-brief-for-saif.md`, fill in the live project URLs, and hand it to Saif.
+- **Adaptive Apple Ecosystem + Dual Routes:** Instant `100dvh` macOS Sequoia Desktop (`>=768px`), touch-native iOS Home Screen + spring sheets (`<768px`), crawlable `/projects/[slug]` Case Study routes, and a 1-click **Editorial Scroll View** toggle.
+- **Code-Split 3D, Motion & $0 Stack (`95+` Lighthouse):** Dark-First Apple Liquid Glass (`Geist Sans` + `Instrument Serif` italic display accent + `Geist Mono`), `motion/react` OS springs on the critical path, lazy-loaded `React Three Fiber` (`.glb` 3D Contact Globe & Quick Look) + scoped `Lenis` & `GSAP ScrollTrigger` (Case Studies / Editorial View), Supabase `srkeqfibxaalkruubwlq` (with 3-day keep-alive cron), unified `Resend`/SMTP custom-domain email adapter, Gemini Flash Free Tier for `Cmd+K` "Ask Awais AI", Cloudinary Free Tier for future videos, and Vercel Analytics + lazy cookieless PostHog.
 
 ## Problems solved
 
-- Resolved how to integrate videos, 3D `.glb` scenes, and scroll-triggered storytelling inside a `100dvh` locked macOS desktop without breaking Apple HIG or hurting Lighthouse LCP/TBT.
-- Designed a $0/month media, email (`contact@<domain>`), AI, database, and cookieless analytics architecture within permanent free tiers.
+- Eliminated cross-project template contradictions and `.agents/skills/` context-budget overflow.
+- Designed zero-lag, `95+` Lighthouse boundaries for 3D, scroll animations, and future video slots inside a locked `100dvh` macOS shell.
 
 ## Current state
 
-- Next.js `16.4.6` workspace compiles, lints, typechecks, and builds cleanly (`0` errors).
-- All governance, design, architecture, editor brief, and context documents are finalized and synchronized; zero foreign template text remains in active context files.
-- Note: Git commits in this sandboxed shell cannot push over Windows `schannel` (`SEC_E_UNTRUSTED_ROOT`); run `git push origin main` from a local terminal to sync GitHub/Vercel.
+- Next.js `16.4.6` compiles, formats, lints, typechecks, and builds cleanly (`0` errors).
+- Local `main` branch has commits `d0f266c`, `c6c556e`, and `dc08a56` ready (push from a local terminal via `git push origin main` due to sandbox Windows `schannel` TLS restriction).
 
 ## Next session starts with
 
-- Execute **Phase 1 — Step `01`** in `context/build-plan.md`: apply Apple Liquid Glass `@theme` tokens to `src/app/globals.css`, configure Dark-First `ThemeProvider` + `Instrument Serif` display font, install `zustand`, and create `src/config/portfolio-data.ts` with typed demo placeholders.
+- Switch model to **`Orchestrator`** (if desired) and run **`Execute 1.1`** (or **`Execute next`**), which loads only `context/prompts/1.1.md` to build the Apple Liquid Glass `@theme` tokens (`src/app/globals.css`), Dark-First `ThemeProvider` + `Instrument Serif`, typed demo `portfolio-data.ts`, `zustand` Window Manager + `WindowFrame`, and Dynamic/Static Wallpaper.
 
 ## Open questions
 
-- Final project roster, Cloudinary video IDs from Saif, real `resume.pdf`, and exact Name.com / `.tech` custom domain will be plugged in during Phases 5–6.
+- Real project copy, Saif's final videos (after portfolio completion), `resume.pdf`, and custom domain DNS will be plugged in during Phases 5–6.

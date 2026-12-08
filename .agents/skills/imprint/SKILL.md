@@ -9,6 +9,8 @@ The problem with AI-built interfaces is that each component gets built in isolat
 
 This skill fixes that. Run it after building any UI component. It reads what was just built, extracts the patterns that matter for consistency, and saves them so every future component can match.
 
+> **Token-Efficiency Rule:** Unless explicitly invoked as `/imprint audit`, inspect **only** the component file(s) created or modified in the current sub-phase plus `context/ui-registry.md` — never scan the rest of the repository. During an `Execute <id>` sub-phase, perform the `context/ui-registry.md` update inline in the same closing pass.
+
 One command. Run it every time. That is the whole system.
 
 ---
