@@ -133,3 +133,36 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | :---------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Sheet Shell | `rounded-t-ios-sheet border-glass-highlight bg-window text-text-primary shadow-window-focused max-h-[88dvh] min-h-[78dvh] flex-col overflow-hidden border-x border-t backdrop-blur-2xl` |
 | Back Link   | `text-os-accent focus-visible:outline-ring inline-flex items-center gap-0.5 rounded-lg px-1.5 py-1 text-sm font-medium`                                                                 |
+
+### ShowreelWidget
+
+- **File:** `src/components/ui/showreel-widget.tsx`
+- **Last updated:** 2026-12-08
+- **Role:** Sonoma Liquid-Glass Desktop Showreel card (`280x176`) & Mobile iOS Home Screen card expanding via shared `layoutId` into `QuickTimePlayer`.
+
+| Property   | Classes                                                                                                                |
+| :--------- | :--------------------------------------------------------------------------------------------------------------------- |
+| Card Shell | `rounded-widget border-glass-highlight bg-window/65 shadow-window border backdrop-blur-2xl`                            |
+| Watch Pill | `border-glass-highlight bg-window/85 text-text-primary inline-flex items-center gap-1.5 rounded-full border px-3 py-1` |
+
+### QuickTimePlayer
+
+- **File:** `src/components/ui/quicktime-player.tsx`
+- **Last updated:** 2026-12-08
+- **Role:** Frameless `16:9` QuickTime X modal (`z-[980]`) with auto-hiding floating glass scrubber, chapter jump pills, captions toggle, and Ken-Burns poster stage fallback.
+
+| Property      | Classes                                                                                                          |
+| :------------ | :--------------------------------------------------------------------------------------------------------------- |
+| Backdrop      | `bg-canvas/75 fixed inset-0 z-[980] flex items-center justify-center p-4 backdrop-blur-xl sm:p-8`                |
+| Scrubber Dock | `border-glass-highlight bg-window/85 shadow-window space-y-2.5 rounded-2xl border px-4 py-2.5 backdrop-blur-2xl` |
+
+### FinderPreviewPane
+
+- **File:** `src/features/finder/components/finder-preview-pane.tsx`
+- **Last updated:** 2026-12-08
+- **Role:** macOS Finder right-hand Split Preview inspector playing silent micro UI loop (or poster fallback), metrics strip, stack chips, and Case Study CTA.
+
+| Property       | Classes                                                                                                 |
+| :------------- | :------------------------------------------------------------------------------------------------------ |
+| Inspector Rail | `border-divider bg-surface-muted/55 hidden w-64 shrink-0 flex-col gap-3.5 border-l p-4 md:flex lg:w-72` |
+| Preview Frame  | `border-divider bg-surface relative aspect-[16/10] w-full overflow-hidden rounded-xl border`            |

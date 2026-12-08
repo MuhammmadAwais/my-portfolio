@@ -5,6 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import { BatteryFull, Moon, Search, Signal, Sun, Wifi } from "lucide-react";
+import { ShowreelWidget } from "@/components/ui/showreel-widget";
 import { IosSpringSheet } from "@/features/mobile-shell/components/ios-spring-sheet";
 import {
   MobileAppContent,
@@ -121,8 +122,10 @@ export function MobileIosShell() {
       </header>
 
       {/* Main iOS Home Grid + Greeting */}
-      <div className="flex flex-1 flex-col justify-between py-4">
-        <div className="grid grid-cols-4 gap-x-4 gap-y-5">
+      <div className="flex flex-1 flex-col justify-between py-3">
+        <ShowreelWidget variant="mobile" className="mb-3 shrink-0" />
+
+        <div className="grid grid-cols-4 gap-x-4 gap-y-4">
           {HOME_GRID_APPS.map((app) => (
             <button
               key={app.id}

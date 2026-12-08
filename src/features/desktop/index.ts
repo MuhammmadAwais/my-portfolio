@@ -1,4 +1,12 @@
 export {
+  QuickTimePlayer,
+  type QuickTimePlayerProps,
+} from "@/components/ui/quicktime-player";
+export {
+  ShowreelWidget,
+  type ShowreelWidgetProps,
+} from "@/components/ui/showreel-widget";
+export {
   ControlCenter,
   type ControlCenterProps,
 } from "./components/control-center";

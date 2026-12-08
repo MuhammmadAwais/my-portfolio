@@ -7,10 +7,13 @@ import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
+  Columns2,
   ExternalLink,
+  LayoutGrid,
   Search,
 } from "lucide-react";
 import { ABOUT_PROFILE, DEMO_PROJECTS } from "@/config/portfolio-data";
+import { FinderPreviewPane } from "@/features/finder/components/finder-preview-pane";
 import { WindowFrame, useWindowStore } from "@/features/window-manager";
 import { cn } from "@/lib/utils";
 import type {
@@ -67,6 +70,9 @@ interface FinderFileCard {
   subtitle?: string;
   icon: string;
   href?: string;
+  isSelected?: boolean;
+  onInspect?: () => void;
+  onDoubleClick?: () => void;
   onOpen: () => void;
 }
 
@@ -80,6 +86,10 @@ export function FinderWindow() {
   const openWindow = useWindowStore((s) => s.openWindow);
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [viewStyle, setViewStyle] = useState<"grid" | "split">("grid");
+  const [previewSlug, setPreviewSlug] = useState<string>(
+    DEMO_PROJECTS[0]?.slug ?? ""
+  );
   const [navState, setNavState] = useState<{
     baseData: WindowPayload;
     history: FinderRoute[];
@@ -113,6 +123,33 @@ export function FinderWindow() {
         DEMO_PROJECTS[0] ??
         null)
       : null;
+
+  const inspectedProject =
+    activeProject ??
+    (currentRoute.type === "location" && currentRoute.id === "work"
+      ? (DEMO_PROJECTS.find((p) => p.slug === previewSlug) ??
+        DEMO_PROJECTS[0] ??
+        null)
+      : null);
+
+  const openCaseStudyPreview = (project: PortfolioProject) => {
+    openWindow(
+      "txtfile",
+      {
+        kind: "txt",
+        title: `${project.shortName} — Case Study Preview`,
+        subtitle: `${project.role} · ${project.year}`,
+        image: project.icon,
+        paragraphs: [
+          project.caseStudy.summary,
+          `Problem: ${project.caseStudy.problem}`,
+          `Solution: ${project.caseStudy.solution}`,
+          ...project.caseStudy.metrics.map((m) => `${m.label}: ${m.value}`),
+        ],
+      },
+      `${project.shortName} — Case Study`
+    );
+  };
 
   const navigate = (nextRoute: FinderRoute) => {
     const truncated = effectiveNav.history.slice(0, effectiveNav.index + 1);
@@ -199,22 +236,7 @@ export function FinderWindow() {
     }
 
     // "casestudy" / "fig" preview opens structured notes until 2.2 CaseStudyReader
-    openWindow(
-      "txtfile",
-      {
-        kind: "txt",
-        title: `${project.shortName} — Case Study Preview`,
-        subtitle: `${project.role} · ${project.year}`,
-        image: project.icon,
-        paragraphs: [
-          project.caseStudy.summary,
-          `Problem: ${project.caseStudy.problem}`,
-          `Solution: ${project.caseStudy.solution}`,
-          ...project.caseStudy.metrics.map((m) => `${m.label}: ${m.value}`),
-        ],
-      },
-      `${project.shortName} — Case Study`
-    );
+    openCaseStudyPreview(project);
   };
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
@@ -248,7 +270,18 @@ export function FinderWindow() {
           label: project.shortName,
           subtitle: `${project.year} · ${project.stack[0] ?? "Project"}`,
           icon: project.icon,
-          onOpen: () => navigate({ type: "project", slug: project.slug }),
+          isSelected:
+            viewStyle === "split" && inspectedProject?.id === project.id,
+          onInspect: () => setPreviewSlug(project.slug),
+          onDoubleClick: () =>
+            navigate({ type: "project", slug: project.slug }),
+          onOpen: () => {
+            if (viewStyle === "split") {
+              setPreviewSlug(project.slug);
+            } else {
+              navigate({ type: "project", slug: project.slug });
+            }
+          },
         }));
       } else if (currentRoute.id === "about") {
         cards = [
@@ -414,19 +447,56 @@ export function FinderWindow() {
         </h2>
       </div>
 
-      <div className="relative flex items-center" data-no-drag>
-        <Search
-          className="text-text-muted pointer-events-none absolute left-2.5 size-3.5"
-          aria-hidden="true"
-        />
-        <input
-          type="search"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Search…"
-          aria-label="Filter Finder items"
-          className="border-divider bg-surface/65 text-text-primary placeholder:text-text-muted focus-visible:outline-ring h-7 w-32 rounded-lg border pr-2.5 pl-7 text-xs transition-colors focus-visible:outline-2 sm:w-44"
-        />
+      <div className="flex items-center gap-2" data-no-drag>
+        <div
+          role="group"
+          aria-label="Finder view mode"
+          className="border-divider bg-surface/65 hidden items-center rounded-lg border p-0.5 md:flex"
+        >
+          <button
+            type="button"
+            onClick={() => setViewStyle("grid")}
+            aria-label="Icon grid view"
+            aria-pressed={viewStyle === "grid"}
+            className={cn(
+              "focus-visible:outline-ring rounded-md p-1 transition-colors focus-visible:outline-2",
+              viewStyle === "grid"
+                ? "bg-surface-elevated text-text-primary shadow-xs"
+                : "text-text-muted hover:text-text-primary"
+            )}
+          >
+            <LayoutGrid className="size-3.5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewStyle("split")}
+            aria-label="Split live preview view"
+            aria-pressed={viewStyle === "split"}
+            className={cn(
+              "focus-visible:outline-ring rounded-md p-1 transition-colors focus-visible:outline-2",
+              viewStyle === "split"
+                ? "bg-surface-elevated text-text-primary shadow-xs"
+                : "text-text-muted hover:text-text-primary"
+            )}
+          >
+            <Columns2 className="size-3.5" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="relative flex items-center">
+          <Search
+            className="text-text-muted pointer-events-none absolute left-2.5 size-3.5"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search…"
+            aria-label="Filter Finder items"
+            className="border-divider bg-surface/65 text-text-primary placeholder:text-text-muted focus-visible:outline-ring h-7 w-32 rounded-lg border pr-2.5 pl-7 text-xs transition-colors focus-visible:outline-2 sm:w-40"
+          />
+        </div>
       </div>
     </div>
   );
@@ -594,7 +664,14 @@ export function FinderWindow() {
                   key={item.id}
                   type="button"
                   onClick={item.onOpen}
-                  className="hover:bg-surface-elevated/60 focus-visible:outline-ring group flex flex-col items-center rounded-xl p-3 transition-colors focus-visible:outline-2 active:scale-97"
+                  onMouseEnter={item.onInspect}
+                  onDoubleClick={item.onDoubleClick}
+                  className={cn(
+                    "focus-visible:outline-ring group flex flex-col items-center rounded-xl p-3 transition-colors focus-visible:outline-2 active:scale-97",
+                    item.isSelected
+                      ? "bg-os-accent-soft ring-os-accent/40 ring-1"
+                      : "hover:bg-surface-elevated/60"
+                  )}
                 >
                   {cardContent}
                 </button>
@@ -616,6 +693,18 @@ export function FinderWindow() {
           </div>
         )}
       </div>
+
+      {viewStyle === "split" && inspectedProject ? (
+        <FinderPreviewPane
+          project={inspectedProject}
+          onBrowseFiles={
+            currentRoute.type === "location" && currentRoute.id === "work"
+              ? () => navigate({ type: "project", slug: inspectedProject.slug })
+              : undefined
+          }
+          onOpenCaseStudy={openCaseStudyPreview}
+        />
+      ) : null}
     </WindowFrame>
   );
 }

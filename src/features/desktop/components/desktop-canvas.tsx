@@ -4,6 +4,7 @@ import * as React from "react";
 import { useEffect } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Monitor } from "lucide-react";
+import { ShowreelWidget } from "@/components/ui/showreel-widget";
 import { DEMO_PROJECTS } from "@/config/portfolio-data";
 import { useWindowStore } from "@/features/window-manager";
 import { cn } from "@/lib/utils";
@@ -93,6 +94,11 @@ export function DesktopCanvas() {
             </span>
           </button>
         ))}
+      </div>
+
+      {/* Sonoma Desktop Floating Showreel Widget */}
+      <div className="absolute bottom-24 left-6 hidden md:block lg:left-10">
+        <ShowreelWidget variant="desktop" />
       </div>
 
       {/* Editorial View Quick Index (Full Editorial Scroll View builds in 2.2) */}

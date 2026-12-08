@@ -8,8 +8,8 @@
 ## Live Status
 
 - **Active Phase:** Phase 2 — Video Containers, Dual-Route Case Studies & Scroll Storytelling
-- **Last Completed:** `1.3` — `Photos` (`05`), `About` (`06`), `Contact` (`07`), `Safari` Blog (`08`), Baseline `Terminal` (`09`) & `<768px` Mobile iOS Shell
-- **Next Command to Run:** `Execute 2.1` → `context/prompts/2.1.md`
+- **Last Completed:** `2.1` — Sonoma Desktop `ShowreelWidget` → `QuickTimePlayer` (`layoutId`) & Finder Split Live-Preview Pane
+- **Next Command to Run:** `Execute 2.2` → `context/prompts/2.2.md`
 
 ---
 
@@ -28,7 +28,7 @@
 
 ### Phase 2 — Video Containers, Dual-Route Case Studies & Scroll Storytelling
 
-- [ ] `2.1` **`Execute 2.1`** (`context/prompts/2.1.md`) — Sonoma Desktop `ShowreelWidget` → `QuickTimePlayer` (`layoutId`) & Finder Split Live-Preview Pane (w/ graceful poster fallbacks)
+- [x] `2.1` **`Execute 2.1`** (`context/prompts/2.1.md`) — Sonoma Desktop `ShowreelWidget` → `QuickTimePlayer` (`layoutId`) & Finder Split Live-Preview Pane (w/ graceful poster fallbacks)
 - [ ] `2.2` **`Execute 2.2`** (`context/prompts/2.2.md`) — `/projects/[slug]` Dual-Route `CaseStudyReader` (Scoped `Lenis` + `GSAP ScrollTrigger` + Sticky PiP) & 1-Click `EditorialView`
 
 ### Phase 3 — Senior Signature Upgrades: Lazy 3D & Interactive CLI/AI
