@@ -77,7 +77,9 @@ export function ShowreelWidget({
               src={posterUrl}
               alt={SHOWREEL_CONFIG.title}
               fill
-              sizes={variant === "desktop" ? "280px" : "100vw"}
+              sizes={
+                variant === "desktop" ? "280px" : "(max-width: 768px) 92vw, 280px"
+              }
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
           )}

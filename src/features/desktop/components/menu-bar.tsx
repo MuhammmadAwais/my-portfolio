@@ -218,7 +218,7 @@ export function MenuBar() {
               alt=""
               width={14}
               height={13}
-              className="size-3.5 opacity-90 dark:invert"
+              className="h-3.5 w-auto opacity-90 dark:invert"
             />
           </button>
 
@@ -240,7 +240,7 @@ export function MenuBar() {
               alt=""
               width={14}
               height={13}
-              className="size-3.5 opacity-90 dark:invert"
+              className="h-3.5 w-auto opacity-90 dark:invert"
             />
           </button>
 

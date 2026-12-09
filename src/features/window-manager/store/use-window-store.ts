@@ -92,7 +92,7 @@ export const useWindowStore = create<WindowStoreState>((set) => ({
   topZIndex: BASE_Z_INDEX,
   activeWindowId: null,
   viewMode: "os",
-  wallpaperId: "aurora",
+  wallpaperId: "sequoia",
   soundEnabled: false,
   spotlightOpen: false,
   showreelOpen: false,

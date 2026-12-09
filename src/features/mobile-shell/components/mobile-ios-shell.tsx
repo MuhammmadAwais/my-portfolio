@@ -149,7 +149,7 @@ export function MobileIosShell() {
                   alt=""
                   width={44}
                   height={44}
-                  className="size-11 object-contain"
+                  className="h-auto max-h-11 w-auto max-w-11 object-contain"
                 />
               </span>
               <span className="text-text-primary text-[11px] font-medium">
@@ -226,9 +226,9 @@ export function MobileIosShell() {
             <Image
               src={app.icon}
               alt={app.label}
-              width={54}
-              height={54}
-              className="size-[52px] object-contain drop-shadow-md"
+              width={52}
+              height={52}
+              className="h-auto max-h-[52px] w-auto max-w-[52px] object-contain drop-shadow-md"
             />
           </button>
         ))}

@@ -47,7 +47,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
-      <body className="bg-background text-foreground selection:bg-os-accent-soft selection:text-foreground flex min-h-full flex-col">
+      <body
+        suppressHydrationWarning
+        className="bg-background text-foreground selection:bg-os-accent-soft selection:text-foreground flex min-h-full flex-col"
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

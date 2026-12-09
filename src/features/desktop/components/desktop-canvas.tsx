@@ -55,7 +55,7 @@ export function DesktopCanvas() {
             alt=""
             width={52}
             height={52}
-            className="size-13 object-contain drop-shadow-md transition-transform duration-150 group-hover:scale-105"
+            className="h-auto max-h-13 w-auto max-w-13 object-contain drop-shadow-md transition-transform duration-150 group-hover:scale-105"
           />
           <span className="bg-canvas/45 text-text-primary rounded-md px-2 py-0.5 text-xs font-medium backdrop-blur-sm">
             Resume.pdf
@@ -83,7 +83,7 @@ export function DesktopCanvas() {
               alt=""
               width={52}
               height={52}
-              className="size-13 object-contain drop-shadow-md transition-transform duration-150 group-hover:scale-105"
+              className="h-auto max-h-13 w-auto max-w-13 object-contain drop-shadow-md transition-transform duration-150 group-hover:scale-105"
             />
             <span className="bg-canvas/45 text-text-primary max-w-full truncate rounded-md px-2 py-0.5 text-xs font-medium backdrop-blur-sm">
               {project.shortName}
