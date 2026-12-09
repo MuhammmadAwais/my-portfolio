@@ -178,16 +178,18 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Metric Card | `border-divider bg-surface-muted/75 rounded-2xl border p-4` + `text-os-accent font-mono text-2xl font-bold tabular-nums`             |
 | Sticky PiP  | `border-glass-highlight bg-window/90 text-text-primary shadow-window-focused fixed right-5 bottom-5 z-[900] w-72 rounded-2xl border` |
 
-### EditorialView
+### EditorialExperience
 
-- **File:** `src/components/layout/editorial-view.tsx`
+- **File:** `src/features/editorial/components/editorial-experience.tsx` (lazy-gated via `EditorialViewGate` and `/editorial`)
 - **Last updated:** 2026-12-09
-- **Role:** Lazy 1-click executive scroll portfolio (`z-[960]`) behind `EditorialViewGate` with scoped `Lenis`, sticky glass header, featured project cards, skills grid, experience, and macOS mode toggle.
+- **Role:** 1:1 Next.js + R3F conversion of `threejs-portfolio-main` locked to Obsidian Dark `@theme` tokens (`--color-editorial-*`), with viewport-gated `ViewportCanvas` (`HackerRoom`, `LocalTargetStand`, `NightEarthGlobe`, `DemoComputer`, `DeveloperAvatar`), `macOS Mode` switch pill, and `/api/contact` integration.
 
-| Property     | Classes                                                                                    |
-| :----------- | :----------------------------------------------------------------------------------------- |
-| Overlay Root | `bg-canvas text-text-primary fixed inset-0 z-[960] overflow-y-auto`                        |
-| Project Card | `border-divider bg-surface shadow-window flex flex-col overflow-hidden rounded-2xl border` |
+| Property       | Classes                                                                                                             |
+| :------------- | :------------------------------------------------------------------------------------------------------------------ |
+| Overlay Root   | `bg-editorial-bg text-editorial-text fixed inset-0 z-[960] overflow-y-auto scroll-smooth font-sans`                 |
+| Page Root      | `bg-editorial-bg text-editorial-text min-h-screen w-full scroll-smooth font-sans`                                   |
+| Bento Card     | `editorial-grid-container` (`border-editorial-elevated bg-editorial-surface flex flex-col gap-5 rounded-lg border`) |
+| 3D Stage Frame | `border-editorial-elevated bg-editorial-surface rounded-lg border`                                                  |
 
 ### Scene3DBoundary
 

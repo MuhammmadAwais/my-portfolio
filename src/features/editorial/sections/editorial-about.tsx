@@ -1,0 +1,166 @@
+"use client";
+
+import * as React from "react";
+import { useState } from "react";
+import Image from "next/image";
+import { SITE_CONFIG } from "@/config/site";
+import { EditorialButton } from "@/features/editorial/components/editorial-ui";
+import { NightEarthGlobe } from "@/features/editorial/components/night-earth-globe";
+
+export function EditorialAbout() {
+  const [hasCopied, setHasCopied] = useState(false);
+
+  const handleCopy = () => {
+    void navigator.clipboard.writeText(SITE_CONFIG.email).then(() => {
+      setHasCopied(true);
+      window.setTimeout(() => {
+        setHasCopied(false);
+      }, 2000);
+    });
+  };
+
+  return (
+    <section className="editorial-c-space my-20" id="about">
+      <div className="grid h-full grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3 xl:grid-rows-6">
+        {/* Card 1 — Intro */}
+        <div className="col-span-1 xl:row-span-3">
+          <div className="editorial-grid-container">
+            <div className="relative h-[220px] w-full sm:h-[276px]">
+              <Image
+                src="/editorial/assets/grid1.png"
+                alt="Developer avatar grid"
+                fill
+                sizes="(max-width: 768px) 100vw, 400px"
+                className="object-contain"
+              />
+            </div>
+
+            <div>
+              <p className="editorial-grid-headtext">
+                Hi, I&apos;m Muhammad Awais
+              </p>
+              <p className="editorial-grid-subtext">
+                With strong experience across frontend architecture and
+                full-stack web engineering, I craft dynamic, responsive, and
+                immersive digital products.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Card 2 — Tech Stack */}
+        <div className="col-span-1 xl:row-span-3">
+          <div className="editorial-grid-container">
+            <div className="relative h-[220px] w-full sm:h-[276px]">
+              <Image
+                src="/editorial/assets/grid2.png"
+                alt="Tech stack illustration"
+                fill
+                sizes="(max-width: 768px) 100vw, 400px"
+                className="object-contain"
+              />
+            </div>
+
+            <div>
+              <p className="editorial-grid-headtext">Tech Stack</p>
+              <p className="editorial-grid-subtext">
+                I specialize in a variety of languages, frameworks, and tools
+                that allow me to build robust and scalable applications.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Card 3 — Night-Earth 3D Globe */}
+        <div className="col-span-1 xl:row-span-4">
+          <div className="editorial-grid-container">
+            <div className="flex h-fit w-full items-center justify-center rounded-3xl sm:h-[326px]">
+              <NightEarthGlobe />
+            </div>
+
+            <div>
+              <p className="editorial-grid-headtext">
+                I&apos;m very flexible with time zone communications &amp;
+                locations
+              </p>
+              <p className="editorial-grid-subtext">
+                I&apos;m based in Pakistan (UTC+5) and open to remote work
+                worldwide.
+              </p>
+              <a href="#contact" className="block">
+                <EditorialButton
+                  name="Contact Me"
+                  isBeam
+                  containerClass="mt-10 w-full"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Card 4 — Passion for Coding */}
+        <div className="xl:col-span-2 xl:row-span-3">
+          <div className="editorial-grid-container">
+            <div className="relative h-[220px] w-full sm:h-[266px]">
+              <Image
+                src="/editorial/assets/grid3.png"
+                alt="Coding keyboard visualization"
+                fill
+                sizes="(max-width: 768px) 100vw, 800px"
+                className="object-contain"
+              />
+            </div>
+
+            <div>
+              <p className="editorial-grid-headtext">My Passion for Coding</p>
+              <p className="editorial-grid-subtext">
+                I love solving problems and building things through code.
+                Programming isn&apos;t just my profession—it&apos;s my passion.
+                I enjoy exploring new technologies and enhancing my skills.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Card 5 — Copy Email */}
+        <div className="xl:col-span-1 xl:row-span-2">
+          <div className="editorial-grid-container">
+            <div className="relative h-[160px] w-full sm:h-[220px] md:h-[126px]">
+              <Image
+                src="/editorial/assets/grid4.png"
+                alt="Contact graphic"
+                fill
+                sizes="(max-width: 768px) 100vw, 400px"
+                className="object-cover sm:object-top"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <p className="editorial-grid-subtext text-center">Contact me</p>
+              <button
+                type="button"
+                className="mx-auto flex cursor-pointer items-center justify-center gap-2"
+                onClick={handleCopy}
+              >
+                <Image
+                  src={
+                    hasCopied
+                      ? "/editorial/assets/tick.svg"
+                      : "/editorial/assets/copy.svg"
+                  }
+                  alt="copy email"
+                  width={20}
+                  height={20}
+                  className="h-5 w-5 shrink-0"
+                />
+                <span className="editorial-gray-gradient truncate text-sm font-medium md:text-base lg:text-lg">
+                  {hasCopied ? "Email Copied!" : SITE_CONFIG.email}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

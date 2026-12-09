@@ -1,0 +1,61 @@
+"use client";
+
+import * as React from "react";
+import { useRouter } from "next/navigation";
+import { useWindowStore } from "@/features/window-manager";
+import { EditorialNavbar } from "@/features/editorial/sections/editorial-navbar";
+import { EditorialHero } from "@/features/editorial/sections/editorial-hero";
+import { EditorialAbout } from "@/features/editorial/sections/editorial-about";
+import { EditorialProjects } from "@/features/editorial/sections/editorial-projects";
+import { EditorialClients } from "@/features/editorial/sections/editorial-clients";
+import { EditorialExperienceSection } from "@/features/editorial/sections/editorial-experience";
+import { EditorialContact } from "@/features/editorial/sections/editorial-contact";
+import { EditorialFooter } from "@/features/editorial/sections/editorial-footer";
+
+export interface EditorialExperienceProps {
+  mode?: "overlay" | "page";
+}
+
+/**
+ * Full 3D Interactive Editorial Portfolio experience ported 1:1 from
+ * `threejs-portfolio-main` into Next.js 16 + React Three Fiber + @theme tokens.
+ * Always rendered in its native Obsidian Dark palette and lazy-loaded strictly
+ * on demand (`viewMode === "editorial"` or `/editorial`).
+ */
+export function EditorialExperience({
+  mode = "overlay",
+}: EditorialExperienceProps) {
+  const router = useRouter();
+  const setViewMode = useWindowStore((s) => s.setViewMode);
+
+  const handleSwitchToOs = () => {
+    setViewMode("os");
+    if (mode === "page") {
+      router.push("/");
+    }
+  };
+
+  const wrapperClass =
+    mode === "overlay"
+      ? "bg-editorial-bg text-editorial-text fixed inset-0 z-[960] overflow-y-auto scroll-smooth font-sans"
+      : "bg-editorial-bg text-editorial-text min-h-screen w-full scroll-smooth font-sans";
+
+  return (
+    <div
+      role="region"
+      aria-label="3D Editorial Portfolio View"
+      className={wrapperClass}
+    >
+      <EditorialNavbar onSwitchToOs={handleSwitchToOs} />
+      <main className="relative mx-auto max-w-7xl">
+        <EditorialHero />
+        <EditorialAbout />
+        <EditorialProjects />
+        <EditorialClients />
+        <EditorialExperienceSection />
+        <EditorialContact />
+        <EditorialFooter />
+      </main>
+    </div>
+  );
+}

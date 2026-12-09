@@ -178,3 +178,9 @@ Always support OS accessibility preferences cleanly inside `globals.css`:
   }
 }
 ```
+
+---
+
+## Obsidian Dark Editorial Tokens (Fixed Dark for 3D Scenes)
+
+Exposed via `@theme inline` as `bg-editorial-bg`, `bg-editorial-surface`, `bg-editorial-elevated`, `border-editorial-elevated`, `bg-editorial-muted`, `bg-editorial-badge`, `bg-editorial-glass`, `bg-editorial-overlay`, `text-editorial-text`, `text-editorial-text-800`, `text-editorial-text-700`, `text-editorial-text-600`, `text-editorial-text-500`, plus `.editorial-gray-gradient`, `.editorial-head-text`, `.editorial-grid-container`, `.editorial-btn`, `.editorial-arrow-btn`, `.editorial-tech-logo`, `.editorial-field-*`, `.editorial-social-icon`, and `.waving-hand`.

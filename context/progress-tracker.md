@@ -1,26 +1,27 @@
 # Progress Tracker — `my-portfolio` (`Orchestrator` Zero-Waste Engine)
 
-> **How You Run Any Sub-Phase:** Simply send **`Execute <id>`** (e.g. `Execute 1.1`) or **`Execute next`**.  
-> **Agent Rule:** Read **ONLY** the single linked prompt shard (`context/prompts/<id>.md`) and its `READ ONLY` files — never load other shards.
+> **How You Run Any Sharded Sub-Phase:** Simply send **`Execute <id>`** (e.g. `Execute 6.1`) or **`Execute next`**.  
+> **How `[JIT]` Sub-Phases Work:** Items marked **`[JIT]`** (Just-in-Time) depend on your visual taste picks or real content/assets — run a quick `/grill-me` (or drop your assets) right before that phase so we generate a tiny, exact `context/prompts/<id>.md` shard with zero wasted tokens or rewrites.  
+> **Agent Rule:** Read **ONLY** the single active prompt shard (`context/prompts/<id>.md`) and its `READ ONLY` files — never load other shards.
 
 ---
 
 ## Live Status
 
-- **Active Phase:** Phase 5 — Production Hardening, SEO/AIO, `95+` Lighthouse & Final Content Swap
-- **Last Completed:** `5.1` — `/privacy` & `/terms`, CSP Security Headers, Vercel Analytics + Lazy Cookieless PostHog, Dynamic OG, JSON-LD, `/llms.txt` & `95–100` Lighthouse Audit
-- **Next Command to Run:** `Execute 5.2` → `context/prompts/5.2.md`
+- **Active Phase:** Phase 6 — Flagship 3D & Scroll-Animated Editorial Rebuild
+- **Last Completed:** `6.1` — 1:1 Next.js Conversion of `threejs-portfolio-main` into `src/features/editorial/` + `/editorial` Route + Lazy `EditorialViewGate`
+- **Next Command to Run:** Preview `/editorial` (or Editorial toggle on `/`), then run `/grill-me` to lock `6.2` (`portfolio-main` blend & ScrollTrigger twists)
 
 ---
 
-## Sub-Phase Command Board (`10` Balanced Runs Total)
+## Sub-Phase Command Board
 
 ### Phase 0 — Foundation, Figma Archive & Zero-Waste Prompt Engine
 
 - [x] `0.1` Next.js 16.4 + Tailwind v4 + Proprietary `LICENSE` + Feature-Sliced `src/` + Figma Archive + 10 Curated Skills
-- [x] `0.2` Master Architecture Pack, `DESIGN.md`, `AGENTS.md`, Saif Video Handbook & 10 Sharded `Orchestrator` Prompts
+- [x] `0.2` Master Architecture Pack, `DESIGN.md`, `AGENTS.md`, Saif Video Handbook & Sharded `Orchestrator` Prompts
 
-### Phase 1 — Pixel-Faithful Figma macOS & iOS Replica _(Priority 1: 100% Figma Base)_
+### Phase 1 — Pixel-Faithful Figma macOS & iOS Replica
 
 - [x] `1.1` **`Execute 1.1`** (`context/prompts/1.1.md`) — Liquid-Glass `@theme` Tokens, Dark-First + `Instrument Serif`, Typed Demo Data, `zustand` Window Engine & Dynamic/Static Wallpaper
 - [x] `1.2` **`Execute 1.2`** (`context/prompts/1.2.md`) — macOS `MenuBar` + `ControlCenter`, Spring-Magnified `Dock`, Desktop Icons, `Finder` (`02–04` + Quick Look) & `Resume` (`02`)
@@ -29,7 +30,7 @@
 ### Phase 2 — Video Containers, Dual-Route Case Studies & Scroll Storytelling
 
 - [x] `2.1` **`Execute 2.1`** (`context/prompts/2.1.md`) — Sonoma Desktop `ShowreelWidget` → `QuickTimePlayer` (`layoutId`) & Finder Split Live-Preview Pane (w/ graceful poster fallbacks)
-- [x] `2.2` **`Execute 2.2`** (`context/prompts/2.2.md`) — `/projects/[slug]` Dual-Route `CaseStudyReader` (Scoped `Lenis` + `GSAP ScrollTrigger` + Sticky PiP) & 1-Click `EditorialView`
+- [x] `2.2` **`Execute 2.2`** (`context/prompts/2.2.md`) — `/projects/[slug]` Dual-Route `CaseStudyReader` (Scoped `Lenis` + `GSAP ScrollTrigger` + Sticky PiP) & Initial `EditorialViewGate`
 
 ### Phase 3 — Senior Signature Upgrades: Lazy 3D & Interactive CLI/AI
 
@@ -40,7 +41,27 @@
 
 - [x] `4.1` **`Execute 4.1`** (`context/prompts/4.1.md`) — Restore/Migrate Supabase (`srkeqfibxaalkruubwlq` RLS + Rate-Limit RPC + 3-Day Keep-Alive Cron), `Resend`/SMTP `/api/contact` + Auto-Reply & Project Metrics
 
-### Phase 5 — Production Hardening, SEO/AIO, `95+` Lighthouse & Final Content Swap
+### Phase 5 — Security, Legal, Analytics & SEO/AIO Infrastructure
 
-- [x] `5.1` **`Execute 5.1`** (`context/prompts/5.1.md`) — `/privacy` & `/terms`, CSP Security Headers, Vercel Analytics + Lazy Cookieless PostHog, Dynamic OG, JSON-LD, `/llms.txt` & `95–100` Lighthouse Audit
-- [ ] `5.2` **`Execute 5.2`** (`context/prompts/5.2.md`) — Swap Demo Placeholders for Real Projects, `resume.pdf`, Custom Domain DNS (`contact@<domain>`) & Saif's Cloudinary Videos
+- [x] `5.1` **`Execute 5.1`** (`context/prompts/5.1.md`) — `/privacy` & `/terms`, CSP Security Headers, Vercel Analytics + Lazy Cookieless PostHog, Dynamic OG, JSON-LD & `/llms.txt`
+
+### Phase 6 — Flagship 3D & Scroll-Animated Editorial Rebuild
+
+- [x] `6.1` **`Execute 6.1`** (`context/prompts/6.1.md`) — 1:1 Next.js Conversion of `threejs-portfolio-main` into `src/features/editorial/` + `/editorial` Route + Lazy `EditorialViewGate` (Zero `/` Bundle Cost, Local `.glb`/`.fbx`/`.mp4`/Night-Earth Textures & `/api/contact` Wiring)
+- [ ] `6.2` **`[JIT — Grill After 6.1]`** — Blend Selected `portfolio-main` Sections (`My Approach`, Aceternity Cards), Custom `.glb` Models, GSAP `ScrollTrigger` Choreography & OS Case-Study Deep-Links
+
+### Phase 7 — Full-Portfolio Real Content, Images, `resume.pdf` & Saif Videos
+
+- [ ] `7.1` **`[JIT — Asset Drop]`** — Swap All Demo Placeholders Across macOS + Editorial + Mobile iOS with Real Projects, Copy, Gallery Images, `resume.pdf`, Saif Cloudinary Videos & Finalize `video-brief-for-saif.md`
+
+### Phase 8 — Full-App Bug Hunt, Cross-Mode QA & Fixes
+
+- [ ] `8.1` **`[JIT — QA Pass]`** — End-to-End Bug Hunt & Edge-Case Fixes Across macOS Desktop, Editorial 3D/Scroll, `<768px` iOS Shell, `/projects/[slug]`, Terminal/AI & Backend APIs
+
+### Phase 9 — Production Deployment, Custom Domain DNS & SEO / AIO Verification
+
+- [ ] `9.1` **`[JIT — Deploy & DNS]`** — Vercel (`prj_ofejdIHjnYY6wJEP31VvKwlFkrJ6`) Production Env Vars, Name.com Custom Domain + `A`/`CNAME`/`MX`/`SPF`/`DKIM`/`DMARC` DNS, Live OG Cards, JSON-LD, `sitemap.xml` & `/llms.txt` Audit
+
+### Phase 10 — Final `95+` Lighthouse, `.glb` Compression & Performance Sign-Off
+
+- [ ] `10.1` **`[JIT — Perf Pass]`** — Bundle Audit, Draco/Meshopt `.glb` & Media Optimization, WebGL/ScrollTrigger Frame-Budget Tuning & `95+` Lighthouse Core Web Vitals (`LCP`, `INP`, `CLS`)

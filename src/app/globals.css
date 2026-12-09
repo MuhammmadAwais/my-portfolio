@@ -47,6 +47,20 @@
   --shadow-window-focused:
     0 28px 70px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(0, 0, 0, 0.14);
   --shadow-dock: 0 20px 50px rgba(0, 0, 0, 0.22);
+
+  /* Obsidian Dark Editorial Palette (fixed dark for 3D scenes & dark-baked assets) */
+  --editorial-bg: #010103;
+  --editorial-surface: #0e0e10;
+  --editorial-elevated: #1c1c21;
+  --editorial-muted: #3a3a49;
+  --editorial-badge: #1a1a1a;
+  --editorial-glass: rgba(255, 255, 255, 0.1);
+  --editorial-overlay: rgba(0, 0, 0, 0.9);
+  --editorial-text: #ffffff;
+  --editorial-text-800: #e4e4e6;
+  --editorial-text-700: #d6d9e9;
+  --editorial-text-600: #afb0b6;
+  --editorial-text-500: #62646c;
 }
 
 /* Default Dark Mode Tokens (macOS Sequoia Dark Liquid Glass) */
@@ -132,6 +146,19 @@
   --color-os-warning: var(--os-warning);
   --color-os-danger: var(--os-danger);
 
+  --color-editorial-bg: var(--editorial-bg);
+  --color-editorial-surface: var(--editorial-surface);
+  --color-editorial-elevated: var(--editorial-elevated);
+  --color-editorial-muted: var(--editorial-muted);
+  --color-editorial-badge: var(--editorial-badge);
+  --color-editorial-glass: var(--editorial-glass);
+  --color-editorial-overlay: var(--editorial-overlay);
+  --color-editorial-text: var(--editorial-text);
+  --color-editorial-text-800: var(--editorial-text-800);
+  --color-editorial-text-700: var(--editorial-text-700);
+  --color-editorial-text-600: var(--editorial-text-600);
+  --color-editorial-text-500: var(--editorial-text-500);
+
   --font-sans:
     var(--font-geist-sans), -apple-system, BlinkMacSystemFont, system-ui,
     sans-serif;
@@ -173,4 +200,164 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+/* ── Editorial 3D Experience Utilities (threejs-portfolio-main replica) ── */
+@layer utilities {
+  .editorial-c-space {
+    @apply px-5 sm:px-10;
+  }
+
+  .editorial-gray-gradient {
+    background-image: linear-gradient(
+      to right,
+      #bec1cf 60%,
+      #d5d8ea 60%,
+      #d5d8ea 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .editorial-head-text {
+    @apply text-3xl font-semibold sm:text-4xl;
+    background-image: linear-gradient(
+      to right,
+      #bec1cf 60%,
+      #d5d8ea 60%,
+      #d5d8ea 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .editorial-hero-tag {
+    @apply text-center text-3xl leading-normal font-black sm:text-4xl md:text-5xl xl:text-6xl;
+  }
+
+  .editorial-grid-container {
+    @apply border-editorial-elevated bg-editorial-surface flex h-full w-full flex-col gap-5 rounded-lg border p-4 sm:p-7;
+  }
+
+  .editorial-grid-headtext {
+    @apply text-editorial-text mb-2 text-xl font-semibold;
+  }
+
+  .editorial-grid-subtext {
+    @apply text-editorial-text-600 text-base;
+  }
+
+  .editorial-btn {
+    @apply bg-editorial-elevated text-editorial-text mx-auto flex cursor-pointer items-center justify-center gap-4 rounded-md p-3 transition-all active:scale-95;
+  }
+
+  .editorial-arrow-btn {
+    @apply h-10 w-10 cursor-pointer rounded-full p-3 transition-all active:scale-95;
+    background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.1) 10%,
+      rgba(255, 255, 255, 0.000025) 50%,
+      rgba(255, 255, 255, 0.000025) 50%,
+      rgba(255, 255, 255, 0.025) 100%
+    );
+  }
+
+  .editorial-tech-logo {
+    @apply bg-editorial-glass flex h-10 w-10 items-center justify-center rounded-md p-2 backdrop-blur-lg;
+  }
+
+  .editorial-field-label {
+    @apply text-editorial-text-600 text-lg;
+  }
+
+  .editorial-field-input {
+    @apply bg-editorial-elevated text-editorial-text-800 placeholder:text-editorial-text-500 shadow-editorial-surface min-h-14 w-full rounded-lg px-5 py-2 text-lg shadow-2xl focus:outline-none;
+  }
+
+  .editorial-field-btn {
+    @apply bg-editorial-muted text-editorial-text shadow-editorial-surface flex min-h-12 cursor-pointer items-center justify-center gap-3 rounded-lg px-5 py-2 text-lg shadow-2xl transition-opacity hover:opacity-90 disabled:opacity-60;
+  }
+
+  .editorial-social-icon {
+    @apply bg-editorial-elevated border-editorial-surface flex h-12 w-12 items-center justify-center rounded-full border;
+  }
+
+  .editorial-logo-1 {
+    background-color: #2a1816;
+    border: 0.2px solid #36201d;
+    box-shadow: 0 0 60px 0 rgba(170, 60, 48, 0.3);
+  }
+
+  .editorial-logo-2 {
+    background-color: #13202f;
+    border: 0.2px solid #17293e;
+    box-shadow: 0 0 60px 0 rgba(47, 109, 181, 0.3);
+  }
+
+  .editorial-logo-3 {
+    background:
+      linear-gradient(0deg, rgba(96, 245, 161, 0.31), rgba(96, 245, 161, 0.31)),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(208, 213, 221, 0.8) 100%
+      );
+    border: 0.2px solid rgba(208, 213, 221, 1);
+    box-shadow: 0 0 60px 0 rgba(35, 131, 96, 0.3);
+  }
+
+  .editorial-logo-4 {
+    background-color: #0e1f38;
+    border: 0.2px solid #0e2d58;
+    box-shadow: 0 0 60px 0 rgba(47, 103, 182, 0.3);
+  }
+
+  .editorial-logo-5 {
+    background-color: #1c1a43;
+    border: 0.2px solid #252262;
+    box-shadow: 0 0 60px 0 rgba(99, 91, 255, 0.3);
+  }
+}
+
+.waving-hand {
+  animation-name: editorial-wave;
+  animation-duration: 2.5s;
+  animation-iteration-count: infinite;
+  transform-origin: 70% 70%;
+  display: inline-block;
+}
+
+@keyframes editorial-wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(14deg);
+  }
+  30% {
+    transform: rotate(-8deg);
+  }
+  40% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+  60% {
+    transform: rotate(10deg);
+  }
+  70% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waving-hand {
+    animation: none;
+  }
 }
