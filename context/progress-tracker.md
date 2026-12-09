@@ -7,9 +7,9 @@
 
 ## Live Status
 
-- **Active Phase:** Phase 4 — Full-Stack Supabase Backend & Custom-Domain Email
-- **Last Completed:** `3.2` — Live `@awais %` `Terminal` (`/api/github` cached stats) & `Cmd+K` Spotlight w/ Streaming **"Ask Awais AI"** (Gemini Flash Free)
-- **Next Command to Run:** `Execute 4.1` → `context/prompts/4.1.md`
+- **Active Phase:** Phase 5 — Production Hardening, SEO/AIO, `95+` Lighthouse & Final Content Swap
+- **Last Completed:** `4.1` — Restore/Migrate Supabase (`srkeqfibxaalkruubwlq` RLS + Rate-Limit RPC + 3-Day Keep-Alive Cron), `Resend`/SMTP `/api/contact` + Auto-Reply & Project Metrics
+- **Next Command to Run:** `Execute 5.1` → `context/prompts/5.1.md`
 
 ---
 
@@ -38,7 +38,7 @@
 
 ### Phase 4 — Full-Stack Supabase Backend & Custom-Domain Email
 
-- [ ] `4.1` **`Execute 4.1`** (`context/prompts/4.1.md`) — Restore/Migrate Supabase (`srkeqfibxaalkruubwlq` RLS + Rate-Limit RPC + 3-Day Keep-Alive Cron), `Resend`/SMTP `/api/contact` + Auto-Reply & Project Metrics
+- [x] `4.1` **`Execute 4.1`** (`context/prompts/4.1.md`) — Restore/Migrate Supabase (`srkeqfibxaalkruubwlq` RLS + Rate-Limit RPC + 3-Day Keep-Alive Cron), `Resend`/SMTP `/api/contact` + Auto-Reply & Project Metrics
 
 ### Phase 5 — Production Hardening, SEO/AIO, `95+` Lighthouse & Final Content Swap
 

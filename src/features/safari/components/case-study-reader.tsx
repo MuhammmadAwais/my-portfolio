@@ -16,6 +16,7 @@ import {
   Play,
   X,
 } from "lucide-react";
+import { ProjectMetricsBar } from "@/features/safari/components/project-metrics-bar";
 import {
   getOptimizedVideoUrl,
   getVideoPosterUrl,
@@ -245,6 +246,8 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <ProjectMetricsBar slug={project.slug} />
+
             {mode === "window" ? (
               <Link
                 href={`/projects/${project.slug}`}

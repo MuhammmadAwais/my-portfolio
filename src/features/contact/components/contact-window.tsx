@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import {
@@ -9,6 +9,7 @@ import {
   Check,
   Copy,
   Globe,
+  Loader2,
   Mail,
   Send,
   Sparkles,
@@ -114,8 +115,19 @@ export function ContactWindow() {
 
   const [form, setForm] = useState<ComposerFormState>(INITIAL_FORM);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [deliveryMeta, setDeliveryMeta] = useState<{
+    savedToDatabase: boolean;
+    deliveryStatus: string;
+    provider: string;
+  } | null>(null);
   const [copied, setCopied] = useState(false);
+  const mountedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now();
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -127,8 +139,10 @@ export function ContactWindow() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     if (form.website.trim().length > 0) {
       setSubmitted(true);
       return;
@@ -152,7 +166,53 @@ export function ContactWindow() {
     }
 
     setErrorMsg(null);
-    setSubmitted(true);
+    setIsSubmitting(true);
+
+    try {
+      const elapsedMs = mountedAtRef.current
+        ? Date.now() - mountedAtRef.current
+        : 2000;
+
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: form.subject.trim(),
+          message: trimmedMessage,
+          website: form.website,
+          elapsedMs,
+        }),
+      });
+
+      const json = (await res.json().catch(() => null)) as {
+        data?: {
+          savedToDatabase?: boolean;
+          deliveryStatus?: string;
+          provider?: string;
+        };
+        error?: { message?: string };
+      } | null;
+
+      if (!res.ok) {
+        setErrorMsg(
+          json?.error?.message ?? "Could not send message. Please try again."
+        );
+        return;
+      }
+
+      setDeliveryMeta({
+        savedToDatabase: Boolean(json?.data?.savedToDatabase),
+        deliveryStatus: json?.data?.deliveryStatus ?? "pending",
+        provider: json?.data?.provider ?? "none",
+      });
+      setSubmitted(true);
+    } catch {
+      setErrorMsg("Network error submitting your message. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const mailtoSubject = encodeURIComponent(
@@ -193,13 +253,19 @@ export function ContactWindow() {
               </div>
               <div>
                 <h4 className="text-text-primary text-sm font-semibold">
-                  Message Validated &amp; Ready
+                  {deliveryMeta?.deliveryStatus === "sent"
+                    ? "Message Sent & Saved"
+                    : deliveryMeta?.savedToDatabase
+                      ? "Message Saved to Inbox"
+                      : "Message Validated (Local Preview)"}
                 </h4>
                 <p className="text-text-secondary mt-1 text-xs leading-relaxed">
-                  Thanks, {form.name.trim() || "friend"}! Automated Supabase
-                  persistence &amp; instant email delivery activates in
-                  Sub-Phase 4.1 — you can dispatch this draft right now via your
-                  mail client.
+                  Thanks, {form.name.trim() || "friend"}!{" "}
+                  {deliveryMeta?.deliveryStatus === "sent"
+                    ? `Your note was stored and an auto-reply confirmation was dispatched via ${deliveryMeta.provider}.`
+                    : deliveryMeta?.savedToDatabase
+                      ? "Your message is stored safely in Supabase. Configure Resend or SMTP env vars to enable instant email auto-replies."
+                      : "Supabase & email credentials are not set locally — you can also send directly via your mail app."}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 pt-1">
@@ -214,6 +280,7 @@ export function ContactWindow() {
                   type="button"
                   onClick={() => {
                     setSubmitted(false);
+                    setDeliveryMeta(null);
                     setForm(INITIAL_FORM);
                   }}
                   className="border-divider bg-surface text-text-primary hover:bg-surface-elevated focus-visible:outline-ring rounded-lg border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2"
@@ -224,7 +291,7 @@ export function ContactWindow() {
             </div>
           ) : (
             <form
-              onSubmit={handleSubmit}
+              onSubmit={(e) => void handleSubmit(e)}
               noValidate
               className="flex flex-1 flex-col gap-2.5"
             >
@@ -321,10 +388,23 @@ export function ContactWindow() {
                 </span>
                 <button
                   type="submit"
-                  className="bg-os-accent text-os-accent-foreground focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2"
+                  disabled={isSubmitting}
+                  className="bg-os-accent text-os-accent-foreground focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 disabled:opacity-60"
                 >
-                  <Send className="size-3.5" aria-hidden="true" />
-                  <span>Send Message</span>
+                  {isSubmitting ? (
+                    <>
+                      <Loader2
+                        className="size-3.5 animate-spin"
+                        aria-hidden="true"
+                      />
+                      <span>Sending…</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="size-3.5" aria-hidden="true" />
+                      <span>Send Message</span>
+                    </>
+                  )}
                 </button>
               </div>
             </form>

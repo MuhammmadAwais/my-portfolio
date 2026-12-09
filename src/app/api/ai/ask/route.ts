@@ -6,7 +6,11 @@ import {
   buildOfflinePortfolioAnswer,
   buildPortfolioSystemPrompt,
 } from "@/lib/ai/portfolio-context";
-import { checkInMemoryRateLimit, getClientIp } from "@/lib/rate-limit";
+import {
+  checkDistributedRateLimit,
+  getClientIp,
+  hashClientIp,
+} from "@/lib/rate-limit";
 
 const askSchema = z.object({
   prompt: z
@@ -65,14 +69,14 @@ export async function POST(request: Request) {
     );
   }
 
-  const clientIp = getClientIp(request);
-  const rate = checkInMemoryRateLimit(`ai:${clientIp}`, 12, 5 * 60 * 1000);
+  const ipHash = hashClientIp(getClientIp(request));
+  const rate = await checkDistributedRateLimit(`ai:${ipHash}`, 15, 3600);
   if (!rate.allowed) {
     return NextResponse.json(
       {
         error: {
           code: "RATE_LIMITED",
-          message: "Rate limit reached. Please wait a minute and try again.",
+          message: "Rate limit reached. Please wait a bit and try again.",
         },
       },
       { status: 429 }
