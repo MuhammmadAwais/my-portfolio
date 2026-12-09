@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 import { EditorialButton } from "@/features/editorial/components/editorial-ui";
 import { NightEarthGlobe } from "@/features/editorial/components/night-earth-globe";
@@ -87,13 +88,13 @@ export function EditorialAbout() {
                 I&apos;m based in Pakistan (UTC+5) and open to remote work
                 worldwide.
               </p>
-              <a href="#contact" className="block">
+              <Link href="/contact" className="block">
                 <EditorialButton
                   name="Contact Me"
                   isBeam
                   containerClass="mt-10 w-full"
                 />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

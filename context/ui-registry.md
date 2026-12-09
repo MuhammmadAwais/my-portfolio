@@ -258,3 +258,15 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Hero Backdrop    | `pointer-events-none absolute inset-y-0 left-1/2 z-0 w-screen -translate-x-1/2 overflow-hidden` + `.editorial-hero-grid`               |
 | Approach Card    | `editorial-card-surface border-editorial-elevated relative mx-auto flex h-[26rem] w-full max-w-sm rounded-3xl border p-4 lg:h-[34rem]` |
 | Moving-Border UI | `relative w-full overflow-hidden rounded-[1.75rem] bg-transparent p-[1px]` + `.editorial-moving-glow` + `.editorial-card-surface`      |
+
+### EditorialCta & EditorialFooter (`AWAIS` Wordmark)
+
+- **Files:** `src/features/editorial/sections/editorial-cta.tsx`, `src/features/editorial/sections/editorial-footer.tsx`, `src/features/editorial/components/editorial-contact-page.tsx`, `src/app/contact/page.tsx`
+- **Last updated:** 2026-12-09
+- **Role:** Full-bleed blurred floating-card CTA section (`nexar-dispatch` pattern) with Figma-style corner-handled highlight box and glowing System Blue button routing to dedicated `/contact`, paired with the massive hollow `AWAIS` cursor-tracking radial-glow footer and 12-column link grid.
+
+| Property        | Classes                                                                                                                                   |
+| :-------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
+| CTA Full-Bleed  | `bg-editorial-bg border-editorial-elevated relative left-1/2 flex min-h-[540px] w-screen -translate-x-1/2 overflow-hidden border-t`       |
+| CTA Button      | `editorial-cta-glow bg-os-accent text-os-accent-foreground inline-flex items-center justify-center gap-3 rounded-2xl font-bold`           |
+| Massive Heading | `editorial-wordmark-hollow` + `editorial-wordmark-glow` (`font-sans text-[24vw] leading-none font-black tracking-tighter md:text-[22vw]`) |

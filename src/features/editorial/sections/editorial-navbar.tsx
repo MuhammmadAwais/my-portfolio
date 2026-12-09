@@ -3,51 +3,89 @@
 import * as React from "react";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Monitor } from "lucide-react";
 import { EDITORIAL_NAV_LINKS } from "@/features/editorial/data/editorial-data";
 
 export interface EditorialNavbarProps {
   onSwitchToOs: () => void;
+  /** Prefix for hash links when navbar is mounted outside `/editorial` (e.g. `/contact`). */
+  sectionPrefix?: string;
 }
 
-function NavItems({ onClick }: { onClick?: () => void }) {
+function NavItems({
+  onClick,
+  sectionPrefix = "",
+}: {
+  onClick?: () => void;
+  sectionPrefix?: string;
+}) {
   return (
     <ul className="relative z-20 flex flex-col items-center gap-4 sm:flex-row md:gap-6">
-      {EDITORIAL_NAV_LINKS.map((item) => (
-        <li
-          key={item.id}
-          className="text-editorial-text-600 hover:text-editorial-text max-sm:hover:bg-editorial-muted py-2 max-sm:w-full max-sm:rounded-md max-sm:px-5"
-        >
-          <a
-            href={item.href}
-            className="hover:text-editorial-text text-lg transition-colors md:text-base"
-            onClick={onClick}
+      {EDITORIAL_NAV_LINKS.map((item) => {
+        const resolvedHref = item.href.startsWith("#")
+          ? `${sectionPrefix}${item.href}`
+          : item.href;
+
+        return (
+          <li
+            key={item.id}
+            className="text-editorial-text-600 hover:text-editorial-text max-sm:hover:bg-editorial-muted py-2 max-sm:w-full max-sm:rounded-md max-sm:px-5"
           >
-            {item.name}
-          </a>
-        </li>
-      ))}
+            {resolvedHref.startsWith("/") ? (
+              <Link
+                href={resolvedHref}
+                className="hover:text-editorial-text text-lg transition-colors md:text-base"
+                onClick={onClick}
+              >
+                {item.name}
+              </Link>
+            ) : (
+              <a
+                href={resolvedHref}
+                className="hover:text-editorial-text text-lg transition-colors md:text-base"
+                onClick={onClick}
+              >
+                {item.name}
+              </a>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
 
-export function EditorialNavbar({ onSwitchToOs }: EditorialNavbarProps) {
+export function EditorialNavbar({
+  onSwitchToOs,
+  sectionPrefix = "",
+}: EditorialNavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const brandHref = sectionPrefix ? `${sectionPrefix}#home` : "#home";
 
   return (
     <header className="bg-editorial-overlay fixed top-0 right-0 left-0 z-50 backdrop-blur-md">
       <div className="mx-auto max-w-7xl">
         <div className="editorial-c-space mx-auto flex items-center justify-between py-5">
-          <a
-            href="#home"
-            className="text-editorial-text-600 hover:text-editorial-text text-xl font-bold transition-colors"
-          >
-            Awais
-          </a>
+          {brandHref.startsWith("/") ? (
+            <Link
+              href={brandHref}
+              className="text-editorial-text-600 hover:text-editorial-text text-xl font-bold transition-colors"
+            >
+              Awais
+            </Link>
+          ) : (
+            <a
+              href={brandHref}
+              className="text-editorial-text-600 hover:text-editorial-text text-xl font-bold transition-colors"
+            >
+              Awais
+            </a>
+          )}
 
           <div className="flex items-center gap-4 sm:gap-6">
             <nav className="hidden sm:flex" aria-label="Editorial navigation">
-              <NavItems />
+              <NavItems sectionPrefix={sectionPrefix} />
             </nav>
 
             <button
@@ -89,7 +127,10 @@ export function EditorialNavbar({ onSwitchToOs }: EditorialNavbarProps) {
         }`}
       >
         <nav className="p-5" aria-label="Mobile editorial navigation">
-          <NavItems onClick={() => setIsOpen(false)} />
+          <NavItems
+            sectionPrefix={sectionPrefix}
+            onClick={() => setIsOpen(false)}
+          />
         </nav>
       </div>
     </header>

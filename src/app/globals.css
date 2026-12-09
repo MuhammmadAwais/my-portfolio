@@ -370,6 +370,35 @@ body {
   .editorial-approach-phase-3 {
     background-color: #08203e;
   }
+
+  .editorial-cta-vignette {
+    background: radial-gradient(circle at center, transparent 0%, #010103 100%);
+  }
+
+  .editorial-cta-glow {
+    box-shadow: 0 0 22px rgba(10, 132, 255, 0.35);
+  }
+
+  .editorial-cta-glow:hover {
+    box-shadow: 0 0 42px rgba(10, 132, 255, 0.55);
+  }
+
+  .editorial-wordmark-hollow {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  }
+
+  .editorial-wordmark-glow {
+    color: transparent;
+    background-image: radial-gradient(
+      circle 25vw at var(--x, 50%) var(--y, 50%),
+      #0a84ff 0%,
+      rgba(10, 132, 255, 0.6) 15%,
+      transparent 40%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
 }
 
 .waving-hand {
@@ -411,6 +440,20 @@ body {
   animation: editorial-spotlight 2s ease 0.45s 1 forwards;
 }
 
+.animate-editorial-float-slow {
+  animation: editorial-float-slow 8s ease-in-out infinite;
+}
+
+@keyframes editorial-float-slow {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
 @keyframes editorial-spotlight {
   0% {
     opacity: 0;
@@ -431,5 +474,9 @@ body {
     animation: none;
     opacity: 1;
     transform: translate(-50%, -40%) scale(1);
+  }
+
+  .animate-editorial-float-slow {
+    animation: none;
   }
 }

@@ -9,8 +9,8 @@
 ## Live Status
 
 - **Active Phase:** Phase 7 — Full-Portfolio Real Content, Images, `resume.pdf` & Saif Videos
-- **Last Completed:** `6.2` — Hero Volumetric Spotlights & Grid, Interactive `"My approach"` (2D Dot-Matrix Reveal) & 2 `MovingBorderCard` Experience Cards
-- **Next Command to Run:** Preview `/editorial`, then bring your real text content, screenshots, `resume.pdf` & Saif video IDs to shard `7.1`
+- **Last Completed:** `6.3` — Nexar-Style Blurred-Card Editorial CTA, Massive Interactive `AWAIS` Footer & Dedicated `/contact` Page
+- **Next Command to Run:** Preview `/editorial` & `/contact`, then bring your real text content, screenshots, `resume.pdf` & Saif video IDs to shard `7.1`
 
 ---
 
@@ -49,6 +49,7 @@
 
 - [x] `6.1` **`Execute 6.1`** (`context/prompts/6.1.md`) — 1:1 Next.js Conversion of `threejs-portfolio-main` into `src/features/editorial/` + `/editorial` Route + Lazy `EditorialViewGate` (Zero `/` Bundle Cost, Local `.glb`/`.fbx`/`.mp4`/Night-Earth Textures & `/api/contact` Wiring)
 - [x] `6.2` **`Execute 6.2`** (`context/prompts/6.2.md`) — Blend `portfolio-main` Hero Spotlights + Grid, 3-Phase `"My approach"` (2D Dot-Matrix Reveal) & 2 `MovingBorderCard` Work Experience Cards (`Freelance` + `Lead Developer`)
+- [x] `6.3` **`Execute 6.3`** (`context/prompts/6.3.md`) — Port `nexar-dispatch` Blurred-Card CTA & Massive Cursor-Glow `AWAIS` Footer into Editorial + Move `EditorialContact` to Dedicated `/contact` Route
 
 ### Phase 7 — Full-Portfolio Real Content, Images, `resume.pdf` & Saif Videos
 
