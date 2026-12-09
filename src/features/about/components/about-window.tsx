@@ -2,8 +2,10 @@
 
 import * as React from "react";
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import {
+  Box,
   Clock,
   Code2,
   Compass,
@@ -11,9 +13,24 @@ import {
   Sparkles,
   UserRound,
 } from "lucide-react";
+import {
+  Scene3DBoundary,
+  Scene3DSkeleton,
+} from "@/components/ui/scene-3d-boundary";
 import { ABOUT_PROFILE, TECH_STACK } from "@/config/portfolio-data";
-import { WindowFrame } from "@/features/window-manager";
+import { WindowFrame, useWindowStore } from "@/features/window-manager";
 import { cn } from "@/lib/utils";
+
+const DynamicModelQuickLookScene = dynamic(
+  () =>
+    import("@/components/ui/model-quick-look-scene").then(
+      (m) => m.ModelQuickLookScene
+    ),
+  {
+    ssr: false,
+    loading: () => <Scene3DSkeleton className="h-44 w-full rounded-xl" />,
+  }
+);
 
 type AboutTabId = "general" | "philosophy" | "stack" | "beyond";
 
@@ -30,6 +47,9 @@ const ABOUT_TABS = [
  */
 export function AboutWindow() {
   const [activeTab, setActiveTab] = useState<AboutTabId>("general");
+  const [show3DPass, setShow3DPass] = useState(false);
+  const win = useWindowStore((s) => s.windows.about);
+  const isFocused = useWindowStore((s) => s.activeWindowId === "about");
 
   return (
     <WindowFrame
@@ -68,35 +88,72 @@ export function AboutWindow() {
       </aside>
 
       <div className="bg-window-solid/75 flex-1 overflow-y-auto p-6">
-        <div className="mb-5 flex items-center gap-4">
-          <div className="border-glass-highlight bg-surface-elevated shadow-window relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border p-2.5">
-            <Image
-              src={ABOUT_PROFILE.avatarImage}
-              alt={ABOUT_PROFILE.name}
-              width={48}
-              height={48}
-              className="size-10 object-contain"
-            />
-          </div>
-          <div className="min-w-0">
-            <h3 className="text-text-primary text-base font-semibold tracking-tight">
-              {ABOUT_PROFILE.name}
-            </h3>
-            <p className="text-os-accent text-xs font-medium">
-              {ABOUT_PROFILE.role}
-            </p>
-            <div className="text-text-muted mt-1 flex flex-wrap items-center gap-3 text-[11px]">
-              <span className="inline-flex items-center gap-1">
-                <MapPin className="size-3" aria-hidden="true" />
-                {ABOUT_PROFILE.location}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <Clock className="size-3" aria-hidden="true" />
-                {ABOUT_PROFILE.timezone}
-              </span>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="border-glass-highlight bg-surface-elevated shadow-window relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border p-2.5">
+              <Image
+                src={ABOUT_PROFILE.avatarImage}
+                alt={ABOUT_PROFILE.name}
+                width={48}
+                height={48}
+                className="size-10 object-contain"
+              />
+            </div>
+            <div className="min-w-0">
+              <h3 className="text-text-primary text-base font-semibold tracking-tight">
+                {ABOUT_PROFILE.name}
+              </h3>
+              <p className="text-os-accent text-xs font-medium">
+                {ABOUT_PROFILE.role}
+              </p>
+              <div className="text-text-muted mt-1 flex flex-wrap items-center gap-3 text-[11px]">
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="size-3" aria-hidden="true" />
+                  {ABOUT_PROFILE.location}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="size-3" aria-hidden="true" />
+                  {ABOUT_PROFILE.timezone}
+                </span>
+              </div>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setShow3DPass((v) => !v)}
+            aria-pressed={show3DPass}
+            className={cn(
+              "focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2",
+              show3DPass
+                ? "border-os-accent bg-os-accent text-os-accent-foreground"
+                : "border-divider bg-surface-muted text-text-primary hover:bg-surface-elevated"
+            )}
+          >
+            <Box className="size-3.5" aria-hidden="true" />
+            <span>{show3DPass ? "Hide 3D Pass" : "3D Pass"}</span>
+          </button>
         </div>
+
+        {show3DPass ? (
+          <div className="border-divider bg-surface-muted/60 relative mb-5 h-44 overflow-hidden rounded-2xl border">
+            <Scene3DBoundary
+              sceneId="about-3d-pass"
+              active={win.isOpen && !win.isMinimized && show3DPass}
+              title="3D Developer Pass"
+              fallback={
+                <div className="text-text-secondary flex h-full items-center justify-center text-xs font-medium">
+                  {ABOUT_PROFILE.name} · Developer Pass
+                </div>
+              }
+            >
+              <DynamicModelQuickLookScene isPaused={!isFocused} />
+            </Scene3DBoundary>
+            <span className="border-glass-border bg-window/75 text-text-secondary pointer-events-none absolute bottom-2 left-2.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] backdrop-blur-md">
+              Interactive 3D Pass · Drag to rotate
+            </span>
+          </div>
+        ) : null}
 
         {activeTab === "general" ? (
           <div className="space-y-3.5">

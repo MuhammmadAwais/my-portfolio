@@ -786,8 +786,8 @@ export const INITIAL_WINDOWS = {
     isMinimized: false,
     isMaximized: false,
     zIndex: 100,
-    position: { x: 280, y: 112 },
-    size: { width: 760, height: 480 },
+    position: { x: 220, y: 84 },
+    size: { width: 840, height: 530 },
     data: null,
   },
   terminal: {

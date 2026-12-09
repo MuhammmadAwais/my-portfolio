@@ -52,6 +52,12 @@ export type WindowPayload =
       kind: "finder-location";
       location: FinderLocationId;
     }
+  | {
+      kind: "glb";
+      title: string;
+      modelUrl: string | null;
+      caption?: string;
+    }
   | null;
 
 export interface WindowState {

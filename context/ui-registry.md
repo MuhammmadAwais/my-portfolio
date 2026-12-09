@@ -188,3 +188,49 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | :----------- | :----------------------------------------------------------------------------------------- |
 | Overlay Root | `bg-canvas text-text-primary fixed inset-0 z-[960] overflow-y-auto`                        |
 | Project Card | `border-divider bg-surface shadow-window flex flex-col overflow-hidden rounded-2xl border` |
+
+### Scene3DBoundary
+
+- **File:** `src/components/ui/scene-3d-boundary.tsx`
+- **Last updated:** 2026-12-09
+- **Role:** Lazy WebGL guard + global single-canvas arbiter (`useActive3DSceneStore`), WebGL detection, `prefers-reduced-motion` static fallback with opt-in, and React ErrorBoundary recovery.
+
+| Property    | Classes                                                                                                                  |
+| :---------- | :----------------------------------------------------------------------------------------------------------------------- |
+| Skeleton    | `border-divider bg-surface-muted/70 flex h-full w-full animate-pulse items-center justify-center rounded-2xl border p-4` |
+| Opt-In Pill | `border-glass-highlight bg-window/85 text-text-primary rounded-full border px-3 py-1 text-[11px] backdrop-blur-xl`       |
+
+### ContactComposer
+
+- **File:** `src/features/contact/components/contact-window.tsx`
+- **Last updated:** 2026-12-09
+- **Role:** 2-column macOS Mail/Card contact window pairing validated composer inputs + quick channel pills with a lazy 3D Location/Timezone Globe (`ContactGlobeScene`) and live `PKT (UTC+5)` badge.
+
+| Property    | Classes                                                                                                                               |
+| :---------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| Split Grid  | `grid h-full grid-cols-1 gap-5 md:grid-cols-[1.2fr_1fr]`                                                                              |
+| Input Field | `border-divider bg-surface text-text-primary placeholder:text-text-muted focus-visible:outline-ring rounded-lg border px-2.5 text-xs` |
+| Globe Frame | `border-divider bg-surface-muted/60 relative min-h-56 flex-1 overflow-hidden rounded-2xl border`                                      |
+
+### Scene3DBoundary
+
+- **File:** `src/components/ui/scene-3d-boundary.tsx`
+- **Last updated:** 2026-12-09
+- **Role:** Lazy WebGL guard + global single-canvas arbiter (`useActive3DSceneStore`), WebGL detection, `prefers-reduced-motion` static fallback with opt-in, and React ErrorBoundary recovery.
+
+| Property    | Classes                                                                                                      |
+| :---------- | :----------------------------------------------------------------------------------------------------------- |
+| Skeleton    | `border-divider bg-surface-muted/70 flex h-full w-full animate-pulse items-center justify-center rounded-2xl border p-4` |
+| Opt-In Pill | `border-glass-highlight bg-window/85 text-text-primary rounded-full border px-3 py-1 text-[11px] backdrop-blur-xl` |
+
+### ContactComposer
+
+- **File:** `src/features/contact/components/contact-window.tsx`
+- **Last updated:** 2026-12-09
+- **Role:** 2-column macOS Mail/Card contact window pairing validated composer inputs + quick channel pills with a lazy 3D Location/Timezone Globe (`ContactGlobeScene`) and live `PKT (UTC+5)` badge.
+
+| Property    | Classes                                                                                                                   |
+| :---------- | :------------------------------------------------------------------------------------------------------------------------ |
+| Split Grid  | `grid h-full grid-cols-1 gap-5 md:grid-cols-[1.2fr_1fr]`                                                                 |
+| Input Field | `border-divider bg-surface text-text-primary placeholder:text-text-muted focus-visible:outline-ring rounded-lg border px-2.5 text-xs` |
+| Globe Frame | `border-divider bg-surface-muted/60 relative min-h-56 flex-1 overflow-hidden rounded-2xl border`                          |

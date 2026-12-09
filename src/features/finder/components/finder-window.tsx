@@ -326,6 +326,24 @@ export function FinderWindow() {
                 "Identity.svg"
               ),
           },
+          {
+            id: "about-glb",
+            label: "Developer-Pass.glb",
+            subtitle: "3D Quick Look",
+            icon: "/assets/icons/atom.svg",
+            onOpen: () =>
+              openWindow(
+                "imgfile",
+                {
+                  kind: "glb",
+                  title: "Developer-Pass.glb",
+                  modelUrl: null,
+                  caption:
+                    "Interactive 3D Liquid-Glass Developer Pass · Drag to orbit",
+                },
+                "Developer-Pass.glb"
+              ),
+          },
         ];
       } else if (currentRoute.id === "resume") {
         cards = [
