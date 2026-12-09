@@ -7,9 +7,9 @@
 
 ## Live Status
 
-- **Active Phase:** Phase 3 — Senior Signature Upgrades: Lazy 3D & Interactive CLI/AI
-- **Last Completed:** `3.1` — Lazy `React Three Fiber` Boundary (`ssr: false`), Split `Contact.app` w/ **3D Location/Timezone Globe** & `.glb` Quick Look
-- **Next Command to Run:** `Execute 3.2` → `context/prompts/3.2.md`
+- **Active Phase:** Phase 4 — Full-Stack Supabase Backend & Custom-Domain Email
+- **Last Completed:** `3.2` — Live `@awais %` `Terminal` (`/api/github` cached stats) & `Cmd+K` Spotlight w/ Streaming **"Ask Awais AI"** (Gemini Flash Free)
+- **Next Command to Run:** `Execute 4.1` → `context/prompts/4.1.md`
 
 ---
 
@@ -34,7 +34,7 @@
 ### Phase 3 — Senior Signature Upgrades: Lazy 3D & Interactive CLI/AI
 
 - [x] `3.1` **`Execute 3.1`** (`context/prompts/3.1.md`) — Lazy `React Three Fiber` Boundary (`ssr: false`), Split `Contact.app` w/ **3D Location/Timezone Globe** & `.glb` Quick Look
-- [ ] `3.2` **`Execute 3.2`** (`context/prompts/3.2.md`) — Live `@awais %` `Terminal` (`/api/github` cached stats) & `Cmd+K` Spotlight w/ Streaming **"Ask Awais AI"** (Gemini Flash Free)
+- [x] `3.2` **`Execute 3.2`** (`context/prompts/3.2.md`) — Live `@awais %` `Terminal` (`/api/github` cached stats) & `Cmd+K` Spotlight w/ Streaming **"Ask Awais AI"** (Gemini Flash Free)
 
 ### Phase 4 — Full-Stack Supabase Backend & Custom-Domain Email
 

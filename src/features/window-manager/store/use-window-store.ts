@@ -63,6 +63,8 @@ export interface WindowStoreState {
   viewMode: ViewMode;
   wallpaperId: WallpaperId;
   soundEnabled: boolean;
+  spotlightOpen: boolean;
+  showreelOpen: boolean;
 
   openWindow: (
     id: AppWindowId,
@@ -78,6 +80,11 @@ export interface WindowStoreState {
   setViewMode: (mode: ViewMode) => void;
   setWallpaper: (id: WallpaperId) => void;
   toggleSound: () => void;
+  openSpotlight: () => void;
+  closeSpotlight: () => void;
+  toggleSpotlight: () => void;
+  openShowreel: () => void;
+  closeShowreel: () => void;
 }
 
 export const useWindowStore = create<WindowStoreState>((set) => ({
@@ -87,6 +94,8 @@ export const useWindowStore = create<WindowStoreState>((set) => ({
   viewMode: "os",
   wallpaperId: "aurora",
   soundEnabled: false,
+  spotlightOpen: false,
+  showreelOpen: false,
 
   openWindow: (id, payload, titleOverride) =>
     set((state) => {
@@ -280,6 +289,12 @@ export const useWindowStore = create<WindowStoreState>((set) => ({
   setViewMode: (viewMode) => set({ viewMode }),
   setWallpaper: (wallpaperId) => set({ wallpaperId }),
   toggleSound: () => set((state) => ({ soundEnabled: !state.soundEnabled })),
+  openSpotlight: () => set({ spotlightOpen: true }),
+  closeSpotlight: () => set({ spotlightOpen: false }),
+  toggleSpotlight: () =>
+    set((state) => ({ spotlightOpen: !state.spotlightOpen })),
+  openShowreel: () => set({ showreelOpen: true }),
+  closeShowreel: () => set({ showreelOpen: false }),
 }));
 
 /**

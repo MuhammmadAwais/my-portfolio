@@ -1,4 +1,5 @@
 import { EditorialViewGate } from "@/components/layout/editorial-view-gate";
+import { ShowreelModalHost } from "@/components/ui/showreel-modal-host";
 import { AboutWindow } from "@/features/about";
 import { ContactWindow } from "@/features/contact";
 import {
@@ -6,6 +7,7 @@ import {
   DesktopWallpaper,
   MacosDock,
   MenuBar,
+  SpotlightPalette,
 } from "@/features/desktop";
 import { FinderWindow, ImgFileWindow, TxtFileWindow } from "@/features/finder";
 import { MobileIosShell } from "@/features/mobile-shell";
@@ -41,7 +43,9 @@ export default function HomePage() {
         <MobileIosShell />
       </div>
 
-      {/* Lazy 1-Click Executive Editorial Portfolio View */}
+      {/* Global Overlays: QuickTime Showreel, Cmd+K Spotlight, Editorial Mode */}
+      <ShowreelModalHost />
+      <SpotlightPalette />
       <EditorialViewGate />
     </main>
   );

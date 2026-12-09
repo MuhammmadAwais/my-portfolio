@@ -70,6 +70,7 @@ export function MenuBar() {
   const activeWindowId = useWindowStore((s) => s.activeWindowId);
   const viewMode = useWindowStore((s) => s.viewMode);
   const openWindow = useWindowStore((s) => s.openWindow);
+  const openSpotlight = useWindowStore((s) => s.openSpotlight);
   const setViewMode = useWindowStore((s) => s.setViewMode);
 
   const clockLabel = useSyncExternalStore(
@@ -159,13 +160,8 @@ export function MenuBar() {
 
           <button
             type="button"
-            onClick={() =>
-              openWindow("finder", {
-                kind: "finder-location",
-                location: "work",
-              })
-            }
-            aria-label="Search Projects in Finder"
+            onClick={openSpotlight}
+            aria-label="Open Spotlight Search (Cmd+K)"
             className="hover:bg-surface-elevated/60 focus-visible:outline-ring flex size-7 items-center justify-center rounded-md transition-colors focus-visible:outline-2"
           >
             <Image

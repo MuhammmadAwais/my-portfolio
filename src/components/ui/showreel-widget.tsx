@@ -1,12 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { Play } from "lucide-react";
 import { SHOWREEL_CONFIG } from "@/config/portfolio-data";
-import { QuickTimePlayer } from "@/components/ui/quicktime-player";
+import { useWindowStore } from "@/features/window-manager";
 import {
   getOptimizedVideoUrl,
   getVideoPosterUrl,
@@ -20,13 +19,14 @@ export interface ShowreelWidgetProps {
 
 /**
  * Sonoma Liquid-Glass Desktop Showreel Widget (`280x176`) and compact iOS
- * Home Screen Showreel Card, expanding with shared-element `layoutId` into `QuickTimePlayer`.
+ * Home Screen Showreel Card, expanding globally via `useWindowStore.openShowreel`.
  */
 export function ShowreelWidget({
   variant = "desktop",
   className,
 }: ShowreelWidgetProps) {
-  const [playerOpen, setPlayerOpen] = useState(false);
+  const showreelOpen = useWindowStore((s) => s.showreelOpen);
+  const openShowreel = useWindowStore((s) => s.openShowreel);
   const prefersReducedMotion = useReducedMotion();
 
   const loopUrl = getOptimizedVideoUrl(SHOWREEL_CONFIG.previewLoopUrl);
@@ -36,16 +36,15 @@ export function ShowreelWidget({
   );
 
   const layoutId =
-    variant === "mobile" ? "showreel-player-mobile" : "showreel-player-desktop";
+    variant === "desktop" ? "showreel-player-desktop" : undefined;
 
   return (
     <>
-      {playerOpen ? (
+      {showreelOpen && variant === "desktop" ? (
         <div
           aria-hidden="true"
           className={cn(
-            "pointer-events-none opacity-0",
-            variant === "desktop" ? "h-[176px] w-[280px]" : "h-36 w-full",
+            "pointer-events-none h-[176px] w-[280px] opacity-0",
             className
           )}
         />
@@ -53,7 +52,7 @@ export function ShowreelWidget({
         <motion.button
           type="button"
           layoutId={prefersReducedMotion ? undefined : layoutId}
-          onClick={() => setPlayerOpen(true)}
+          onClick={openShowreel}
           aria-label={`Watch ${SHOWREEL_CONFIG.title}`}
           className={cn(
             "border-glass-highlight bg-window/65 shadow-window focus-visible:outline-ring group hover:shadow-window-focused relative overflow-hidden border text-left backdrop-blur-2xl transition-shadow focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.985]",
@@ -108,12 +107,6 @@ export function ShowreelWidget({
           </div>
         </motion.button>
       )}
-
-      <QuickTimePlayer
-        open={playerOpen}
-        onClose={() => setPlayerOpen(false)}
-        layoutId={layoutId}
-      />
     </>
   );
 }

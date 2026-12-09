@@ -212,25 +212,24 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Input Field | `border-divider bg-surface text-text-primary placeholder:text-text-muted focus-visible:outline-ring rounded-lg border px-2.5 text-xs` |
 | Globe Frame | `border-divider bg-surface-muted/60 relative min-h-56 flex-1 overflow-hidden rounded-2xl border`                                      |
 
-### Scene3DBoundary
+### SpotlightPalette
 
-- **File:** `src/components/ui/scene-3d-boundary.tsx`
+- **File:** `src/features/desktop/components/spotlight-palette.tsx`
 - **Last updated:** 2026-12-09
-- **Role:** Lazy WebGL guard + global single-canvas arbiter (`useActive3DSceneStore`), WebGL detection, `prefers-reduced-motion` static fallback with opt-in, and React ErrorBoundary recovery.
+- **Role:** Global `Cmd+K` / Menu Bar search combobox & streaming Gemini `"Ask Awais AI"` modal (`z-[980]`) with keyboard navigation (`↑`/`↓`/`Enter`/`Tab`/`Escape`).
 
-| Property    | Classes                                                                                                      |
-| :---------- | :----------------------------------------------------------------------------------------------------------- |
-| Skeleton    | `border-divider bg-surface-muted/70 flex h-full w-full animate-pulse items-center justify-center rounded-2xl border p-4` |
-| Opt-In Pill | `border-glass-highlight bg-window/85 text-text-primary rounded-full border px-3 py-1 text-[11px] backdrop-blur-xl` |
+| Property   | Classes                                                                                                                                 |
+| :--------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| Scrim      | `bg-canvas/55 fixed inset-0 z-[980] flex items-start justify-center px-4 pt-[12vh] backdrop-blur-md`                                    |
+| Modal Card | `border-glass-highlight bg-window/92 text-text-primary shadow-window-focused w-full max-w-[620px] rounded-2xl border backdrop-blur-2xl` |
 
-### ContactComposer
+### InteractiveTerminal
 
-- **File:** `src/features/contact/components/contact-window.tsx`
+- **File:** `src/features/terminal/components/terminal-window.tsx`
 - **Last updated:** 2026-12-09
-- **Role:** 2-column macOS Mail/Card contact window pairing validated composer inputs + quick channel pills with a lazy 3D Location/Timezone Globe (`ContactGlobeScene`) and live `PKT (UTC+5)` badge.
+- **Role:** Live `@awais %` CLI supporting command history (`↑`/`↓`), Tab autocomplete, case study launcher, `/api/github` telemetry, Showreel launch, and theme switching.
 
-| Property    | Classes                                                                                                                   |
-| :---------- | :------------------------------------------------------------------------------------------------------------------------ |
-| Split Grid  | `grid h-full grid-cols-1 gap-5 md:grid-cols-[1.2fr_1fr]`                                                                 |
-| Input Field | `border-divider bg-surface text-text-primary placeholder:text-text-muted focus-visible:outline-ring rounded-lg border px-2.5 text-xs` |
-| Globe Frame | `border-divider bg-surface-muted/60 relative min-h-56 flex-1 overflow-hidden rounded-2xl border`                          |
+| Property    | Classes                                                                          |
+| :---------- | :------------------------------------------------------------------------------- |
+| CLI Canvas  | `bg-window-solid/92 p-5 font-mono text-[13px] text-text-primary`                 |
+| GitHub Card | `border-divider bg-surface-muted/60 space-y-2.5 rounded-xl border p-3.5 text-xs` |
