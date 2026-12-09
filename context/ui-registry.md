@@ -246,3 +246,15 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | :----------- | :----------------------------------------------------------------------- |
 | Top Bar      | `border-divider bg-menubar sticky top-0 z-50 border-b backdrop-blur-xl`  |
 | Article Card | `border-divider bg-surface shadow-window rounded-2xl border p-6 sm:p-10` |
+
+### EditorialApproach & MovingBorderCard
+
+- **Files:** `src/features/editorial/sections/editorial-approach.tsx`, `src/features/editorial/components/dot-matrix-reveal.tsx`, `src/features/editorial/components/moving-border-card.tsx`, `src/features/editorial/components/editorial-spotlight.tsx`
+- **Last updated:** 2026-12-09
+- **Role:** Obsidian Dark + macOS System Blue (`--os-accent`) blend from `portfolio-main`: full-bleed Hero `EditorialSpotlight` + `.editorial-hero-grid` backdrop, 3-phase `"My approach"` crosshair cards with zero-WebGL 2D `<canvas>` `DotMatrixReveal`, and 2 `motion/react` `MovingBorderCard` work experience cards driving the 3D `DeveloperAvatar`.
+
+| Property         | Classes                                                                                                                                |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| Hero Backdrop    | `pointer-events-none absolute inset-y-0 left-1/2 z-0 w-screen -translate-x-1/2 overflow-hidden` + `.editorial-hero-grid`               |
+| Approach Card    | `editorial-card-surface border-editorial-elevated relative mx-auto flex h-[26rem] w-full max-w-sm rounded-3xl border p-4 lg:h-[34rem]` |
+| Moving-Border UI | `relative w-full overflow-hidden rounded-[1.75rem] bg-transparent p-[1px]` + `.editorial-moving-glow` + `.editorial-card-surface`      |

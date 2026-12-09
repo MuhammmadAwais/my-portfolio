@@ -13,6 +13,7 @@ import {
   ViewportCanvas,
 } from "@/features/editorial/components/editorial-ui";
 import { DeveloperAvatar } from "@/features/editorial/components/developer-avatar";
+import { MovingBorderCard } from "@/features/editorial/components/moving-border-card";
 
 export function EditorialExperienceSection() {
   const [animationName, setAnimationName] =
@@ -24,7 +25,7 @@ export function EditorialExperienceSection() {
         <p className="editorial-head-text">My Work Experience</p>
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
-          {/* 3D Animated Developer Avatar */}
+          {/* Left Block — 3D Animated Developer Avatar (unchanged) */}
           <div className="bg-editorial-surface border-editorial-elevated col-span-1 min-h-[420px] rounded-lg border">
             <ViewportCanvas label="3D Developer Avatar">
               <ambientLight intensity={7} />
@@ -42,44 +43,49 @@ export function EditorialExperienceSection() {
             </ViewportCanvas>
           </div>
 
-          {/* Interactive Timeline Rows */}
-          <div className="bg-editorial-surface border-editorial-elevated col-span-2 rounded-lg border">
-            <div className="px-2.5 py-5 sm:px-5 sm:py-10">
-              {EDITORIAL_WORK_EXPERIENCES.map((item) => (
-                <div
-                  key={item.id}
-                  onClick={() => setAnimationName(item.animation)}
-                  onPointerOver={() => setAnimationName(item.animation)}
-                  onPointerOut={() => setAnimationName("idle")}
-                  className="group hover:bg-editorial-elevated grid cursor-pointer grid-cols-[auto_1fr] items-start gap-5 rounded-lg px-2.5 transition-all duration-500 ease-in-out sm:px-5"
-                >
-                  <div className="flex h-full flex-col items-center justify-start py-2">
-                    <div className="bg-editorial-badge h-16 w-16 rounded-3xl p-2">
-                      <Image
-                        className="h-full w-full object-contain"
-                        src={item.icon}
-                        alt={item.name}
-                        width={48}
-                        height={48}
-                      />
-                    </div>
-                    <div className="bg-editorial-elevated group-hover:bg-editorial-muted mt-4 h-full w-0.5 flex-1 group-last:hidden" />
+          {/* Right Block — 2 Moving-Border Experience Cards (Freelance & Lead Developer) */}
+          <div className="col-span-1 flex flex-col justify-center gap-5 lg:col-span-2">
+            {EDITORIAL_WORK_EXPERIENCES.map((card) => (
+              <MovingBorderCard
+                key={card.id}
+                duration={card.borderDurationMs}
+                onClick={() => setAnimationName(card.animation)}
+                onPointerEnter={() => setAnimationName(card.animation)}
+                onPointerLeave={() => setAnimationName("idle")}
+                onFocus={() => setAnimationName(card.animation)}
+                onBlur={() => setAnimationName("idle")}
+                containerClassName="flex-1"
+              >
+                <div className="flex w-full flex-col gap-4 p-5 py-7 sm:flex-row sm:items-center lg:p-10">
+                  <div className="relative h-16 w-16 shrink-0 md:h-20 md:w-20 lg:h-28 lg:w-28">
+                    <Image
+                      src={card.icon}
+                      alt={card.name}
+                      fill
+                      sizes="(max-width: 768px) 64px, 112px"
+                      className="object-contain"
+                    />
                   </div>
 
-                  <div className="px-2.5 py-5 sm:p-5">
-                    <p className="text-editorial-text-800 font-bold">
-                      {item.name}
+                  <div className="sm:ms-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <h3 className="text-editorial-text text-start text-xl font-bold md:text-2xl">
+                        {card.name}
+                      </h3>
+                      <span className="text-editorial-text-500 font-mono text-xs">
+                        {card.duration}
+                      </span>
+                    </div>
+                    <p className="text-os-accent mt-1 text-start text-xs font-medium tracking-wide uppercase">
+                      {card.pos}
                     </p>
-                    <p className="mb-5 text-sm">
-                      {item.pos} — <span>{item.duration}</span>
-                    </p>
-                    <p className="group-hover:text-editorial-text transition-all duration-500 ease-in-out">
-                      {item.title}
+                    <p className="text-editorial-text-600 mt-3 text-start text-sm leading-relaxed font-medium md:text-base">
+                      {card.title}
                     </p>
                   </div>
                 </div>
-              ))}
-            </div>
+              </MovingBorderCard>
+            ))}
           </div>
         </div>
       </div>

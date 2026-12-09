@@ -40,6 +40,18 @@ export interface EditorialWorkExperience {
   title: string;
   icon: string;
   animation: DeveloperAnimationName;
+  borderDurationMs: number;
+}
+
+export interface EditorialApproachPhase {
+  id: number;
+  order: string;
+  title: string;
+  description: string;
+  animationSpeed: number;
+  dotSize: number;
+  backdropClassName: string;
+  colors: readonly (readonly [number, number, number])[];
 }
 
 export interface EditorialHeroSizes {
@@ -205,32 +217,69 @@ export function calculateEditorialHeroSizes(
 export const EDITORIAL_WORK_EXPERIENCES: readonly EditorialWorkExperience[] = [
   {
     id: 1,
-    name: "Framer",
-    pos: "Lead Web Developer",
-    duration: "2022 - Present",
+    name: "Freelance Developer",
+    pos: "Full-Stack & Frontend Engineer",
+    duration: "2023 - Present",
     title:
-      "Framer serves as my go-to tool for creating interactive prototypes. I use it to bring designs to life, allowing stakeholders to experience the user flow and interactions before development.",
-    icon: "/editorial/assets/framer.svg",
-    animation: "victory",
+      "Partnered with founders and teams to architect, design, and ship end-to-end Next.js web applications, interactive 3D interfaces, and AI-powered products.",
+    icon: "/editorial/assets/exp-freelance.svg",
+    animation: "clapping",
+    borderDurationMs: 12000,
   },
   {
     id: 2,
-    name: "Figma",
-    pos: "Web Developer",
-    duration: "2020 - 2022",
+    name: "Lead Frontend Developer",
+    pos: "Frontend Architecture & UI Systems",
+    duration: "2024 - Present",
     title:
-      "Figma is my collaborative design platform of choice. I utilize it to work seamlessly with team members and clients, facilitating real-time feedback and design iterations across every milestone.",
-    icon: "/editorial/assets/figma.svg",
-    animation: "clapping",
+      "Led frontend engineering, design-system tokenization, and performance optimization across modern React, TypeScript, and full-stack cloud platforms.",
+    icon: "/editorial/assets/exp-lead.svg",
+    animation: "victory",
+    borderDurationMs: 16000,
+  },
+];
+
+export const EDITORIAL_APPROACH_PHASES: readonly EditorialApproachPhase[] = [
+  {
+    id: 1,
+    order: "Phase 1",
+    title: "Planning & Strategy",
+    description:
+      "We collaborate to map out product goals, target audience, and core architecture—defining information hierarchy, interactions, and technical requirements up front.",
+    animationSpeed: 4.5,
+    dotSize: 2.6,
+    backdropClassName: "editorial-approach-phase-1",
+    colors: [
+      [48, 209, 88],
+      [110, 231, 183],
+    ],
+  },
+  {
+    id: 2,
+    order: "Phase 2",
+    title: "Development & Progress Update",
+    description:
+      "Once the architecture is locked, I dive into engineering—shipping clean, modular builds from initial components to interactive motion with transparent milestone updates.",
+    animationSpeed: 3.2,
+    dotSize: 2.2,
+    backdropClassName: "editorial-approach-phase-2",
+    colors: [
+      [213, 216, 234],
+      [100, 210, 255],
+    ],
   },
   {
     id: 3,
-    name: "Notion",
-    pos: "Junior Web Developer",
-    duration: "2019 - 2020",
-    title:
-      "Notion helps me keep my projects organized. I use it for project management, task tracking, and as a central hub for documentation, ensuring everything stays structured and clear.",
-    icon: "/editorial/assets/notion.svg",
-    animation: "salute",
+    order: "Phase 3",
+    title: "Development & Launch",
+    description:
+      "Every detail is stress-tested for accessibility, SEO, and 95+ Core Web Vitals before production deployment—turning the approved blueprint into a fast, live product.",
+    animationSpeed: 3.4,
+    dotSize: 2.5,
+    backdropClassName: "editorial-approach-phase-3",
+    colors: [
+      [10, 132, 255],
+      [125, 211, 252],
+    ],
   },
 ];

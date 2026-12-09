@@ -8,9 +8,9 @@
 
 ## Live Status
 
-- **Active Phase:** Phase 6 — Flagship 3D & Scroll-Animated Editorial Rebuild
-- **Last Completed:** `6.1` — 1:1 Next.js Conversion of `threejs-portfolio-main` into `src/features/editorial/` + `/editorial` Route + Lazy `EditorialViewGate`
-- **Next Command to Run:** Preview `/editorial` (or Editorial toggle on `/`), then run `/grill-me` to lock `6.2` (`portfolio-main` blend & ScrollTrigger twists)
+- **Active Phase:** Phase 7 — Full-Portfolio Real Content, Images, `resume.pdf` & Saif Videos
+- **Last Completed:** `6.2` — Hero Volumetric Spotlights & Grid, Interactive `"My approach"` (2D Dot-Matrix Reveal) & 2 `MovingBorderCard` Experience Cards
+- **Next Command to Run:** Preview `/editorial`, then bring your real text content, screenshots, `resume.pdf` & Saif video IDs to shard `7.1`
 
 ---
 
@@ -48,7 +48,7 @@
 ### Phase 6 — Flagship 3D & Scroll-Animated Editorial Rebuild
 
 - [x] `6.1` **`Execute 6.1`** (`context/prompts/6.1.md`) — 1:1 Next.js Conversion of `threejs-portfolio-main` into `src/features/editorial/` + `/editorial` Route + Lazy `EditorialViewGate` (Zero `/` Bundle Cost, Local `.glb`/`.fbx`/`.mp4`/Night-Earth Textures & `/api/contact` Wiring)
-- [ ] `6.2` **`[JIT — Grill After 6.1]`** — Blend Selected `portfolio-main` Sections (`My Approach`, Aceternity Cards), Custom `.glb` Models, GSAP `ScrollTrigger` Choreography & OS Case-Study Deep-Links
+- [x] `6.2` **`Execute 6.2`** (`context/prompts/6.2.md`) — Blend `portfolio-main` Hero Spotlights + Grid, 3-Phase `"My approach"` (2D Dot-Matrix Reveal) & 2 `MovingBorderCard` Work Experience Cards (`Freelance` + `Lead Developer`)
 
 ### Phase 7 — Full-Portfolio Real Content, Images, `resume.pdf` & Saif Videos
 

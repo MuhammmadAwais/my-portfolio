@@ -9,6 +9,7 @@ import { EditorialAbout } from "@/features/editorial/sections/editorial-about";
 import { EditorialProjects } from "@/features/editorial/sections/editorial-projects";
 import { EditorialClients } from "@/features/editorial/sections/editorial-clients";
 import { EditorialExperienceSection } from "@/features/editorial/sections/editorial-experience";
+import { EditorialApproach } from "@/features/editorial/sections/editorial-approach";
 import { EditorialContact } from "@/features/editorial/sections/editorial-contact";
 import { EditorialFooter } from "@/features/editorial/sections/editorial-footer";
 
@@ -37,8 +38,8 @@ export function EditorialExperience({
 
   const wrapperClass =
     mode === "overlay"
-      ? "bg-editorial-bg text-editorial-text fixed inset-0 z-[960] overflow-y-auto scroll-smooth font-sans"
-      : "bg-editorial-bg text-editorial-text min-h-screen w-full scroll-smooth font-sans";
+      ? "bg-editorial-bg text-editorial-text fixed inset-0 z-[960] overflow-x-hidden overflow-y-auto scroll-smooth font-sans"
+      : "bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-hidden scroll-smooth font-sans";
 
   return (
     <div
@@ -53,6 +54,7 @@ export function EditorialExperience({
         <EditorialProjects />
         <EditorialClients />
         <EditorialExperienceSection />
+        <EditorialApproach />
         <EditorialContact />
         <EditorialFooter />
       </main>
