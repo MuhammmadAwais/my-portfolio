@@ -7,9 +7,9 @@
 
 ## Live Status
 
-- **Active Phase:** Phase 2 — Video Containers, Dual-Route Case Studies & Scroll Storytelling
-- **Last Completed:** `2.1` — Sonoma Desktop `ShowreelWidget` → `QuickTimePlayer` (`layoutId`) & Finder Split Live-Preview Pane
-- **Next Command to Run:** `Execute 2.2` → `context/prompts/2.2.md`
+- **Active Phase:** Phase 3 — Senior Signature Upgrades: Lazy 3D & Interactive CLI/AI
+- **Last Completed:** `2.2` — `/projects/[slug]` Dual-Route `CaseStudyReader` (Scoped `Lenis` + `GSAP ScrollTrigger` + Sticky PiP) & 1-Click `EditorialView`
+- **Next Command to Run:** `Execute 3.1` → `context/prompts/3.1.md`
 
 ---
 
@@ -29,7 +29,7 @@
 ### Phase 2 — Video Containers, Dual-Route Case Studies & Scroll Storytelling
 
 - [x] `2.1` **`Execute 2.1`** (`context/prompts/2.1.md`) — Sonoma Desktop `ShowreelWidget` → `QuickTimePlayer` (`layoutId`) & Finder Split Live-Preview Pane (w/ graceful poster fallbacks)
-- [ ] `2.2` **`Execute 2.2`** (`context/prompts/2.2.md`) — `/projects/[slug]` Dual-Route `CaseStudyReader` (Scoped `Lenis` + `GSAP ScrollTrigger` + Sticky PiP) & 1-Click `EditorialView`
+- [x] `2.2` **`Execute 2.2`** (`context/prompts/2.2.md`) — `/projects/[slug]` Dual-Route `CaseStudyReader` (Scoped `Lenis` + `GSAP ScrollTrigger` + Sticky PiP) & 1-Click `EditorialView`
 
 ### Phase 3 — Senior Signature Upgrades: Lazy 3D & Interactive CLI/AI
 

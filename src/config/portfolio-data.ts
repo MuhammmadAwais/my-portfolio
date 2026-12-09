@@ -162,6 +162,56 @@ export const DEMO_PROJECTS = [
         { label: "P95 API Latency", value: "< 85 ms" },
         { label: "Bundle Impact", value: "Code-Split" },
       ],
+      architectureNodes: [
+        {
+          id: "client",
+          label: "Next.js RSC Shell",
+          sublabel: "React 19 Streaming UI",
+          column: 0,
+          row: 0,
+        },
+        {
+          id: "ai-edge",
+          label: "Edge AI Orchestrator",
+          sublabel: "Vercel AI SDK · Tools",
+          column: 1,
+          row: 0,
+        },
+        {
+          id: "cache",
+          label: "Runtime State Store",
+          sublabel: "Optimistic Mutations",
+          column: 1,
+          row: 1,
+        },
+        {
+          id: "db",
+          label: "Supabase Postgres",
+          sublabel: "Row-Level Security",
+          column: 2,
+          row: 0,
+        },
+      ],
+      architectureEdges: [
+        { from: "client", to: "ai-edge", label: "Stream" },
+        { from: "client", to: "cache", label: "1:1 Optimistic" },
+        { from: "ai-edge", to: "db", label: "Persist" },
+        { from: "cache", to: "db", label: "Sync" },
+      ],
+      showcaseCards: [
+        {
+          title: "Command & Prompt Workspace",
+          caption:
+            "Streaming token output paired with optimistic action cards (Demo Preview).",
+          image: "/assets/placeholders/project-1.png",
+        },
+        {
+          title: "Edge Telemetry Overview",
+          caption:
+            "Low-latency execution trace and clean state inspection (Demo Preview).",
+          image: "/assets/placeholders/macbook.png",
+        },
+      ],
     },
   },
   {
@@ -228,6 +278,56 @@ export const DEMO_PROJECTS = [
         { label: "Type Coverage", value: "100% Strict" },
         { label: "TTFB", value: "< 50 ms" },
       ],
+      architectureNodes: [
+        {
+          id: "ui",
+          label: "Virtualized Grid",
+          sublabel: "60–120fps Viewport",
+          column: 0,
+          row: 0,
+        },
+        {
+          id: "reducer",
+          label: "Deterministic Engine",
+          sublabel: "Zod-Guarded Actions",
+          column: 1,
+          row: 0,
+        },
+        {
+          id: "presence",
+          label: "Presence Channel",
+          sublabel: "Delta Sync Protocol",
+          column: 1,
+          row: 1,
+        },
+        {
+          id: "pg",
+          label: "PostgreSQL Store",
+          sublabel: "Indexed Views",
+          column: 2,
+          row: 0,
+        },
+      ],
+      architectureEdges: [
+        { from: "ui", to: "reducer", label: "Dispatch" },
+        { from: "ui", to: "presence", label: "Broadcast" },
+        { from: "reducer", to: "pg", label: "Commit" },
+        { from: "presence", to: "pg", label: "Reconcile" },
+      ],
+      showcaseCards: [
+        {
+          title: "High-Density Realtime Board",
+          caption:
+            "Keyboard-first navigation across live collaborative rows (Demo Preview).",
+          image: "/assets/placeholders/project-2.png",
+        },
+        {
+          title: "Presence & Diff Inspector",
+          caption:
+            "Deterministic conflict resolution without UI layout shifts (Demo Preview).",
+          image: "/assets/placeholders/project-1.png",
+        },
+      ],
     },
   },
   {
@@ -286,6 +386,56 @@ export const DEMO_PROJECTS = [
         { label: "Initial JS", value: "< 95 KB" },
         { label: "CLS", value: "0.00" },
         { label: "Accessibility", value: "100 / 100" },
+      ],
+      architectureNodes: [
+        {
+          id: "shell",
+          label: "App Router Entry",
+          sublabel: "0 KB 3D on LCP",
+          column: 0,
+          row: 0,
+        },
+        {
+          id: "dynamic",
+          label: "Lazy R3F Boundary",
+          sublabel: "ssr: false Split",
+          column: 1,
+          row: 0,
+        },
+        {
+          id: "tokens",
+          label: "Design Tokens v4",
+          sublabel: "CSS-First Surface",
+          column: 1,
+          row: 1,
+        },
+        {
+          id: "gpu",
+          label: "Demand Canvas",
+          sublabel: "Pauses When Hidden",
+          column: 2,
+          row: 0,
+        },
+      ],
+      architectureEdges: [
+        { from: "shell", to: "dynamic", label: "Hydrate" },
+        { from: "shell", to: "tokens", label: "Style" },
+        { from: "dynamic", to: "gpu", label: "Render" },
+        { from: "tokens", to: "gpu", label: "Theme" },
+      ],
+      showcaseCards: [
+        {
+          title: "Interactive 3D Viewport",
+          caption:
+            "On-demand WebGL rendering with full reduced-motion fallbacks (Demo Preview).",
+          image: "/assets/placeholders/project-3.png",
+        },
+        {
+          title: "Token-Driven Liquid Glass",
+          caption:
+            "Consistent contrast and vibrancy across Light & Dark palettes (Demo Preview).",
+          image: "/assets/placeholders/project-2.png",
+        },
       ],
     },
   },
@@ -346,9 +496,63 @@ export const DEMO_PROJECTS = [
         { label: "RLS Coverage", value: "100%" },
         { label: "Auth Latency", value: "< 40 ms" },
       ],
+      architectureNodes: [
+        {
+          id: "bff",
+          label: "Next.js BFF API",
+          sublabel: "Zod + Rate-Limit RPC",
+          column: 0,
+          row: 0,
+        },
+        {
+          id: "rls",
+          label: "Supabase RLS Core",
+          sublabel: "Multi-Tenant Isolation",
+          column: 1,
+          row: 0,
+        },
+        {
+          id: "mailer",
+          label: "Email Adapter",
+          sublabel: "Resend / SMTP Unified",
+          column: 1,
+          row: 1,
+        },
+        {
+          id: "cron",
+          label: "Scheduled Heartbeat",
+          sublabel: "Zero Cold Pause",
+          column: 2,
+          row: 0,
+        },
+      ],
+      architectureEdges: [
+        { from: "bff", to: "rls", label: "Enforce" },
+        { from: "bff", to: "mailer", label: "Notify" },
+        { from: "rls", to: "cron", label: "Health" },
+        { from: "mailer", to: "cron", label: "Logs" },
+      ],
+      showcaseCards: [
+        {
+          title: "Tenant & Security Envelope",
+          caption:
+            "Validated API routes backed by atomic Postgres rate limiting (Demo Preview).",
+          image: "/assets/placeholders/macbook.png",
+        },
+        {
+          title: "Unified Transactional Pipeline",
+          caption:
+            "Admin alerts and user receipts via Resend or custom-domain SMTP (Demo Preview).",
+          image: "/assets/placeholders/project-3.png",
+        },
+      ],
     },
   },
 ] as const satisfies readonly PortfolioProject[];
+
+export function getProjectBySlug(slug: string): PortfolioProject | undefined {
+  return DEMO_PROJECTS.find((project) => project.slug === slug);
+}
 
 export const TECH_STACK = [
   {

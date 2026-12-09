@@ -3,22 +3,18 @@
 import * as React from "react";
 import { useEffect } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Monitor } from "lucide-react";
 import { ShowreelWidget } from "@/components/ui/showreel-widget";
 import { DEMO_PROJECTS } from "@/config/portfolio-data";
 import { useWindowStore } from "@/features/window-manager";
-import { cn } from "@/lib/utils";
 
 /**
  * Full-viewport macOS Desktop workspace: centered editorial hero greeting,
- * Figma desktop shortcuts (Resume left, Project folders right), Escape-to-close
- * keyboard handler, mobile quick-launch bar, and Editorial mode overlay.
+ * Figma desktop shortcuts (Resume left, Project folders right), Sonoma Showreel
+ * Widget, and Escape-to-close top window handler.
  */
 export function DesktopCanvas() {
-  const viewMode = useWindowStore((s) => s.viewMode);
   const openWindow = useWindowStore((s) => s.openWindow);
   const closeTopWindow = useWindowStore((s) => s.closeTopWindow);
-  const setViewMode = useWindowStore((s) => s.setViewMode);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -100,81 +96,6 @@ export function DesktopCanvas() {
       <div className="absolute bottom-24 left-6 hidden md:block lg:left-10">
         <ShowreelWidget variant="desktop" />
       </div>
-
-      {/* Editorial View Quick Index (Full Editorial Scroll View builds in 2.2) */}
-      {viewMode === "editorial" ? (
-        <section
-          aria-label="Editorial Portfolio Index"
-          className="bg-canvas/75 fixed inset-x-0 top-9 bottom-0 z-[930] overflow-y-auto px-4 py-8 backdrop-blur-xl sm:px-8"
-        >
-          <div className="border-glass-highlight bg-window shadow-window-focused mx-auto max-w-3xl rounded-2xl border p-6 backdrop-blur-2xl sm:p-8">
-            <div className="border-divider flex flex-wrap items-center justify-between gap-3 border-b pb-5">
-              <div>
-                <p className="text-os-accent font-mono text-xs font-medium tracking-wider uppercase">
-                  Editorial Index Preview
-                </p>
-                <h2 className="font-display text-text-primary mt-1 text-4xl italic">
-                  Selected Engineering Work
-                </h2>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setViewMode("os")}
-                className="bg-os-accent text-os-accent-foreground focus-visible:outline-ring inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-opacity hover:opacity-90 focus-visible:outline-2"
-              >
-                <Monitor className="size-3.5" aria-hidden="true" />
-                Return to macOS Desktop
-              </button>
-            </div>
-
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {DEMO_PROJECTS.map((project) => (
-                <button
-                  key={project.id}
-                  type="button"
-                  onClick={() => {
-                    setViewMode("os");
-                    openWindow(
-                      "finder",
-                      { kind: "project", slug: project.slug },
-                      `${project.shortName} — Finder`
-                    );
-                  }}
-                  className={cn(
-                    "border-divider bg-surface-muted/70 hover:border-glass-highlight hover:bg-surface-elevated focus-visible:outline-ring group flex flex-col justify-between rounded-xl border p-4 text-left transition-colors focus-visible:outline-2"
-                  )}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-text-primary text-sm font-semibold">
-                        {project.shortName}
-                      </span>
-                      <ArrowUpRight
-                        className="text-text-muted group-hover:text-os-accent size-4 transition-colors"
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <p className="text-text-secondary mt-1 line-clamp-2 text-xs leading-relaxed">
-                      {project.tagline}
-                    </p>
-                  </div>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {project.stack.slice(0, 3).map((tech) => (
-                      <span
-                        key={tech}
-                        className="border-divider bg-surface text-text-muted rounded-md border px-2 py-0.5 text-[10px]"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
     </div>
   );
 }

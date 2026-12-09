@@ -166,3 +166,25 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | :------------- | :------------------------------------------------------------------------------------------------------ |
 | Inspector Rail | `border-divider bg-surface-muted/55 hidden w-64 shrink-0 flex-col gap-3.5 border-l p-4 md:flex lg:w-72` |
 | Preview Frame  | `border-divider bg-surface relative aspect-[16/10] w-full overflow-hidden rounded-xl border`            |
+
+### CaseStudyReader
+
+- **File:** `src/features/safari/components/case-study-reader.tsx`
+- **Last updated:** 2026-12-09
+- **Role:** Dual-route Case Study reader shared between `CaseStudyWindow` (`casestudy`) and `/projects/[slug]`, with dynamically imported `Lenis` + `GSAP ScrollTrigger`, SVG architecture diagram, and draggable sticky Picture-in-Picture mini-player (`z-[900]`).
+
+| Property    | Classes                                                                                                                              |
+| :---------- | :----------------------------------------------------------------------------------------------------------------------------------- |
+| Metric Card | `border-divider bg-surface-muted/75 rounded-2xl border p-4` + `text-os-accent font-mono text-2xl font-bold tabular-nums`             |
+| Sticky PiP  | `border-glass-highlight bg-window/90 text-text-primary shadow-window-focused fixed right-5 bottom-5 z-[900] w-72 rounded-2xl border` |
+
+### EditorialView
+
+- **File:** `src/components/layout/editorial-view.tsx`
+- **Last updated:** 2026-12-09
+- **Role:** Lazy 1-click executive scroll portfolio (`z-[960]`) behind `EditorialViewGate` with scoped `Lenis`, sticky glass header, featured project cards, skills grid, experience, and macOS mode toggle.
+
+| Property     | Classes                                                                                    |
+| :----------- | :----------------------------------------------------------------------------------------- |
+| Overlay Root | `bg-canvas text-text-primary fixed inset-0 z-[960] overflow-y-auto`                        |
+| Project Card | `border-divider bg-surface shadow-window flex flex-col overflow-hidden rounded-2xl border` |

@@ -134,19 +134,8 @@ export function FinderWindow() {
 
   const openCaseStudyPreview = (project: PortfolioProject) => {
     openWindow(
-      "txtfile",
-      {
-        kind: "txt",
-        title: `${project.shortName} — Case Study Preview`,
-        subtitle: `${project.role} · ${project.year}`,
-        image: project.icon,
-        paragraphs: [
-          project.caseStudy.summary,
-          `Problem: ${project.caseStudy.problem}`,
-          `Solution: ${project.caseStudy.solution}`,
-          ...project.caseStudy.metrics.map((m) => `${m.label}: ${m.value}`),
-        ],
-      },
+      "casestudy",
+      { kind: "project", slug: project.slug },
       `${project.shortName} — Case Study`
     );
   };

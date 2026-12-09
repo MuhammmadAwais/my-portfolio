@@ -103,12 +103,35 @@ export interface CaseStudyMetric {
   value: string;
 }
 
+export interface ArchitectureNode {
+  id: string;
+  label: string;
+  sublabel: string;
+  column: 0 | 1 | 2;
+  row: 0 | 1;
+}
+
+export interface ArchitectureEdge {
+  from: string;
+  to: string;
+  label?: string;
+}
+
+export interface CaseStudyShowcaseCard {
+  title: string;
+  caption: string;
+  image: string;
+}
+
 export interface ProjectCaseStudy {
   summary: string;
   problem: string;
   solution: string;
   highlights: readonly string[];
   metrics: readonly CaseStudyMetric[];
+  architectureNodes: readonly ArchitectureNode[];
+  architectureEdges: readonly ArchitectureEdge[];
+  showcaseCards: readonly CaseStudyShowcaseCard[];
 }
 
 export interface PortfolioProject {

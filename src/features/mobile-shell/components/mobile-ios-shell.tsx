@@ -4,8 +4,17 @@ import * as React from "react";
 import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
-import { BatteryFull, Moon, Search, Signal, Sun, Wifi } from "lucide-react";
+import {
+  BatteryFull,
+  Moon,
+  ScrollText,
+  Search,
+  Signal,
+  Sun,
+  Wifi,
+} from "lucide-react";
 import { ShowreelWidget } from "@/components/ui/showreel-widget";
+import { useWindowStore } from "@/features/window-manager";
 import { IosSpringSheet } from "@/features/mobile-shell/components/ios-spring-sheet";
 import {
   MobileAppContent,
@@ -84,6 +93,7 @@ const IOS_DOCK_APPS: readonly HomeGridApp[] = [
 export function MobileIosShell() {
   const [activeApp, setActiveApp] = useState<MobileAppId | null>(null);
   const { resolvedTheme, setTheme } = useTheme();
+  const setViewMode = useWindowStore((s) => s.setViewMode);
 
   const mounted = useSyncExternalStore(
     subscribeNoop,
@@ -178,8 +188,8 @@ export function MobileIosShell() {
           </p>
         </div>
 
-        {/* Floating iOS Search Pill */}
-        <div className="flex justify-center pb-3">
+        {/* Floating iOS Search + Editorial Mode Pills */}
+        <div className="flex items-center justify-center gap-2 pb-3">
           <button
             type="button"
             onClick={() => setActiveApp("projects")}
@@ -187,6 +197,15 @@ export function MobileIosShell() {
           >
             <Search className="size-3.5" aria-hidden="true" />
             <span>Search</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setViewMode("editorial")}
+            className="border-glass-border bg-dock text-text-primary shadow-window focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium backdrop-blur-xl focus-visible:outline-2 active:scale-95"
+          >
+            <ScrollText className="size-3.5" aria-hidden="true" />
+            <span>Editorial</span>
           </button>
         </div>
       </div>

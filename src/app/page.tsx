@@ -1,3 +1,4 @@
+import { EditorialViewGate } from "@/components/layout/editorial-view-gate";
 import { AboutWindow } from "@/features/about";
 import { ContactWindow } from "@/features/contact";
 import {
@@ -10,7 +11,7 @@ import { FinderWindow, ImgFileWindow, TxtFileWindow } from "@/features/finder";
 import { MobileIosShell } from "@/features/mobile-shell";
 import { PhotosWindow } from "@/features/photos";
 import { ResumeWindow } from "@/features/resume";
-import { SafariWindow } from "@/features/safari";
+import { CaseStudyWindow, SafariWindow } from "@/features/safari";
 import { TerminalWindow } from "@/features/terminal";
 
 export default function HomePage() {
@@ -28,6 +29,7 @@ export default function HomePage() {
         <AboutWindow />
         <ContactWindow />
         <SafariWindow />
+        <CaseStudyWindow />
         <TerminalWindow />
         <ImgFileWindow />
         <TxtFileWindow />
@@ -38,6 +40,9 @@ export default function HomePage() {
       <div className="block md:hidden">
         <MobileIosShell />
       </div>
+
+      {/* Lazy 1-Click Executive Editorial Portfolio View */}
+      <EditorialViewGate />
     </main>
   );
 }

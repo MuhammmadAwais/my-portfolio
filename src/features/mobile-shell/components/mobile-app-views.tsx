@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowLeft,
   Calendar,
@@ -97,15 +98,24 @@ function MobileProjectsView() {
           </ul>
         </div>
 
-        <a
-          href={selected.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-os-accent text-os-accent-foreground flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold"
-        >
-          <span>View Repository / Live Link</span>
-          <ExternalLink className="size-3.5" aria-hidden="true" />
-        </a>
+        <div className="space-y-2">
+          <Link
+            href={`/projects/${selected.slug}`}
+            className="bg-os-accent text-os-accent-foreground flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-semibold"
+          >
+            <span>Open Full Case Study</span>
+            <ExternalLink className="size-3.5" aria-hidden="true" />
+          </Link>
+          <a
+            href={selected.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border-divider bg-surface text-text-primary flex w-full items-center justify-center gap-2 rounded-xl border py-2 text-xs font-medium"
+          >
+            <span>View Repository / Live Link</span>
+            <ExternalLink className="size-3.5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     );
   }
