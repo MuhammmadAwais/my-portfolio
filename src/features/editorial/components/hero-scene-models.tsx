@@ -14,7 +14,8 @@ type GLTFNodesAndMaterials = {
 
 export function HackerRoom(props: ThreeElements["group"]) {
   const { nodes, materials } = useGLTF(
-    "/editorial/models/hacker-room.glb"
+    "/editorial/models/hacker-room.glb",
+    "/draco/"
   ) as unknown as GLTFNodesAndMaterials;
 
   const monitorTxt = useTexture("/editorial/textures/desk/monitor.png");
@@ -115,7 +116,8 @@ export function HeroCamera({
 
 export function FloatingReactLogo(props: ThreeElements["group"]) {
   const { nodes, materials } = useGLTF(
-    "/editorial/models/react.glb"
+    "/editorial/models/react.glb",
+    "/draco/"
   ) as unknown as GLTFNodesAndMaterials;
 
   return (
@@ -135,7 +137,8 @@ export function FloatingReactLogo(props: ThreeElements["group"]) {
 
 export function FloatingCube(props: ThreeElements["group"]) {
   const { nodes } = useGLTF(
-    "/editorial/models/cube.glb"
+    "/editorial/models/cube.glb",
+    "/draco/"
   ) as unknown as GLTFNodesAndMaterials;
   const texture = useTexture("/editorial/textures/cube.png");
 

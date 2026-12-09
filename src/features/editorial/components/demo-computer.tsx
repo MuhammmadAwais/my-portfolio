@@ -17,7 +17,7 @@ export type DemoComputerProps = ThreeElements["group"] & {
  */
 export function DemoComputer({ texture, ...props }: DemoComputerProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const { scene } = useGLTF("/editorial/models/computer.glb");
+  const { scene } = useGLTF("/editorial/models/computer.glb", "/draco/");
 
   const clonedScene = useMemo(() => scene.clone(true), [scene]);
   const videoTexture = useVideoTexture(texture, {

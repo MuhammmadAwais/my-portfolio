@@ -3,7 +3,6 @@
 import * as React from "react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Canvas, type CanvasProps } from "@react-three/fiber";
-import { Html, useProgress } from "@react-three/drei";
 import { Box, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -69,18 +68,13 @@ export function EditorialAlert({ type, text }: EditorialAlertProps) {
   );
 }
 
+/**
+ * Minimal React 19-safe `<Suspense>` fallback inside R3F `<Canvas>`.
+ * Avoids `@react-three/drei`'s `<Html>` portal unmount race during React 19
+ * concurrent renders while assets stream in.
+ */
 export function EditorialCanvasLoader() {
-  const { progress } = useProgress();
-  return (
-    <Html as="div" center>
-      <div className="flex flex-col items-center justify-center gap-3">
-        <span className="border-editorial-muted border-t-editorial-text inline-block h-6 w-6 animate-spin rounded-full border-2" />
-        <p className="text-editorial-text-800 font-mono text-xs font-semibold tabular-nums">
-          {progress > 0 ? `${progress.toFixed(0)}%` : "Loading 3D..."}
-        </p>
-      </div>
-    </Html>
-  );
+  return null;
 }
 
 const subscribeNoop = () => () => {};

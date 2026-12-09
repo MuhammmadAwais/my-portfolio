@@ -13,7 +13,7 @@ export interface ModelQuickLookSceneProps {
 }
 
 function GltfModelAsset({ url }: { url: string }) {
-  const { scene } = useGLTF(url);
+  const { scene } = useGLTF(url, "/draco/");
   return (
     <Center>
       <primitive object={scene} />

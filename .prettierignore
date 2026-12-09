@@ -10,3 +10,4 @@ AGENTS.md
 .agents/
 context/designs/macos-portfolio/reference-template/
 context/designs/macos-portfolio/metadata/*.xml
+public/draco/

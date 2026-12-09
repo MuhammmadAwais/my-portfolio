@@ -21,7 +21,10 @@ export function DeveloperAvatar({
 }: DeveloperAvatarProps) {
   const groupRef = useRef<THREE.Group>(null);
 
-  const { scene } = useGLTF("/editorial/models/animations/developer.glb");
+  const { scene } = useGLTF(
+    "/editorial/models/animations/developer.glb",
+    "/draco/"
+  );
   const clone = useMemo(() => SkeletonUtils.clone(scene), [scene]);
   const graph = useGraph(clone);
   const nodes = graph.nodes as unknown as SkinnedNodeMap & {
