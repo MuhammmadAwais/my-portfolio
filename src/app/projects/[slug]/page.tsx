@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { DEMO_PROJECTS, getProjectBySlug } from "@/config/portfolio-data";
+import { SITE_CONFIG } from "@/config/site";
 import { CaseStudyReader } from "@/features/safari";
 
 export function generateStaticParams() {
@@ -51,8 +52,42 @@ export default async function ProjectCaseStudyPage({
   const nextProject =
     DEMO_PROJECTS[(currentIndex + 1) % DEMO_PROJECTS.length] ?? null;
 
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        name: project.name,
+        description: project.caseStudy.summary,
+        codeRepository: project.githubUrl,
+        programmingLanguage: [...project.stack],
+        author: {
+          "@type": "Person",
+          name: SITE_CONFIG.name,
+          url: SITE_CONFIG.url,
+        },
+      },
+      {
+        "@type": "VideoObject",
+        name: `${project.shortName} Walkthrough Showcase`,
+        description: project.tagline,
+        thumbnailUrl: `${SITE_CONFIG.url}${project.posterImage}`,
+        uploadDate: "2026-12-01T00:00:00.000Z",
+        contentUrl:
+          project.walkthroughUrl ??
+          `${SITE_CONFIG.url}/projects/${project.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="bg-canvas text-text-primary min-h-dvh">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(projectJsonLd),
+        }}
+      />
       {/* Sticky Frosted Navigation Header */}
       <header className="border-divider bg-menubar sticky top-0 z-50 border-b backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-3 px-4 sm:px-8">

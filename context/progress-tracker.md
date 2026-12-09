@@ -8,8 +8,8 @@
 ## Live Status
 
 - **Active Phase:** Phase 5 — Production Hardening, SEO/AIO, `95+` Lighthouse & Final Content Swap
-- **Last Completed:** `4.1` — Restore/Migrate Supabase (`srkeqfibxaalkruubwlq` RLS + Rate-Limit RPC + 3-Day Keep-Alive Cron), `Resend`/SMTP `/api/contact` + Auto-Reply & Project Metrics
-- **Next Command to Run:** `Execute 5.1` → `context/prompts/5.1.md`
+- **Last Completed:** `5.1` — `/privacy` & `/terms`, CSP Security Headers, Vercel Analytics + Lazy Cookieless PostHog, Dynamic OG, JSON-LD, `/llms.txt` & `95–100` Lighthouse Audit
+- **Next Command to Run:** `Execute 5.2` → `context/prompts/5.2.md`
 
 ---
 
@@ -42,5 +42,5 @@
 
 ### Phase 5 — Production Hardening, SEO/AIO, `95+` Lighthouse & Final Content Swap
 
-- [ ] `5.1` **`Execute 5.1`** (`context/prompts/5.1.md`) — `/privacy` & `/terms`, CSP Security Headers, Vercel Analytics + Lazy Cookieless PostHog, Dynamic OG, JSON-LD, `/llms.txt` & `95–100` Lighthouse Audit
+- [x] `5.1` **`Execute 5.1`** (`context/prompts/5.1.md`) — `/privacy` & `/terms`, CSP Security Headers, Vercel Analytics + Lazy Cookieless PostHog, Dynamic OG, JSON-LD, `/llms.txt` & `95–100` Lighthouse Audit
 - [ ] `5.2` **`Execute 5.2`** (`context/prompts/5.2.md`) — Swap Demo Placeholders for Real Projects, `resume.pdf`, Custom Domain DNS (`contact@<domain>`) & Saif's Cloudinary Videos

@@ -233,3 +233,14 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | :---------- | :------------------------------------------------------------------------------- |
 | CLI Canvas  | `bg-window-solid/92 p-5 font-mono text-[13px] text-text-primary`                 |
 | GitHub Card | `border-divider bg-surface-muted/60 space-y-2.5 rounded-xl border p-3.5 text-xs` |
+
+### LegalReader
+
+- **File:** `src/components/layout/legal-reader.tsx`
+- **Last updated:** 2026-12-09
+- **Role:** Shared Apple editorial reader shell for `/privacy` and `/terms` with sticky frosted Menu Bar, segmented switcher, and semantic token typography card.
+
+| Property     | Classes                                                                  |
+| :----------- | :----------------------------------------------------------------------- |
+| Top Bar      | `border-divider bg-menubar sticky top-0 z-50 border-b backdrop-blur-xl`  |
+| Article Card | `border-divider bg-surface shadow-window rounded-2xl border p-6 sm:p-10` |
