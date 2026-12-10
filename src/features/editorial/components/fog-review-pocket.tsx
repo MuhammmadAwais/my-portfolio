@@ -10,7 +10,6 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import { Pin, Sparkles } from "lucide-react";
 import type { EditorialClientReview } from "@/features/editorial/data/editorial-data";
 
 export interface FogReviewPocketProps {
@@ -22,40 +21,46 @@ export interface FogReviewPocketProps {
 }
 
 interface RestingSlot {
-  xPct: number;
-  yPct: number;
+  xPx: number;
+  yPx: number;
   rotate: number;
 }
 
 /**
- * 4 staggered resting quadrants inside the open recessed right pocket so cards
- * peek organically through the atmospheric fog without colliding.
+ * Cleanly separated quadrant coordinates inside the open right pocket so all 4
+ * resting stone cards remain legible and distinct without colliding.
  */
 const RESTING_SLOTS: readonly RestingSlot[] = [
-  { xPct: -24, yPct: -24, rotate: -5.5 },
-  { xPct: 24, yPct: -20, rotate: 4.5 },
-  { xPct: -21, yPct: 24, rotate: 4 },
-  { xPct: 23, yPct: 22, rotate: -4.5 },
+  { xPx: -152, yPx: -124, rotate: -4 },
+  { xPx: 152, yPx: -112, rotate: 3.5 },
+  { xPx: -146, yPx: 122, rotate: 3 },
+  { xPx: 150, yPx: 118, rotate: -3.5 },
 ];
 
 const SPRING_BOUNCE = {
   type: "spring" as const,
-  stiffness: 260,
-  damping: 20,
+  stiffness: 250,
+  damping: 22,
   mass: 0.9,
 };
 
 const SPRING_SETTLE = {
   type: "spring" as const,
-  stiffness: 210,
+  stiffness: 200,
   damping: 26,
   mass: 0.9,
 };
 
+const CLAMPED_EASE = {
+  duration: 0.28,
+  ease: "easeOut" as const,
+};
+
 /**
- * Recessed Right Open Pocket hosting 4 foggy review cards that bounce up,
- * illuminate, and glide to the pocket center on hover/tap with a spring-tracked
- * magnetic Liquid-Glass bubble halo & subtle 3D tilt.
+ * Open right-side recessed stage hosting 4 matte honed-stone review cards in
+ * soft studio mist. Hovering/tapping springs the chosen card to the center
+ * illuminated in honed Carrara marble (zero neon glows, clamped blur transition
+ * preventing negative CSS filter values).
  */
 export function FogReviewPocket({
   reviews,
@@ -68,7 +73,6 @@ export function FogReviewPocket({
   const [pointerInside, setPointerInside] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
-  // Pointer coordinates relative to pocket box (zero React re-renders per frame)
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const normX = useMotionValue(0);
@@ -77,22 +81,21 @@ export function FogReviewPocket({
   const bubbleX = useSpring(rawX, { stiffness: 220, damping: 24, mass: 0.45 });
   const bubbleY = useSpring(rawY, { stiffness: 220, damping: 24, mass: 0.45 });
 
-  // Magnetic 3D tilt & gentle pull applied to the active centered card
-  const tiltRotateY = useSpring(useTransform(normX, [-0.5, 0.5], [-6, 6]), {
+  const tiltRotateY = useSpring(useTransform(normX, [-0.5, 0.5], [-4.5, 4.5]), {
     stiffness: 180,
-    damping: 20,
-  });
-  const tiltRotateX = useSpring(useTransform(normY, [-0.5, 0.5], [6, -6]), {
-    stiffness: 180,
-    damping: 20,
-  });
-  const magPullX = useSpring(useTransform(normX, [-0.5, 0.5], [-10, 10]), {
-    stiffness: 170,
     damping: 22,
   });
-  const magPullY = useSpring(useTransform(normY, [-0.5, 0.5], [-8, 8]), {
-    stiffness: 170,
+  const tiltRotateX = useSpring(useTransform(normY, [-0.5, 0.5], [4.5, -4.5]), {
+    stiffness: 180,
     damping: 22,
+  });
+  const magPullX = useSpring(useTransform(normX, [-0.5, 0.5], [-9, 9]), {
+    stiffness: 170,
+    damping: 24,
+  });
+  const magPullY = useSpring(useTransform(normY, [-0.5, 0.5], [-7, 7]), {
+    stiffness: 170,
+    damping: 24,
   });
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -127,28 +130,14 @@ export function FogReviewPocket({
       onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative z-30 flex min-h-[500px] w-full flex-col items-center justify-center overflow-hidden px-4 py-12 sm:px-8 lg:ml-auto lg:min-h-[760px] lg:w-[60%] lg:px-10 lg:py-16"
+      className="relative z-30 flex min-h-[500px] w-full flex-col items-center justify-center px-4 py-12 sm:px-8 lg:ml-auto lg:min-h-[720px] lg:w-[62%] lg:px-10 lg:py-16"
       style={{ perspective: 1200 }}
     >
-      {/* Layer 1: Recessed Depth Shadow + Drifting Volumetric Fog Plumes */}
-      <div
-        aria-hidden="true"
-        className="editorial-fog-recess pointer-events-none absolute inset-0 z-[1]"
-      />
-      <div
-        aria-hidden="true"
-        className="editorial-fog-plume-a animate-editorial-fog-a pointer-events-none absolute -inset-10 z-[2] blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="editorial-fog-plume-b animate-editorial-fog-b pointer-events-none absolute -inset-10 z-[3] blur-3xl"
-      />
-
-      {/* Layer 2: Magnetic Liquid-Glass Bubble Cursor Halo (Desktop Pointer) */}
+      {/* Subtle Optical Glass Bubble Cursor Halo (Studio Specular, Zero Neon) */}
       {!prefersReducedMotion && (
         <motion.div
           aria-hidden="true"
-          className="editorial-bubble-lens pointer-events-none absolute top-0 left-0 z-[35] hidden rounded-full backdrop-blur-[2px] lg:block"
+          className="editorial-bubble-lens pointer-events-none absolute top-0 left-0 z-[35] hidden rounded-full backdrop-blur-[1.5px] lg:block"
           style={{
             x: bubbleX,
             y: bubbleY,
@@ -156,27 +145,26 @@ export function FogReviewPocket({
             translateY: "-50%",
           }}
           animate={{
-            width: effectiveActiveId !== null ? 116 : 64,
-            height: effectiveActiveId !== null ? 116 : 64,
+            width: effectiveActiveId !== null ? 96 : 56,
+            height: effectiveActiveId !== null ? 96 : 56,
             opacity: pointerInside
               ? effectiveActiveId !== null
-                ? 0.92
-                : 0.65
+                ? 0.85
+                : 0.55
               : 0,
-            scale: pointerInside ? 1 : 0.6,
+            scale: pointerInside ? 1 : 0.65,
           }}
-          transition={{ type: "spring", stiffness: 260, damping: 24 }}
+          transition={{
+            width: SPRING_SETTLE,
+            height: SPRING_SETTLE,
+            scale: SPRING_SETTLE,
+            opacity: CLAMPED_EASE,
+          }}
         />
       )}
 
-      {/* Layer 3: Interactive Foggy Card Stage */}
-      <div className="relative flex h-[430px] w-full max-w-[660px] items-center justify-center sm:h-[480px] lg:h-[560px]">
-        {/* Foreground Mist Veil — resting cards (z-12) sit BEHIND this veil; active card (z-40) leaps ABOVE it */}
-        <div
-          aria-hidden="true"
-          className="editorial-fog-veil pointer-events-none absolute -inset-6 z-[18]"
-        />
-
+      {/* Desktop Open-Pocket Spatial Stage (4 Separated Quadrants -> Center Focal Card) */}
+      <div className="relative hidden h-[520px] w-full max-w-[680px] items-center justify-center lg:flex">
         {reviews.map((item, idx) => {
           const slot = RESTING_SLOTS[idx % RESTING_SLOTS.length];
           const isActive = effectiveActiveId === item.id;
@@ -186,7 +174,7 @@ export function FogReviewPocket({
           return (
             <motion.div
               key={item.id}
-              className="absolute top-1/2 left-1/2 w-[84%] max-w-[330px] -translate-x-1/2 -translate-y-1/2 sm:w-[74%] sm:max-w-[390px]"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
               style={{
                 zIndex: isActive ? 40 : 12 + idx,
                 transformStyle: "preserve-3d",
@@ -194,23 +182,33 @@ export function FogReviewPocket({
               animate={
                 isActive
                   ? {
-                      x: "0%",
-                      y: "0%",
+                      x: 0,
+                      y: 0,
                       rotate: 0,
-                      scale: prefersReducedMotion ? 1.02 : 1.06,
+                      scale: 1,
+                      width: 410,
                       opacity: 1,
                       filter: "blur(0px)",
                     }
                   : {
-                      x: `${slot.xPct}%`,
-                      y: `${slot.yPct}%`,
+                      x: slot.xPx,
+                      y: slot.yPx,
                       rotate: prefersReducedMotion ? 0 : slot.rotate,
-                      scale: isAnyActive ? 0.82 : 0.88,
-                      opacity: isAnyActive ? 0.22 : 0.56,
-                      filter: isAnyActive ? "blur(3.5px)" : "blur(1.8px)",
+                      scale: isAnyActive ? 0.92 : 1,
+                      width: 252,
+                      opacity: isAnyActive ? 0.24 : 0.66,
+                      filter: isAnyActive ? "blur(2.5px)" : "blur(1px)",
                     }
               }
-              transition={isActive ? SPRING_BOUNCE : SPRING_SETTLE}
+              transition={{
+                x: isActive ? SPRING_BOUNCE : SPRING_SETTLE,
+                y: isActive ? SPRING_BOUNCE : SPRING_SETTLE,
+                rotate: isActive ? SPRING_BOUNCE : SPRING_SETTLE,
+                scale: isActive ? SPRING_BOUNCE : SPRING_SETTLE,
+                width: isActive ? SPRING_BOUNCE : SPRING_SETTLE,
+                filter: CLAMPED_EASE,
+                opacity: CLAMPED_EASE,
+              }}
             >
               <motion.button
                 type="button"
@@ -228,85 +226,77 @@ export function FogReviewPocket({
                       }
                     : undefined
                 }
-                className={`focus-visible:outline-ring group relative w-full cursor-pointer overflow-hidden rounded-2xl border p-5 text-left transition-colors duration-300 focus-visible:outline-2 sm:p-7 ${
+                className={`focus-visible:outline-ring relative w-full cursor-pointer overflow-hidden rounded-2xl border text-left transition-colors duration-300 focus-visible:outline-2 ${
                   isActive
-                    ? "editorial-review-card-lit border-os-accent/55"
-                    : "editorial-review-card-mist border-editorial-elevated/80 hover:border-os-accent/40"
+                    ? "editorial-review-card-lit border-editorial-text/40 p-7"
+                    : "editorial-review-card-mist border-editorial-text/10 hover:border-editorial-text/25 p-4"
                 }`}
               >
-                {/* Top Specular Rim Glow when Illuminated */}
-                <div
-                  aria-hidden="true"
-                  className={`from-os-accent/0 via-os-accent to-os-accent/0 pointer-events-none absolute top-0 right-6 left-6 h-px bg-gradient-to-r transition-opacity duration-300 ${
-                    isActive ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-
-                {/* Star Row & Pin Status */}
-                <div className="mb-4 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1.5">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1">
                     {Array.from({ length: 5 }).map((_, starIdx) => (
                       <Image
                         key={starIdx}
                         src="/editorial/assets/star.png"
                         alt=""
-                        width={16}
-                        height={16}
-                        className="h-4 w-4"
+                        width={13}
+                        height={13}
+                        className={`h-3.5 w-3.5 ${
+                          isActive ? "opacity-90" : "opacity-55"
+                        }`}
                       />
                     ))}
                   </div>
-
-                  <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[10px] tracking-wider uppercase transition-opacity duration-200 ${
-                      isPinned
-                        ? "border-os-accent/50 bg-os-accent/20 text-os-accent opacity-100"
-                        : isActive
-                          ? "border-editorial-muted bg-editorial-elevated/70 text-editorial-text-600 opacity-100"
-                          : "opacity-0"
-                    }`}
-                  >
-                    {isPinned ? (
-                      <>
-                        <Pin className="h-2.5 w-2.5" aria-hidden="true" />
-                        <span>Pinned</span>
-                      </>
-                    ) : (
-                      <>
-                        <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
-                        <span>Click to pin</span>
-                      </>
-                    )}
-                  </span>
+                  {isPinned && (
+                    <span className="text-editorial-ink-muted font-mono text-[10px] tracking-widest uppercase">
+                      Pinned
+                    </span>
+                  )}
                 </div>
 
-                {/* Quote Body */}
                 <p
-                  className={`text-sm leading-relaxed transition-colors duration-300 sm:text-base ${
+                  className={`leading-relaxed ${
                     isActive
-                      ? "text-editorial-text font-normal"
-                      : "text-editorial-text-600 line-clamp-3 font-light"
+                      ? "text-editorial-ink text-[15px] font-normal"
+                      : "text-editorial-text-600 line-clamp-2 text-xs font-light"
                   }`}
                 >
                   &ldquo;{item.review}&rdquo;
                 </p>
 
-                {/* Reviewer Identity */}
-                <div className="border-editorial-elevated/80 mt-5 flex items-center gap-3 border-t pt-4">
+                <div
+                  className={`mt-4 flex items-center gap-3 border-t pt-3.5 ${
+                    isActive
+                      ? "border-editorial-ink/10"
+                      : "border-editorial-text/10"
+                  }`}
+                >
                   <Image
                     src={item.img}
                     alt={item.name}
-                    width={44}
-                    height={44}
-                    className={`h-11 w-11 rounded-full object-cover ring-2 transition-all ${
-                      isActive ? "ring-os-accent/70" : "ring-editorial-elevated"
+                    width={isActive ? 40 : 32}
+                    height={isActive ? 40 : 32}
+                    className={`rounded-full object-cover ${
+                      isActive ? "h-10 w-10" : "h-8 w-8 opacity-80"
                     }`}
                   />
                   <div className="min-w-0">
-                    <p className="text-editorial-text truncate text-sm font-semibold sm:text-base">
+                    <p
+                      className={`truncate font-semibold ${
+                        isActive
+                          ? "text-editorial-ink text-sm"
+                          : "text-editorial-text-800 text-xs"
+                      }`}
+                    >
                       {item.name}
                     </p>
-                    <p className="text-editorial-text-500 truncate text-xs sm:text-sm">
+                    <p
+                      className={`truncate ${
+                        isActive
+                          ? "text-editorial-ink-muted text-xs"
+                          : "text-editorial-text-500 text-[11px]"
+                      }`}
+                    >
                       {item.position}
                     </p>
                   </div>
@@ -317,28 +307,66 @@ export function FogReviewPocket({
         })}
       </div>
 
-      {/* Compact Touch / Keyboard Reviewer Pills (Always reachable on Mobile & Desktop) */}
-      <div className="relative z-30 mt-2 flex flex-wrap items-center justify-center gap-2">
+      {/* Clean Mobile Stack (< lg): Tap any stone card to illuminate in Carrara marble */}
+      <div className="relative z-30 grid w-full max-w-xl grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
         {reviews.map((item) => {
-          const isSelected = effectiveActiveId === item.id;
+          const isActive = effectiveActiveId === item.id;
           return (
             <button
               key={item.id}
               type="button"
-              onMouseEnter={() => onHoverCard(item.id)}
               onClick={() => onTogglePin(item.id)}
-              className={`focus-visible:outline-ring inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium transition-all focus-visible:outline-2 ${
-                isSelected
-                  ? "border-os-accent bg-os-accent/18 text-editorial-text shadow-lg"
-                  : "border-editorial-elevated bg-editorial-surface/80 text-editorial-text-600 hover:border-editorial-muted hover:text-editorial-text"
+              aria-pressed={isActive}
+              className={`focus-visible:outline-ring w-full cursor-pointer rounded-2xl border p-5 text-left transition-all duration-300 focus-visible:outline-2 ${
+                isActive
+                  ? "editorial-review-card-lit border-editorial-text/40"
+                  : "editorial-review-card-mist border-editorial-text/10"
               }`}
             >
-              <span
-                className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                  isSelected ? "bg-os-accent" : "bg-editorial-text-500"
+              <p
+                className={`text-sm leading-relaxed ${
+                  isActive
+                    ? "text-editorial-ink font-normal"
+                    : "text-editorial-text-600 line-clamp-3 font-light"
                 }`}
-              />
-              <span>{item.name.split(" ")[0]}</span>
+              >
+                &ldquo;{item.review}&rdquo;
+              </p>
+              <div
+                className={`mt-4 flex items-center gap-3 border-t pt-3 ${
+                  isActive
+                    ? "border-editorial-ink/10"
+                    : "border-editorial-text/10"
+                }`}
+              >
+                <Image
+                  src={item.img}
+                  alt={item.name}
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 rounded-full object-cover"
+                />
+                <div className="min-w-0">
+                  <p
+                    className={`truncate text-xs font-semibold ${
+                      isActive
+                        ? "text-editorial-ink"
+                        : "text-editorial-text-800"
+                    }`}
+                  >
+                    {item.name}
+                  </p>
+                  <p
+                    className={`truncate text-[11px] ${
+                      isActive
+                        ? "text-editorial-ink-muted"
+                        : "text-editorial-text-500"
+                    }`}
+                  >
+                    {item.position}
+                  </p>
+                </div>
+              </div>
             </button>
           );
         })}

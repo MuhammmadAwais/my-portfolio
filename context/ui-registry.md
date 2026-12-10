@@ -287,6 +287,19 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 
 - **Files:** `src/features/editorial/sections/editorial-clients.tsx`, `src/features/editorial/components/diagonal-ribbons.tsx`, `src/features/editorial/components/fog-review-pocket.tsx`
 - **Last updated:** 2026-12-10
+- **Role:** Minimal architectural 3D open-envelope testimonial stage using real honed stone (`download.webp`), matte grain (`custom-graphics-grey.png`), Carrara marble (`stone-background-1400.jpg`, `marble-texture-3-1.jpg`), and matte petrol-teal (`custom-graphic-blue.jpg`) textures with directional studio lighting (zero neon glows), crossed matte ribbons, separated resting stone cards, clamped blur transitions, and illuminated honed-marble active cards with an optical glass bubble lens.
+
+| Property      | Classes                                                                                                                    |
+| :------------ | :------------------------------------------------------------------------------------------------------------------------- |
+| Stage & Flap  | `editorial-pocket-pit` + `editorial-envelope-shadow` → `editorial-envelope-flap` (`polygon(0 0, 52% 0, 34% 100%, 0 100%)`) |
+| Matte Ribbons | `editorial-ribbon-marble` (`-rotate-[11deg]`, `z-[14]`) + `editorial-ribbon-petrol` (`rotate-[5.5deg]`, `z-[24]`)          |
+| Mist & Lens   | `editorial-fog-plume-a`/`b`, `editorial-mist-haze`, `editorial-bubble-lens` (optical specular, zero neon)                  |
+| Review Cards  | `editorial-review-card-mist` (`w: 252px`, stone) → spring bounce to `editorial-review-card-lit` (`w: 410px`, white marble) |
+
+### EditorialClients (3D Open-Envelope Fog Reviews)
+
+- **Files:** `src/features/editorial/sections/editorial-clients.tsx`, `src/features/editorial/components/diagonal-ribbons.tsx`, `src/features/editorial/components/fog-review-pocket.tsx`
+- **Last updated:** 2026-12-10
 - **Role:** Full-bleed Awwwards 3D two-plane open-envelope testimonial stage with elevated Left Upper Flap (`clip-path` + cast shadow + specular bevel), crossed animated System Blue & Frosted Ice-Silver Glass ribbons, recessed Right Foggy Pocket with drifting mist, 4 resting fog cards that spring-bounce to center (`z-40`), and a spring-tracked magnetic Liquid-Glass bubble cursor.
 
 | Property      | Classes                                                                                                           |
@@ -295,17 +308,3 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Ribbons       | `editorial-ribbon-glass` (`-rotate-[10deg]`, `z-[15]`) + `editorial-ribbon-blue` (`rotate-[6.5deg]`, `z-[24]`)    |
 | Mist & Bubble | `editorial-fog-recess`, `editorial-fog-plume-a`/`b`, `editorial-fog-veil` (`z-[18]`), `editorial-bubble-lens`     |
 | Review Cards  | `editorial-review-card-mist` (`z-[12]`) → spring bounce to `editorial-review-card-lit` (`z-40`, magnetic 3D tilt) |
-
-
-### EditorialClients (3D Open-Envelope Fog Reviews)
-
-- **Files:** `src/features/editorial/sections/editorial-clients.tsx`, `src/features/editorial/components/diagonal-ribbons.tsx`, `src/features/editorial/components/fog-review-pocket.tsx`
-- **Last updated:** 2026-12-10
-- **Role:** Full-bleed Awwwards 3D two-plane open-envelope testimonial stage with elevated Left Upper Flap (`clip-path` + cast shadow + specular bevel), crossed animated System Blue & Frosted Ice-Silver Glass ribbons, recessed Right Foggy Pocket with drifting mist, 4 resting fog cards that spring-bounce to center (`z-40`), and a spring-tracked magnetic Liquid-Glass bubble cursor.
-
-| Property       | Classes                                                                                                            |
-| :------------- | :----------------------------------------------------------------------------------------------------------------- |
-| Upper Flap     | `editorial-envelope-shadow` → `editorial-envelope-flap` (`polygon(0 0, 56% 0, 38% 100%, 0 100%)` on `lg+`)         |
-| Ribbons        | `editorial-ribbon-glass` (`-rotate-[10deg]`, `z-[15]`) + `editorial-ribbon-blue` (`rotate-[6.5deg]`, `z-[24]`)     |
-| Mist & Bubble  | `editorial-fog-recess`, `editorial-fog-plume-a`/`b`, `editorial-fog-veil` (`z-[18]`), `editorial-bubble-lens`      |
-| Review Cards   | `editorial-review-card-mist` (`z-[12]`) → spring bounce to `editorial-review-card-lit` (`z-40`, magnetic 3D tilt)  |

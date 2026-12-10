@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
@@ -205,13 +204,12 @@ export function DesktopWallpaper({ className }: { className?: string }) {
         className
       )}
     >
-      <Image
-        src={selectedWallpaper.previewImage}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center"
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-cover bg-center"
+        style={{
+          backgroundImage: `url("${selectedWallpaper.previewImage}")`,
+        }}
       />
       {isAuroraActive ? (
         <canvas
