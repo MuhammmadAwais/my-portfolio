@@ -109,6 +109,22 @@ export const EDITORIAL_CLIENT_REVIEWS: readonly EditorialClientReview[] = [
     review:
       "Adrian was a pleasure to work with. He understood our requirements perfectly and delivered a website that exceeded our expectations. His skills in both frontend backend dev are top-notch.",
   },
+  {
+    id: 5,
+    name: "Daniel Brooks",
+    position: "VP of Product at NovaStack",
+    img: "/editorial/assets/review1.png",
+    review:
+      "Rarely do you find an engineer with both architectural rigor and genuine design taste. Every sprint shipped on schedule with clean TypeScript, fluid motion, and zero regressions.",
+  },
+  {
+    id: 6,
+    name: "Sophia Lin",
+    position: "Co-Founder at PulseLabs",
+    img: "/editorial/assets/review2.png",
+    review:
+      "From complex 3D product showcases to sub-second Next.js performance, the execution was effortless. Async communication across time zones was crystal clear from day one.",
+  },
 ];
 
 const DEFAULT_PROJECT_TAGS: readonly EditorialProjectTag[] = [

@@ -10,7 +10,7 @@ const RIBBON_ITEMS_PETROL = [
   "GLOBAL REMOTE",
 ] as const;
 
-const RIBBON_ITEMS_MARBLE = [
+const RIBBON_ITEMS_SLATE = [
   "TESTIMONIALS",
   "PRODUCT DESIGN",
   "ARCHITECTURE",
@@ -44,8 +44,12 @@ function TickerTrack({
 }
 
 /**
- * Two crossed matte textured diagonal ribbons using local stone/marble and
- * architectural petrol textures — natural cast shadows, zero neon glows.
+ * Full-bleed crossed diagonal ribbons:
+ * 1. Smoked dark-slate ribbon (`z-[8]`) weaving behind the elevated left flap
+ *    and behind the vertical scrolling review columns.
+ * 2. Matte petrol-blue ribbon (`z-[26]`) sealing the diagonal bottom boundary
+ *    of the section — an attached `absolute top-full` `#010103` plane fills
+ *    everything beneath the ribbon so it transitions seamlessly into Work Experience.
  */
 export function DiagonalRibbons() {
   return (
@@ -53,32 +57,37 @@ export function DiagonalRibbons() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      {/* Back Ribbon — Warm Matte Stone/Marble passing behind the elevated left flap */}
-      <div className="editorial-ribbon-marble absolute top-[62%] -left-[12%] z-[14] flex w-[124%] -rotate-[9deg] overflow-hidden py-2.5 lg:top-[58%] lg:-rotate-[11deg] lg:py-3">
-        <div className="animate-editorial-ribbon-reverse text-editorial-ink flex w-max">
+      {/* Back Ribbon — Smoked Dark Slate passing behind flap (z-20) & cards (z-16) */}
+      <div className="editorial-ribbon-slate absolute top-[46%] -left-[12%] z-[8] flex w-[124%] -rotate-[9deg] overflow-hidden py-2.5 lg:top-[44%] lg:-rotate-[10deg] lg:py-3">
+        <div className="animate-editorial-ribbon-reverse text-editorial-text-600 flex w-max">
           <TickerTrack
-            items={RIBBON_ITEMS_MARBLE}
-            separatorClass="text-editorial-ink-muted"
+            items={RIBBON_ITEMS_SLATE}
+            separatorClass="text-editorial-text-500"
           />
           <TickerTrack
-            items={RIBBON_ITEMS_MARBLE}
-            separatorClass="text-editorial-ink-muted"
+            items={RIBBON_ITEMS_SLATE}
+            separatorClass="text-editorial-text-500"
           />
         </div>
       </div>
 
-      {/* Front Ribbon — Matte Architectural Petrol crossing over the lower fold seam */}
-      <div className="editorial-ribbon-petrol absolute bottom-[11%] -left-[12%] z-[24] flex w-[124%] rotate-[5deg] overflow-hidden py-2.5 lg:bottom-[15%] lg:rotate-[5.5deg] lg:py-3">
-        <div className="animate-editorial-ribbon text-editorial-text flex w-max">
-          <TickerTrack
-            items={RIBBON_ITEMS_PETROL}
-            separatorClass="text-editorial-text-700/70"
-          />
-          <TickerTrack
-            items={RIBBON_ITEMS_PETROL}
-            separatorClass="text-editorial-text-700/70"
-          />
+      {/* Bottom Boundary Ribbon — Petrol-Blue angled edge + flush #010103 floor below */}
+      <div className="absolute bottom-[9%] -left-[12%] z-[26] w-[124%] rotate-[3.6deg] lg:bottom-[11%] lg:rotate-[3.8deg]">
+        <div className="editorial-ribbon-petrol flex w-full overflow-hidden py-2.5 lg:py-3">
+          <div className="animate-editorial-ribbon text-editorial-text flex w-max">
+            <TickerTrack
+              items={RIBBON_ITEMS_PETROL}
+              separatorClass="text-editorial-text-700/70"
+            />
+            <TickerTrack
+              items={RIBBON_ITEMS_PETROL}
+              separatorClass="text-editorial-text-700/70"
+            />
+          </div>
         </div>
+
+        {/* Flush angled #010103 floor directly beneath the ribbon */}
+        <div className="bg-editorial-bg absolute top-full left-0 h-80 w-full" />
       </div>
     </div>
   );

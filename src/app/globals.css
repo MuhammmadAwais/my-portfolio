@@ -421,60 +421,60 @@ body {
   }
 
   .editorial-envelope-shadow {
-    filter: drop-shadow(26px 12px 38px rgba(0, 0, 0, 0.84));
+    filter: drop-shadow(30px 14px 44px rgba(0, 0, 0, 0.94));
   }
 
   .editorial-envelope-flap {
-    background-color: #101216;
+    background-color: #08090d;
     background-image:
       linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.06) 0%,
-        rgba(14, 16, 20, 0.84) 42%,
-        rgba(8, 9, 12, 0.94) 100%
+        rgba(17, 20, 27, 0.91) 0%,
+        rgba(9, 11, 15, 0.95) 50%,
+        rgba(3, 4, 7, 0.98) 100%
       ),
       url("/assets/textures/download.webp");
     background-size: cover;
     background-position: center;
-    clip-path: polygon(0 0, 100% 0, 100% 91%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
   }
 
   @media (min-width: 1024px) {
     .editorial-envelope-flap {
-      clip-path: polygon(0 0, 52% 0, 34% 100%, 0 100%);
+      clip-path: polygon(0 0, 50% 0, 34% 100%, 0 100%);
     }
   }
 
   .editorial-ribbon-petrol {
-    background-color: #1f556b;
+    background-color: #194558;
     background-image:
       linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.09) 0%,
-        rgba(0, 0, 0, 0.22) 100%
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(4, 8, 14, 0.34) 100%
       ),
       url("/assets/textures/custom-graphic-blue.jpg");
     background-size: cover;
     background-position: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.35);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.62);
   }
 
-  .editorial-ribbon-marble {
-    background-color: #ece9e3;
+  .editorial-ribbon-slate {
+    background-color: #12151c;
     background-image:
       linear-gradient(
         180deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(220, 214, 205, 0.16) 100%
+        rgba(22, 26, 34, 0.88) 0%,
+        rgba(11, 13, 18, 0.93) 100%
       ),
-      url("/assets/textures/stone-background-1400.jpg");
+      url("/assets/textures/download.webp");
     background-size: cover;
     background-position: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.6);
-    border-bottom: 1px solid rgba(20, 21, 25, 0.15);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
   }
 
   .editorial-fog-plume-a {
@@ -504,48 +504,37 @@ body {
     );
   }
 
-  .editorial-bubble-lens {
-    background: radial-gradient(
-      circle at 30% 28%,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0.04) 55%,
-      transparent 100%
-    );
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow:
-      0 8px 24px rgba(0, 0, 0, 0.22),
-      inset 0 1px 10px rgba(255, 255, 255, 0.18);
-  }
-
-  .editorial-review-card-lit {
-    background-color: #f3f1ed;
-    background-image:
-      linear-gradient(
-        160deg,
-        rgba(255, 255, 255, 0.82) 0%,
-        rgba(241, 239, 234, 0.88) 100%
-      ),
-      url("/assets/textures/marble-texture-3-1.jpg");
-    background-size: cover;
-    background-position: center;
-    box-shadow:
-      0 28px 65px rgba(0, 0, 0, 0.68),
-      0 8px 20px rgba(0, 0, 0, 0.4),
-      inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  }
-
-  .editorial-review-card-mist {
-    background-color: #16181e;
+  .editorial-review-card {
+    background-color: #111319;
     background-image:
       linear-gradient(
         155deg,
-        rgba(26, 28, 34, 0.84) 0%,
-        rgba(14, 15, 19, 0.92) 100%
+        rgba(20, 23, 30, 0.92) 0%,
+        rgba(11, 13, 17, 0.96) 100%
       ),
       url("/assets/textures/download.webp");
     background-size: cover;
     background-position: center;
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
+    box-shadow:
+      0 14px 34px rgba(0, 0, 0, 0.52),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .editorial-vertical-fade-mask {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 11%,
+      #000 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 11%,
+      #000 90%,
+      transparent 100%
+    );
   }
 }
 
@@ -606,6 +595,37 @@ body {
 
 .animate-editorial-fog-b {
   animation: editorial-fog-drift 22s ease-in-out infinite reverse;
+}
+
+.animate-editorial-marquee-up {
+  animation: editorial-marquee-vertical-up 38s linear infinite;
+}
+
+.animate-editorial-marquee-down {
+  animation: editorial-marquee-vertical-down 38s linear infinite;
+}
+
+.animate-editorial-marquee-up:hover,
+.animate-editorial-marquee-down:hover {
+  animation-play-state: paused;
+}
+
+@keyframes editorial-marquee-vertical-up {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes editorial-marquee-vertical-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes editorial-ribbon-marquee {
@@ -672,7 +692,9 @@ body {
   .animate-editorial-ribbon,
   .animate-editorial-ribbon-reverse,
   .animate-editorial-fog-a,
-  .animate-editorial-fog-b {
+  .animate-editorial-fog-b,
+  .animate-editorial-marquee-up,
+  .animate-editorial-marquee-down {
     animation: none;
   }
 }

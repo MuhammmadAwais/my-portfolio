@@ -283,28 +283,14 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Active Row     | `bg-editorial-surface border-editorial-elevated/60 my-1.5 rounded-xl border px-4 sm:px-5`                     |
 | Active Chevron | `border-os-accent/40 bg-os-accent/15 text-os-accent rotate-180 rounded-full border`                           |
 
-### EditorialClients (3D Open-Envelope Fog Reviews)
+### EditorialClients (3D Diagonal Envelope & Vertical Marquee Reviews)
 
 - **Files:** `src/features/editorial/sections/editorial-clients.tsx`, `src/features/editorial/components/diagonal-ribbons.tsx`, `src/features/editorial/components/fog-review-pocket.tsx`
 - **Last updated:** 2026-12-10
-- **Role:** Minimal architectural 3D open-envelope testimonial stage using real honed stone (`download.webp`), matte grain (`custom-graphics-grey.png`), Carrara marble (`stone-background-1400.jpg`, `marble-texture-3-1.jpg`), and matte petrol-teal (`custom-graphic-blue.jpg`) textures with directional studio lighting (zero neon glows), crossed matte ribbons, separated resting stone cards, clamped blur transitions, and illuminated honed-marble active cards with an optical glass bubble lens.
+- **Role:** Architectural 3D open-envelope testimonial stage combining a deep obsidian-basalt Left Upper Flap (`download.webp` darkened to `#08090d`), studio-lit right pocket (`custom-graphics-grey.png`), 2-column infinite linear vertical marquee cards (`camp` pattern, UP + DOWN tracks pausing on hover), and a slanted Petrol-Blue ribbon (`custom-graphic-blue.jpg`) forming the diagonal bottom boundary of the section into `bg-editorial-bg`.
 
-| Property      | Classes                                                                                                                    |
-| :------------ | :------------------------------------------------------------------------------------------------------------------------- |
-| Stage & Flap  | `editorial-pocket-pit` + `editorial-envelope-shadow` → `editorial-envelope-flap` (`polygon(0 0, 52% 0, 34% 100%, 0 100%)`) |
-| Matte Ribbons | `editorial-ribbon-marble` (`-rotate-[11deg]`, `z-[14]`) + `editorial-ribbon-petrol` (`rotate-[5.5deg]`, `z-[24]`)          |
-| Mist & Lens   | `editorial-fog-plume-a`/`b`, `editorial-mist-haze`, `editorial-bubble-lens` (optical specular, zero neon)                  |
-| Review Cards  | `editorial-review-card-mist` (`w: 252px`, stone) → spring bounce to `editorial-review-card-lit` (`w: 410px`, white marble) |
-
-### EditorialClients (3D Open-Envelope Fog Reviews)
-
-- **Files:** `src/features/editorial/sections/editorial-clients.tsx`, `src/features/editorial/components/diagonal-ribbons.tsx`, `src/features/editorial/components/fog-review-pocket.tsx`
-- **Last updated:** 2026-12-10
-- **Role:** Full-bleed Awwwards 3D two-plane open-envelope testimonial stage with elevated Left Upper Flap (`clip-path` + cast shadow + specular bevel), crossed animated System Blue & Frosted Ice-Silver Glass ribbons, recessed Right Foggy Pocket with drifting mist, 4 resting fog cards that spring-bounce to center (`z-40`), and a spring-tracked magnetic Liquid-Glass bubble cursor.
-
-| Property      | Classes                                                                                                           |
-| :------------ | :---------------------------------------------------------------------------------------------------------------- |
-| Upper Flap    | `editorial-envelope-shadow` → `editorial-envelope-flap` (`polygon(0 0, 56% 0, 38% 100%, 0 100%)` on `lg+`)        |
-| Ribbons       | `editorial-ribbon-glass` (`-rotate-[10deg]`, `z-[15]`) + `editorial-ribbon-blue` (`rotate-[6.5deg]`, `z-[24]`)    |
-| Mist & Bubble | `editorial-fog-recess`, `editorial-fog-plume-a`/`b`, `editorial-fog-veil` (`z-[18]`), `editorial-bubble-lens`     |
-| Review Cards  | `editorial-review-card-mist` (`z-[12]`) → spring bounce to `editorial-review-card-lit` (`z-40`, magnetic 3D tilt) |
+| Property         | Classes                                                                                                                           |
+| :--------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| Stage & Flap     | `editorial-pocket-pit` + `editorial-envelope-shadow` → `editorial-envelope-flap` (`polygon(0 0, 50% 0, 34% 100%, 0 100%)`)        |
+| Diagonal Ribbons | `editorial-ribbon-slate` (`-rotate-[10deg]`, `z-[8]`) + `editorial-ribbon-petrol` (`rotate-[3.8deg]`, `z-[26]` + `#010103` floor) |
+| Vertical Marquee | `editorial-vertical-fade-mask` + `animate-editorial-marquee-up` / `animate-editorial-marquee-down` + `editorial-review-card`      |
