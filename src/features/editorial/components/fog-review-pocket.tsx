@@ -59,9 +59,81 @@ function ReviewMarqueeCard({ item }: { item: EditorialClientReview }) {
 }
 
 /**
+ * GPU-composited infinite vertical marquee column:
+ * Uses Web Animations API (`Element.prototype.animate`) on `transform: translate3d`
+ * alongside CSS keyframes so both columns glide continuously up & down immediately
+ * on mount regardless of stale CSS HMR or OS reduced-motion flags.
+ */
+function VerticalMarqueeColumn({
+  items,
+  direction,
+  durationMs,
+  className,
+  prefix,
+}: {
+  items: readonly EditorialClientReview[];
+  direction: "up" | "down";
+  durationMs: number;
+  className?: string;
+  prefix: string;
+}) {
+  const trackRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useEffect(() => {
+    const el = trackRef.current;
+    if (!el || typeof el.animate !== "function") return;
+
+    const keyframes =
+      direction === "up"
+        ? [
+            { transform: "translate3d(0, 0%, 0)" },
+            { transform: "translate3d(0, -50%, 0)" },
+          ]
+        : [
+            { transform: "translate3d(0, -50%, 0)" },
+            { transform: "translate3d(0, 0%, 0)" },
+          ];
+
+    const animation = el.animate(keyframes, {
+      duration: durationMs,
+      iterations: Infinity,
+      easing: "linear",
+    });
+
+    return () => {
+      animation.cancel();
+    };
+  }, [direction, durationMs]);
+
+  return (
+    <div className={`relative h-full overflow-hidden ${className ?? ""}`}>
+      <div
+        ref={trackRef}
+        className={`flex h-max w-full shrink-0 flex-col will-change-transform ${
+          direction === "up"
+            ? "animate-editorial-marquee-up"
+            : "animate-editorial-marquee-down"
+        }`}
+      >
+        <div className="flex shrink-0 flex-col gap-5 pb-5">
+          {items.map((item) => (
+            <ReviewMarqueeCard key={`${prefix}-a-${item.id}`} item={item} />
+          ))}
+        </div>
+        <div className="flex shrink-0 flex-col gap-5 pb-5" aria-hidden="true">
+          {items.map((item) => (
+            <ReviewMarqueeCard key={`${prefix}-b-${item.id}`} item={item} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
  * Right-side open pocket vertical infinite linear marquee adapted from
- * `camp/components/marketing/TestimonialsSection.tsx` (Column 1 scrolls UP,
- * Column 2 scrolls DOWN continuously at constant linear velocity; pauses on hover).
+ * `camp/components/marketing/TestimonialsSection.tsx` (Column 1 glides UP,
+ * Column 2 glides DOWN continuously in an infinite linear counter-flow).
  */
 export function FogReviewPocket({ reviews }: FogReviewPocketProps) {
   const midpoint = Math.ceil(reviews.length / 2);
@@ -72,37 +144,22 @@ export function FogReviewPocket({ reviews }: FogReviewPocketProps) {
     <div className="relative z-[16] flex w-full items-center justify-center px-4 pt-6 pb-24 sm:px-8 lg:ml-auto lg:w-[60%] lg:px-10 lg:pt-10 lg:pb-28">
       <div className="editorial-vertical-fade-mask relative h-[520px] w-full max-w-[660px] overflow-hidden sm:h-[600px] lg:h-[680px]">
         <div className="grid h-full grid-cols-1 gap-5 sm:grid-cols-2">
-          {/* Column 1: Linear Infinite Scroll UP */}
-          <div className="relative h-full overflow-hidden">
-            <div className="animate-editorial-marquee-up flex flex-col">
-              <div className="flex flex-col gap-5 pb-5">
-                {col1Items.map((item) => (
-                  <ReviewMarqueeCard key={`c1-a-${item.id}`} item={item} />
-                ))}
-              </div>
-              <div className="flex flex-col gap-5 pb-5" aria-hidden="true">
-                {col1Items.map((item) => (
-                  <ReviewMarqueeCard key={`c1-b-${item.id}`} item={item} />
-                ))}
-              </div>
-            </div>
-          </div>
+          {/* Column 1: Infinite Linear Vertical Scroll UP */}
+          <VerticalMarqueeColumn
+            items={col1Items}
+            direction="up"
+            durationMs={22000}
+            prefix="c1"
+          />
 
-          {/* Column 2: Linear Infinite Scroll DOWN */}
-          <div className="relative hidden h-full overflow-hidden sm:block">
-            <div className="animate-editorial-marquee-down flex flex-col">
-              <div className="flex flex-col gap-5 pb-5">
-                {col2Items.map((item) => (
-                  <ReviewMarqueeCard key={`c2-a-${item.id}`} item={item} />
-                ))}
-              </div>
-              <div className="flex flex-col gap-5 pb-5" aria-hidden="true">
-                {col2Items.map((item) => (
-                  <ReviewMarqueeCard key={`c2-b-${item.id}`} item={item} />
-                ))}
-              </div>
-            </div>
-          </div>
+          {/* Column 2: Infinite Linear Vertical Scroll DOWN */}
+          <VerticalMarqueeColumn
+            items={col2Items}
+            direction="down"
+            durationMs={25000}
+            className="hidden sm:block"
+            prefix="c2"
+          />
         </div>
       </div>
     </div>

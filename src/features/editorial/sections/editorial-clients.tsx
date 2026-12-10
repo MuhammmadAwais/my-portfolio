@@ -40,8 +40,26 @@ export function EditorialClients() {
       <div className="relative mx-auto min-h-[720px] w-full max-w-[1600px]">
         {/* Elevated Deep-Obsidian Basalt Left Flap (z-20) */}
         <div className="editorial-envelope-shadow relative z-20 lg:pointer-events-none lg:absolute lg:inset-0">
-          <div className="editorial-envelope-flap relative flex h-full w-full flex-col justify-center px-6 pt-16 pb-20 sm:px-10 lg:px-16 lg:pt-16 lg:pb-32">
-            <div className="pointer-events-auto max-w-sm space-y-5 lg:max-w-[33%]">
+          <div className="editorial-envelope-flap bg-editorial-bg relative flex h-full w-full flex-col justify-center overflow-hidden px-6 pt-16 pb-20 sm:px-10 lg:px-16 lg:pt-16 lg:pb-32">
+            {/* Opaque obsidian base so the flap stays dark even before CSS HMR */}
+            <div
+              aria-hidden="true"
+              className="bg-editorial-bg pointer-events-none absolute inset-0"
+            />
+            {/* Darkened stone texture tuned to --editorial-surface / --editorial-elevated */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.16] mix-blend-luminosity contrast-125"
+              style={{
+                backgroundImage: 'url("/assets/textures/download.webp")',
+              }}
+            />
+            <div
+              aria-hidden="true"
+              className="from-editorial-elevated/35 via-editorial-bg/50 to-editorial-bg/80 pointer-events-none absolute inset-0 bg-gradient-to-br"
+            />
+
+            <div className="pointer-events-auto relative z-10 max-w-sm space-y-5 lg:max-w-[33%]">
               <p className="text-editorial-text-500 font-mono text-[11px] tracking-[0.22em] uppercase">
                 04 / Reviews
               </p>

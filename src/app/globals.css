@@ -425,17 +425,7 @@ body {
   }
 
   .editorial-envelope-flap {
-    background-color: #08090d;
-    background-image:
-      linear-gradient(
-        135deg,
-        rgba(17, 20, 27, 0.91) 0%,
-        rgba(9, 11, 15, 0.95) 50%,
-        rgba(3, 4, 7, 0.98) 100%
-      ),
-      url("/assets/textures/download.webp");
-    background-size: cover;
-    background-position: center;
+    background-color: #07080c;
     clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
   }
 
@@ -589,43 +579,40 @@ body {
   animation: editorial-ribbon-marquee-reverse 30s linear infinite;
 }
 
+.animate-editorial-marquee-up {
+  animation: editorial-marquee-up 22s linear infinite;
+  will-change: transform;
+}
+
+.animate-editorial-marquee-down {
+  animation: editorial-marquee-down 25s linear infinite;
+  will-change: transform;
+}
+
+@keyframes editorial-marquee-up {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes editorial-marquee-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
 .animate-editorial-fog-a {
   animation: editorial-fog-drift 18s ease-in-out infinite;
 }
 
 .animate-editorial-fog-b {
   animation: editorial-fog-drift 22s ease-in-out infinite reverse;
-}
-
-.animate-editorial-marquee-up {
-  animation: editorial-marquee-vertical-up 38s linear infinite;
-}
-
-.animate-editorial-marquee-down {
-  animation: editorial-marquee-vertical-down 38s linear infinite;
-}
-
-.animate-editorial-marquee-up:hover,
-.animate-editorial-marquee-down:hover {
-  animation-play-state: paused;
-}
-
-@keyframes editorial-marquee-vertical-up {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, -50%, 0);
-  }
-}
-
-@keyframes editorial-marquee-vertical-down {
-  0% {
-    transform: translate3d(0, -50%, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
 }
 
 @keyframes editorial-ribbon-marquee {
@@ -689,12 +676,8 @@ body {
   }
 
   .animate-editorial-float-slow,
-  .animate-editorial-ribbon,
-  .animate-editorial-ribbon-reverse,
   .animate-editorial-fog-a,
-  .animate-editorial-fog-b,
-  .animate-editorial-marquee-up,
-  .animate-editorial-marquee-down {
+  .animate-editorial-fog-b {
     animation: none;
   }
 }
