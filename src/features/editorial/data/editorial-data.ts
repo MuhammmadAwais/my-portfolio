@@ -54,6 +54,12 @@ export interface EditorialApproachPhase {
   colors: readonly (readonly [number, number, number])[];
 }
 
+export interface EditorialFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface EditorialHeroSizes {
   deskScale: number;
   deskPosition: [number, number, number];
@@ -281,5 +287,39 @@ export const EDITORIAL_APPROACH_PHASES: readonly EditorialApproachPhase[] = [
       [10, 132, 255],
       [125, 211, 252],
     ],
+  },
+];
+
+export const EDITORIAL_FAQS: readonly EditorialFaqItem[] = [
+  {
+    id: "faq-1",
+    question: "What types of projects and roles do you take on?",
+    answer:
+      "I focus on senior frontend architecture, full-stack Next.js & TypeScript web applications, interactive 3D/motion product experiences, and AI-assisted SaaS workflows—working with startups, agencies, and product teams globally.",
+  },
+  {
+    id: "faq-2",
+    question:
+      "How do you handle communication across international time zones?",
+    answer:
+      "Based in Pakistan (UTC+5), I maintain reliable daily overlap with UK, EU, and US East Coast teams, paired with structured async Loom/written progress updates so milestones stay transparent and unblocked.",
+  },
+  {
+    id: "faq-3",
+    question: "What does your typical build process and timeline look like?",
+    answer:
+      "Every engagement follows three clear phases: architecture & design-token alignment, iterative feature sprints with live preview deployments, and a final QA, SEO/AIO, and 95+ Core Web Vitals performance pass before launch.",
+  },
+  {
+    id: "faq-4",
+    question: "Can you work with existing Figma designs and backend stacks?",
+    answer:
+      "Yes. I regularly translate Figma design systems into pixel-faithful Tailwind CSS v4 component libraries and integrate seamlessly with Supabase, PostgreSQL, REST/GraphQL APIs, Vercel AI SDK, and cloud media pipelines.",
+  },
+  {
+    id: "faq-5",
+    question: "How do we get started on a project or interview?",
+    answer:
+      "Reach out through the Contact page with a brief overview of your product, timeline, or role. I typically respond within 24 hours to schedule a quick discovery call and outline concrete next steps.",
   },
 ];

@@ -270,3 +270,15 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | CTA Full-Bleed  | `bg-editorial-bg border-editorial-elevated relative left-1/2 flex min-h-[540px] w-screen -translate-x-1/2 overflow-hidden border-t`       |
 | CTA Button      | `editorial-cta-glow bg-os-accent text-os-accent-foreground inline-flex items-center justify-center gap-3 rounded-2xl font-bold`           |
 | Massive Heading | `editorial-wordmark-hollow` + `editorial-wordmark-glow` (`font-sans text-[24vw] leading-none font-black tracking-tighter md:text-[22vw]`) |
+
+### EditorialFaq
+
+- **File:** `src/features/editorial/sections/editorial-faq.tsx`
+- **Last updated:** 2026-12-10
+- **Role:** 2-column sticky-header & line-divided accordion FAQ section ported from `camp/FaqSection.tsx` into Obsidian Dark + macOS System Blue (`--os-accent`) tokens, with a direct `/contact` support card.
+
+| Property       | Classes                                                                                                       |
+| :------------- | :------------------------------------------------------------------------------------------------------------ |
+| Support Card   | `editorial-card-surface border-editorial-elevated relative overflow-hidden rounded-2xl border p-6 shadow-2xl` |
+| Active Row     | `bg-editorial-surface border-editorial-elevated/60 my-1.5 rounded-xl border px-4 sm:px-5`                     |
+| Active Chevron | `border-os-accent/40 bg-os-accent/15 text-os-accent rotate-180 rounded-full border`                           |

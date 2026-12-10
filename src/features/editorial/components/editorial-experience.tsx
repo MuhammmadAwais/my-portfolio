@@ -10,6 +10,7 @@ import { EditorialProjects } from "@/features/editorial/sections/editorial-proje
 import { EditorialClients } from "@/features/editorial/sections/editorial-clients";
 import { EditorialExperienceSection } from "@/features/editorial/sections/editorial-experience";
 import { EditorialApproach } from "@/features/editorial/sections/editorial-approach";
+import { EditorialFaq } from "@/features/editorial/sections/editorial-faq";
 import { EditorialCta } from "@/features/editorial/sections/editorial-cta";
 import { EditorialFooter } from "@/features/editorial/sections/editorial-footer";
 
@@ -55,6 +56,7 @@ export function EditorialExperience({
         <EditorialClients />
         <EditorialExperienceSection />
         <EditorialApproach />
+        <EditorialFaq />
         <EditorialCta />
         <EditorialFooter />
       </main>
