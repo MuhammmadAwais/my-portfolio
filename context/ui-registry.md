@@ -282,3 +282,30 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Support Card   | `editorial-card-surface border-editorial-elevated relative overflow-hidden rounded-2xl border p-6 shadow-2xl` |
 | Active Row     | `bg-editorial-surface border-editorial-elevated/60 my-1.5 rounded-xl border px-4 sm:px-5`                     |
 | Active Chevron | `border-os-accent/40 bg-os-accent/15 text-os-accent rotate-180 rounded-full border`                           |
+
+### EditorialClients (3D Open-Envelope Fog Reviews)
+
+- **Files:** `src/features/editorial/sections/editorial-clients.tsx`, `src/features/editorial/components/diagonal-ribbons.tsx`, `src/features/editorial/components/fog-review-pocket.tsx`
+- **Last updated:** 2026-12-10
+- **Role:** Full-bleed Awwwards 3D two-plane open-envelope testimonial stage with elevated Left Upper Flap (`clip-path` + cast shadow + specular bevel), crossed animated System Blue & Frosted Ice-Silver Glass ribbons, recessed Right Foggy Pocket with drifting mist, 4 resting fog cards that spring-bounce to center (`z-40`), and a spring-tracked magnetic Liquid-Glass bubble cursor.
+
+| Property      | Classes                                                                                                           |
+| :------------ | :---------------------------------------------------------------------------------------------------------------- |
+| Upper Flap    | `editorial-envelope-shadow` → `editorial-envelope-flap` (`polygon(0 0, 56% 0, 38% 100%, 0 100%)` on `lg+`)        |
+| Ribbons       | `editorial-ribbon-glass` (`-rotate-[10deg]`, `z-[15]`) + `editorial-ribbon-blue` (`rotate-[6.5deg]`, `z-[24]`)    |
+| Mist & Bubble | `editorial-fog-recess`, `editorial-fog-plume-a`/`b`, `editorial-fog-veil` (`z-[18]`), `editorial-bubble-lens`     |
+| Review Cards  | `editorial-review-card-mist` (`z-[12]`) → spring bounce to `editorial-review-card-lit` (`z-40`, magnetic 3D tilt) |
+
+
+### EditorialClients (3D Open-Envelope Fog Reviews)
+
+- **Files:** `src/features/editorial/sections/editorial-clients.tsx`, `src/features/editorial/components/diagonal-ribbons.tsx`, `src/features/editorial/components/fog-review-pocket.tsx`
+- **Last updated:** 2026-12-10
+- **Role:** Full-bleed Awwwards 3D two-plane open-envelope testimonial stage with elevated Left Upper Flap (`clip-path` + cast shadow + specular bevel), crossed animated System Blue & Frosted Ice-Silver Glass ribbons, recessed Right Foggy Pocket with drifting mist, 4 resting fog cards that spring-bounce to center (`z-40`), and a spring-tracked magnetic Liquid-Glass bubble cursor.
+
+| Property       | Classes                                                                                                            |
+| :------------- | :----------------------------------------------------------------------------------------------------------------- |
+| Upper Flap     | `editorial-envelope-shadow` → `editorial-envelope-flap` (`polygon(0 0, 56% 0, 38% 100%, 0 100%)` on `lg+`)         |
+| Ribbons        | `editorial-ribbon-glass` (`-rotate-[10deg]`, `z-[15]`) + `editorial-ribbon-blue` (`rotate-[6.5deg]`, `z-[24]`)     |
+| Mist & Bubble  | `editorial-fog-recess`, `editorial-fog-plume-a`/`b`, `editorial-fog-veil` (`z-[18]`), `editorial-bubble-lens`      |
+| Review Cards   | `editorial-review-card-mist` (`z-[12]`) → spring bounce to `editorial-review-card-lit` (`z-40`, magnetic 3D tilt)  |
