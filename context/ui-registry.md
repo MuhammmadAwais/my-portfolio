@@ -294,3 +294,16 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Stage & Flap     | `editorial-pocket-pit` + `editorial-envelope-shadow` → `editorial-envelope-flap` (`polygon(0 0, 50% 0, 34% 100%, 0 100%)`)        |
 | Diagonal Ribbons | `editorial-ribbon-slate` (`-rotate-[10deg]`, `z-[8]`) + `editorial-ribbon-petrol` (`rotate-[3.8deg]`, `z-[26]` + `#010103` floor) |
 | Vertical Marquee | `editorial-vertical-fade-mask` + `animate-editorial-marquee-up` / `animate-editorial-marquee-down` + `editorial-review-card`      |
+
+### EditorialContact & ContactAvatarStage
+
+- **Files:** `src/features/editorial/sections/editorial-contact.tsx`, `src/features/editorial/components/contact-avatar-stage.tsx`, `src/features/editorial/components/developer-avatar.tsx`
+- **Last updated:** 2026-12-10
+- **Role:** 12-column split `/contact` experience pairing a lazy-loaded left-side 3D `DeveloperAvatar` stage (`lg:col-span-5`) that reacts live to form focus, typing (`salute`), messaging (`clapping`), sending (`salute`), validation/API errors (procedural damped shake + `os-danger` HUD), and delivery success (`victory` + `terminal-green` HUD) alongside the macOS terminal-framed contact form (`lg:col-span-7`).
+
+| Property       | Classes                                                                                                                                        |
+| :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| Split Grid     | `grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8`                                                                             |
+| 3D Stage Card  | `border-editorial-elevated bg-editorial-surface relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border`       |
+| Form Card      | `border-editorial-elevated bg-editorial-surface flex flex-col overflow-hidden rounded-2xl border shadow-2xl lg:col-span-7`                     |
+| Chrome Top Bar | `border-editorial-elevated bg-editorial-bg/60 flex items-center justify-between border-b px-5 py-3.5` + `bg-traffic-{close,minimize,maximize}` |
