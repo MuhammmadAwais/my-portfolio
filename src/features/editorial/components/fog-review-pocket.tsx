@@ -11,7 +11,7 @@ export interface FogReviewPocketProps {
 
 function ReviewMarqueeCard({ item }: { item: EditorialClientReview }) {
   return (
-    <article className="editorial-review-card border-editorial-text/10 flex flex-col justify-between rounded-2xl border p-5 sm:p-6">
+    <article className="editorial-review-card border-editorial-text/10 flex flex-col justify-between rounded-2xl border p-5 !shadow-none sm:p-6">
       <div>
         <div className="mb-3.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1">
@@ -78,6 +78,7 @@ function VerticalMarqueeColumn({
   prefix: string;
 }) {
   const trackRef = React.useRef<HTMLDivElement | null>(null);
+  const animationRef = React.useRef<Animation | null>(null);
 
   React.useEffect(() => {
     const el = trackRef.current;
@@ -99,14 +100,20 @@ function VerticalMarqueeColumn({
       iterations: Infinity,
       easing: "linear",
     });
+    animationRef.current = animation;
 
     return () => {
       animation.cancel();
+      animationRef.current = null;
     };
   }, [direction, durationMs]);
 
   return (
-    <div className={`relative h-full overflow-hidden ${className ?? ""}`}>
+    <div
+      className={`relative h-full overflow-hidden ${className ?? ""}`}
+      onMouseEnter={() => animationRef.current?.pause()}
+      onMouseLeave={() => animationRef.current?.play()}
+    >
       <div
         ref={trackRef}
         className="flex h-max w-full shrink-0 flex-col will-change-transform"
