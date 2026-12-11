@@ -73,17 +73,6 @@ function NightEarthMesh() {
         />
       </mesh>
 
-      {/* Soft atmospheric rim glow */}
-      <mesh>
-        <sphereGeometry args={[2.13, 48, 48]} />
-        <meshBasicMaterial
-          color="#3b82f6"
-          transparent
-          opacity={0.14}
-          side={THREE.BackSide}
-        />
-      </mesh>
-
       {/* Location beacon marker */}
       <group position={beaconPos}>
         <mesh>
@@ -107,7 +96,7 @@ export function NightEarthGlobe() {
   return (
     <ViewportCanvas
       label="Night Earth Globe"
-      camera={{ position: [0, 0, 5.6], fov: 42 }}
+      camera={{ position: [0, 0, 5.9], fov: 42 }}
       containerClassName="h-[326px] w-[326px] max-w-full"
     >
       <ambientLight intensity={0.9} />

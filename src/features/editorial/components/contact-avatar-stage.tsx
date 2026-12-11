@@ -32,17 +32,21 @@ export function ContactAvatarStage({
   return (
     <ViewportCanvas
       label="Interactive 3D Developer Avatar"
-      camera={{ position: [0, 0.25, 5.4], fov: 42 }}
+      camera={{ position: [0, 0.1, 6.2], fov: 46 }}
     >
       <ambientLight intensity={7} />
       <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} />
       <directionalLight position={[10, 10, 10]} intensity={1} />
-      <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} />
+      <OrbitControls
+        enableZoom={false}
+        maxPolarAngle={Math.PI / 2}
+        target={[0, -0.05, 0]}
+      />
 
       <Suspense fallback={<EditorialCanvasLoader />}>
         <DeveloperAvatar
-          position-y={-2.85}
-          scale={2.9}
+          position-y={-1.95}
+          scale={2.15}
           animationName={animationName}
           mood={mood}
           impulseKey={impulseKey}

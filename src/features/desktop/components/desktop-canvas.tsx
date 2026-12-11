@@ -1,18 +1,82 @@
 "use client";
 
 import * as React from "react";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { motion } from "motion/react";
 import { ShowreelWidget } from "@/components/ui/showreel-widget";
 import { DEMO_PROJECTS } from "@/config/portfolio-data";
 import { useWindowStore } from "@/features/window-manager";
+import { cn } from "@/lib/utils";
+
+interface DraggableDesktopIconProps {
+  label: string;
+  iconSrc: string;
+  onOpen: () => void;
+  constraintsRef: React.RefObject<HTMLDivElement | null>;
+  className?: string;
+}
+
+/**
+ * Freely draggable macOS desktop file/folder icon that distinguishes
+ * drag gestures from click-to-open so dropping an icon never opens it accidentally.
+ */
+function DraggableDesktopIcon({
+  label,
+  iconSrc,
+  onOpen,
+  constraintsRef,
+  className,
+}: DraggableDesktopIconProps) {
+  const draggedRef = useRef(false);
+
+  return (
+    <motion.button
+      type="button"
+      drag
+      dragConstraints={constraintsRef}
+      dragElastic={0.06}
+      dragMomentum={false}
+      onDragStart={() => {
+        draggedRef.current = true;
+      }}
+      onDragEnd={() => {
+        window.setTimeout(() => {
+          draggedRef.current = false;
+        }, 60);
+      }}
+      onClick={() => {
+        if (draggedRef.current) return;
+        onOpen();
+      }}
+      whileDrag={{ scale: 1.06, zIndex: 40 }}
+      className={cn(
+        "hover:bg-surface-elevated/30 focus-visible:outline-ring group flex cursor-grab flex-col items-center gap-1.5 rounded-xl p-2 transition-colors focus-visible:outline-2 active:cursor-grabbing",
+        className
+      )}
+    >
+      <Image
+        src={iconSrc}
+        alt=""
+        width={52}
+        height={52}
+        draggable={false}
+        className="pointer-events-none h-auto max-h-13 w-auto max-w-13 object-contain drop-shadow-md transition-transform duration-150 group-hover:scale-105"
+      />
+      <span className="bg-canvas/45 text-text-primary pointer-events-none max-w-full truncate rounded-md px-2 py-0.5 text-xs font-medium backdrop-blur-sm">
+        {label}
+      </span>
+    </motion.button>
+  );
+}
 
 /**
  * Full-viewport macOS Desktop workspace: centered editorial hero greeting,
- * Figma desktop shortcuts (Resume left, Project folders right), Sonoma Showreel
- * Widget, and Escape-to-close top window handler.
+ * freely draggable desktop shortcuts (Resume left, Project folders right),
+ * Sonoma Showreel Widget, and Escape-to-close top window handler.
  */
 export function DesktopCanvas() {
+  const canvasRef = useRef<HTMLDivElement>(null);
   const openWindow = useWindowStore((s) => s.openWindow);
   const closeTopWindow = useWindowStore((s) => s.closeTopWindow);
 
@@ -29,7 +93,10 @@ export function DesktopCanvas() {
   }, [closeTopWindow]);
 
   return (
-    <div className="relative z-10 h-dvh w-dvw overflow-hidden pt-9 pb-20 select-none">
+    <div
+      ref={canvasRef}
+      className="relative z-10 h-dvh w-dvw overflow-hidden pt-9 pb-20 select-none"
+    >
       {/* Centered Desktop Hero Greeting */}
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
         <p className="text-text-primary/85 text-lg font-light tracking-[-0.015em] sm:text-2xl md:text-[26px]">
@@ -45,50 +112,32 @@ export function DesktopCanvas() {
 
       {/* Left Desktop Shortcut: Resume.pdf */}
       <div className="absolute top-20 left-6 hidden flex-col gap-5 md:flex lg:top-24 lg:left-10">
-        <button
-          type="button"
-          onClick={() => openWindow("resume")}
-          className="hover:bg-surface-elevated/30 focus-visible:outline-ring group flex w-24 flex-col items-center gap-1.5 rounded-xl p-2 transition-colors focus-visible:outline-2 active:scale-95"
-        >
-          <Image
-            src="/assets/apps/pdf.png"
-            alt=""
-            width={52}
-            height={52}
-            className="h-auto max-h-13 w-auto max-w-13 object-contain drop-shadow-md transition-transform duration-150 group-hover:scale-105"
-          />
-          <span className="bg-canvas/45 text-text-primary rounded-md px-2 py-0.5 text-xs font-medium backdrop-blur-sm">
-            Resume.pdf
-          </span>
-        </button>
+        <DraggableDesktopIcon
+          label="Resume.pdf"
+          iconSrc="/assets/apps/pdf.png"
+          onOpen={() => openWindow("resume")}
+          constraintsRef={canvasRef}
+          className="w-24"
+        />
       </div>
 
       {/* Right Desktop Shortcuts: Featured Project Folders */}
       <div className="absolute top-20 right-6 hidden flex-col items-end gap-4 md:flex lg:top-24 lg:right-10">
         {DEMO_PROJECTS.slice(0, 3).map((project) => (
-          <button
+          <DraggableDesktopIcon
             key={project.id}
-            type="button"
-            onClick={() =>
+            label={project.shortName}
+            iconSrc={project.icon}
+            onOpen={() =>
               openWindow(
                 "finder",
                 { kind: "project", slug: project.slug },
                 `${project.shortName} — Finder`
               )
             }
-            className="hover:bg-surface-elevated/30 focus-visible:outline-ring group flex w-28 flex-col items-center gap-1.5 rounded-xl p-2 transition-colors focus-visible:outline-2 active:scale-95"
-          >
-            <Image
-              src={project.icon}
-              alt=""
-              width={52}
-              height={52}
-              className="h-auto max-h-13 w-auto max-w-13 object-contain drop-shadow-md transition-transform duration-150 group-hover:scale-105"
-            />
-            <span className="bg-canvas/45 text-text-primary max-w-full truncate rounded-md px-2 py-0.5 text-xs font-medium backdrop-blur-sm">
-              {project.shortName}
-            </span>
-          </button>
+            constraintsRef={canvasRef}
+            className="w-28"
+          />
         ))}
       </div>
 

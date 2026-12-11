@@ -11,7 +11,7 @@ export interface FogReviewPocketProps {
 
 function ReviewMarqueeCard({ item }: { item: EditorialClientReview }) {
   return (
-    <article className="editorial-review-card border-editorial-text/10 hover:border-editorial-text/20 flex flex-col justify-between rounded-2xl border p-5 transition-colors duration-300 sm:p-6">
+    <article className="editorial-review-card border-editorial-text/10 flex flex-col justify-between rounded-2xl border p-5 sm:p-6">
       <div>
         <div className="mb-3.5 flex items-center justify-between gap-2">
           <div className="flex items-center gap-1">
@@ -109,11 +109,7 @@ function VerticalMarqueeColumn({
     <div className={`relative h-full overflow-hidden ${className ?? ""}`}>
       <div
         ref={trackRef}
-        className={`flex h-max w-full shrink-0 flex-col will-change-transform ${
-          direction === "up"
-            ? "animate-editorial-marquee-up"
-            : "animate-editorial-marquee-down"
-        }`}
+        className="flex h-max w-full shrink-0 flex-col will-change-transform"
       >
         <div className="flex shrink-0 flex-col gap-5 pb-5">
           {items.map((item) => (

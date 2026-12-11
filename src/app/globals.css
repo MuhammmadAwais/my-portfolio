@@ -505,9 +505,7 @@ body {
       url("/assets/textures/download.webp");
     background-size: cover;
     background-position: center;
-    box-shadow:
-      0 14px 34px rgba(0, 0, 0, 0.52),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
 
   .editorial-vertical-fade-mask {

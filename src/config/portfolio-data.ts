@@ -79,6 +79,36 @@ export const WALLPAPERS = [
     description: "Original deep cobalt wave from reference design",
     previewImage: "/assets/wallpapers/wallpaper-figma-export.png",
   },
+  {
+    id: "desktop-1",
+    label: "Sequoia Dusk",
+    description: "macOS desktop wallpaper edition 1",
+    previewImage: "/assets/wallpapers/desktop-wallpaper-1.png",
+  },
+  {
+    id: "desktop-2",
+    label: "Ocean Horizon",
+    description: "macOS desktop wallpaper edition 2",
+    previewImage: "/assets/wallpapers/desktop-wallpaper-2.png",
+  },
+  {
+    id: "desktop-3",
+    label: "Alpine Ridge",
+    description: "macOS desktop wallpaper edition 3",
+    previewImage: "/assets/wallpapers/desktop-wallpaper-3.png",
+  },
+  {
+    id: "desktop-4",
+    label: "Midnight Silk",
+    description: "macOS desktop wallpaper edition 4",
+    previewImage: "/assets/wallpapers/desktop-wallpaper-4.png",
+  },
+  {
+    id: "desktop-5",
+    label: "Minimal Mist",
+    description: "macOS desktop wallpaper edition 5",
+    previewImage: "/assets/wallpapers/desktop-wallpaper-5.png",
+  },
 ] as const satisfies readonly WallpaperOption[];
 
 export const SHOWREEL_CONFIG = {

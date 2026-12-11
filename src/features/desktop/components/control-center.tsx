@@ -194,7 +194,7 @@ export function ControlCenter({
             <p className="text-text-muted mb-2 px-0.5 text-[11px] font-semibold tracking-wider uppercase">
               Wallpaper
             </p>
-            <div className="space-y-1.5">
+            <div className="max-h-52 space-y-1.5 overflow-y-auto pr-1">
               {WALLPAPERS.map((wp) => {
                 const isActive = wallpaperId === wp.id;
                 return (

@@ -70,12 +70,14 @@ export function WindowFrame({
   const dragRef = useRef<DragSession | null>(null);
 
   const mvX = useMotionValue(win.position.x);
-  const mvY = useMotionValue(win.position.y);
+  const mvY = useMotionValue(Math.max(MENU_BAR_HEIGHT + 8, win.position.y));
 
   useEffect(() => {
     if (dragRef.current) return;
     mvX.set(win.isMaximized ? 0 : win.position.x);
-    mvY.set(win.isMaximized ? 0 : win.position.y);
+    mvY.set(
+      win.isMaximized ? 0 : Math.max(MENU_BAR_HEIGHT + 8, win.position.y)
+    );
   }, [win.isMaximized, win.position.x, win.position.y, mvX, mvY]);
 
   const handleTitlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
@@ -134,19 +136,13 @@ export function WindowFrame({
           role="dialog"
           aria-label={win.title}
           initial={
-            prefersReducedMotion
-              ? { opacity: 0 }
-              : { opacity: 0, scale: 0.96, y: 10 }
+            prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }
           }
           animate={
-            prefersReducedMotion
-              ? { opacity: 1 }
-              : { opacity: 1, scale: 1, y: 0 }
+            prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
           }
           exit={
-            prefersReducedMotion
-              ? { opacity: 0 }
-              : { opacity: 0, scale: 0.96, y: 8 }
+            prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }
           }
           transition={prefersReducedMotion ? { duration: 0.16 } : APPLE_SPRING}
           onPointerDownCapture={() => focusWindow(id)}

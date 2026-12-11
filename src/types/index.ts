@@ -14,7 +14,15 @@ export type AppWindowId =
   | "imgfile"
   | "casestudy";
 
-export type WallpaperId = "aurora" | "sequoia" | "figma";
+export type WallpaperId =
+  | "aurora"
+  | "sequoia"
+  | "figma"
+  | "desktop-1"
+  | "desktop-2"
+  | "desktop-3"
+  | "desktop-4"
+  | "desktop-5";
 
 export type ViewMode = "os" | "editorial";
 
