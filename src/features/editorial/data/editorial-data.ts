@@ -272,8 +272,8 @@ export const EDITORIAL_APPROACH_PHASES: readonly EditorialApproachPhase[] = [
     dotSize: 2.6,
     backdropClassName: "editorial-approach-phase-1",
     colors: [
-      [48, 209, 88],
-      [110, 231, 183],
+      [78, 162, 190],
+      [186, 212, 224],
     ],
   },
   {
@@ -287,7 +287,7 @@ export const EDITORIAL_APPROACH_PHASES: readonly EditorialApproachPhase[] = [
     backdropClassName: "editorial-approach-phase-2",
     colors: [
       [213, 216, 234],
-      [100, 210, 255],
+      [122, 178, 198],
     ],
   },
   {
@@ -300,8 +300,8 @@ export const EDITORIAL_APPROACH_PHASES: readonly EditorialApproachPhase[] = [
     dotSize: 2.5,
     backdropClassName: "editorial-approach-phase-3",
     colors: [
-      [10, 132, 255],
-      [125, 211, 252],
+      [36, 97, 121],
+      [124, 196, 218],
     ],
   },
 ];

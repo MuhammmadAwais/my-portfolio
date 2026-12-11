@@ -350,7 +350,7 @@ export function EditorialContact() {
                   : mood === "typing" ||
                       mood === "messaging" ||
                       mood === "sending"
-                    ? "bg-os-accent/15"
+                    ? "bg-editorial-accent/22"
                     : "bg-editorial-elevated/40"
             )}
           />
@@ -367,7 +367,7 @@ export function EditorialContact() {
                     : mood === "typing" ||
                         mood === "messaging" ||
                         mood === "sending"
-                      ? "border-os-accent/50 bg-os-accent/10 text-editorial-text"
+                      ? "border-editorial-accent-bright/45 bg-editorial-accent/20 text-editorial-text"
                       : "border-editorial-elevated bg-editorial-surface text-editorial-text-600"
               )}
               aria-live="polite"
@@ -384,7 +384,7 @@ export function EditorialContact() {
                         : mood === "typing" ||
                             mood === "messaging" ||
                             mood === "sending"
-                          ? "bg-os-accent"
+                          ? "bg-editorial-accent-bright"
                           : "bg-editorial-text-500"
                   )}
                 />
@@ -398,7 +398,7 @@ export function EditorialContact() {
                         : mood === "typing" ||
                             mood === "messaging" ||
                             mood === "sending"
-                          ? "bg-os-accent"
+                          ? "bg-editorial-accent-bright"
                           : "bg-editorial-text-500"
                   )}
                 />

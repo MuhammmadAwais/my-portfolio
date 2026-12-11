@@ -51,13 +51,13 @@ export function EditorialAlert({ type, text }: EditorialAlertProps) {
         role="alert"
         className={cn(
           "border-editorial-muted bg-editorial-surface text-editorial-text-800 flex items-center rounded-md border p-4 leading-none shadow-2xl lg:inline-flex lg:rounded-full",
-          isDanger ? "border-os-danger/60" : "border-os-accent/60"
+          isDanger ? "border-os-danger/60" : "border-editorial-accent-bright/60"
         )}
       >
         <p
           className={cn(
             "text-editorial-text mr-3 flex rounded-full px-2.5 py-1 text-xs font-semibold uppercase",
-            isDanger ? "bg-os-danger" : "bg-os-accent"
+            isDanger ? "bg-os-danger" : "bg-editorial-accent"
           )}
         >
           {isDanger ? "Failed" : "Success"}

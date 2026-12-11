@@ -66,7 +66,7 @@ function NightEarthMesh() {
       <mesh>
         <sphereGeometry args={[2.012, 24, 16]} />
         <meshBasicMaterial
-          color="#6ba8ff"
+          color="#4ea2be"
           wireframe
           transparent
           opacity={0.08}

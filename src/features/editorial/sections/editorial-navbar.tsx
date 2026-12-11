@@ -70,16 +70,32 @@ export function EditorialNavbar({
           {brandHref.startsWith("/") ? (
             <Link
               href={brandHref}
-              className="text-editorial-text-600 hover:text-editorial-text text-xl font-bold transition-colors"
+              aria-label="Awais — Home"
+              className="inline-flex items-center opacity-90 transition-opacity hover:opacity-100"
             >
-              Awais
+              <Image
+                src="/assets/logos/black-theme-logo.svg"
+                alt="Awais"
+                width={108}
+                height={34}
+                priority
+                className="h-7 w-auto object-contain"
+              />
             </Link>
           ) : (
             <a
               href={brandHref}
-              className="text-editorial-text-600 hover:text-editorial-text text-xl font-bold transition-colors"
+              aria-label="Awais — Home"
+              className="inline-flex items-center opacity-90 transition-opacity hover:opacity-100"
             >
-              Awais
+              <Image
+                src="/assets/logos/black-theme-logo.svg"
+                alt="Awais"
+                width={108}
+                height={34}
+                priority
+                className="h-7 w-auto object-contain"
+              />
             </a>
           )}
 

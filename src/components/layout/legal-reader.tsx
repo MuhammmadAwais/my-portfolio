@@ -1,4 +1,5 @@
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, FileText, ShieldCheck } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -27,13 +28,36 @@ export function LegalReader({
     <div className="bg-canvas text-text-primary min-h-dvh">
       <header className="border-divider bg-menubar sticky top-0 z-50 border-b backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4 sm:px-8">
-          <Link
-            href="/"
-            className="border-glass-border bg-surface/75 text-text-primary hover:bg-surface-elevated focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
-          >
-            <ArrowLeft className="size-3.5" aria-hidden="true" />
-            <span>Return to macOS Desktop</span>
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              aria-label="Awais — Home"
+              className="inline-flex items-center opacity-90 transition-opacity hover:opacity-100"
+            >
+              <Image
+                src="/assets/logos/white-theme-logo.svg"
+                alt="Awais"
+                width={82}
+                height={26}
+                className="h-5 w-auto object-contain dark:hidden"
+              />
+              <Image
+                src="/assets/logos/black-theme-logo.svg"
+                alt="Awais"
+                width={82}
+                height={26}
+                className="hidden h-5 w-auto object-contain dark:block"
+              />
+            </Link>
+            <Link
+              href="/"
+              className="border-glass-border bg-surface/75 text-text-primary hover:bg-surface-elevated focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
+            >
+              <ArrowLeft className="size-3.5" aria-hidden="true" />
+              <span className="hidden sm:inline">Return to macOS Desktop</span>
+              <span className="sm:hidden">Desktop</span>
+            </Link>
+          </div>
 
           <div className="flex items-center gap-2">
             <nav

@@ -8,14 +8,14 @@ export type SpotlightTone = "white" | "accent" | "slate";
 
 const TONE_FILL: Record<SpotlightTone, string> = {
   white: "var(--editorial-text)",
-  accent: "var(--os-accent)",
+  accent: "var(--editorial-accent-bright)",
   slate: "var(--editorial-text-700)",
 };
 
 const TONE_OPACITY: Record<SpotlightTone, number> = {
-  white: 0.16,
-  accent: 0.2,
-  slate: 0.14,
+  white: 0.14,
+  accent: 0.18,
+  slate: 0.12,
 };
 
 export interface EditorialSpotlightProps {

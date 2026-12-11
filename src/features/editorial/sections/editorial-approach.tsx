@@ -114,7 +114,7 @@ export function EditorialApproach() {
   return (
     <section className="editorial-c-space my-20 w-full" id="approach">
       <h2 className="text-editorial-text text-center text-3xl font-semibold sm:text-4xl">
-        My <span className="text-os-accent">approach</span>
+        My <span className="text-editorial-accent-bright">approach</span>
       </h2>
 
       <div className="my-14 flex w-full flex-col items-center justify-center gap-6 lg:flex-row">

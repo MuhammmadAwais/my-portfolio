@@ -29,7 +29,7 @@ export function EditorialFaq() {
         <div className="lg:sticky lg:top-28 lg:col-span-5">
           <h2 className="text-editorial-text font-sans text-3xl leading-[1.12] font-bold tracking-tight sm:text-4xl md:text-5xl">
             Frequently Asked <br />
-            <span className="text-os-accent">Questions.</span>
+            <span className="text-editorial-accent-bright">Questions.</span>
           </h2>
 
           <p className="text-editorial-text-600 mt-5 max-w-md text-base leading-relaxed sm:text-lg">
@@ -38,15 +38,15 @@ export function EditorialFaq() {
             production.
           </p>
 
-          {/* Obsidian Dark Support Card with System Blue Top Accent Line */}
+          {/* Obsidian Dark Support Card with Matte Petrol-Blue Top Accent Line */}
           <div className="editorial-card-surface border-editorial-elevated relative mt-8 overflow-hidden rounded-2xl border p-6 shadow-2xl sm:mt-10 sm:p-7">
             <div
               aria-hidden="true"
-              className="bg-os-accent absolute top-0 right-0 left-0 h-1"
+              className="bg-editorial-accent absolute top-0 right-0 left-0 h-1"
             />
 
             <div className="flex items-start gap-4">
-              <div className="bg-os-accent/12 border-os-accent/25 text-os-accent flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border">
+              <div className="bg-editorial-accent/18 border-editorial-accent-bright/30 text-editorial-accent-bright flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border">
                 <MessageCircleMore className="h-5 w-5" aria-hidden="true" />
               </div>
 
@@ -60,7 +60,7 @@ export function EditorialFaq() {
                 </p>
                 <Link
                   href="/contact"
-                  className="text-os-accent hover:text-editorial-text group mt-3 inline-flex items-center gap-1.5 text-xs font-bold transition-colors"
+                  className="text-editorial-accent-bright hover:text-editorial-text group mt-3 inline-flex items-center gap-1.5 text-xs font-bold transition-colors"
                 >
                   <span>Start a conversation</span>
                   <ArrowRight
@@ -96,8 +96,8 @@ export function EditorialFaq() {
                     <span
                       className={`text-base transition-colors duration-200 sm:text-lg ${
                         isOpen
-                          ? "text-os-accent font-bold"
-                          : "text-editorial-text group-hover:text-os-accent font-semibold"
+                          ? "text-editorial-accent-bright font-bold"
+                          : "text-editorial-text group-hover:text-editorial-accent-bright font-semibold"
                       }`}
                     >
                       {item.question}
@@ -106,8 +106,8 @@ export function EditorialFaq() {
                     <div
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
                         isOpen
-                          ? "border-os-accent/40 bg-os-accent/15 text-os-accent rotate-180"
-                          : "border-editorial-elevated bg-editorial-surface text-editorial-text-600 group-hover:border-os-accent/40 group-hover:text-os-accent"
+                          ? "border-editorial-accent-bright/40 bg-editorial-accent/20 text-editorial-accent-bright rotate-180"
+                          : "border-editorial-elevated bg-editorial-surface text-editorial-text-600 group-hover:border-editorial-accent-bright/40 group-hover:text-editorial-accent-bright"
                       }`}
                     >
                       <ChevronDown className="h-4 w-4" aria-hidden="true" />

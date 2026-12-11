@@ -63,6 +63,10 @@
   --editorial-text-500: #62646c;
   --editorial-ink: #141519;
   --editorial-ink-muted: #4b4e57;
+  --editorial-accent: #246179;
+  --editorial-accent-bright: #4ea2be;
+  --editorial-accent-deep: #143645;
+  --editorial-accent-foreground: #ffffff;
 }
 
 /* Default Dark Mode Tokens (macOS Sequoia Dark Liquid Glass) */
@@ -162,6 +166,10 @@
   --color-editorial-text-500: var(--editorial-text-500);
   --color-editorial-ink: var(--editorial-ink);
   --color-editorial-ink-muted: var(--editorial-ink-muted);
+  --color-editorial-accent: var(--editorial-accent);
+  --color-editorial-accent-bright: var(--editorial-accent-bright);
+  --color-editorial-accent-deep: var(--editorial-accent-deep);
+  --color-editorial-accent-foreground: var(--editorial-accent-foreground);
 
   --font-sans:
     var(--font-geist-sans), -apple-system, BlinkMacSystemFont, system-ui,
@@ -349,7 +357,8 @@ body {
     background: conic-gradient(
       from 90deg at 50% 50%,
       #d5d8ea 0%,
-      #0a84ff 50%,
+      #246179 45%,
+      #4ea2be 60%,
       #d5d8ea 100%
     );
   }
@@ -357,22 +366,22 @@ body {
   .editorial-moving-glow {
     background: radial-gradient(
       circle,
-      rgba(213, 216, 234, 0.95) 0%,
-      rgba(10, 132, 255, 0.78) 42%,
+      rgba(213, 216, 234, 0.9) 0%,
+      rgba(78, 162, 190, 0.72) 42%,
       transparent 68%
     );
   }
 
   .editorial-approach-phase-1 {
-    background-color: #06281c;
+    background-color: #0a1921;
   }
 
   .editorial-approach-phase-2 {
-    background-color: #111827;
+    background-color: #0d151d;
   }
 
   .editorial-approach-phase-3 {
-    background-color: #08203e;
+    background-color: #0e222d;
   }
 
   .editorial-cta-vignette {
@@ -380,11 +389,11 @@ body {
   }
 
   .editorial-cta-glow {
-    box-shadow: 0 0 22px rgba(10, 132, 255, 0.35);
+    box-shadow: 0 12px 32px rgba(20, 54, 69, 0.52);
   }
 
   .editorial-cta-glow:hover {
-    box-shadow: 0 0 42px rgba(10, 132, 255, 0.55);
+    box-shadow: 0 16px 42px rgba(36, 97, 121, 0.65);
   }
 
   .editorial-wordmark-hollow {
@@ -396,9 +405,9 @@ body {
     color: transparent;
     background-image: radial-gradient(
       circle 25vw at var(--x, 50%) var(--y, 50%),
-      #0a84ff 0%,
-      rgba(10, 132, 255, 0.6) 15%,
-      transparent 40%
+      #4ea2be 0%,
+      rgba(36, 97, 121, 0.65) 16%,
+      transparent 42%
     );
     -webkit-background-clip: text;
     background-clip: text;

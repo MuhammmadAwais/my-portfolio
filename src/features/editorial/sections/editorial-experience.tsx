@@ -76,7 +76,7 @@ export function EditorialExperienceSection() {
                         {card.duration}
                       </span>
                     </div>
-                    <p className="text-os-accent mt-1 text-start text-xs font-medium tracking-wide uppercase">
+                    <p className="text-editorial-accent-bright mt-1 text-start text-xs font-medium tracking-wide uppercase">
                       {card.pos}
                     </p>
                     <p className="text-editorial-text-600 mt-3 text-start text-sm leading-relaxed font-medium md:text-base">

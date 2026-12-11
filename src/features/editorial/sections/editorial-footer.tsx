@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 import { useWindowStore } from "@/features/window-manager";
@@ -61,19 +62,16 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
         <div className="flex flex-col items-center text-center sm:items-start sm:text-left md:col-span-4 lg:col-span-3">
           <Link
             href={anchor("#home")}
-            className="mb-6 flex items-center gap-3 opacity-90 transition-opacity hover:opacity-100 md:mb-8"
+            aria-label="Awais — Home"
+            className="mb-6 inline-flex items-center opacity-90 transition-opacity hover:opacity-100 md:mb-8"
           >
-            <span className="border-os-accent/40 bg-os-accent/15 text-os-accent flex h-10 w-10 items-center justify-center rounded-xl border font-mono text-sm font-bold">
-              MA
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="text-editorial-text font-sans text-lg font-black tracking-tight uppercase">
-                AWAIS
-              </span>
-              <span className="text-editorial-text-500 font-mono text-[10px] tracking-[0.2em] uppercase">
-                PORTFOLIO
-              </span>
-            </span>
+            <Image
+              src="/assets/logos/black-theme-logo.svg"
+              alt="Awais"
+              width={136}
+              height={43}
+              className="h-9 w-auto object-contain"
+            />
           </Link>
 
           <div className="text-editorial-text-600 flex gap-5">
