@@ -22,7 +22,7 @@ export default async function ProjectOpenGraphImage({
     "Full-stack architecture and design engineering case study.";
   const roleLabel = project
     ? `${project.role} · ${project.year}`
-    : "Muhammad Awais Latif";
+    : "Awais Latif";
   const badges = project
     ? project.caseStudy.metrics.map((m) => `${m.label}: ${m.value}`)
     : ["Next.js 16", "TypeScript", "Production"];

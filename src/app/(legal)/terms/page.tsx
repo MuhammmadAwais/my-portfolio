@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/config/site";
 export const metadata: Metadata = {
   title: "Terms & Proprietary License",
   description:
-    "Proprietary source-code license and permitted evaluation terms for Muhammad Awais Latif's portfolio.",
+    "Proprietary source-code license and permitted evaluation terms for Awais Latif's portfolio.",
 };
 
 export default function TermsPage() {

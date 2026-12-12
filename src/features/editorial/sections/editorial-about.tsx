@@ -37,13 +37,12 @@ export function EditorialAbout() {
             </div>
 
             <div>
-              <p className="editorial-grid-headtext">
-                Hi, I&apos;m Muhammad Awais
-              </p>
+              <p className="editorial-grid-headtext">Hi, I&apos;m Awais</p>
               <p className="editorial-grid-subtext">
-                With strong experience across frontend architecture and
-                full-stack web engineering, I craft dynamic, responsive, and
-                immersive digital products.
+                With nearly three years of experience and 15+ shipped websites,
+                I lead frontend architecture and craft fast, immersive React and
+                Next.js products — while growing into full-stack with Supabase,
+                Firebase, and Node.js.
               </p>
             </div>
           </div>

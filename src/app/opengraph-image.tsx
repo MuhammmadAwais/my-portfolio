@@ -1,8 +1,7 @@
 import { ImageResponse } from "next/og";
 import { ABOUT_PROFILE } from "@/config/portfolio-data";
 
-export const alt =
-  "Muhammad Awais Latif — Senior Frontend Engineer & Full-Stack AI Portfolio";
+export const alt = "Awais Latif — Lead Frontend Engineer Portfolio";
 export const size = {
   width: 1200,
   height: 630,

@@ -291,7 +291,7 @@ export function MenuBar() {
             }}
             className="hover:bg-os-accent hover:text-os-accent-foreground focus-visible:outline-ring flex w-full items-center rounded-xl px-3 py-1.5 text-left transition-colors focus-visible:outline-2"
           >
-            About Muhammad Awais
+            About Awais
           </button>
 
           <div className="bg-divider my-1 h-px" role="separator" />

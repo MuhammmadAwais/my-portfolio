@@ -68,7 +68,7 @@ export function EditorialHero() {
           Hi, I am Awais <span className="waving-hand">👋</span>
         </p>
         <p className="editorial-hero-tag editorial-gray-gradient">
-          Building Products &amp; Brands
+          Building Interfaces That Convert
         </p>
       </div>
 

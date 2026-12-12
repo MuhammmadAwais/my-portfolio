@@ -228,8 +228,9 @@ export function ContactWindow() {
   const linkedinHref =
     SOCIAL_LINKS.find((s) => s.id === "linkedin")?.href ??
     "https://linkedin.com";
-  const twitterHref =
-    SOCIAL_LINKS.find((s) => s.id === "twitter")?.href ?? "https://x.com";
+  const instagramHref =
+    SOCIAL_LINKS.find((s) => s.id === "instagram")?.href ??
+    "https://www.instagram.com/awaisbusinessofficial/";
 
   return (
     <WindowFrame id="contact" bodyClassName="bg-window-solid/80 p-5">
@@ -353,7 +354,7 @@ export function ContactWindow() {
                   onChange={(e) =>
                     setForm((f) => ({ ...f, subject: e.target.value }))
                   }
-                  placeholder="Project collaboration, Senior Frontend role…"
+                  placeholder="Project collaboration, Lead Frontend role…"
                   className="border-divider bg-surface text-text-primary placeholder:text-text-muted focus-visible:outline-ring h-8.5 w-full rounded-lg border px-2.5 text-xs focus-visible:outline-2"
                 />
               </label>
@@ -443,12 +444,12 @@ export function ContactWindow() {
               <span>LinkedIn</span>
             </a>
             <a
-              href={twitterHref}
+              href={instagramHref}
               target="_blank"
               rel="noopener noreferrer"
               className="border-divider bg-surface text-text-primary hover:bg-surface-elevated focus-visible:outline-ring inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2"
             >
-              <span>X</span>
+              <span>Instagram</span>
             </a>
             <button
               type="button"

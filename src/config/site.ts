@@ -3,19 +3,23 @@ const rawSiteUrl =
   "https://my-portfolio-awais.vercel.app";
 
 export const SITE_CONFIG = {
-  name: "Muhammad Awais Latif",
-  title: "Muhammad Awais Latif — Portfolio",
+  name: "Awais Latif",
+  title: "Awais Latif — Lead Frontend Engineer",
   description:
-    "Flagship adaptive macOS & iOS developer portfolio of Muhammad Awais Latif — Senior Frontend Engineer & Full-Stack AI-Assisted Web Developer.",
+    "Portfolio of Awais Latif — Lead Frontend Engineer building high-performance React, Next.js, and GSAP/3D web experiences that convert. Emerging full-stack developer based in Rawalpindi/Islamabad, available for remote work.",
   url: rawSiteUrl.endsWith("/") ? rawSiteUrl.slice(0, -1) : rawSiteUrl,
   email: "awaisbusinessofficial@gmail.com",
   github: "https://github.com/MuhammmadAwais",
+  linkedin: "https://www.linkedin.com/in/awais-latif-05893b381",
+  instagram: "https://www.instagram.com/awaisbusinessofficial/",
+  whatsapp: "https://wa.me/923331505972",
   version: "1.0.0",
   keywords: [
-    "Muhammad Awais Latif",
-    "Senior Frontend Engineer",
-    "Full-Stack AI Web Developer",
-    "Next.js Portfolio",
+    "Awais Latif",
+    "Lead Frontend Engineer",
+    "React Developer Pakistan",
+    "Next.js Developer",
+    "GSAP Animation",
     "TypeScript",
     "React Three Fiber",
     "Supabase",

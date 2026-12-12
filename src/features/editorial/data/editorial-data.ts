@@ -239,24 +239,24 @@ export function calculateEditorialHeroSizes(
 export const EDITORIAL_WORK_EXPERIENCES: readonly EditorialWorkExperience[] = [
   {
     id: 1,
-    name: "Freelance Developer",
-    pos: "Full-Stack & Frontend Engineer",
-    duration: "2023 - Present",
+    name: "Lead Frontend Engineer",
+    pos: "Nexar Solutions · Frontend Architecture & Delivery",
+    duration: "Sep 2025 - Present",
     title:
-      "Partnered with founders and teams to architect, design, and ship end-to-end Next.js web applications, interactive 3D interfaces, and AI-powered products.",
-    icon: "/editorial/assets/exp-freelance.svg",
-    animation: "clapping",
+      "Directing frontend architecture and delivery pipelines across client products, cutting production regression bugs by 35% through standardized code review while mentoring junior engineers.",
+    icon: "/editorial/assets/exp-lead.svg",
+    animation: "victory",
     borderDurationMs: 12000,
   },
   {
     id: 2,
-    name: "Lead Frontend Developer",
-    pos: "Frontend Architecture & UI Systems",
-    duration: "2024 - Present",
+    name: "Web Developer (Freelance)",
+    pos: "Independent B2B Clients · React & Next.js",
+    duration: "Feb 2024 - Present",
     title:
-      "Led frontend engineering, design-system tokenization, and performance optimization across modern React, TypeScript, and full-stack cloud platforms.",
-    icon: "/editorial/assets/exp-lead.svg",
-    animation: "victory",
+      "Scaled complex frontend solutions for high-stakes B2B clients with React 19 patterns and optimized build processes, delivering projects consistently under deadline.",
+    icon: "/editorial/assets/exp-freelance.svg",
+    animation: "clapping",
     borderDurationMs: 16000,
   },
 ];
@@ -311,14 +311,14 @@ export const EDITORIAL_FAQS: readonly EditorialFaqItem[] = [
     id: "faq-1",
     question: "What types of projects and roles do you take on?",
     answer:
-      "I focus on senior frontend architecture, full-stack Next.js & TypeScript web applications, interactive 3D/motion product experiences, and AI-assisted SaaS workflows—working with startups, agencies, and product teams globally.",
+      "I focus on lead-level frontend architecture, high-performance Next.js & TypeScript web applications, GSAP/WebGL motion experiences built to convert, and Supabase/Firebase-backed full-stack builds—working with startups, agencies, and product teams globally.",
   },
   {
     id: "faq-2",
     question:
       "How do you handle communication across international time zones?",
     answer:
-      "Based in Pakistan (UTC+5), I maintain reliable daily overlap with UK, EU, and US East Coast teams, paired with structured async Loom/written progress updates so milestones stay transparent and unblocked.",
+      "Based in Pakistan (UTC+5), I'm flexible with working hours to create meaningful overlap with UK, EU, and US teams, paired with structured async written updates so milestones stay transparent and unblocked.",
   },
   {
     id: "faq-3",
@@ -330,7 +330,7 @@ export const EDITORIAL_FAQS: readonly EditorialFaqItem[] = [
     id: "faq-4",
     question: "Can you work with existing Figma designs and backend stacks?",
     answer:
-      "Yes. I regularly translate Figma design systems into pixel-faithful Tailwind CSS v4 component libraries and integrate seamlessly with Supabase, PostgreSQL, REST/GraphQL APIs, Vercel AI SDK, and cloud media pipelines.",
+      "Yes. I regularly translate Figma design systems into pixel-faithful Tailwind CSS v4 component libraries and integrate with Supabase, Firebase, REST and WebSocket APIs, and cloud media pipelines.",
   },
   {
     id: "faq-5",

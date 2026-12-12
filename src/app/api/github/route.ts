@@ -30,8 +30,8 @@ let cachedPayload: { expiresAt: number; data: GitHubStatsPayload } | null =
 function buildFallbackStats(): GitHubStatsPayload {
   return {
     username: GITHUB_USERNAME,
-    name: "Muhammad Awais Latif",
-    bio: "Senior Frontend Engineer & Full-Stack AI-Assisted Web Developer",
+    name: "Awais Latif",
+    bio: "Lead Frontend Engineer & Emerging Full-Stack Developer",
     publicRepos: 18,
     followers: 42,
     totalStars: 64,
@@ -116,10 +116,10 @@ export async function GET() {
 
     const data: GitHubStatsPayload = {
       username: GITHUB_USERNAME,
-      name: user.name?.trim() || "Muhammad Awais Latif",
+      name: user.name?.trim() || "Awais Latif",
       bio:
         user.bio?.trim() ||
-        "Senior Frontend Engineer & Full-Stack AI-Assisted Web Developer",
+        "Lead Frontend Engineer & Emerging Full-Stack Developer",
       publicRepos: user.public_repos ?? ownRepos.length,
       followers: user.followers ?? 0,
       totalStars,

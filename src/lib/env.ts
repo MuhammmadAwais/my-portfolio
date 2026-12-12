@@ -51,7 +51,7 @@ export function getServerEnv() {
     smtpPass: readTrimmed(process.env.SMTP_PASS),
     contactFromEmail:
       readTrimmed(process.env.CONTACT_FROM_EMAIL) ||
-      "Muhammad Awais Latif <onboarding@resend.dev>",
+      "Awais Latif <onboarding@resend.dev>",
     contactToEmail:
       readTrimmed(process.env.CONTACT_TO_EMAIL) ||
       "awaisbusinessofficial@gmail.com",

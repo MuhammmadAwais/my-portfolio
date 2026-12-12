@@ -180,9 +180,7 @@ export function MobileIosShell() {
 
         {/* Center Editorial Identity Watermark */}
         <div className="pointer-events-none my-auto py-4 text-center">
-          <p className="text-text-primary/80 text-sm font-light">
-            Muhammad Awais Latif
-          </p>
+          <p className="text-text-primary/80 text-sm font-light">Awais Latif</p>
           <p className="font-display text-text-primary text-5xl leading-none italic">
             portfolio.
           </p>

@@ -440,8 +440,9 @@ function MobileContactView() {
   const linkedinLink =
     SOCIAL_LINKS.find((s) => s.id === "linkedin")?.href ??
     "https://linkedin.com";
-  const twitterLink =
-    SOCIAL_LINKS.find((s) => s.id === "twitter")?.href ?? "https://x.com";
+  const instagramLink =
+    SOCIAL_LINKS.find((s) => s.id === "instagram")?.href ??
+    "https://www.instagram.com/awaisbusinessofficial/";
 
   const handleCopy = async () => {
     try {
@@ -480,13 +481,13 @@ function MobileContactView() {
           <span>Email me</span>
         </a>
         <a
-          href={twitterLink}
+          href={instagramLink}
           target="_blank"
           rel="noopener noreferrer"
           className="bg-os-warning text-canvas flex h-22 flex-col justify-between rounded-2xl p-3.5 text-xs font-semibold"
         >
           <Share2 className="size-4" aria-hidden="true" />
-          <span>Twitter / X</span>
+          <span>Instagram</span>
         </a>
         <a
           href={linkedinLink}

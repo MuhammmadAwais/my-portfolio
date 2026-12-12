@@ -114,9 +114,7 @@ export function LegalReader({
         </article>
 
         <footer className="text-text-muted mt-8 flex flex-wrap items-center justify-between gap-2 px-1 text-xs">
-          <p>
-            Copyright &copy; 2026 Muhammad Awais Latif. All Rights Reserved.
-          </p>
+          <p>Copyright &copy; 2026 Awais Latif. All Rights Reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-text-primary">
               Privacy Policy

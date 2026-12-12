@@ -57,13 +57,13 @@ function renderAutoReplyHtml(payload: ContactEmailPayload): string {
   return `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background:#f5f5f7; padding:28px 16px; color:#1d1d1f;">
       <div style="max-width:560px; margin:0 auto; background:#ffffff; border:1px solid #e5e5ea; border-radius:16px; padding:24px;">
-        <div style="font-size:12px; color:#007aff; font-weight:600;">Muhammad Awais Latif</div>
+        <div style="font-size:12px; color:#007aff; font-weight:600;">Awais Latif</div>
         <h2 style="margin:6px 0 12px; font-size:19px; color:#1d1d1f;">Thanks for reaching out, ${name}.</h2>
         <p style="margin:0 0 14px; font-size:14px; line-height:1.6; color:#3a3a3c;">
           I've received your message regarding <strong>${subject}</strong> and will reply personally within 1 business day (PKT · UTC+5).
         </p>
         <p style="margin:0; font-size:12px; color:#86868b;">
-          Sent via my interactive macOS Portfolio · Senior Frontend &amp; Full-Stack AI Engineer
+          Sent via my interactive macOS Portfolio · Lead Frontend Engineer
         </p>
       </div>
     </div>

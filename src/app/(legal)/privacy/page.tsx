@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/config/site";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Cookieless telemetry, hashed IP rate limiting, and contact message privacy practices for Muhammad Awais Latif's portfolio.",
+    "Cookieless telemetry, hashed IP rate limiting, and contact message privacy practices for Awais Latif's portfolio.",
 };
 
 export default function PrivacyPage() {

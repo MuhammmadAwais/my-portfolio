@@ -83,7 +83,7 @@ export function buildOfflinePortfolioAnswer(query: string): string {
     q.includes("contact") ||
     q.includes("email")
   ) {
-    return `${ABOUT_PROFILE.name} is based in ${ABOUT_PROFILE.location} (${ABOUT_PROFILE.timezone}) and is available for global remote Senior Frontend & Full-Stack AI Engineer roles. You can reach him at ${RESUME_DATA.email} or open Contact.app from the Dock.`;
+    return `${ABOUT_PROFILE.name} is based in ${ABOUT_PROFILE.location} (${ABOUT_PROFILE.timezone}) and is available for global remote Lead Frontend Engineer and emerging full-stack roles. You can reach him at ${RESUME_DATA.email} or open Contact.app from the Dock.`;
   }
 
   if (

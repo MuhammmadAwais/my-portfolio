@@ -686,18 +686,18 @@ export const SOCIAL_LINKS = [
   {
     id: "linkedin",
     label: "LinkedIn",
-    handle: "Muhammad Awais Latif",
+    handle: "Awais Latif",
     icon: "/assets/icons/linkedin.svg",
     accentToken: "bg-os-accent",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/awais-latif-05893b381",
   },
   {
-    id: "twitter",
-    label: "X / Twitter",
-    handle: "@awais_dev",
-    icon: "/assets/icons/twitter.svg",
+    id: "instagram",
+    label: "Instagram",
+    handle: "@awaisbusinessofficial",
+    icon: "/assets/icons/share.svg",
     accentToken: "bg-surface-elevated",
-    href: "https://x.com",
+    href: "https://www.instagram.com/awaisbusinessofficial/",
   },
   {
     id: "email",
@@ -710,33 +710,33 @@ export const SOCIAL_LINKS = [
 ] as const satisfies readonly SocialLinkItem[];
 
 export const ABOUT_PROFILE = {
-  name: "Muhammad Awais Latif",
-  role: "Senior Frontend Engineer & Full-Stack AI-Assisted Web Developer",
-  headline: "Engineering interfaces that feel fast, physical, and intentional.",
-  location: "Pakistan (Remote Worldwide)",
+  name: "Awais Latif",
+  role: "Lead Frontend Engineer & Emerging Full-Stack Developer",
+  headline: "Award-caliber web experiences that load fast and convert.",
+  location: "Rawalpindi / Islamabad, Pakistan (Remote Worldwide)",
   timezone: "PKT (UTC+5)",
   avatarImage: "/assets/icons/logo.svg",
   bio: [
-    "I design and engineer flagship web products with Next.js, React 19, TypeScript, and Tailwind CSS — combining Apple-grade interaction craft with production full-stack architecture.",
-    "My focus sits at the intersection of high-craft frontend engineering (fluid motion, accessible design systems, 95+ Lighthouse performance) and practical AI-assisted full-stack workflows powered by Supabase and Vercel.",
-    "Demo bio copy: detailed career highlights and personal story will be finalized in Phase 5.",
+    "I'm a Lead Frontend Engineer with nearly three years of experience shipping 15+ production websites and web apps — high-performance React 19 and Next.js systems, fluid GSAP motion, and 3D/WebGL experiences built to convert.",
+    "I lead frontend architecture and delivery at Nexar Solutions, standardizing code review and mentoring junior engineers. Alongside it I design systems end to end: real-time WebSocket clients, Web Worker pipelines, and Supabase / Firebase backends.",
+    "I'm actively deepening my backend and system-design skills (Node.js, Express, MongoDB, auth, deployment) and learning new stacks as projects demand — aiming to grow into a full-stack engineer who can own a product from interface to infrastructure.",
   ],
   highlights: [
-    "Next.js 16 App Router, React 19 & Strict TypeScript",
-    "Apple-style fluid motion, WebGL & 95+ Core Web Vitals",
-    "Supabase Postgres + RLS, Edge APIs & Streaming AI UX",
+    "Lead Frontend Engineer at Nexar Solutions — 15+ shipped websites",
+    "React 19, Next.js & TypeScript with GSAP / WebGL motion that converts",
+    "Supabase, Firebase & real-time WebSocket architectures (backend skills growing)",
   ],
 } as const satisfies AboutProfile;
 
 export const RESUME_DATA = {
-  name: "Muhammad Awais Latif",
-  title: "Senior Frontend Engineer & Full-Stack AI-Assisted Web Developer",
-  location: "Remote · PKT (UTC+5)",
+  name: "Awais Latif",
+  title: "Lead Frontend Engineer & Emerging Full-Stack Developer",
+  location: "Rawalpindi / Islamabad · Remote · PKT (UTC+5)",
   email: "awaisbusinessofficial@gmail.com",
   website: "https://github.com/MuhammmadAwais",
   summary:
-    "Senior Frontend & Full-Stack AI-Assisted Web Developer specializing in Next.js, TypeScript, design systems, interactive motion, and production Supabase/Vercel architectures. (Demo placeholder — real resume.pdf will be attached in Phase 5.)",
-  pdfUrl: null,
+    "Lead Frontend Engineer (nearly 3 years, 15+ shipped websites) specializing in React 19, Next.js, TypeScript, GSAP/WebGL motion, and Supabase/Firebase integrations — growing into full-stack with Node.js, system design, and real-time architectures.",
+  pdfUrl: "/assets/resume.pdf",
   skills: [
     "TypeScript",
     "React 19",
@@ -745,32 +745,35 @@ export const RESUME_DATA = {
     "Motion / GSAP",
     "React Three Fiber",
     "Supabase / PostgreSQL",
-    "Vercel AI SDK",
+    "Redux Toolkit",
+    "Firebase",
   ],
   experience: [
     {
-      role: "Senior Frontend & Full-Stack AI Engineer",
-      company: "Flagship Product Engineering (Demo Placeholder)",
-      period: "2024 – Present",
+      role: "Lead Frontend Engineer",
+      company: "Nexar Solutions",
+      period: "Sep 2025 – Present",
       highlights: [
-        "Architected high-performance Next.js App Router platforms with strict TypeScript and Feature-Sliced module boundaries.",
-        "Delivered interactive AI workflows, real-time dashboards, and 95+ Lighthouse production experiences.",
+        "Engineered and directed frontend architecture and delivery pipelines across client product builds.",
+        "Cut production regression bugs by 35% through standardized code-review protocols.",
+        "Mentored junior engineers on React, TypeScript, and motion engineering.",
       ],
     },
     {
-      role: "Frontend Developer",
-      company: "Web Applications & Design Systems (Demo Placeholder)",
-      period: "2022 – 2024",
+      role: "Web Developer (Freelance)",
+      company: "Fiverr · Independent B2B Clients",
+      period: "Feb 2024 – Present",
       highlights: [
-        "Built reusable accessible component libraries and responsive multi-theme interfaces in React and Tailwind CSS.",
+        "Scaled complex frontend solutions for B2B clients with robust React 19 patterns.",
+        "Delivered projects consistently under deadline through optimized build processes.",
       ],
     },
   ],
   education: [
     {
-      degree: "Computer Science / Software Engineering (Demo Placeholder)",
-      institution: "University Placeholder",
-      period: "2020 – 2024",
+      degree: "ICS — Computer Science",
+      institution: "Punjab Group of Colleges",
+      period: "Jul 2025 – Oct 2027",
     },
   ],
 } as const satisfies ResumeData;

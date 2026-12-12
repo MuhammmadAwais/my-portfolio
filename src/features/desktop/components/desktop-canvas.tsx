@@ -106,7 +106,7 @@ export function DesktopCanvas() {
           portfolio.
         </h1>
         <p className="border-glass-border bg-window/55 text-text-secondary shadow-window mt-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px] backdrop-blur-md">
-          Muhammad Awais Latif · Senior Frontend &amp; AI Engineer
+          Awais Latif · Lead Frontend Engineer
         </p>
       </div>
 
