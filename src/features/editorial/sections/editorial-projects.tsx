@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Center, OrbitControls } from "@react-three/drei";
 import { EDITORIAL_PROJECTS } from "@/features/editorial/data/editorial-data";
 import {
@@ -106,21 +107,37 @@ export function EditorialProjects() {
               ))}
             </div>
 
-            <a
-              className="text-editorial-text-600 hover:text-editorial-text flex cursor-pointer items-center gap-2 transition-colors"
-              href={currentProject.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <span>Check Live Site</span>
-              <Image
-                src="/editorial/assets/arrow-up.png"
-                alt=""
-                width={12}
-                height={12}
-                className="h-3 w-3"
-              />
-            </a>
+            {currentProject.href.startsWith("/") ? (
+              <Link
+                className="text-editorial-text-600 hover:text-editorial-text flex cursor-pointer items-center gap-2 transition-colors"
+                href={currentProject.href}
+              >
+                <span>Open Case Study</span>
+                <Image
+                  src="/editorial/assets/arrow-up.png"
+                  alt=""
+                  width={12}
+                  height={12}
+                  className="h-3 w-3"
+                />
+              </Link>
+            ) : (
+              <a
+                className="text-editorial-text-600 hover:text-editorial-text flex cursor-pointer items-center gap-2 transition-colors"
+                href={currentProject.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>Check Live Site</span>
+                <Image
+                  src="/editorial/assets/arrow-up.png"
+                  alt=""
+                  width={12}
+                  height={12}
+                  className="h-3 w-3"
+                />
+              </a>
+            )}
           </div>
 
           <div className="relative z-10 mt-7 flex items-center justify-between">

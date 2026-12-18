@@ -182,7 +182,7 @@ export function TerminalWindow() {
               `${p.slug.padEnd(15, " ")}  [${p.year}]  ${p.shortName} — ${p.role}`
           ),
           "",
-          "Tip: run 'open project-alpha' to inspect any case study.",
+          "Tip: run 'open integri-ai' to inspect any case study.",
         ],
       });
       return;

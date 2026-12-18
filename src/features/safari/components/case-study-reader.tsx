@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
@@ -9,6 +9,8 @@ import {
   ArrowUp,
   ArrowUpRight,
   Check,
+  Cpu,
+  Expand,
   ExternalLink,
   Layers,
   Maximize2,
@@ -16,13 +18,20 @@ import {
   Play,
   X,
 } from "lucide-react";
+import { CaseStudyLightboxModal } from "@/features/safari/components/case-study-lightbox-modal";
+import { CaseStudyStickySplit } from "@/features/safari/components/case-study-sticky-split";
+import { ProjectCarousel3D } from "@/features/safari/components/project-carousel-3d";
 import { ProjectMetricsBar } from "@/features/safari/components/project-metrics-bar";
 import {
   getOptimizedVideoUrl,
   getVideoPosterUrl,
 } from "@/lib/media/cloudinary";
 import { cn } from "@/lib/utils";
-import type { ArchitectureNode, PortfolioProject } from "@/types";
+import type {
+  ArchitectureNode,
+  CaseStudyGallerySlide,
+  PortfolioProject,
+} from "@/types";
 
 export interface CaseStudyReaderProps {
   project: PortfolioProject;
@@ -36,9 +45,13 @@ function nodeCoordinates(node: ArchitectureNode): { x: number; y: number } {
 }
 
 /**
- * Dual-route Case Study reader shared cleanly between the macOS `casestudy`
- * window and standalone `/projects/[slug]` route, featuring scoped `Lenis`,
- * `GSAP ScrollTrigger` reveals, SVG architecture diagram drawing, and sticky PiP.
+ * Dual-route 3-Act Case Study reader shared cleanly between the macOS
+ * `casestudy` window and standalone `/projects/[slug]` route:
+ * - Act 1: Minimalist masthead, Google XYZ metrics, Ecosystem surface tabs &
+ *          pure CSS 3D orbital carousel (+ sticky PiP video when available).
+ * - Act 2: DB10-style sticky UX narrative split, SVG system architecture
+ *          line-draw, engineering trade-offs, and verified outcomes.
+ * - Act 3: On-demand DB10 full-screen horizontal exhibition modal.
  */
 export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -50,12 +63,58 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isStageVisible, setIsStageVisible] = useState(true);
   const [pipDismissed, setPipDismissed] = useState(false);
+  const [activeSurfaceId, setActiveSurfaceId] = useState<string>("all");
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
 
   const walkthroughSrc = getOptimizedVideoUrl(project.walkthroughUrl);
   const posterUrl = getVideoPosterUrl(
     project.walkthroughUrl,
     project.posterImage
   );
+
+  // Build unified gallery slide deck (supports both rich gallerySlides & legacy showcaseCards)
+  const allSlides = useMemo<readonly CaseStudyGallerySlide[]>(() => {
+    if (
+      project.caseStudy.gallerySlides &&
+      project.caseStudy.gallerySlides.length > 0
+    ) {
+      return project.caseStudy.gallerySlides;
+    }
+    return project.caseStudy.showcaseCards.map((card, index) => ({
+      id: `${project.slug}-card-${index}`,
+      image: card.image,
+      title: card.title,
+      caption: card.caption,
+      tag: `Screen ${String(index + 1).padStart(2, "0")}`,
+    }));
+  }, [
+    project.caseStudy.gallerySlides,
+    project.caseStudy.showcaseCards,
+    project.slug,
+  ]);
+
+  const surfaces = project.caseStudy.surfaces ?? [];
+
+  const filteredSlides = useMemo(() => {
+    if (activeSurfaceId === "all" || surfaces.length === 0) return allSlides;
+    const matches = allSlides.filter((s) => s.surfaceId === activeSurfaceId);
+    return matches.length > 0 ? matches : allSlides;
+  }, [activeSurfaceId, allSlides, surfaces.length]);
+
+  const activeSurfaceMeta = surfaces.find((s) => s.id === activeSurfaceId);
+
+  const openLightboxAtSlide = (slide: CaseStudyGallerySlide) => {
+    const idx = allSlides.findIndex((s) => s.id === slide.id);
+    setLightboxIndex(idx >= 0 ? idx : 0);
+    setLightboxOpen(true);
+  };
+
+  const openLightboxByImage = (image: string) => {
+    const idx = allSlides.findIndex((s) => s.image === image);
+    setLightboxIndex(idx >= 0 ? idx : 0);
+    setLightboxOpen(true);
+  };
 
   // Scoped Lenis + GSAP ScrollTrigger choreography (zero initial / bundle cost)
   useEffect(() => {
@@ -159,20 +218,6 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
             },
           });
         });
-
-        gsap.from("[data-cs-showcase]", {
-          y: 20,
-          opacity: 0,
-          duration: 0.55,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: "[data-cs-showcase-grid]",
-            scroller,
-            start: "top 86%",
-            once: true,
-          },
-        });
       }, contentRef);
     })();
 
@@ -203,7 +248,7 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
 
     observer.observe(stageEl);
     return () => observer.disconnect();
-  }, [mode]);
+  }, [mode, walkthroughSrc]);
 
   const togglePlayback = () => {
     setPipDismissed(false);
@@ -230,11 +275,13 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
   const nodeMap = new Map(
     project.caseStudy.architectureNodes.map((n) => [n.id, n])
   );
+  const storyChapters = project.caseStudy.storyChapters ?? [];
+  const tradeOffs = project.caseStudy.tradeOffs ?? [];
 
   const innerArticle = (
-    <div ref={contentRef} className="space-y-10 pb-14">
-      {/* Editorial Hero */}
-      <header className="space-y-4">
+    <div ref={contentRef} className="space-y-12 pb-14">
+      {/* ── ACT 1 · Editorial Masthead ──────────────────────────────────────── */}
+      <header className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="border-divider bg-surface-muted text-os-accent rounded-full border px-3 py-1 font-mono text-[11px] font-medium">
@@ -258,41 +305,47 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
               </Link>
             ) : null}
 
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-os-accent text-os-accent-foreground focus-visible:outline-ring inline-flex items-center gap-1 rounded-full px-3.5 py-1 text-xs font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2"
-            >
-              <span>Live Site</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-os-accent text-os-accent-foreground focus-visible:outline-ring inline-flex items-center gap-1 rounded-full px-3.5 py-1 text-xs font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2"
+              >
+                <span>Live Site</span>
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            ) : null}
 
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-divider bg-surface text-text-primary hover:bg-surface-elevated focus-visible:outline-ring inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2"
-            >
-              <span>GitHub</span>
-              <ExternalLink className="size-3" aria-hidden="true" />
-            </a>
+            {project.githubUrl ? (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border-divider bg-surface text-text-primary hover:bg-surface-elevated focus-visible:outline-ring inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2"
+              >
+                <span>GitHub</span>
+                <ExternalLink className="size-3" aria-hidden="true" />
+              </a>
+            ) : null}
           </div>
         </div>
 
-        <h1 className="text-text-primary text-2xl font-bold tracking-[-0.025em] text-balance sm:text-4xl">
-          {project.name}
-        </h1>
+        <div className="space-y-3">
+          <h1 className="text-text-primary text-3xl font-bold tracking-[-0.03em] text-balance sm:text-5xl">
+            {project.name}
+          </h1>
 
-        <p className="text-text-secondary max-w-2xl text-sm leading-relaxed sm:text-base">
-          {project.caseStudy.summary}
-        </p>
+          <p className="text-text-secondary max-w-3xl text-sm leading-relaxed sm:text-base">
+            {project.caseStudy.summary}
+          </p>
+        </div>
 
         <div className="flex flex-wrap gap-1.5">
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="border-divider bg-surface-muted text-text-secondary rounded-md border px-2.5 py-0.5 text-xs font-medium"
+              className="border-divider bg-surface-muted text-text-secondary rounded-md border px-2.5 py-0.5 font-mono text-[11.5px] font-medium"
             >
               {tech}
             </span>
@@ -300,12 +353,92 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
         </div>
       </header>
 
-      {/* Walkthrough Video / Interactive Stage (IntersectionObserver Root for PiP) */}
-      <div
-        ref={videoStageRef}
-        className="border-divider bg-surface shadow-window relative aspect-video w-full overflow-hidden rounded-2xl border"
+      {/* Google XYZ Impact Telemetry Bar */}
+      <section
+        data-cs-metrics-grid
+        aria-label="Key project outcomes"
+        className="grid gap-3 sm:grid-cols-3"
       >
-        {walkthroughSrc ? (
+        {project.caseStudy.metrics.map((metric) => (
+          <div
+            key={metric.label}
+            data-cs-metric
+            className="border-divider bg-surface-muted/75 rounded-2xl border p-4 sm:p-5"
+          >
+            <p className="text-text-muted font-mono text-[11px] font-medium tracking-wider uppercase">
+              {metric.label}
+            </p>
+            <p className="text-os-accent mt-1.5 font-mono text-2xl font-bold tracking-tight tabular-nums sm:text-3xl">
+              {metric.value}
+            </p>
+          </div>
+        ))}
+      </section>
+
+      {/* Ecosystem Surface Tabs (for Multi-App Builds & Conversion Lab) */}
+      {surfaces.length > 0 ? (
+        <div className="space-y-3">
+          <div
+            role="tablist"
+            aria-label="Project surfaces"
+            className="flex flex-wrap items-center gap-2"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeSurfaceId === "all"}
+              onClick={() => setActiveSurfaceId("all")}
+              className={cn(
+                "focus-visible:outline-ring rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2",
+                activeSurfaceId === "all"
+                  ? "border-os-accent bg-os-accent text-os-accent-foreground"
+                  : "border-divider bg-surface text-text-secondary hover:text-text-primary"
+              )}
+            >
+              All Surfaces ({allSlides.length})
+            </button>
+            {surfaces.map((surface) => {
+              const count = allSlides.filter(
+                (s) => s.surfaceId === surface.id
+              ).length;
+              return (
+                <button
+                  key={surface.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeSurfaceId === surface.id}
+                  onClick={() => setActiveSurfaceId(surface.id)}
+                  className={cn(
+                    "focus-visible:outline-ring rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2",
+                    activeSurfaceId === surface.id
+                      ? "border-os-accent bg-os-accent text-os-accent-foreground"
+                      : "border-divider bg-surface text-text-secondary hover:text-text-primary"
+                  )}
+                >
+                  {surface.label}
+                  {count > 0 ? ` (${count})` : ""}
+                </button>
+              );
+            })}
+          </div>
+
+          {activeSurfaceMeta ? (
+            <p className="border-divider bg-surface-muted/60 text-text-secondary rounded-xl border px-4 py-2.5 text-xs leading-relaxed">
+              <strong className="text-text-primary font-semibold">
+                {activeSurfaceMeta.label}:
+              </strong>{" "}
+              {activeSurfaceMeta.summary}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* Walkthrough Video Stage (Auto-renders whenever Cloudinary walkthrough video is attached) */}
+      {walkthroughSrc ? (
+        <div
+          ref={videoStageRef}
+          className="border-divider bg-surface shadow-window relative aspect-video w-full overflow-hidden rounded-2xl border"
+        >
           <video
             ref={videoRef}
             src={walkthroughSrc}
@@ -325,83 +458,35 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
               />
             ) : null}
           </video>
-        ) : (
-          <div className="relative h-full w-full">
-            <Image
-              src={posterUrl}
-              alt={project.name}
-              fill
-              sizes="(max-width: 1024px) 100vw, 880px"
-              className={cn(
-                "object-cover transition-transform duration-700",
-                isPlaying && !prefersReducedMotion
-                  ? "scale-[1.03]"
-                  : "scale-100"
-              )}
-            />
-            <div className="from-canvas/85 via-canvas/20 absolute inset-0 bg-gradient-to-t to-transparent" />
+        </div>
+      ) : null}
 
-            <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={togglePlayback}
-                className="border-glass-highlight bg-window/85 text-text-primary shadow-window focus-visible:outline-ring inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold backdrop-blur-xl transition-transform hover:scale-[1.02] focus-visible:outline-2"
-              >
-                {isPlaying ? (
-                  <>
-                    <Pause
-                      className="text-os-accent size-3.5"
-                      aria-hidden="true"
-                    />
-                    <span>Pause Walkthrough (Scroll down for Sticky PiP)</span>
-                  </>
-                ) : (
-                  <>
-                    <Play
-                      className="text-os-accent size-3.5"
-                      aria-hidden="true"
-                    />
-                    <span>Preview Walkthrough &amp; Sticky PiP</span>
-                  </>
-                )}
-              </button>
+      {/* Interactive CSS 3D Orbital Carousel Strip */}
+      <ProjectCarousel3D
+        key={`${project.slug}-${activeSurfaceId}`}
+        slides={filteredSlides}
+        onInspectSlide={openLightboxAtSlide}
+        compact={mode === "window"}
+      />
 
-              <span className="border-glass-border bg-window/70 text-text-secondary rounded-full border px-2.5 py-1 font-mono text-[10.5px] backdrop-blur-md">
-                {project.walkthroughUrl
-                  ? "Video Stream"
-                  : "Interactive Poster Stage"}
-              </span>
-            </div>
-          </div>
-        )}
-      </div>
+      {/* ── ACT 2 · Scannable Editorial Body ────────────────────────────────── */}
 
-      {/* Staggered Metrics Row */}
-      <section
-        data-cs-metrics-grid
-        aria-label="Key project outcomes"
-        className="grid gap-3 sm:grid-cols-3"
-      >
-        {project.caseStudy.metrics.map((metric) => (
-          <div
-            key={metric.label}
-            data-cs-metric
-            className="border-divider bg-surface-muted/75 rounded-2xl border p-4"
-          >
-            <p className="text-text-muted text-xs font-medium">
-              {metric.label}
-            </p>
-            <p className="text-os-accent mt-1 font-mono text-2xl font-bold tracking-tight tabular-nums">
-              {metric.value}
-            </p>
-          </div>
-        ))}
-      </section>
+      {/* 01 · Product & UX Story (DB10 Sticky Split) */}
+      {storyChapters.length > 0 ? (
+        <CaseStudyStickySplit
+          chapters={storyChapters}
+          onInspectImage={(image) => openLightboxByImage(image)}
+          mode={mode}
+        />
+      ) : null}
 
-      {/* Problem & Solution Breakdown */}
+      {/* Problem & Solution Executive Breakdown */}
       <section data-cs-reveal className="grid gap-4 sm:grid-cols-2">
-        <div className="border-divider bg-surface-muted/65 space-y-2 rounded-2xl border p-5">
-          <h2 className="text-text-primary text-sm font-semibold">
+        <div className="border-divider bg-surface-muted/65 space-y-2 rounded-2xl border p-5 sm:p-6">
+          <p className="text-os-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+            Friction &amp; Constraints
+          </p>
+          <h2 className="text-text-primary text-base font-semibold">
             The Engineering Challenge
           </h2>
           <p className="text-text-secondary text-sm leading-relaxed">
@@ -409,8 +494,11 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
           </p>
         </div>
 
-        <div className="border-divider bg-surface-muted/65 space-y-2 rounded-2xl border p-5">
-          <h2 className="text-text-primary text-sm font-semibold">
+        <div className="border-divider bg-surface-muted/65 space-y-2 rounded-2xl border p-5 sm:p-6">
+          <p className="text-os-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+            Architectural Approach
+          </p>
+          <h2 className="text-text-primary text-base font-semibold">
             System Solution
           </h2>
           <p className="text-text-secondary text-sm leading-relaxed">
@@ -419,46 +507,30 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
         </div>
       </section>
 
-      {/* Engineering Highlights */}
-      <section data-cs-reveal className="space-y-3">
-        <h2 className="text-text-primary text-base font-semibold tracking-tight">
-          Implementation Highlights
-        </h2>
-        <ul className="grid gap-2.5 sm:grid-cols-3">
-          {project.caseStudy.highlights.map((highlight) => (
-            <li
-              key={highlight}
-              className="border-divider bg-surface-muted/65 text-text-primary flex items-start gap-2.5 rounded-xl border p-3.5 text-xs leading-relaxed"
-            >
-              <Check
-                className="text-terminal-green mt-0.5 size-3.5 shrink-0"
-                aria-hidden="true"
-              />
-              <span>{highlight}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Interactive SVG Architecture Flow Diagram */}
+      {/* 02 · System Design & Architecture Blueprint */}
       <section
         data-cs-reveal
         data-cs-architecture
-        className="border-divider bg-surface-muted/55 space-y-3 rounded-2xl border p-5"
+        className="border-divider bg-surface-muted/55 space-y-5 rounded-3xl border p-5 sm:p-7"
       >
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Layers className="text-os-accent size-4" aria-hidden="true" />
-            <h2 className="text-text-primary text-sm font-semibold">
-              System Architecture &amp; Data Flow
-            </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="text-os-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+              02 · System Design &amp; Data Flow
+            </p>
+            <div className="mt-1 flex items-center gap-2">
+              <Layers className="text-os-accent size-4" aria-hidden="true" />
+              <h2 className="text-text-primary text-lg font-bold tracking-tight">
+                Architecture Blueprint
+              </h2>
+            </div>
           </div>
-          <span className="text-text-muted font-mono text-[11px]">
-            SVG Flow Diagram
+          <span className="border-divider bg-surface text-text-muted rounded-full border px-2.5 py-1 font-mono text-[11px]">
+            3-Tier Interactive SVG Flow
           </span>
         </div>
 
-        <div className="w-full overflow-x-auto">
+        <div className="border-divider bg-canvas/70 w-full overflow-x-auto rounded-2xl border p-3 sm:p-4">
           <svg
             viewBox="0 0 720 228"
             className="h-auto w-full min-w-[560px]"
@@ -540,41 +612,123 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
             })}
           </svg>
         </div>
+
+        {/* 3 Engineering Trade-Off Cards */}
+        {tradeOffs.length > 0 ? (
+          <div className="grid gap-3 sm:grid-cols-3">
+            {tradeOffs.map((item) => (
+              <div
+                key={item.title}
+                className="border-divider bg-surface/80 space-y-2 rounded-2xl border p-4"
+              >
+                <div className="flex items-center gap-2">
+                  <Cpu
+                    className="text-os-accent size-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-text-primary text-xs font-semibold">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="text-text-secondary text-xs leading-relaxed">
+                  {item.decision}
+                </p>
+                <p className="border-divider text-text-primary border-t pt-2 font-mono text-[11px] leading-snug">
+                  → {item.impact}
+                </p>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </section>
 
-      {/* Pinned UI Showcase Gallery */}
-      <section data-cs-showcase-grid className="space-y-3">
-        <h2 className="text-text-primary text-base font-semibold tracking-tight">
-          Interface Showcase
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {project.caseStudy.showcaseCards.map((card) => (
-            <figure
-              key={card.title}
-              data-cs-showcase
-              className="border-divider bg-surface-muted/65 overflow-hidden rounded-2xl border"
-            >
-              <div className="border-divider relative aspect-video w-full border-b">
-                <Image
-                  src={card.image}
-                  alt={card.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 420px"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="p-4">
-                <p className="text-text-primary text-xs font-semibold">
-                  {card.title}
-                </p>
-                <p className="text-text-secondary mt-1 text-xs leading-relaxed">
-                  {card.caption}
-                </p>
-              </figcaption>
-            </figure>
-          ))}
+      {/* 03 · Code-Verified Outcomes (Google XYZ) */}
+      <section data-cs-reveal className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="text-os-accent font-mono text-[11px] font-semibold tracking-wider uppercase">
+              03 · Verified Engineering Impact
+            </p>
+            <h2 className="text-text-primary mt-1 text-lg font-bold tracking-tight sm:text-xl">
+              Key Deliverables &amp; Outcomes
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setLightboxIndex(0);
+              setLightboxOpen(true);
+            }}
+            className="border-glass-highlight bg-surface text-text-primary hover:bg-surface-elevated focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2"
+          >
+            <Expand className="text-os-accent size-3.5" aria-hidden="true" />
+            <span>Open Horizontal Screen Exhibition</span>
+          </button>
         </div>
+
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {project.caseStudy.highlights.map((highlight) => (
+            <li
+              key={highlight}
+              className="border-divider bg-surface-muted/65 text-text-primary flex items-start gap-2.5 rounded-2xl border p-4 text-xs leading-relaxed sm:text-[13px]"
+            >
+              <Check
+                className="text-terminal-green mt-0.5 size-4 shrink-0"
+                aria-hidden="true"
+              />
+              <span>{highlight}</span>
+            </li>
+          ))}
+        </ul>
       </section>
+
+      {/* Optional Interactive Poster Preview Strip if no Cloudinary video yet */}
+      {!walkthroughSrc ? (
+        <div
+          ref={videoStageRef}
+          className="border-divider bg-surface-muted/45 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3"
+        >
+          <div className="flex items-center gap-3">
+            <div className="border-divider relative h-10 w-16 shrink-0 overflow-hidden rounded-lg border">
+              <Image
+                src={posterUrl}
+                alt={project.shortName}
+                fill
+                sizes="64px"
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-text-primary text-xs font-semibold">
+                Walkthrough Video Reel — Ready for Cloudinary Drop
+              </p>
+              <p className="text-text-muted text-[11px]">
+                Inspect all {allSlides.length} crisp 16:10 captures now in the
+                horizontal exhibition theater.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={togglePlayback}
+            className="border-divider bg-surface text-text-primary hover:bg-surface-elevated inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
+          >
+            {isPlaying ? (
+              <>
+                <Pause className="text-os-accent size-3" aria-hidden="true" />
+                <span>Hide PiP Preview</span>
+              </>
+            ) : (
+              <>
+                <Play className="text-os-accent size-3" aria-hidden="true" />
+                <span>Test Sticky PiP</span>
+              </>
+            )}
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 
@@ -590,6 +744,15 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
       ) : (
         <div className="relative">{innerArticle}</div>
       )}
+
+      {/* ── ACT 3 · Full-Screen DB10 Horizontal Exhibition Modal ───────────── */}
+      <CaseStudyLightboxModal
+        isOpen={lightboxOpen}
+        projectTitle={project.name}
+        slides={allSlides}
+        initialIndex={lightboxIndex}
+        onClose={() => setLightboxOpen(false)}
+      />
 
       {/* Draggable Sticky macOS Picture-in-Picture Mini-Player */}
       {showPip ? (
@@ -624,7 +787,7 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
                 <button
                   type="button"
                   onClick={scrollBackToStage}
-                  aria-label="Scroll back to video stage"
+                  aria-label="Scroll back to top"
                   className="border-glass-border bg-window/85 text-text-primary flex size-6 items-center justify-center rounded-full border"
                 >
                   <ArrowUp className="size-3" aria-hidden="true" />

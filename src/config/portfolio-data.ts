@@ -117,7 +117,7 @@ export const SHOWREEL_CONFIG = {
   previewLoopUrl: null,
   fullVideoUrl: null,
   captionsUrl: null,
-  posterImage: "/assets/placeholders/macbook.png",
+  posterImage: "/assets/projects/integri-ai/landing-hero.webp",
   chapters: [
     { label: "Intro", timestampSeconds: 0 },
     { label: "UI Systems", timestampSeconds: 8 },
@@ -128,48 +128,65 @@ export const SHOWREEL_CONFIG = {
 
 export const DEMO_PROJECTS = [
   {
-    id: "project-alpha",
-    slug: "project-alpha",
-    name: "Project Alpha — AI Workflow Workspace",
-    shortName: "Project Alpha",
-    tagline: "Real-time AI-assisted engineering workspace (Demo Placeholder)",
-    role: "Lead Frontend & Full-Stack Engineer",
+    id: "integri-ai",
+    slug: "integri-ai",
+    name: "Integri AI — 3-App Multi-LLM SaaS Ecosystem",
+    shortName: "Integri AI",
+    tagline:
+      "Multi-model AI web client, 3D/GSAP marketing funnel & 31k-LOC virtualized admin console",
+    role: "Lead Frontend Engineer (Nexar Solutions)",
     year: "2026",
     icon: "/assets/apps/folder.png",
-    posterImage: "/assets/placeholders/project-1.png",
+    posterImage: "/assets/projects/integri-ai/app-multichat.webp",
     microLoopUrl: null,
     walkthroughUrl: null,
     walkthroughCaptionsUrl: null,
-    liveUrl: "https://github.com/MuhammmadAwais",
+    liveUrl: "https://www.integri.app",
     githubUrl: "https://github.com/MuhammmadAwais",
-    stack: ["Next.js 16", "TypeScript", "Tailwind v4", "Supabase", "Vercel AI"],
+    stack: [
+      "React 19",
+      "TypeScript",
+      "Redux Toolkit (7 Slices)",
+      "Native WebSockets",
+      "Web Workers",
+      "Firebase + JWT",
+      "Three.js / GSAP",
+      "29 Locales",
+    ],
     files: [
       {
-        id: "alpha-tldr",
+        id: "integri-tldr",
         name: "TLDR.txt",
         icon: "/assets/apps/txt.png",
         fileType: "txt",
         paragraphs: [
-          "Demo placeholder for Project Alpha. Real case-study details, live metrics, and Saif's micro UI loop will be plugged in during Phase 5.",
-          "Designed to demonstrate split Finder previews, Quick Look file windows, and full scrollable case studies.",
+          "Three-application AI productivity ecosystem uniting the main web client (www.integri.app), the WebGL/GSAP B2B marketing platform (enterprise.integri.app), and the 31,842-LOC operations admin console.",
+          "Supports 28 frontier models across 9 providers with 6 concurrent WebSocket streaming lanes, 16kHz PCM bidirectional voice with VAD, a 1M-token Web Worker GitHub Repo Packer, dual-token Firebase + JWT auth, and 29 locales.",
         ],
       },
       {
-        id: "alpha-preview",
-        name: "Screenshot.png",
+        id: "integri-preview",
+        name: "MultiChat-Workspace.webp",
         icon: "/assets/apps/image.png",
         fileType: "img",
-        imageUrl: "/assets/placeholders/project-1.png",
+        imageUrl: "/assets/projects/integri-ai/app-multichat.webp",
       },
       {
-        id: "alpha-url",
-        name: "project-alpha.dev",
+        id: "integri-landing",
+        name: "Enterprise-Landing.webp",
+        icon: "/assets/apps/image.png",
+        fileType: "img",
+        imageUrl: "/assets/projects/integri-ai/landing-hero.webp",
+      },
+      {
+        id: "integri-url",
+        name: "integri.app",
         icon: "/assets/apps/safari.png",
         fileType: "url",
-        href: "https://github.com/MuhammmadAwais",
+        href: "https://www.integri.app",
       },
       {
-        id: "alpha-case-study",
+        id: "integri-case-study",
         name: "Full case study",
         icon: "/assets/apps/folder.png",
         fileType: "casestudy",
@@ -177,115 +194,271 @@ export const DEMO_PROJECTS = [
     ],
     caseStudy: {
       summary:
-        "Placeholder flagship engineering case study demonstrating dual-route case study architecture and scroll storytelling.",
+        "Architected a 3-surface AI SaaS ecosystem — the 31-route multi-model web client, an 8-scene WebGL/GSAP enterprise landing platform, and a 27-route virtualized admin console — sharing dual-token auth, global memory, and strict state boundaries.",
       problem:
-        "Placeholder description of the user workflow bottleneck and system latency constraints solved in this build.",
+        "Running side-by-side streaming across 4–6 LLMs while ingesting large GitHub repositories, processing 16kHz PCM voice streams, and serving 29 locales easily freezes the browser main thread and creates race conditions across auth, quotas, and state slices.",
       solution:
-        "Placeholder breakdown of server-first Next.js App Router streaming, optimistic mutations, and strict TypeScript boundaries.",
+        "Engineered a singleton WebSocket client with imperative pre-connection message queues and 6 concurrent streaming lanes, offloaded ZIP/AST repository packing to a dedicated Web Worker with ArrayBuffer transfers, separated 7 Redux Toolkit slices, and virtualized admin tables via TanStack Virtual.",
       highlights: [
-        "Streaming AI UX with sub-100ms optimistic state updates",
-        "Strict RLS database isolation and edge caching",
-        "95+ Lighthouse scores across mobile and desktop",
+        "Streamed up to 6 concurrent LLM lanes (28 models across 9 providers) over a singleton WebSocket service with pre-connection queuing and optimistic quota updates",
+        "Offloaded 1M-token GitHub repository ZIP ingestion into a dedicated Web Worker with zero main-thread UI freeze during extraction and filtering",
+        "Unified dual-token authentication (Firebase ID + Backend JWT), RevenueCat/Stripe subscription sync, 16kHz PCM voice over WebSockets, and a 31,842-LOC virtualized admin console",
       ],
       metrics: [
-        { label: "Lighthouse Score", value: "99 / 100" },
-        { label: "P95 API Latency", value: "< 85 ms" },
-        { label: "Bundle Impact", value: "Code-Split" },
+        { label: "Ecosystem Scale", value: "3 Apps · 58 Routes" },
+        { label: "Parallel AI Lanes", value: "6 WS · 28 Models" },
+        { label: "Localization & Admin", value: "29 Locales · 31k LOC" },
+      ],
+      surfaces: [
+        {
+          id: "webapp",
+          label: "AI Web Client",
+          summary:
+            "31-route React 19 + TypeScript workspace featuring 4–6 column Multi-Chat streaming, Custom Agent Builder, Image Studio, 16kHz PCM voice, and Global Memory.",
+        },
+        {
+          id: "landing",
+          label: "3D Marketing Site",
+          summary:
+            "Enterprise conversion funnel combining 8 WebGL/Three.js scenes, a 23-card 3D ring, 6,000px GSAP ScrollTrigger choreography, and direct Brevo lead capture.",
+        },
+        {
+          id: "admin",
+          label: "Ops Admin Console",
+          summary:
+            "31,842-LOC internal operations portal (27 routes) with TanStack Virtual high-density user tables, 5-page Global Memory Calibration, and usage/monetization controls.",
+        },
+      ],
+      gallerySlides: [
+        {
+          id: "integri-s1",
+          surfaceId: "webapp",
+          tag: "Web App · Multi-Chat",
+          title: "4-Column Concurrent Multi-LLM Streaming",
+          image: "/assets/projects/integri-ai/app-multichat.webp",
+          caption:
+            "Side-by-side token streaming across Grok 4, Claude Haiku 4.5, Gemini 3, and GPT-5.2 backed by a singleton WebSocket multiplexer and shared Global Memory context.",
+        },
+        {
+          id: "integri-s2",
+          surfaceId: "landing",
+          tag: "Landing · Enterprise Hero",
+          title: "Enterprise Positioning & Dual-Theme Preview",
+          image: "/assets/projects/integri-ai/landing-hero.webp",
+          caption:
+            "High-conversion above-the-fold hero showcasing dark/light workspace parity, multi-provider trust marks, and zero-friction CTA routing.",
+        },
+        {
+          id: "integri-s3",
+          surfaceId: "landing",
+          tag: "Landing · Capabilities Bento",
+          title: "Isometric Multi-Modal Capabilities Showcase",
+          image: "/assets/projects/integri-ai/landing-highlights.webp",
+          caption:
+            "2×2 visual architecture bento translating voice, cross-platform sync, custom agents, and workspace integrations into scannable buyer proof.",
+        },
+        {
+          id: "integri-s4",
+          surfaceId: "landing",
+          tag: "Landing · Global Memory",
+          title: "Cross-Model Persistent Memory Narrative",
+          image: "/assets/projects/integri-ai/landing-memory.webp",
+          caption:
+            "Visual explanation of how Integri preserves structured user preferences across OpenAI, Anthropic, Google, and xAI sessions without re-prompting.",
+        },
+        {
+          id: "integri-s5",
+          surfaceId: "webapp",
+          tag: "Web App · Light Theme",
+          title: "AI Image Generation Studio & Prompt Gallery",
+          image: "/assets/projects/integri-ai/app-imagegen.webp",
+          caption:
+            "Full Light/Dark theme parity for visual synthesis workflows, paired with 4-step S3 OCR document ingestion and instant gallery inspection.",
+        },
+        {
+          id: "integri-s6",
+          surfaceId: "admin",
+          tag: "Web App & Admin · Agents",
+          title: "Custom Agent Directives & Calibration Controls",
+          image: "/assets/projects/integri-ai/app-agents.webp",
+          caption:
+            "Modular system-directive configuration backed by the 7-slice Redux store and governed from the 27-route virtualized Operations Admin Console.",
+        },
+        {
+          id: "integri-s7",
+          surfaceId: "admin",
+          tag: "Ecosystem · Content Hub",
+          title: "Multi-Locale Knowledge & Publishing Surface",
+          image: "/assets/projects/integri-ai/app-blogs.webp",
+          caption:
+            "CMS-backed editorial publishing surface synchronized across 29 locales with zero layout shift.",
+        },
+      ],
+      storyChapters: [
+        {
+          id: "integri-c1",
+          tag: "Concurrent UX",
+          title: "Comparing 4+ frontier models without tab-switching friction",
+          body: "Power users previously copy-pasted prompts across separate AI subscriptions. The Multi-Chat workspace dispatches one prompt across up to 6 concurrent WebSocket lanes, streaming tokens independently per column while keeping quota reconciliation optimistic and jank-free.",
+          image: "/assets/projects/integri-ai/app-multichat.webp",
+        },
+        {
+          id: "integri-c2",
+          tag: "Conversion Funnel",
+          title: "Bridging 3D WebGL spectacle with B2B conversion speed",
+          body: "The enterprise marketing surface pairs 8 interactive Three.js / GSAP ScrollTrigger scenes with a clean split dark/light product preview and direct Brevo REST lead capture — communicating multi-model breadth in under 5 seconds.",
+          image: "/assets/projects/integri-ai/landing-hero.webp",
+        },
+        {
+          id: "integri-c3",
+          tag: "Theme & Modality Parity",
+          title: "Unified design tokens across text, image, voice & 29 locales",
+          body: "Every modal, image generation studio, and custom agent directive honors full Light/Dark parity and RTL/LTR localization across 29 languages, governed centrally through the 31,842-LOC virtualized Operations Admin portal.",
+          image: "/assets/projects/integri-ai/app-imagegen.webp",
+        },
+      ],
+      tradeOffs: [
+        {
+          title: "Dedicated Web Worker for Repo Packing",
+          decision:
+            "Offloaded GitHub ZIP archive extraction and 1M-token file filtering to a Web Worker using transferable ArrayBuffers instead of parsing on the UI thread.",
+          impact:
+            "Kept typing, scrolling, and concurrent WebSocket rendering fluid during heavy repository ingestion.",
+        },
+        {
+          title: "Native WebSocket + 16kHz PCM Voice",
+          decision:
+            "Built a custom singleton WebSocket layer with pre-connection queueing and client-side VAD instead of a heavy wrapper SDK.",
+          impact:
+            "Predictable reconnect recovery across 6 simultaneous chat lanes and bidirectional audio streams.",
+        },
+        {
+          title: "TanStack Virtual in 31k-LOC Admin",
+          decision:
+            "Virtualized high-volume user and telemetry tables and isolated 7 Redux Toolkit slices across feature boundaries.",
+          impact:
+            "Smooth 60fps scrolling over large operational datasets without cross-slice re-render cascades.",
+        },
       ],
       architectureNodes: [
         {
           id: "client",
-          label: "Next.js RSC Shell",
-          sublabel: "React 19 Streaming UI",
+          label: "React 19 Web Client",
+          sublabel: "7 Redux Slices · 29 Locales",
           column: 0,
           row: 0,
         },
         {
-          id: "ai-edge",
-          label: "Edge AI Orchestrator",
-          sublabel: "Vercel AI SDK · Tools",
+          id: "worker",
+          label: "Web Worker + Voice",
+          sublabel: "1M-Tok Packer · 16kHz PCM",
+          column: 0,
+          row: 1,
+        },
+        {
+          id: "ws",
+          label: "6-Lane WS Gateway",
+          sublabel: "28 Models · 9 Providers",
           column: 1,
           row: 0,
         },
         {
-          id: "cache",
-          label: "Runtime State Store",
-          sublabel: "Optimistic Mutations",
+          id: "admin",
+          label: "31k-LOC Ops Admin",
+          sublabel: "TanStack Virtual · Memory",
           column: 1,
           row: 1,
         },
         {
-          id: "db",
-          label: "Supabase Postgres",
-          sublabel: "Row-Level Security",
+          id: "auth",
+          label: "Firebase + JWT + S3",
+          sublabel: "Dual-Token · RevenueCat",
           column: 2,
           row: 0,
         },
       ],
       architectureEdges: [
-        { from: "client", to: "ai-edge", label: "Stream" },
-        { from: "client", to: "cache", label: "1:1 Optimistic" },
-        { from: "ai-edge", to: "db", label: "Persist" },
-        { from: "cache", to: "db", label: "Sync" },
+        { from: "client", to: "ws", label: "6 Lanes" },
+        { from: "worker", to: "ws", label: "ArrayBuffer" },
+        { from: "ws", to: "auth", label: "JWT + OCR" },
+        { from: "admin", to: "auth", label: "Calibrate" },
       ],
       showcaseCards: [
         {
-          title: "Command & Prompt Workspace",
+          title: "4-Column Concurrent Multi-Chat",
           caption:
-            "Streaming token output paired with optimistic action cards (Demo Preview).",
-          image: "/assets/placeholders/project-1.png",
+            "Synchronized streaming across Grok 4, Claude Haiku 4.5, Gemini 3, and GPT-5.2.",
+          image: "/assets/projects/integri-ai/app-multichat.webp",
         },
         {
-          title: "Edge Telemetry Overview",
+          title: "Enterprise Marketing Platform",
           caption:
-            "Low-latency execution trace and clean state inspection (Demo Preview).",
-          image: "/assets/placeholders/macbook.png",
+            "WebGL + GSAP conversion funnel driving cross-platform installs and B2B trials.",
+          image: "/assets/projects/integri-ai/landing-hero.webp",
         },
       ],
     },
   },
   {
-    id: "project-beta",
-    slug: "project-beta",
-    name: "Project Beta — Realtime Platform",
-    shortName: "Project Beta",
-    tagline: "High-concurrency web platform with live telemetry (Demo)",
-    role: "Senior Frontend Engineer",
+    id: "ride-with-pals",
+    slug: "ride-with-pals",
+    name: "Ride With Pals — Geospatial Endurance Platform",
+    shortName: "Ride With Pals",
+    tagline:
+      "Dual-app cycling & endurance club platform (Web App + Landing + Admin) with GPX telemetry & Stripe Connect",
+    role: "Lead Frontend Engineer (Nexar Solutions)",
     year: "2026",
     icon: "/assets/apps/folder.png",
-    posterImage: "/assets/placeholders/project-2.png",
+    posterImage: "/assets/projects/ride-with-pals/map-clubs.webp",
     microLoopUrl: null,
     walkthroughUrl: null,
     walkthroughCaptionsUrl: null,
-    liveUrl: "https://github.com/MuhammmadAwais",
+    liveUrl: "https://ride-with-pals.vercel.app",
     githubUrl: "https://github.com/MuhammmadAwais",
-    stack: ["React 19", "Next.js", "PostgreSQL", "Motion", "Zod"],
+    stack: [
+      "React 19",
+      "TypeScript (302 Modules)",
+      "RTK Query (158 Endpoints)",
+      "Socket.IO Chat",
+      "GPX 1.1 / Haversine",
+      "Stripe Connect",
+      "Strava OAuth",
+      "Lingui (17 Locales)",
+    ],
     files: [
       {
-        id: "beta-tldr",
+        id: "rwp-tldr",
         name: "TLDR.txt",
         icon: "/assets/apps/txt.png",
         fileType: "txt",
         paragraphs: [
-          "Demo placeholder for Project Beta. Showcases complex data grids, real-time presence, and accessible keyboard workflows.",
+          "Dual-application endurance sports platform combining the public landing & athlete web application (Ride-WP) with a dedicated club & platform operations portal (Ride-WP-Admin).",
+          "Built across 302 TypeScript modules, 156 routes, 158 RTK Query endpoints, 17 Lingui locales, a zero-dependency DOMParser GPX 1.1 elevation/slope engine, 7-stage geocoder, Socket.IO 8s ACK chat, Strava OAuth, and Stripe Connect commercial payouts.",
         ],
       },
       {
-        id: "beta-preview",
-        name: "Screenshot.png",
+        id: "rwp-map",
+        name: "Geospatial-Club-Map.webp",
         icon: "/assets/apps/image.png",
         fileType: "img",
-        imageUrl: "/assets/placeholders/project-2.png",
+        imageUrl: "/assets/projects/ride-with-pals/map-clubs.webp",
       },
       {
-        id: "beta-url",
-        name: "project-beta.dev",
+        id: "rwp-telemetry",
+        name: "Cornisas-GPX-Route.webp",
+        icon: "/assets/apps/image.png",
+        fileType: "img",
+        imageUrl: "/assets/projects/ride-with-pals/cornisas-tall.webp",
+      },
+      {
+        id: "rwp-url",
+        name: "ride-with-pals.vercel.app",
         icon: "/assets/apps/safari.png",
         fileType: "url",
-        href: "https://github.com/MuhammmadAwais",
+        href: "https://ride-with-pals.vercel.app",
       },
       {
-        id: "beta-case-study",
+        id: "rwp-case-study",
         name: "Full case study",
         icon: "/assets/apps/folder.png",
         fileType: "casestudy",
@@ -293,108 +466,795 @@ export const DEMO_PROJECTS = [
     ],
     caseStudy: {
       summary:
-        "Placeholder architecture study highlighting resilient state synchronization and fluid Apple-grade motion.",
+        "Engineered a large-scale dual-app geospatial endurance platform (302 TypeScript modules, 156 routes, 158 RTK Query endpoints) uniting club discovery, GPX route telemetry, real-time rider chat, Strava sync, and Stripe Connect administration.",
       problem:
-        "Placeholder explanation of data staleness and UI jitter under concurrent live updates.",
+        "Endurance clubs juggle disconnected tools for route GPX files, regional discovery maps, ride RSVPs, member chat, and commercial membership payouts — creating brittle caches, slow map renders, and inconsistent role permissions across 17 languages.",
       solution:
-        "Placeholder implementation using deterministic state reducers, virtualized lists, and GPU-composited springs.",
+        "Structured a 158-endpoint RTK Query normalized cache with 5-flag RBAC and HTTP 402 subscription recovery, built a zero-dependency client-side DOMParser GPX 1.1 & Haversine slope calculator, wired a 7-stage fallback geocoder, and separated club finance & moderation into a dedicated Admin portal.",
       highlights: [
-        "Interruptible gesture and spring UI interactions",
-        "Zero-CLS responsive layouts across desktop and iOS",
-        "End-to-end Zod contract validation",
+        "Scaled 302 strict TypeScript modules, 156 routes, and 158 RTK Query endpoints with tag-based invalidation and 5-flag RBAC across Web App and Admin Panel",
+        "Built a zero-dependency browser GPX 1.1 parser & Haversine distance/grade engine powering interactive route elevation maps and athlete pace telemetry",
+        "Shipped Socket.IO real-time club chat with 8-second ACK reliability, Strava OAuth activity sync, 17 Lingui locales, and Stripe Connect commercial payouts",
       ],
       metrics: [
-        { label: "Frame Rate", value: "60–120 fps" },
-        { label: "Type Coverage", value: "100% Strict" },
-        { label: "TTFB", value: "< 50 ms" },
+        { label: "Codebase Scale", value: "302 Modules · 156 Routes" },
+        { label: "API Surface", value: "158 RTK Endpoints" },
+        { label: "Global Reach", value: "17 Locales · GPX 1.1" },
+      ],
+      surfaces: [
+        {
+          id: "webapp",
+          label: "Athlete Web App & Landing",
+          summary:
+            "Public discovery landing, clustered regional club map (69+ pins), GPX route telemetry, monthly ride agendas, Strava sync, and Socket.IO club chat.",
+        },
+        {
+          id: "admin",
+          label: "Club & Platform Admin",
+          summary:
+            "Dark bento club governance console, 5-flag RBAC permissions, onboarding phases, HTTP 402 billing recovery, and PCI-DSS Stripe Connect payout dashboards.",
+        },
+      ],
+      gallerySlides: [
+        {
+          id: "rwp-s1",
+          surfaceId: "webapp",
+          tag: "Web App · Geospatial Map",
+          title: "Clustered Regional Club Map & Glass Filters",
+          image: "/assets/projects/ride-with-pals/map-clubs.webp",
+          caption:
+            "Interactive map clustering 69+ cycling and running clubs with instant sport-discipline filtering and viewport-bounded queries.",
+        },
+        {
+          id: "rwp-s2",
+          surfaceId: "webapp",
+          tag: "Web App · GPX Telemetry",
+          title: "Cornisas Ride — GPX Route, Slope & Athlete Roster",
+          image: "/assets/projects/ride-with-pals/cornisas-tall.webp",
+          caption:
+            "Zero-dependency browser DOMParser GPX 1.1 parser rendering Mallorca route geometry, Haversine climb grades, pace targets, and live RSVPs.",
+        },
+        {
+          id: "rwp-s3",
+          surfaceId: "webapp",
+          tag: "Landing · Club Onboarding",
+          title: "Editorial Split-Screen Club Creation Flow",
+          image: "/assets/projects/ride-with-pals/onboarding-split.webp",
+          caption:
+            "Multi-phase club registration pairing dark editorial endurance photography with structured validation and 7-stage geocoding.",
+        },
+        {
+          id: "rwp-s4",
+          surfaceId: "webapp",
+          tag: "Web App · Discovery",
+          title: "Explore Clubs Dark Grid & Discipline Filters",
+          image: "/assets/projects/ride-with-pals/explore-grid.webp",
+          caption:
+            "High-contrast card architecture across road cycling, gravel, trail running, and triathlon communities with RTK Query prefetching.",
+        },
+        {
+          id: "rwp-s5",
+          surfaceId: "webapp",
+          tag: "Web App · Calendar",
+          title: "Monthly Ride Schedule & Agenda Export",
+          image: "/assets/projects/ride-with-pals/schedule.webp",
+          caption:
+            "Synchronized club calendar with recurring group departures, weather-aware ride windows, and instant attendance tracking.",
+        },
+        {
+          id: "rwp-s6",
+          surfaceId: "admin",
+          tag: "Admin · Club Governance",
+          title: "Dark Bento Club Management & 5-Flag RBAC",
+          image: "/assets/projects/ride-with-pals/club-admin.webp",
+          caption:
+            "Centralized club captain & platform admin controls managing roles, member tiers, and route approvals without state drift.",
+        },
+        {
+          id: "rwp-s7",
+          surfaceId: "admin",
+          tag: "Admin · Stripe Connect",
+          title: "Commercial Payouts & Billing Recovery Flow",
+          image: "/assets/projects/ride-with-pals/stripe-payouts.webp",
+          caption:
+            "Stripe Connect onboarding, payout ledger visibility, and deterministic HTTP 402 payment-required recovery states.",
+        },
+      ],
+      storyChapters: [
+        {
+          id: "rwp-c1",
+          tag: "Geospatial Discovery",
+          title: "Mapping 69+ endurance clubs with zero map-pan stutter",
+          body: "Athletes discover nearby clubs through a clustered regional map paired with floating dark-glass sport filters and a 7-stage geocoder fallback — keeping viewport interactions fluid even with dense marker sets.",
+          image: "/assets/projects/ride-with-pals/map-clubs.webp",
+        },
+        {
+          id: "rwp-c2",
+          tag: "Client-Side Telemetry",
+          title: "Parsing GPX 1.1 routes & slope profiles right in the browser",
+          body: "Instead of blocking on a backend geometry service for every uploaded track, a zero-dependency DOMParser + Haversine engine extracts elevation gain, grade segments, and route polylines instantly for full ride telemetry pages.",
+          image: "/assets/projects/ride-with-pals/cornisas-tall.webp",
+          isTallScroll: true,
+        },
+        {
+          id: "rwp-c3",
+          tag: "Commercial Ops & RBAC",
+          title: "Club governance & Stripe Connect payouts in one admin plane",
+          body: "Five granular RBAC flags separate athletes, ride leaders, club treasurers, and platform admins across 158 RTK Query endpoints, backed by PCI-DSS Stripe Connect payout dashboards and Socket.IO 8s ACK chat.",
+          image: "/assets/projects/ride-with-pals/stripe-payouts.webp",
+        },
+      ],
+      tradeOffs: [
+        {
+          title: "Zero-Dep Browser GPX 1.1 Engine",
+          decision:
+            "Parsed GPX XML tracks with native DOMParser + Haversine math in TypeScript instead of importing heavy GIS libraries.",
+          impact:
+            "Instant route preview on upload with minimal bundle footprint across mobile and desktop.",
+        },
+        {
+          title: "158-Endpoint RTK Query Architecture",
+          decision:
+            "Standardized all REST interactions, tag invalidation, and HTTP 402 billing recovery inside typed RTK Query slices.",
+          impact:
+            "Eliminated duplicate fetches and kept Web App + Admin views consistent across 156 routes.",
+        },
+        {
+          title: "Socket.IO 8-Second ACK Chat Queue",
+          decision:
+            "Added explicit 8s server acknowledgment timeouts and retry states for group ride messaging.",
+          impact:
+            "Prevented silent message drops for riders checking route updates on flaky cellular connections.",
+        },
       ],
       architectureNodes: [
         {
-          id: "ui",
-          label: "Virtualized Grid",
-          sublabel: "60–120fps Viewport",
+          id: "webapp",
+          label: "Ride-WP Web App",
+          sublabel: "302 Modules · 17 Locales",
           column: 0,
           row: 0,
         },
         {
-          id: "reducer",
-          label: "Deterministic Engine",
-          sublabel: "Zod-Guarded Actions",
+          id: "gpx",
+          label: "GPX 1.1 & Geocoder",
+          sublabel: "DOMParser · 7-Stage Geo",
+          column: 0,
+          row: 1,
+        },
+        {
+          id: "rtk",
+          label: "RTK Query + RBAC",
+          sublabel: "158 Endpoints · 5 Flags",
           column: 1,
           row: 0,
         },
         {
-          id: "presence",
-          label: "Presence Channel",
-          sublabel: "Delta Sync Protocol",
+          id: "socket",
+          label: "Socket.IO Realtime",
+          sublabel: "8s ACK Ride Chat",
+          column: 1,
+          row: 1,
+        },
+        {
+          id: "integrations",
+          label: "Stripe & Strava APIs",
+          sublabel: "Connect Payouts · OAuth",
+          column: 2,
+          row: 0,
+        },
+      ],
+      architectureEdges: [
+        { from: "webapp", to: "rtk", label: "Typed Cache" },
+        { from: "gpx", to: "webapp", label: "0ms Parse" },
+        { from: "rtk", to: "integrations", label: "402 Recovery" },
+        { from: "socket", to: "integrations", label: "Live Sync" },
+      ],
+      showcaseCards: [
+        {
+          title: "Clustered Geospatial Club Map",
+          caption:
+            "Regional endurance club search with glass discipline filters and 7-stage geocoding.",
+          image: "/assets/projects/ride-with-pals/map-clubs.webp",
+        },
+        {
+          title: "Stripe Connect Club Payouts",
+          caption:
+            "Commercial membership payouts and 5-flag RBAC governance in the Admin portal.",
+          image: "/assets/projects/ride-with-pals/stripe-payouts.webp",
+        },
+      ],
+    },
+  },
+  {
+    id: "zentris",
+    slug: "zentris",
+    name: "Zentris — Full-Stack Multimodal AI Platform",
+    shortName: "Zentris",
+    tagline:
+      "Solo flagship AI EdTech platform: live voice + ELKjs whiteboard tutor, WASM CV oral defense & career simulator",
+    role: "Creator & Full-Stack Engineer (Personal Flagship)",
+    year: "2026",
+    icon: "/assets/apps/folder.png",
+    posterImage: "/assets/projects/zentris/forge-whiteboard.webp",
+    microLoopUrl: null,
+    walkthroughUrl: null,
+    walkthroughCaptionsUrl: null,
+    liveUrl: "https://zentris-beige.vercel.app",
+    githubUrl: "https://github.com/MuhammmadAwais",
+    stack: [
+      "Next.js 16.3",
+      "React 19",
+      "TypeScript",
+      "Gemini Live PCM16",
+      "ELKjs + React Flow",
+      "MediaPipe WASM",
+      "Supabase + pgvector",
+      "Tailwind CSS v4",
+    ],
+    files: [
+      {
+        id: "zentris-tldr",
+        name: "TLDR.txt",
+        icon: "/assets/apps/txt.png",
+        fileType: "txt",
+        paragraphs: [
+          "Personal competition flagship engineered solo end-to-end with Next.js 16.3.6, React 19, TypeScript, and 13 pgvector + Row-Level Security Supabase PostgreSQL tables across 21 pages.",
+          "Combines Forge Studio (non-blocking Gemini Live PCM16 voice Director synchronized to a 9-grammar ELKjs live whiteboard via a 24-token StreamingCueMatcher), Viva Studio (100% browser WASM MediaPipe gaze-proctored oral exams with 0 KB webcam video upload), and Career Guide (0ms Shannon-entropy financial & university risk simulator).",
+        ],
+      },
+      {
+        id: "zentris-forge",
+        name: "Forge-Studio-Whiteboard.webp",
+        icon: "/assets/apps/image.png",
+        fileType: "img",
+        imageUrl: "/assets/projects/zentris/forge-whiteboard.webp",
+      },
+      {
+        id: "zentris-dashboard",
+        name: "Student-Dashboard.webp",
+        icon: "/assets/apps/image.png",
+        fileType: "img",
+        imageUrl: "/assets/projects/zentris/dashboard.webp",
+      },
+      {
+        id: "zentris-url",
+        name: "zentris-beige.vercel.app",
+        icon: "/assets/apps/safari.png",
+        fileType: "url",
+        href: "https://zentris-beige.vercel.app",
+      },
+      {
+        id: "zentris-case-study",
+        name: "Full case study",
+        icon: "/assets/apps/folder.png",
+        fileType: "casestudy",
+      },
+    ],
+    caseStudy: {
+      summary:
+        "Solo-architected multimodal AI learning platform uniting a live Gemini PCM16 voice tutor synchronized with an ELKjs whiteboard compiler, privacy-first browser WASM proctored oral exams, and a deterministic career risk engine backed by 13 pgvector/RLS Supabase tables.",
+      problem:
+        "Standard chat-box AI tutors fail for visual STEM concepts and academic integrity: text walls don't draw diagrams in sync with voice explanations, server-side webcam proctoring destroys privacy and bandwidth, and career guidance tools hallucinate ungrounded numbers.",
+      solution:
+        "Designed a non-blocking <35-token voice Director piped through a 24-token StreamingCueMatcher that triggers deterministic ELKjs 9-grammar whiteboard layouts as the tutor speaks, ran MediaPipe gaze/face tracking 100% client-side in WASM (0 KB video uploaded), and built a deterministic 0ms Shannon-entropy career & budget simulator.",
+      highlights: [
+        "Synchronized Gemini Live PCM16 bidirectional voice with a 9-grammar ELKjs whiteboard compiler via a custom 24-token StreamingCueMatcher (<35-token non-blocking Director)",
+        "Ran real-time oral exam gaze & integrity proctoring 100% in browser WASM (MediaPipe) — 0 KB of student webcam video ever leaves the device",
+        "Engineered 13 Supabase PostgreSQL + pgvector tables with strict Row-Level Security alongside a deterministic 0ms Shannon-entropy university & 5-year budget simulator",
+      ],
+      metrics: [
+        { label: "Full-Stack Core", value: "21 Pages · 13 pgvector" },
+        { label: "WASM Privacy", value: "0 KB Video Upload" },
+        { label: "Voice ↔ Diagram", value: "24-Tok Cue Sync" },
+      ],
+      surfaces: [
+        {
+          id: "forge",
+          label: "Forge Studio (Voice + Board)",
+          summary:
+            "Real-time Dr. Aris PCM16 voice tutor drawing synchronized network topologies, flowcharts, and STEM diagrams on an ELKjs canvas.",
+        },
+        {
+          id: "viva",
+          label: "Viva Studio (WASM Exam)",
+          summary:
+            "Socratic oral defense suite with 100% client-side MediaPipe proctoring and full spoken-transcript rubric diagnostics.",
+        },
+        {
+          id: "career",
+          label: "Career Guide (Risk Engine)",
+          summary:
+            "Deterministic 0ms Shannon-entropy university risk matrix (VU vs NUST SEECS) and 5-year financial trajectory modeling.",
+        },
+      ],
+      gallerySlides: [
+        {
+          id: "zentris-s1",
+          surfaceId: "forge",
+          tag: "Forge Studio · Multimodal",
+          title: "Dr. Aris Voice Tutor + Live Star-Topology Whiteboard",
+          image: "/assets/projects/zentris/forge-whiteboard.webp",
+          caption:
+            "Gemini Live PCM16 voice streaming synchronized via a 24-token StreamingCueMatcher to compile and animate ELKjs technical diagrams mid-sentence.",
+        },
+        {
+          id: "zentris-s2",
+          surfaceId: "career",
+          tag: "Career Guide · Risk Matrix",
+          title: "8-Factor University & Career Risk Comparison",
+          image: "/assets/projects/zentris/career-risk.webp",
+          caption:
+            "Deterministic 0ms Shannon-entropy risk modeling comparing degree pathways across tuition burden, employability, and curriculum depth.",
+        },
+        {
+          id: "zentris-s3",
+          surfaceId: "forge",
+          tag: "Core · Learning Hub",
+          title: "Student Mastery Dashboard & Book Ingestion",
+          image: "/assets/projects/zentris/dashboard.webp",
+          caption:
+            "Tracks topic mastery (88% ring), study streaks, and pgvector-indexed study books feeding both Forge Studio and Viva exams.",
+        },
+        {
+          id: "zentris-s4",
+          surfaceId: "career",
+          tag: "Career Guide · Financials",
+          title: "5-Year Financial & Budget Trajectory Chart",
+          image: "/assets/projects/zentris/career-budget.webp",
+          caption:
+            "Interactive area chart modeling cumulative tuition, living costs, and projected ROI with instant zero-latency recalculation.",
+        },
+        {
+          id: "zentris-s5",
+          surfaceId: "viva",
+          tag: "Viva Studio · Rubric Report",
+          title: "Spoken-Transcript Oral Defense Diagnostic Report",
+          image: "/assets/projects/zentris/viva-rubric-tall.webp",
+          caption:
+            "Full post-exam rubric scoring conceptual accuracy, spoken clarity, and browser-WASM proctoring integrity without uploading webcam streams.",
+        },
+        {
+          id: "zentris-s6",
+          surfaceId: "forge",
+          tag: "Auth · Obsidian Glass",
+          title: "Iridescent Dark-Glass Authentication Surface",
+          image: "/assets/projects/zentris/auth-glass.webp",
+          caption:
+            "Supabase Auth gateway with strict Row-Level Security isolating every student's pgvector book chunks and exam transcripts.",
+        },
+      ],
+      storyChapters: [
+        {
+          id: "zentris-c1",
+          tag: "Voice ↔ Canvas Sync",
+          title: "Drawing live diagrams in exact lockstep with spoken voice",
+          body: "Rather than waiting for a full LLM response before rendering a chart, Forge Studio pipes Gemini Live PCM16 transcripts through a 24-token StreamingCueMatcher that triggers deterministic ELKjs layouts mid-explanation.",
+          image: "/assets/projects/zentris/forge-whiteboard.webp",
+        },
+        {
+          id: "zentris-c2",
+          tag: "Edge Privacy · WASM",
+          title: "Proctored oral defense with 0 KB of webcam data uploaded",
+          body: "Viva Studio executes MediaPipe computer-vision gaze tracking entirely inside browser WebAssembly, scoring spoken transcripts against structured rubrics and generating full diagnostic breakdowns with zero video bandwidth cost.",
+          image: "/assets/projects/zentris/viva-rubric-tall.webp",
+          isTallScroll: true,
+        },
+        {
+          id: "zentris-c3",
+          tag: "Deterministic Modeling",
+          title:
+            "Grounding student career & budget trade-offs in math, not hype",
+          body: "Career Guide combines an 8-factor university risk matrix with 5-year budget trajectories calculated deterministically in 0ms on the client so students can stress-test real financial decisions.",
+          image: "/assets/projects/zentris/career-risk.webp",
+        },
+      ],
+      tradeOffs: [
+        {
+          title: "24-Token StreamingCueMatcher",
+          decision:
+            "Decoupled a lightweight <35-token voice Director from the 9-grammar ELKjs diagram compiler using deterministic cue tokens.",
+          impact:
+            "Diagrams appear on-beat while the tutor speaks without blocking audio synthesis latency.",
+        },
+        {
+          title: "100% Browser WASM Proctoring",
+          decision:
+            "Ran MediaPipe face/gaze inference in client WebAssembly instead of streaming WebRTC/HLS video to a backend GPU.",
+          impact:
+            "0 KB webcam upload, instant privacy compliance, and $0 server inference cost.",
+        },
+        {
+          title: "pgvector + RLS Multi-Table Isolation",
+          decision:
+            "Enforced PostgreSQL Row-Level Security across all 13 Supabase tables (books, vector embeddings, rubrics, sessions).",
+          impact:
+            "Student study material and exam evaluations remain strictly tenant-isolated at the database layer.",
+        },
+      ],
+      architectureNodes: [
+        {
+          id: "next",
+          label: "Next.js 16 App",
+          sublabel: "21 Pages · React 19",
+          column: 0,
+          row: 0,
+        },
+        {
+          id: "wasm",
+          label: "MediaPipe WASM",
+          sublabel: "0 KB Video · Local CV",
+          column: 0,
+          row: 1,
+        },
+        {
+          id: "gemini",
+          label: "Gemini Live PCM16",
+          sublabel: "CueMatcher + ELKjs",
+          column: 1,
+          row: 0,
+        },
+        {
+          id: "entropy",
+          label: "Career Risk Engine",
+          sublabel: "0ms Shannon Entropy",
+          column: 1,
+          row: 1,
+        },
+        {
+          id: "supabase",
+          label: "Supabase Postgres",
+          sublabel: "13 pgvector + RLS Tables",
+          column: 2,
+          row: 0,
+        },
+      ],
+      architectureEdges: [
+        { from: "next", to: "gemini", label: "PCM16 Stream" },
+        { from: "wasm", to: "next", label: "Integrity Events" },
+        { from: "gemini", to: "supabase", label: "RAG + Rubrics" },
+        { from: "entropy", to: "supabase", label: "Persist Plans" },
+      ],
+      showcaseCards: [
+        {
+          title: "Forge Studio — Voice & ELKjs Whiteboard",
+          caption:
+            "Real-time voice tutoring synchronized with deterministic network & STEM diagrams.",
+          image: "/assets/projects/zentris/forge-whiteboard.webp",
+        },
+        {
+          title: "Career Guide — 8-Factor Risk Matrix",
+          caption:
+            "Deterministic university comparison and 5-year financial trajectory modeling.",
+          image: "/assets/projects/zentris/career-risk.webp",
+        },
+      ],
+    },
+  },
+  {
+    id: "autonexa",
+    slug: "autonexa",
+    name: "AutoNexa — 24h Sealed-Bid Vehicle Exchange",
+    shortName: "AutoNexa",
+    tagline:
+      "Bilingual (EN/FR) Canadian automotive marketplace: 57 API routes, 23 PostGIS/RLS tables & atomic sealed-bid RPCs",
+    role: "Lead Frontend & Full-Stack Engineer",
+    year: "2026",
+    icon: "/assets/apps/folder.png",
+    posterImage: "/assets/projects/autonexa/hero-valuation.webp",
+    microLoopUrl: null,
+    walkthroughUrl: null,
+    walkthroughCaptionsUrl: null,
+    liveUrl: "https://camp-amber.vercel.app",
+    githubUrl: "https://github.com/MuhammmadAwais",
+    stack: [
+      "Next.js 16.3",
+      "TypeScript",
+      "Supabase + PostGIS",
+      "57 API Routes",
+      "Atomic FOR UPDATE RPC",
+      "AAL2 TOTP MFA",
+      "Law-25 Audit Chain",
+      "EN / FR Bilingual",
+    ],
+    files: [
+      {
+        id: "autonexa-tldr",
+        name: "TLDR.txt",
+        icon: "/assets/apps/txt.png",
+        fileType: "txt",
+        paragraphs: [
+          "Canada's 24-hour sealed-bid wholesale vehicle exchange uniting a luxury editorial consumer VIN appraisal experience with a 3-portal B2B platform (Seller Telemetry, OMVIC Dealer Floor, Compliance Moderation Admin).",
+          "Engineered across 36 bilingual EN/FR pages, 57 Next.js API routes, 23 PostGIS + RLS Supabase tables, atomic FOR UPDATE Postgres RPCs (submit_dealer_bid in bigint CAD cents), AAL2 TOTP MFA, 115 Canadian postal centroids, and a Quebec Law-25 erasure-safe SHA-256 chained audit log.",
+        ],
+      },
+      {
+        id: "autonexa-hero",
+        name: "Twilight-VIN-Hero.webp",
+        icon: "/assets/apps/image.png",
+        fileType: "img",
+        imageUrl: "/assets/projects/autonexa/hero-valuation.webp",
+      },
+      {
+        id: "autonexa-admin",
+        name: "Compliance-Moderation.webp",
+        icon: "/assets/apps/image.png",
+        fileType: "img",
+        imageUrl: "/assets/projects/autonexa/admin-moderation.webp",
+      },
+      {
+        id: "autonexa-url",
+        name: "camp-amber.vercel.app",
+        icon: "/assets/apps/safari.png",
+        fileType: "url",
+        href: "https://camp-amber.vercel.app",
+      },
+      {
+        id: "autonexa-case-study",
+        name: "Full case study",
+        icon: "/assets/apps/folder.png",
+        fileType: "casestudy",
+      },
+    ],
+    caseStudy: {
+      summary:
+        "Full-stack bilingual (EN/FR) Canadian wholesale vehicle exchange pairing a warm luxury consumer valuation funnel with a high-integrity 3-portal B2B backend: 57 API routes, 23 PostGIS/RLS tables, atomic FOR UPDATE sealed-bid RPCs, and Law-25 compliance.",
+      problem:
+        "Sealed-bid automotive auctions suffer from concurrent bid race conditions, floating-point currency rounding bugs, weak dealer verification, and Quebec Law-25 privacy obligations that conflict with immutable financial audit logs.",
+      solution:
+        "Moved bid submission into an atomic PostgreSQL FOR UPDATE RPC (`submit_dealer_bid`) storing all currency in integer `bigint` CAD cents, enforced AAL2 TOTP MFA + OMVIC dealer gating across 23 PostGIS/RLS tables, mapped 115 Canadian postal centroids, and built an erasure-safe SHA-256 hash-chained audit trail.",
+      highlights: [
+        "Eliminated concurrent auction race conditions and currency drift via an atomic PostgreSQL FOR UPDATE RPC (`submit_dealer_bid`) storing prices in integer `bigint` CAD cents",
+        "Engineered 36 bilingual (EN/FR) pages, 57 API routes, and 23 PostGIS + Row-Level Security tables serving Seller, OMVIC Dealer, and Compliance Admin portals",
+        "Hardened governance with AAL2 TOTP MFA, 115 Canadian postal centroid lookups, and a Quebec Law-25 erasure-safe SHA-256 chained audit log",
+      ],
+      metrics: [
+        { label: "Backend & Data", value: "57 APIs · 23 Tables" },
+        { label: "Auction Integrity", value: "FOR UPDATE · bigint" },
+        { label: "Compliance", value: "AAL2 MFA · Law-25" },
+      ],
+      surfaces: [
+        {
+          id: "consumer",
+          label: "Consumer Valuation Funnel",
+          summary:
+            "Warm editorial consumer experience (EN/FR) with 17-character VIN / postal lookup, body-type filtering, and competitive trust comparisons.",
+        },
+        {
+          id: "seller",
+          label: "Seller Telemetry Portal",
+          summary:
+            "Real-time appraisal tracking ($36,500 CAD offers), OMVIC/Law-25 verification badges, and 24-hour sealed auction countdowns.",
+        },
+        {
+          id: "admin",
+          label: "Compliance & Moderation Admin",
+          summary:
+            "Dark high-density operations queue for inspecting vehicle dossiers, dealer credentials, and SHA-256 chained compliance logs.",
+        },
+      ],
+      gallerySlides: [
+        {
+          id: "autonexa-s1",
+          surfaceId: "consumer",
+          tag: "Consumer · VIN Funnel",
+          title: "Twilight Hero & Instant 17-Char VIN Appraisal",
+          image: "/assets/projects/autonexa/hero-valuation.webp",
+          caption:
+            "High-trust luxury automotive entry pairing instant VIN/Canadian postal-code validation with body-type quick selectors.",
+        },
+        {
+          id: "autonexa-s2",
+          surfaceId: "admin",
+          tag: "Admin · Moderation Queue",
+          title: "Compliance Dossier & Listing Moderation Queue",
+          image: "/assets/projects/autonexa/admin-moderation.webp",
+          caption:
+            "B2B operations interface reviewing submitted vehicle dossiers, VIN histories, and OMVIC compliance flags prior to auction floor release.",
+        },
+        {
+          id: "autonexa-s3",
+          surfaceId: "seller",
+          tag: "Seller · Telemetry",
+          title: "Seller Dashboard & Sealed-Bid Offer Telemetry",
+          image: "/assets/projects/autonexa/seller-dashboard.webp",
+          caption:
+            "Live offer summaries in exact CAD currency, auction status pills, and OMVIC/Law-25 verification indicators.",
+        },
+        {
+          id: "autonexa-s4",
+          surfaceId: "consumer",
+          tag: "Consumer · Conversion",
+          title: "Competitive Trust Matrix — Why Sealed Bids Win",
+          image: "/assets/projects/autonexa/trust-matrix.webp",
+          caption:
+            "Warm editorial comparison framing AutoNexa's 24h competitive wholesale exchange against traditional dealership haggling.",
+        },
+        {
+          id: "autonexa-s5",
+          surfaceId: "consumer",
+          tag: "Consumer · Metrics",
+          title: "Dual-Hub Overview & Platform Volume Proof",
+          image: "/assets/projects/autonexa/about-metrics.webp",
+          caption:
+            "Clear separation between Seller and Verified Dealer journeys supported by PostGIS regional coverage across Canada.",
+        },
+        {
+          id: "autonexa-s6",
+          surfaceId: "admin",
+          tag: "Security · AAL2 Auth",
+          title: "Split-Screen BID · WIN · DRIVE Auth Gateway",
+          image: "/assets/projects/autonexa/auth-split.webp",
+          caption:
+            "Role-aware Supabase authentication enforcing AAL2 TOTP MFA for privileged dealer trading floors and admin moderators.",
+        },
+      ],
+      storyChapters: [
+        {
+          id: "autonexa-c1",
+          tag: "Dual-Audience Craft",
+          title: "Warm consumer luxury upfront, dark precision ops underneath",
+          body: "Vehicle owners expect calm transparency when selling a $35,000+ asset, while wholesale dealers and moderators need dense scannable telemetry. AutoNexa bridges both worlds cleanly inside one bilingual Next.js 16 system.",
+          image: "/assets/projects/autonexa/hero-valuation.webp",
+        },
+        {
+          id: "autonexa-c2",
+          tag: "Compliance & Moderation",
+          title:
+            "Auditable dossier review before any vehicle hits the bidding floor",
+          body: "Moderators verify VIN disclosures, photos, and regional postal centroids in a dedicated dark queue backed by 23 Row-Level Security tables and a Law-25 erasure-safe SHA-256 hash chain.",
+          image: "/assets/projects/autonexa/admin-moderation.webp",
+        },
+        {
+          id: "autonexa-c3",
+          tag: "Atomic Sealed Bidding",
+          title: "Zero race conditions & exact integer CAD cents",
+          body: "Dealer bids execute through a serialized PostgreSQL FOR UPDATE RPC (`submit_dealer_bid`) storing amounts as `bigint` cents — preventing double-spend races and floating-point drift during final-second auction spikes.",
+          image: "/assets/projects/autonexa/seller-dashboard.webp",
+        },
+      ],
+      tradeOffs: [
+        {
+          title: "PostgreSQL FOR UPDATE Sealed-Bid RPC",
+          decision:
+            "Executed bid validation, window checks, and lock acquisition inside an atomic SQL RPC instead of read-modify-write API code.",
+          impact:
+            "Guaranteed race-free sealed bids and exact `bigint` CAD cent accounting under concurrent dealer load.",
+        },
+        {
+          title: "Erasure-Safe SHA-256 Audit Chain",
+          decision:
+            "Separated PII from hash-chained operational audit records so user deletion satisfies Quebec Law-25 without breaking chain verification.",
+          impact:
+            "Tamper-evident regulatory compliance paired with clean right-to-erasure support.",
+        },
+        {
+          title: "115 Postal Centroids + PostGIS",
+          decision:
+            "Indexed Canadian postal FSA centroids directly in PostGIS rather than paying per-request third-party geocoding API fees.",
+          impact:
+            "Sub-20ms regional dealer matching across Canada with $0 variable geocoding cost.",
+        },
+      ],
+      architectureNodes: [
+        {
+          id: "portals",
+          label: "3 Bilingual Portals",
+          sublabel: "36 EN/FR Pages · Next 16",
+          column: 0,
+          row: 0,
+        },
+        {
+          id: "mfa",
+          label: "AAL2 TOTP MFA",
+          sublabel: "OMVIC Role Gating",
+          column: 0,
+          row: 1,
+        },
+        {
+          id: "apis",
+          label: "57 BFF API Routes",
+          sublabel: "Zod · Compliance Guards",
+          column: 1,
+          row: 0,
+        },
+        {
+          id: "rpc",
+          label: "Atomic Bid RPC",
+          sublabel: "FOR UPDATE · bigint CAD",
           column: 1,
           row: 1,
         },
         {
           id: "pg",
-          label: "PostgreSQL Store",
-          sublabel: "Indexed Views",
+          label: "PostGIS + RLS Core",
+          sublabel: "23 Tables · SHA-256 Chain",
           column: 2,
           row: 0,
         },
       ],
       architectureEdges: [
-        { from: "ui", to: "reducer", label: "Dispatch" },
-        { from: "ui", to: "presence", label: "Broadcast" },
-        { from: "reducer", to: "pg", label: "Commit" },
-        { from: "presence", to: "pg", label: "Reconcile" },
+        { from: "portals", to: "apis", label: "EN / FR" },
+        { from: "mfa", to: "apis", label: "AAL2 Token" },
+        { from: "apis", to: "pg", label: "PostGIS Geo" },
+        { from: "rpc", to: "pg", label: "Row Lock" },
       ],
       showcaseCards: [
         {
-          title: "High-Density Realtime Board",
+          title: "Consumer VIN Valuation Funnel",
           caption:
-            "Keyboard-first navigation across live collaborative rows (Demo Preview).",
-          image: "/assets/placeholders/project-2.png",
+            "Instant 17-character VIN & Canadian postal appraisal with warm editorial art direction.",
+          image: "/assets/projects/autonexa/hero-valuation.webp",
         },
         {
-          title: "Presence & Diff Inspector",
+          title: "Compliance Moderation Queue",
           caption:
-            "Deterministic conflict resolution without UI layout shifts (Demo Preview).",
-          image: "/assets/placeholders/project-1.png",
+            "B2B listing verification backed by 23 RLS tables and Law-25 audit chaining.",
+          image: "/assets/projects/autonexa/admin-moderation.webp",
         },
       ],
     },
   },
   {
-    id: "project-gamma",
-    slug: "project-gamma",
-    name: "Project Gamma — Interactive 3D & Design System",
-    shortName: "Project Gamma",
-    tagline: "Design-engineered web experience with on-demand 3D (Demo)",
-    role: "Design Engineer",
-    year: "2025",
+    id: "conversion-motion-lab",
+    slug: "conversion-motion-lab",
+    name: "Conversion & Motion Lab — Selected Client Builds",
+    shortName: "Motion Lab",
+    tagline:
+      "Curated anthology of editorial & B2B conversion builds: DB10 (Dennis Bergkamp), Nexar Dispatch, Lotessa & Mr. Dentist",
+    role: "Lead Frontend & Motion Engineer",
+    year: "2025–2026",
     icon: "/assets/apps/folder.png",
-    posterImage: "/assets/placeholders/project-3.png",
+    posterImage: "/assets/projects/conversion-motion-lab/db10-journey.webp",
     microLoopUrl: null,
     walkthroughUrl: null,
     walkthroughCaptionsUrl: null,
-    liveUrl: "https://github.com/MuhammmadAwais",
+    liveUrl: "https://www.nexardispatch.com",
     githubUrl: "https://github.com/MuhammmadAwais",
-    stack: ["Next.js", "React Three Fiber", "GSAP", "Tailwind CSS"],
+    stack: [
+      "React 19",
+      "Next.js",
+      "GSAP ScrollTrigger",
+      "GSAP MotionPath",
+      "Lenis Ticker Sync",
+      "Framer Motion",
+      "Supabase Telemetry",
+      "Tailwind CSS v4",
+    ],
     files: [
       {
-        id: "gamma-tldr",
+        id: "lab-tldr",
         name: "TLDR.txt",
         icon: "/assets/apps/txt.png",
         fileType: "txt",
         paragraphs: [
-          "Demo placeholder for Project Gamma. Built to verify multi-project Finder navigation and lazy-loaded 3D case study layouts.",
+          "A curated anthology of four shipped commercial & editorial web experiences proving UI/UX conversion psychology, 60fps GSAP/Lenis choreography, and lightweight backend pipelines.",
+          "Includes: DB10 (Dennis Bergkamp interactive tribute with Lenis-in-GSAP-ticker sync), Nexar Dispatch (400vh GSAP MotionPath freight showcase + R3F Contact Desk), Lotessa (UK GLP-1 healthtech with zero-cookie Supabase UUID telemetry + Recharts CMS), and Mr. Dentist (luxury dental conversion funnel).",
         ],
       },
       {
-        id: "gamma-preview",
-        name: "Screenshot.png",
+        id: "lab-db10",
+        name: "DB10-Editorial.webp",
         icon: "/assets/apps/image.png",
         fileType: "img",
-        imageUrl: "/assets/placeholders/project-3.png",
+        imageUrl: "/assets/projects/conversion-motion-lab/db10-journey.webp",
       },
       {
-        id: "gamma-case-study",
+        id: "lab-nexar",
+        name: "Nexar-Dispatch.webp",
+        icon: "/assets/apps/image.png",
+        fileType: "img",
+        imageUrl: "/assets/projects/conversion-motion-lab/nexar-hero.webp",
+      },
+      {
+        id: "lab-lotessa",
+        name: "Lotessa-Healthtech.webp",
+        icon: "/assets/apps/image.png",
+        fileType: "img",
+        imageUrl: "/assets/projects/conversion-motion-lab/lotessa-hero.webp",
+      },
+      {
+        id: "lab-case-study",
         name: "Full case study",
         icon: "/assets/apps/folder.png",
         fileType: "casestudy",
@@ -402,178 +1262,253 @@ export const DEMO_PROJECTS = [
     ],
     caseStudy: {
       summary:
-        "Placeholder case study detailing lazy-loaded WebGL scenes paired with crisp editorial typography.",
+        "Four shipped commercial & editorial builds demonstrating UI/UX conversion psychology, hardware-accelerated 60fps GSAP/Lenis choreography, and zero-bloat Supabase telemetry across sports editorial, US freight logistics, UK healthtech, and luxury healthcare.",
       problem:
-        "Placeholder challenge of balancing interactive 3D visuals with strict Core Web Vitals budgets.",
+        "High-motion agency sites routinely sacrifice Core Web Vitals, layout stability, and conversion clarity — while standard marketing templates fail to build brand authority or measure real funnel drop-off without expensive third-party trackers.",
       solution:
-        "Placeholder solution using dynamic chunk splitting, compressed geometry, and demand-driven render loops.",
+        "Standardized strict GPU-only transform animations, slaved Lenis smooth scroll directly into `gsap.ticker` (`lagSmoothing(0)`) to eliminate RAF conflicts, engineered `400vh` SVG `MotionPath` storytelling, and built a zero-cookie Supabase UUID telemetry pipeline with a Deno Resend Edge Function for Lotessa.",
       highlights: [
-        "Dynamic WebGL loading with zero initial LCP penalty",
-        "Accessible reduced-motion fallbacks",
-        "Token-driven multi-theme styling",
+        "DB10 (Dennis Bergkamp): Slaved Lenis to GSAP's ticker with ScrollTrigger sticky splits, SVG Bézier clip masks, and horizontal wheel-glide showcase modals",
+        "Nexar Dispatch: Choreographed a 400vh GSAP MotionPathPlugin truck highway narrative, interactive sticky steps, and an R3F 3D Contact Desk",
+        "Lotessa & Mr. Dentist: Built a 10-table Supabase + Deno Resend Edge Function platform with zero-cookie UUID interaction telemetry (11-tab Recharts CMS) and luxury clinical video funnels",
       ],
       metrics: [
-        { label: "Initial JS", value: "< 95 KB" },
-        { label: "CLS", value: "0.00" },
-        { label: "Accessibility", value: "100 / 100" },
+        { label: "Shipped Builds", value: "4 Industries" },
+        { label: "Motion Pipeline", value: "60fps GPU-Only" },
+        { label: "Lotessa Stack", value: "10 Tables · 0 Cookies" },
+      ],
+      surfaces: [
+        {
+          id: "db10",
+          label: "DB10 (Dennis Bergkamp)",
+          summary:
+            "Archival sports editorial tribute featuring Lenis-in-GSAP-ticker sync, sticky career splits, pitch line-art sections, and a full-bleed burgundy navigation modal.",
+        },
+        {
+          id: "nexar",
+          label: "Nexar Dispatch",
+          summary:
+            "Dark obsidian + emerald US freight dispatch platform with a 400vh GSAP MotionPath highway journey and high-conversion carrier onboarding.",
+        },
+        {
+          id: "lotessa",
+          label: "Lotessa (UK GLP-1)",
+          summary:
+            "94-file React + Supabase pre-launch healthcare platform with zero-cookie UUID telemetry, Deno Resend Edge Function, and 11-tab Recharts CMS.",
+        },
+        {
+          id: "mrdentist",
+          label: "Mr. Dentist (NovaSmile)",
+          summary:
+            "Luxury cosmetic & implant dentistry conversion experience in San Antonio featuring warm editorial restraint and inline arch video storytelling.",
+        },
+      ],
+      gallerySlides: [
+        {
+          id: "lab-s1",
+          surfaceId: "db10",
+          tag: "DB10 · Editorial Split",
+          title: "Dennis Bergkamp — Sticky Journey Choreography",
+          image: "/assets/projects/conversion-motion-lab/db10-journey.webp",
+          caption:
+            "Asymmetric magazine split pairing Lenis smooth scrolling slaved to GSAP's ticker with archival photography and zero layout shift.",
+        },
+        {
+          id: "lab-s2",
+          surfaceId: "db10",
+          tag: "DB10 · Pitch Art",
+          title: "Minimalist Football Pitch Line-Art Canvas",
+          image: "/assets/projects/conversion-motion-lab/db10-artist.webp",
+          caption:
+            "Precision geometric pitch SVG overlays and restrained typography celebrating Bergkamp's craft without visual noise.",
+        },
+        {
+          id: "lab-s3",
+          surfaceId: "db10",
+          tag: "DB10 · Navigation",
+          title: "Full-Bleed Arsenal Burgundy Navigation Modal",
+          image: "/assets/projects/conversion-motion-lab/db10-nav.webp",
+          caption:
+            "Dramatic full-screen overlay menu with interactive hover imagery and EN/IT/FR language-switcher UI.",
+        },
+        {
+          id: "lab-s4",
+          surfaceId: "nexar",
+          tag: "Nexar Dispatch · Hero",
+          title: "Obsidian Freight Operations Hero & Carrier CTA",
+          image: "/assets/projects/conversion-motion-lab/nexar-hero.webp",
+          caption:
+            "Authority-first B2B positioning designed to convert owner-operators into long-term dispatch contracts.",
+        },
+        {
+          id: "lab-s5",
+          surfaceId: "nexar",
+          tag: "Nexar Dispatch · MotionPath",
+          title: "400vh Top-Down Highway MotionPath Narrative",
+          image: "/assets/projects/conversion-motion-lab/nexar-highway.webp",
+          caption:
+            "Scroll-scrubbed GSAP MotionPathPlugin sequence guiding carriers visually along the dispatch-to-payout highway.",
+        },
+        {
+          id: "lab-s6",
+          surfaceId: "nexar",
+          tag: "Nexar Dispatch · Full Flow",
+          title: "4-Step Dispatch Lifecycle Scroll Section",
+          image:
+            "/assets/projects/conversion-motion-lab/nexar-workflow-tall.webp",
+          caption:
+            "Tall vertical process blueprint translating load negotiation, compliance paperwork, and detention recovery into clear steps.",
+        },
+        {
+          id: "lab-s7",
+          surfaceId: "lotessa",
+          tag: "Lotessa · UK Healthtech",
+          title: "GLP-1 Clinical Aftercare Launch Hero",
+          image: "/assets/projects/conversion-motion-lab/lotessa-hero.webp",
+          caption:
+            "Calm clinical trust paired with dual iPhone dosage titration & weight progress mockups backed by 10 Supabase tables.",
+        },
+        {
+          id: "lab-s8",
+          surfaceId: "lotessa",
+          tag: "Lotessa · Bento & Telemetry",
+          title: "6-Card Clinical Library Bento & Zero-Cookie Analytics",
+          image: "/assets/projects/conversion-motion-lab/lotessa-bento.webp",
+          caption:
+            "Framer Motion useMotionValue 3D card interactions paired with custom UUID session telemetry replacing third-party heatmap scripts.",
+        },
+        {
+          id: "lab-s9",
+          surfaceId: "mrdentist",
+          tag: "Mr. Dentist · Hero",
+          title: "Luxury Cosmetic & Implant Dentistry Hero",
+          image: "/assets/projects/conversion-motion-lab/mrdentist-hero.webp",
+          caption:
+            "Hospitality-inspired clinical typography and immediate appointment booking hierarchy reducing patient anxiety.",
+        },
+        {
+          id: "lab-s10",
+          surfaceId: "mrdentist",
+          tag: "Mr. Dentist · Storytelling",
+          title: "Inline Arch Video & Trust Architecture",
+          image: "/assets/projects/conversion-motion-lab/mrdentist-video.webp",
+          caption:
+            "Masked editorial video framing and clean service architecture engineered for local search conversion.",
+        },
+      ],
+      storyChapters: [
+        {
+          id: "lab-c1",
+          tag: "DB10 · Editorial Motion",
+          title:
+            "Slaving Lenis to GSAP's ticker for 60fps magazine choreography",
+          body: "Running Lenis and GSAP ScrollTrigger on separate RAF loops causes visible scroll jitter. On DB10, driving Lenis directly inside `gsap.ticker` with `lagSmoothing(0)` locked sticky splits, SVG Bézier masks, and skewed marquees to a silky 60fps.",
+          image: "/assets/projects/conversion-motion-lab/db10-journey.webp",
+        },
+        {
+          id: "lab-c2",
+          tag: "Nexar Dispatch · Scroll Story",
+          title:
+            "Turning dry freight logistics into a 400vh interactive journey",
+          body: "B2B trucking websites usually drown visitors in bullet points. Nexar Dispatch uses a scroll-scrubbed GSAP MotionPath highway and a 4-step visual timeline so owner-operators grasp the full value proposition in one scroll.",
+          image:
+            "/assets/projects/conversion-motion-lab/nexar-workflow-tall.webp",
+          isTallScroll: true,
+        },
+        {
+          id: "lab-c3",
+          tag: "Lotessa · Telemetry + UX",
+          title: "Zero-cookie interaction telemetry with zero performance tax",
+          body: "Built across 94 files (11,063 LOC) and 10 Supabase tables, Lotessa captures real button and section engagement via lightweight UUID session telemetry and a Deno Resend Edge Function — powering an 11-tab Recharts CMS without heavy third-party trackers.",
+          image: "/assets/projects/conversion-motion-lab/lotessa-hero.webp",
+        },
+        {
+          id: "lab-c4",
+          tag: "Mr. Dentist · Conversion",
+          title:
+            "Hospitality-grade clinical UX that builds instant patient trust",
+          body: "Replacing sterile medical clichés with warm editorial spacing, masked arch video framing, and crisp booking hierarchy lifted perceived practice authority from the first screen.",
+          image: "/assets/projects/conversion-motion-lab/mrdentist-hero.webp",
+        },
+      ],
+      tradeOffs: [
+        {
+          title: "Single RAF Loop (Lenis + gsap.ticker)",
+          decision:
+            "Removed independent requestAnimationFrame loops and synchronized Lenis inside GSAP's ticker with ScrollTrigger.update().",
+          impact:
+            "Eliminated pin-jump artifacts across desktop trackpads and high-refresh monitors.",
+        },
+        {
+          title: "Zero-Cookie UUID Telemetry (Lotessa)",
+          decision:
+            "Streamed batched interaction events directly to Supabase PostgreSQL instead of embedding heavy third-party session-replay scripts.",
+          impact:
+            "Kept Core Web Vitals green while giving product owners live funnel charts in Recharts.",
+        },
+        {
+          title: "GPU-Only Transform Animations",
+          decision:
+            "Restricted scroll reveals, card tilts (`useMotionValue`), and MotionPath scenes strictly to `transform` and `opacity`.",
+          impact:
+            "Near-zero Cumulative Layout Shift (CLS) and zero React re-renders during pointer hover tilts.",
+        },
       ],
       architectureNodes: [
         {
-          id: "shell",
-          label: "App Router Entry",
-          sublabel: "0 KB 3D on LCP",
+          id: "gsap",
+          label: "GSAP + Lenis Core",
+          sublabel: "Single Ticker · GPU Only",
           column: 0,
           row: 0,
         },
         {
-          id: "dynamic",
-          label: "Lazy R3F Boundary",
-          sublabel: "ssr: false Split",
+          id: "motion",
+          label: "Motion & R3F Scenes",
+          sublabel: "useMotionValue · 0 Re-Render",
+          column: 0,
+          row: 1,
+        },
+        {
+          id: "telemetry",
+          label: "UUID Telemetry Pipe",
+          sublabel: "Zero-Cookie Funnel Events",
           column: 1,
           row: 0,
         },
         {
-          id: "tokens",
-          label: "Design Tokens v4",
-          sublabel: "CSS-First Surface",
+          id: "edge",
+          label: "Deno Edge & Brevo",
+          sublabel: "Lead Capture & Resend",
           column: 1,
           row: 1,
         },
         {
-          id: "gpu",
-          label: "Demand Canvas",
-          sublabel: "Pauses When Hidden",
+          id: "cms",
+          label: "Supabase + Recharts",
+          sublabel: "10 Tables · 11-Tab CMS",
           column: 2,
           row: 0,
         },
       ],
       architectureEdges: [
-        { from: "shell", to: "dynamic", label: "Hydrate" },
-        { from: "shell", to: "tokens", label: "Style" },
-        { from: "dynamic", to: "gpu", label: "Render" },
-        { from: "tokens", to: "gpu", label: "Theme" },
+        { from: "gsap", to: "telemetry", label: "Scroll Depth" },
+        { from: "motion", to: "edge", label: "Form Leads" },
+        { from: "telemetry", to: "cms", label: "Batch Insert" },
+        { from: "edge", to: "cms", label: "Audit & Mail" },
       ],
       showcaseCards: [
         {
-          title: "Interactive 3D Viewport",
+          title: "DB10 — Dennis Bergkamp Tribute",
           caption:
-            "On-demand WebGL rendering with full reduced-motion fallbacks (Demo Preview).",
-          image: "/assets/placeholders/project-3.png",
+            "Lenis-in-GSAP-ticker editorial choreography with sticky splits and pitch line-art.",
+          image: "/assets/projects/conversion-motion-lab/db10-journey.webp",
         },
         {
-          title: "Token-Driven Liquid Glass",
+          title: "Nexar Dispatch — 400vh MotionPath",
           caption:
-            "Consistent contrast and vibrancy across Light & Dark palettes (Demo Preview).",
-          image: "/assets/placeholders/project-2.png",
-        },
-      ],
-    },
-  },
-  {
-    id: "project-delta",
-    slug: "project-delta",
-    name: "Project Delta — Full-Stack SaaS Architecture",
-    shortName: "Project Delta",
-    tagline: "Production multi-tenant SaaS & automated workflows (Demo)",
-    role: "Full-Stack Developer",
-    year: "2025",
-    icon: "/assets/apps/folder.png",
-    posterImage: "/assets/placeholders/macbook.png",
-    microLoopUrl: null,
-    walkthroughUrl: null,
-    walkthroughCaptionsUrl: null,
-    liveUrl: "https://github.com/MuhammmadAwais",
-    githubUrl: "https://github.com/MuhammmadAwais",
-    stack: ["TypeScript", "Next.js", "Supabase", "Postgres", "Resend"],
-    files: [
-      {
-        id: "delta-tldr",
-        name: "TLDR.txt",
-        icon: "/assets/apps/txt.png",
-        fileType: "txt",
-        paragraphs: [
-          "Demo placeholder for Project Delta covering transactional workflows, multi-role RBAC, and clean API boundaries.",
-        ],
-      },
-      {
-        id: "delta-preview",
-        name: "Screenshot.png",
-        icon: "/assets/apps/image.png",
-        fileType: "img",
-        imageUrl: "/assets/placeholders/macbook.png",
-      },
-      {
-        id: "delta-case-study",
-        name: "Full case study",
-        icon: "/assets/apps/folder.png",
-        fileType: "casestudy",
-      },
-    ],
-    caseStudy: {
-      summary:
-        "Placeholder full-stack SaaS architecture study with Postgres RLS and reliable transactional pipelines.",
-      problem:
-        "Placeholder challenge around multi-tenant authorization, rate limiting, and zero-downtime schema evolution.",
-      solution:
-        "Placeholder solution using thin Next.js BFF handlers, atomic Postgres RPCs, and strict schema validation.",
-      highlights: [
-        "Row-Level Security verified across every role",
-        "Unified transactional email adapter",
-        "Clean Feature-Sliced codebase organization",
-      ],
-      metrics: [
-        { label: "Uptime Target", value: "99.9%" },
-        { label: "RLS Coverage", value: "100%" },
-        { label: "Auth Latency", value: "< 40 ms" },
-      ],
-      architectureNodes: [
-        {
-          id: "bff",
-          label: "Next.js BFF API",
-          sublabel: "Zod + Rate-Limit RPC",
-          column: 0,
-          row: 0,
-        },
-        {
-          id: "rls",
-          label: "Supabase RLS Core",
-          sublabel: "Multi-Tenant Isolation",
-          column: 1,
-          row: 0,
-        },
-        {
-          id: "mailer",
-          label: "Email Adapter",
-          sublabel: "Resend / SMTP Unified",
-          column: 1,
-          row: 1,
-        },
-        {
-          id: "cron",
-          label: "Scheduled Heartbeat",
-          sublabel: "Zero Cold Pause",
-          column: 2,
-          row: 0,
-        },
-      ],
-      architectureEdges: [
-        { from: "bff", to: "rls", label: "Enforce" },
-        { from: "bff", to: "mailer", label: "Notify" },
-        { from: "rls", to: "cron", label: "Health" },
-        { from: "mailer", to: "cron", label: "Logs" },
-      ],
-      showcaseCards: [
-        {
-          title: "Tenant & Security Envelope",
-          caption:
-            "Validated API routes backed by atomic Postgres rate limiting (Demo Preview).",
-          image: "/assets/placeholders/macbook.png",
-        },
-        {
-          title: "Unified Transactional Pipeline",
-          caption:
-            "Admin alerts and user receipts via Resend or custom-domain SMTP (Demo Preview).",
-          image: "/assets/placeholders/project-3.png",
+            "Dark logistics conversion site with scroll-scrubbed highway storytelling.",
+          image: "/assets/projects/conversion-motion-lab/nexar-hero.webp",
         },
       ],
     },
@@ -595,15 +1530,15 @@ export const TECH_STACK = [
   },
   {
     category: "AI & Full-Stack",
-    items: ["Vercel AI SDK", "Gemini", "Node.js", "Zod", "REST / BFF"],
+    items: ["Vercel AI SDK", "Gemini Live", "Node.js", "Zod", "WebSockets"],
   },
   {
     category: "Data & Cloud",
-    items: ["Supabase", "PostgreSQL", "Vercel", "Cloudinary"],
+    items: ["Supabase", "PostgreSQL / PostGIS", "Firebase", "Vercel"],
   },
   {
     category: "Craft & Tooling",
-    items: ["Figma", "Git", "ESLint", "Prettier"],
+    items: ["Redux Toolkit", "RTK Query", "Figma", "Git"],
   },
 ] as const satisfies readonly TechStackGroup[];
 
@@ -611,39 +1546,42 @@ export const BLOG_POSTS = [
   {
     id: "blog-1",
     date: "Dec 2026",
-    title: "Engineering an Adaptive macOS + iOS Portfolio in Next.js 16",
+    title:
+      "Streaming 6 Concurrent LLM Lanes & Offloading Repo Packing to Web Workers",
     excerpt:
-      "Demo article placeholder: balancing Liquid Glass spring physics with 95+ Lighthouse Core Web Vitals.",
+      "How Integri AI keeps multi-model token streaming, 16kHz PCM voice, and 1M-token GitHub ZIP ingestion locked at 60fps across 29 locales.",
     readTime: "6 min read",
-    image: "/assets/placeholders/blog1.png",
-    link: "/projects/project-alpha",
+    image: "/assets/projects/integri-ai/app-multichat.webp",
+    link: "/projects/integri-ai",
   },
   {
     id: "blog-2",
     date: "Nov 2026",
-    title: "Code-Splitting Three.js and GSAP Without Losing Awwwards Polish",
+    title:
+      "Atomic FOR UPDATE Sealed-Bid Auctions & Law-25 Audit Chains in Postgres",
     excerpt:
-      "Demo article placeholder: keeping heavy WebGL scenes and smooth scroll strictly off the critical LCP path.",
-    readTime: "5 min read",
-    image: "/assets/placeholders/blog2.png",
-    link: "/projects/project-gamma",
+      "Inside AutoNexa's 57 API routes, bigint CAD cent accounting, PostGIS postal centroids, and AAL2 TOTP MFA architecture.",
+    readTime: "7 min read",
+    image: "/assets/projects/autonexa/admin-moderation.webp",
+    link: "/projects/autonexa",
   },
   {
     id: "blog-3",
     date: "Oct 2026",
-    title: "Feature-Sliced Architecture for AI-Assisted Full-Stack Apps",
+    title:
+      "Syncing Gemini Live PCM16 Voice with ELKjs Diagrams & 0 KB WASM Proctoring",
     excerpt:
-      "Demo article placeholder: structuring Next.js App Router, Supabase RLS, and streaming LLM endpoints.",
-    readTime: "7 min read",
-    image: "/assets/placeholders/blog3.png",
-    link: "/projects/project-delta",
+      "Designing Zentris's 24-token StreamingCueMatcher and 100% browser-side MediaPipe CV proctoring over 13 pgvector Supabase tables.",
+    readTime: "5 min read",
+    image: "/assets/projects/zentris/forge-whiteboard.webp",
+    link: "/projects/zentris",
   },
 ] as const satisfies readonly BlogPostItem[];
 
 export const PHOTOS_SIDEBAR_LINKS = [
   { id: "library", title: "Library", icon: "/assets/icons/gicon1.svg" },
   { id: "memories", title: "Highlights", icon: "/assets/icons/gicon2.svg" },
-  { id: "places", title: "Workspace", icon: "/assets/icons/file.svg" },
+  { id: "places", title: "Systems", icon: "/assets/icons/file.svg" },
   { id: "favorites", title: "Favorites", icon: "/assets/icons/gicon5.svg" },
 ] as const satisfies readonly PhotoSidebarLink[];
 
@@ -651,26 +1589,38 @@ export const GALLERY_PHOTOS = [
   {
     id: "gal-1",
     category: "library",
-    title: "Showcase Preview 01 (Demo)",
-    img: "/assets/placeholders/gal1.png",
+    title: "Integri AI — 4-Column Concurrent Multi-Chat",
+    img: "/assets/projects/integri-ai/app-multichat.webp",
   },
   {
     id: "gal-2",
-    category: "memories",
-    title: "Showcase Preview 02 (Demo)",
-    img: "/assets/placeholders/gal2.png",
+    category: "favorites",
+    title: "Zentris — Forge Studio Voice + ELKjs Whiteboard",
+    img: "/assets/projects/zentris/forge-whiteboard.webp",
   },
   {
     id: "gal-3",
     category: "places",
-    title: "Showcase Preview 03 (Demo)",
-    img: "/assets/placeholders/gal3.png",
+    title: "Ride With Pals — 69-Club Geospatial Map",
+    img: "/assets/projects/ride-with-pals/map-clubs.webp",
   },
   {
     id: "gal-4",
+    category: "memories",
+    title: "AutoNexa — Twilight VIN Appraisal Funnel",
+    img: "/assets/projects/autonexa/hero-valuation.webp",
+  },
+  {
+    id: "gal-5",
     category: "favorites",
-    title: "Showcase Preview 04 (Demo)",
-    img: "/assets/placeholders/gal4.png",
+    title: "DB10 — Dennis Bergkamp Archival Editorial",
+    img: "/assets/projects/conversion-motion-lab/db10-journey.webp",
+  },
+  {
+    id: "gal-6",
+    category: "places",
+    title: "AutoNexa — Compliance & Moderation Queue",
+    img: "/assets/projects/autonexa/admin-moderation.webp",
   },
 ] as const satisfies readonly GalleryItem[];
 

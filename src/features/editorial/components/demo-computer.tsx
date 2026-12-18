@@ -3,23 +3,47 @@
 import * as React from "react";
 import { useEffect, useMemo, useRef } from "react";
 import type { ThreeElements } from "@react-three/fiber";
-import { useGLTF, useVideoTexture } from "@react-three/drei";
+import { useGLTF, useTexture, useVideoTexture } from "@react-three/drei";
 import * as THREE from "three";
 
 export type DemoComputerProps = ThreeElements["group"] & {
   texture: string;
 };
 
-/**
- * Renders `/editorial/models/computer.glb` and maps each project's `.mp4`
- * video texture directly onto `monitor-screen`, matching `threejs-portfolio-main`
- * with GSAP Y-axis swing transition on project switch.
- */
-export function DemoComputer({ texture, ...props }: DemoComputerProps) {
-  const groupRef = useRef<THREE.Group>(null);
-  const { scene } = useGLTF("/editorial/models/computer.glb", "/draco/");
+function applyMonitorTexture(
+  clonedScene: THREE.Object3D,
+  map: THREE.Texture,
+  flipY: boolean
+) {
+  const screenMaterial = new THREE.MeshBasicMaterial({
+    map,
+    toneMapped: false,
+  });
 
-  const clonedScene = useMemo(() => scene.clone(true), [scene]);
+  if (screenMaterial.map) {
+    screenMaterial.map.flipY = flipY;
+    screenMaterial.map.colorSpace = THREE.SRGBColorSpace;
+    screenMaterial.map.needsUpdate = true;
+  }
+
+  clonedScene.traverse((child) => {
+    if (child instanceof THREE.Mesh && child.name === "monitor-screen") {
+      child.material = screenMaterial;
+    }
+  });
+
+  return () => {
+    screenMaterial.dispose();
+  };
+}
+
+function VideoMonitorMesh({
+  clonedScene,
+  texture,
+}: {
+  clonedScene: THREE.Object3D;
+  texture: string;
+}) {
   const videoTexture = useVideoTexture(texture, {
     muted: true,
     loop: true,
@@ -28,27 +52,39 @@ export function DemoComputer({ texture, ...props }: DemoComputerProps) {
   });
 
   useEffect(() => {
-    const screenMaterial = new THREE.MeshBasicMaterial({
-      map: videoTexture,
-      toneMapped: false,
-    });
-    // Ensure video frames orient right-side-up on computer.glb's monitor UV map
-    const tex = screenMaterial.map;
-    if (tex) {
-      tex.flipY = false;
-      tex.needsUpdate = true;
-    }
-
-    clonedScene.traverse((child) => {
-      if (child instanceof THREE.Mesh && child.name === "monitor-screen") {
-        child.material = screenMaterial;
-      }
-    });
-
-    return () => {
-      screenMaterial.dispose();
-    };
+    return applyMonitorTexture(clonedScene, videoTexture, false);
   }, [clonedScene, videoTexture]);
+
+  return <primitive object={clonedScene} />;
+}
+
+function ImageMonitorMesh({
+  clonedScene,
+  texture,
+}: {
+  clonedScene: THREE.Object3D;
+  texture: string;
+}) {
+  const imageTexture = useTexture(texture);
+
+  useEffect(() => {
+    return applyMonitorTexture(clonedScene, imageTexture, false);
+  }, [clonedScene, imageTexture]);
+
+  return <primitive object={clonedScene} />;
+}
+
+/**
+ * Renders `/editorial/models/computer.glb` and maps each project's `.webp`
+ * screenshot or `.mp4` walkthrough video onto `monitor-screen`, with GSAP
+ * Y-axis swing transition on project switch.
+ */
+export function DemoComputer({ texture, ...props }: DemoComputerProps) {
+  const groupRef = useRef<THREE.Group>(null);
+  const { scene } = useGLTF("/editorial/models/computer.glb", "/draco/");
+
+  const clonedScene = useMemo(() => scene.clone(true), [scene]);
+  const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(texture);
 
   useEffect(() => {
     let cancelled = false;
@@ -76,7 +112,11 @@ export function DemoComputer({ texture, ...props }: DemoComputerProps) {
 
   return (
     <group ref={groupRef} {...props} dispose={null}>
-      <primitive object={clonedScene} />
+      {isVideo ? (
+        <VideoMonitorMesh clonedScene={clonedScene} texture={texture} />
+      ) : (
+        <ImageMonitorMesh clonedScene={clonedScene} texture={texture} />
+      )}
     </group>
   );
 }

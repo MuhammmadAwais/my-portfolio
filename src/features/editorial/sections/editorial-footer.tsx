@@ -249,7 +249,7 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
               Start a Project
             </Link>
             <Link
-              href="/projects/project-alpha"
+              href="/projects/integri-ai"
               className="text-editorial-text-600 hover:text-editorial-text text-sm transition-colors"
             >
               Case Studies

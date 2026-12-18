@@ -32,7 +32,7 @@ export function buildPortfolioSystemPrompt(): string {
     "Core Tech Stack:",
     stackSummary,
     "",
-    "Portfolio Projects (Demo Placeholders until Phase 5 content swap):",
+    "Selected Shipped Portfolio Projects:",
     projectSummary,
   ].join("\n");
 }
@@ -67,7 +67,7 @@ export function buildOfflinePortfolioAnswer(query: string): string {
     q.includes("case")
   ) {
     return [
-      `This portfolio features ${DEMO_PROJECTS.length} structured case studies (currently seeded as demo placeholders ahead of Phase 5's real content swap):`,
+      `This portfolio features ${DEMO_PROJECTS.length} production case studies spanning multi-app AI SaaS, full-stack marketplaces, and high-conversion web experiences:`,
       "",
       DEMO_PROJECTS.map(
         (p) =>

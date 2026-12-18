@@ -8,9 +8,9 @@
 
 ## Live Status
 
-- **Active Phase:** Phase 7 — Full-Portfolio Real Content, Images, `resume.pdf` & Saif Videos
-- **Last Completed:** `6.5` — Awwwards 3D Diagonal-Ribbon & Foggy Open-Envelope Reviews Section (`EditorialClients` + `DiagonalRibbons` + `FogReviewPocket`)
-- **Next Command to Run:** Preview `/editorial` & `/contact`, then bring your real text content, screenshots, `resume.pdf` & Saif video IDs to shard `7.1`
+- **Active Phase:** Phase 8 — Full-App Bug Hunt, Cross-Mode QA & Additional Features (plus Cloudinary video + final `resume.pdf` drop when ready)
+- **Last Completed:** `7.1` — Real 5-Project Showcase (`Integri AI`, `Ride With Pals`, `Zentris`, `AutoNexa`, `Conversion & Motion Lab`), Unified `16:10` WebP Asset Pipeline (`36` optimized assets) & 3-Act Awwwards Case Study Page (`3D Carousel` + `DB10 Sticky Split` + `Horizontal Lightbox Modal`)
+- **Next Command to Run:** Preview `/`, `/editorial`, and `/projects/integri-ai` → confirm any final copy/video/UI polish tweaks before Phase 8 QA & Phase 9 `awais-latif.dev` Vercel deploy
 
 ---
 
@@ -55,7 +55,8 @@
 
 ### Phase 7 — Full-Portfolio Real Content, Images, `resume.pdf` & Saif Videos
 
-- [ ] `7.1` **`[JIT — Asset Drop]`** — Swap All Demo Placeholders Across macOS + Editorial + Mobile iOS with Real Projects, Copy, Gallery Images, `resume.pdf`, Saif Cloudinary Videos & Finalize `video-brief-for-saif.md`
+- [x] `7.1` **Real 5-Project Showcase, `16:10` WebP Pipeline & 3-Act Case Study Page** — Replaced all placeholders across macOS + Editorial + Mobile iOS with code-verified `Integri AI`, `Ride With Pals`, `Zentris`, `AutoNexa`, and `Conversion & Motion Lab` + upgraded `/projects/[slug]` (`3D Carousel`, `DB10 Sticky Split`, `Horizontal Lightbox Modal`)
+- [ ] `7.2` **`[JIT — Media Drop]`** — Drop in Saif's Cloudinary Showreel/walkthrough video URLs, updated `resume.pdf` (`awais-latif.dev`, Next.js 16), portrait photo, and real client testimonials when collected
 
 ### Phase 8 — Full-App Bug Hunt, Cross-Mode QA & Fixes
 

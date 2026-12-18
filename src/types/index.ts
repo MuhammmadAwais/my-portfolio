@@ -137,6 +137,36 @@ export interface CaseStudyShowcaseCard {
   image: string;
 }
 
+export interface CaseStudyGallerySlide {
+  id: string;
+  image: string;
+  title: string;
+  caption: string;
+  tag: string;
+  surfaceId?: string;
+}
+
+export interface CaseStudySurface {
+  id: string;
+  label: string;
+  summary: string;
+}
+
+export interface CaseStudyStoryChapter {
+  id: string;
+  tag: string;
+  title: string;
+  body: string;
+  image: string;
+  isTallScroll?: boolean;
+}
+
+export interface CaseStudyTradeOff {
+  title: string;
+  decision: string;
+  impact: string;
+}
+
 export interface ProjectCaseStudy {
   summary: string;
   problem: string;
@@ -146,6 +176,10 @@ export interface ProjectCaseStudy {
   architectureNodes: readonly ArchitectureNode[];
   architectureEdges: readonly ArchitectureEdge[];
   showcaseCards: readonly CaseStudyShowcaseCard[];
+  surfaces?: readonly CaseStudySurface[];
+  storyChapters?: readonly CaseStudyStoryChapter[];
+  tradeOffs?: readonly CaseStudyTradeOff[];
+  gallerySlides?: readonly CaseStudyGallerySlide[];
 }
 
 export interface PortfolioProject {

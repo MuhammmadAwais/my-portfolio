@@ -307,3 +307,15 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | 3D Stage Card  | `border-editorial-elevated bg-editorial-surface relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border`       |
 | Form Card      | `border-editorial-elevated bg-editorial-surface flex flex-col overflow-hidden rounded-2xl border shadow-2xl lg:col-span-7`                     |
 | Chrome Top Bar | `border-editorial-elevated bg-editorial-bg/60 flex items-center justify-between border-b px-5 py-3.5` + `bg-traffic-{close,minimize,maximize}` |
+
+### CaseStudy3ActComponents (`ProjectCarousel3D`, `CaseStudyStickySplit`, `CaseStudyLightboxModal`)
+
+- **Files:** `src/features/safari/components/project-carousel-3d.tsx`, `src/features/safari/components/case-study-sticky-split.tsx`, `src/features/safari/components/case-study-lightbox-modal.tsx`
+- **Last updated:** 2026-12-18
+- **Role:** 3-Act Case Study showcase architecture: pure CSS 3D cylindrical `16:10` orbital carousel (0 extra WebGL canvases, pointer drag + depth shading), refined DB10 two-column sticky UX split with tall-capture vertical pan, and a portal-rendered DB10 full-screen wheel-to-horizontal exhibition lightbox (`z-[1200]`).
+
+| Property          | Classes                                                                                                                                            |
+| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 3D Orbit Card     | `border-glass-highlight bg-canvas shadow-window-focused absolute aspect-[16/10] overflow-hidden rounded-2xl border`                                 |
+| Sticky Split Card | `border-os-accent/60 bg-surface-elevated/85 shadow-window rounded-2xl border p-5` + `sticky top-20 aspect-[16/10] rounded-2xl`                     |
+| Lightbox Modal    | `bg-canvas/95 fixed inset-0 z-[1200] flex flex-col backdrop-blur-2xl` + `border-glass-highlight bg-surface/70 aspect-[16/10] max-h-[68vh] rounded-2xl` |

@@ -90,14 +90,22 @@ export default async function ProjectCaseStudyPage({
       />
       {/* Sticky Frosted Navigation Header */}
       <header className="border-divider bg-menubar sticky top-0 z-50 border-b backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-3 px-4 sm:px-8">
-          <Link
-            href="/"
-            className="border-glass-border bg-surface/75 text-text-primary hover:bg-surface-elevated focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
-          >
-            <ArrowLeft className="size-3.5" aria-hidden="true" />
-            <span>Open in macOS Desktop</span>
-          </Link>
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-8">
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              className="border-glass-border bg-surface/75 text-text-primary hover:bg-surface-elevated focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
+            >
+              <ArrowLeft className="size-3.5" aria-hidden="true" />
+              <span>macOS Desktop</span>
+            </Link>
+            <Link
+              href="/editorial"
+              className="border-divider bg-surface/50 text-text-secondary hover:text-text-primary focus-visible:outline-ring hidden items-center rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 sm:inline-flex"
+            >
+              Editorial
+            </Link>
+          </div>
 
           <span className="text-text-secondary hidden truncate text-xs font-semibold sm:block">
             {project.shortName}
@@ -127,7 +135,7 @@ export default async function ProjectCaseStudyPage({
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-8 sm:py-12">
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-12">
         <CaseStudyReader project={project} mode="page" />
 
         {nextProject ? (
