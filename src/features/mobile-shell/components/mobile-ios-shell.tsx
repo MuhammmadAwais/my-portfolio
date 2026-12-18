@@ -4,18 +4,14 @@ import * as React from "react";
 import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
-import {
-  BatteryFull,
-  Moon,
-  ScrollText,
-  Search,
-  Signal,
-  Sun,
-  Wifi,
-} from "lucide-react";
-import { ShowreelWidget } from "@/components/ui/showreel-widget";
+import { Moon, ScrollText, Search, Sun } from "lucide-react";
+import { SITE_CONFIG } from "@/config/site";
 import { useWindowStore } from "@/features/window-manager";
 import { IosSpringSheet } from "@/features/mobile-shell/components/ios-spring-sheet";
+import {
+  IosAppIcon,
+  IosStatusBar,
+} from "@/features/mobile-shell/components/ios-ui";
 import {
   MobileAppContent,
   type MobileAppId,
@@ -27,6 +23,11 @@ const TIME_FORMATTER = new Intl.DateTimeFormat("en-US", {
   hour: "numeric",
   minute: "2-digit",
   hour12: false,
+});
+
+const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  weekday: "short",
+  day: "numeric",
 });
 
 let cachedTime = "";
@@ -52,48 +53,111 @@ function getMobileClockSnapshot() {
   return cachedTime;
 }
 
+function getCalendarSnapshot() {
+  const parts = DATE_FORMATTER.formatToParts(new Date());
+  const weekday = parts.find((p) => p.type === "weekday")?.value ?? "Mon";
+  const day = parts.find((p) => p.type === "day")?.value ?? "10";
+  return `${weekday.toUpperCase()}|${day}`;
+}
+
 const APP_TITLES: Record<MobileAppId, string> = {
-  projects: "Projects",
+  projects: "Work",
   about: "About Me",
   skills: "Tech Stack",
   photos: "All Photos",
-  blogs: "Developer Blog",
-  resume: "Resume.pdf",
+  blogs: "Safari",
+  resume: "Resume",
   contact: "Contact Me",
 };
 
+type HomeAction =
+  | { kind: "app"; app: MobileAppId }
+  | { kind: "link"; href: string }
+  | { kind: "showreel" };
+
 interface HomeGridApp {
-  id: MobileAppId;
+  key: string;
+  label: string;
+  icon: string;
+  action: HomeAction;
+}
+
+const HOME_GRID_APPS: readonly HomeGridApp[] = [
+  {
+    key: "resume",
+    label: "Resume",
+    icon: "/assets/ios/notes.svg",
+    action: { kind: "app", app: "resume" },
+  },
+  {
+    key: "calendar",
+    label: "Calendar",
+    icon: "",
+    action: { kind: "app", app: "contact" },
+  },
+  {
+    key: "mail",
+    label: "Mail",
+    icon: "/assets/ios/mail.svg",
+    action: { kind: "link", href: `mailto:${SITE_CONFIG.email}` },
+  },
+  {
+    key: "clock",
+    label: "About",
+    icon: "/assets/ios/clock.svg",
+    action: { kind: "app", app: "about" },
+  },
+  {
+    key: "messages",
+    label: "WhatsApp",
+    icon: "/assets/ios/messages.svg",
+    action: { kind: "link", href: SITE_CONFIG.whatsapp },
+  },
+  {
+    key: "music",
+    label: "Showreel",
+    icon: "/assets/ios/music.svg",
+    action: { kind: "showreel" },
+  },
+  {
+    key: "settings",
+    label: "Skills",
+    icon: "/assets/ios/settings.svg",
+    action: { kind: "app", app: "skills" },
+  },
+  {
+    key: "facetime",
+    label: "LinkedIn",
+    icon: "/assets/ios/facetime.svg",
+    action: { kind: "link", href: SITE_CONFIG.linkedin },
+  },
+];
+
+interface DockApp {
+  app: MobileAppId;
   label: string;
   icon: string;
 }
 
-const HOME_GRID_APPS: readonly HomeGridApp[] = [
-  { id: "resume", label: "Resume", icon: "/assets/apps/pdf.png" },
-  { id: "projects", label: "Projects", icon: "/assets/apps/folder.png" },
-  { id: "about", label: "About Me", icon: "/assets/apps/txt.png" },
-  { id: "skills", label: "Skills", icon: "/assets/apps/terminal.png" },
-  { id: "blogs", label: "Articles", icon: "/assets/apps/safari.png" },
-  { id: "photos", label: "Gallery", icon: "/assets/apps/photos.png" },
-  { id: "contact", label: "Contact", icon: "/assets/apps/contact.png" },
-];
-
-const IOS_DOCK_APPS: readonly HomeGridApp[] = [
-  { id: "projects", label: "Projects", icon: "/assets/apps/finder.png" },
-  { id: "blogs", label: "Articles", icon: "/assets/apps/safari.png" },
-  { id: "photos", label: "Photos", icon: "/assets/apps/photos.png" },
-  { id: "contact", label: "Contact", icon: "/assets/apps/contact.png" },
+const IOS_DOCK_APPS: readonly DockApp[] = [
+  { app: "projects", label: "Work", icon: "/assets/ios/files.svg" },
+  { app: "blogs", label: "Articles", icon: "/assets/ios/safari.svg" },
+  { app: "photos", label: "Photos", icon: "/assets/ios/photos.svg" },
+  { app: "contact", label: "Contact", icon: "/assets/ios/contacts.svg" },
 ];
 
 /**
- * Adaptive <768px Mobile iOS Shell matching Figma iPhone frames (402x874):
- * 54px status bar, 4-column squircle app grid, Search pill, 83px frosted Dock,
- * and interruptible iOS Spring Sheet for all 7 portfolio apps.
+ * Adaptive <768px Mobile iOS Shell matching the Figma iPhone frames (402×874):
+ * pink/teal Home wallpaper, 54px status bar with Dynamic Island, 4-column
+ * 60px squircle icon grid (Notes/Calendar/Mail/Clock/Messages/Music/Settings/
+ * FaceTime), floating Search pill, frosted dock (Files/Safari/Photos/Contacts),
+ * and full-screen iOS push pages for every portfolio app.
  */
 export function MobileIosShell() {
   const [activeApp, setActiveApp] = useState<MobileAppId | null>(null);
   const { resolvedTheme, setTheme } = useTheme();
   const setViewMode = useWindowStore((s) => s.setViewMode);
+  const openShowreel = useWindowStore((s) => s.openShowreel);
 
   const mounted = useSyncExternalStore(
     subscribeNoop,
@@ -105,140 +169,134 @@ export function MobileIosShell() {
     getMobileClockSnapshot,
     () => "9:41"
   );
+  const calendarParts = useSyncExternalStore(
+    subscribeNoop,
+    getCalendarSnapshot,
+    () => "MON|10"
+  );
+  const [weekday, day] = calendarParts.split("|");
 
   const isDark = mounted ? (resolvedTheme ?? "dark") === "dark" : true;
 
+  const runAction = (action: HomeAction) => {
+    if (action.kind === "app") setActiveApp(action.app);
+    else if (action.kind === "showreel") openShowreel();
+    else if (action.href.startsWith("mailto:"))
+      window.open(action.href, "_self");
+    else window.open(action.href, "_blank", "noopener,noreferrer");
+  };
+
   return (
-    <div className="relative z-10 flex h-dvh w-dvw flex-col justify-between overflow-hidden px-5 pb-5 select-none">
-      {/* Top 54px iOS Status Bar */}
-      <header className="text-text-primary flex h-[54px] shrink-0 items-center justify-between pt-1">
-        <time className="w-16 text-sm font-semibold tabular-nums">
-          {timeLabel}
-        </time>
+    <div className="relative z-10 flex h-dvh w-dvw flex-col overflow-hidden select-none">
+      {/* Figma Home wallpaper */}
+      <Image
+        src="/assets/ios/home-wallpaper.svg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden="true"
+        className="pointer-events-none -z-10 object-cover"
+      />
 
-        <div
-          aria-hidden="true"
-          className="bg-canvas border-glass-border h-6 w-24 rounded-full border"
-        />
+      <IosStatusBar time={timeLabel} className="ios-status-ink" />
 
-        <div
-          className="flex w-16 items-center justify-end gap-1.5"
-          aria-hidden="true"
-        >
-          <Signal className="size-3.5" />
-          <Wifi className="size-3.5" />
-          <BatteryFull className="size-4" />
-        </div>
-      </header>
-
-      {/* Main iOS Home Grid + Greeting */}
-      <div className="flex flex-1 flex-col justify-between py-3">
-        <ShowreelWidget variant="mobile" className="mb-3 shrink-0" />
-
-        <div className="grid grid-cols-4 gap-x-4 gap-y-4">
+      {/* 4-column 60px squircle icon grid */}
+      <div className="flex min-h-0 flex-1 flex-col justify-between">
+        <div className="grid grid-cols-4 justify-items-center gap-y-[22px] px-[19px] pt-[44px]">
           {HOME_GRID_APPS.map((app) => (
             <button
-              key={app.id}
+              key={app.key}
               type="button"
-              onClick={() => setActiveApp(app.id)}
-              className="focus-visible:outline-ring flex flex-col items-center gap-1.5 rounded-2xl focus-visible:outline-2 active:scale-95"
+              onClick={() => runAction(app.action)}
+              className="focus-visible:outline-ring flex w-[72px] flex-col items-center gap-[6px] rounded-2xl focus-visible:outline-2 active:scale-95 active:opacity-80"
             >
-              <span className="border-glass-highlight bg-window/70 shadow-window flex size-[60px] items-center justify-center rounded-[18px] border p-2 backdrop-blur-xl">
-                <Image
-                  src={app.icon}
-                  alt=""
-                  width={44}
-                  height={44}
-                  className="h-auto max-h-11 w-auto max-w-11 object-contain"
-                />
-              </span>
-              <span className="text-text-primary text-[11px] font-medium">
-                {app.label}
-              </span>
+              {app.key === "calendar" ? (
+                <span
+                  className="relative flex size-[60px] shrink-0 flex-col items-center overflow-hidden bg-white"
+                  style={{ borderRadius: 13.4 }}
+                >
+                  <span className="text-os-danger mt-[7px] text-[11px] leading-[11px] font-semibold tracking-wide">
+                    {weekday}
+                  </span>
+                  <span className="ios-calendar-day -mt-px text-[38px] leading-[40px] font-light">
+                    {day}
+                  </span>
+                </span>
+              ) : (
+                <IosAppIcon src={app.icon} />
+              )}
+              <span className="ios-icon-label">{app.label}</span>
             </button>
           ))}
+        </div>
 
-          {/* Theme Toggle Squircle */}
+        {/* Floating Search pill + utility glass buttons */}
+        <div className="flex items-center justify-center gap-2 pb-[14px]">
           <button
             type="button"
             onClick={() => setTheme(isDark ? "light" : "dark")}
             aria-label={`Switch to ${isDark ? "light" : "dark"} appearance`}
-            className="focus-visible:outline-ring flex flex-col items-center gap-1.5 rounded-2xl focus-visible:outline-2 active:scale-95"
+            className="ios-round-glass focus-visible:outline-ring flex size-[30px] items-center justify-center rounded-full focus-visible:outline-2 active:scale-95"
           >
-            <span className="border-glass-highlight bg-window/70 text-os-accent shadow-window flex size-[60px] items-center justify-center rounded-[18px] border backdrop-blur-xl">
-              {isDark ? (
-                <Sun className="size-7" aria-hidden="true" />
-              ) : (
-                <Moon className="size-7" aria-hidden="true" />
-              )}
-            </span>
-            <span className="text-text-primary text-[11px] font-medium">
-              {isDark ? "Light" : "Dark"}
-            </span>
+            {isDark ? (
+              <Sun className="size-4" aria-hidden="true" />
+            ) : (
+              <Moon className="size-4" aria-hidden="true" />
+            )}
           </button>
-        </div>
 
-        {/* Center Editorial Identity Watermark */}
-        <div className="pointer-events-none my-auto py-4 text-center">
-          <p className="text-text-primary/80 text-sm font-light">Awais Latif</p>
-          <p className="font-display text-text-primary text-5xl leading-none italic">
-            portfolio.
-          </p>
-        </div>
-
-        {/* Floating iOS Search + Editorial Mode Pills */}
-        <div className="flex items-center justify-center gap-2 pb-3">
           <button
             type="button"
             onClick={() => setActiveApp("projects")}
-            className="border-glass-border bg-dock text-text-primary shadow-window focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium backdrop-blur-xl focus-visible:outline-2 active:scale-95"
+            className="ios-search-pill focus-visible:outline-ring inline-flex h-[30px] items-center gap-1.5 rounded-full px-4 text-[12px] leading-4 font-medium focus-visible:outline-2 active:scale-95"
           >
-            <Search className="size-3.5" aria-hidden="true" />
+            <Search className="size-3.5" strokeWidth={2.4} aria-hidden="true" />
             <span>Search</span>
           </button>
 
           <button
             type="button"
             onClick={() => setViewMode("editorial")}
-            className="border-glass-border bg-dock text-text-primary shadow-window focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-medium backdrop-blur-xl focus-visible:outline-2 active:scale-95"
+            aria-label="Open Editorial mode"
+            className="ios-round-glass focus-visible:outline-ring flex size-[30px] items-center justify-center rounded-full focus-visible:outline-2 active:scale-95"
           >
-            <ScrollText className="size-3.5" aria-hidden="true" />
-            <span>Editorial</span>
+            <ScrollText className="size-4" aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      {/* Bottom 83px Frosted iOS Dock */}
+      {/* Frosted iOS Dock (Files / Safari / Photos / Contacts) */}
       <nav
         aria-label="iOS Dock"
-        className="border-glass-highlight bg-dock shadow-dock flex h-[83px] shrink-0 items-center justify-around rounded-[28px] border px-3 backdrop-blur-2xl"
+        className="ios-dock-glass mx-[12px] mb-[10px] flex h-[83px] shrink-0 items-center justify-around rounded-[34px] px-3"
       >
         {IOS_DOCK_APPS.map((app) => (
           <button
-            key={app.id}
+            key={app.app}
             type="button"
-            onClick={() => setActiveApp(app.id)}
+            onClick={() => setActiveApp(app.app)}
             aria-label={`Open ${app.label}`}
-            className="focus-visible:outline-ring flex size-[58px] items-center justify-center rounded-[18px] transition-transform focus-visible:outline-2 active:scale-92"
+            className="focus-visible:outline-ring rounded-[14px] transition-transform focus-visible:outline-2 active:scale-90"
           >
-            <Image
-              src={app.icon}
-              alt={app.label}
-              width={52}
-              height={52}
-              className="h-auto max-h-[52px] w-auto max-w-[52px] object-contain drop-shadow-md"
-            />
+            <IosAppIcon src={app.icon} />
           </button>
         ))}
       </nav>
 
-      {/* Interruptible iOS Spring Sheet */}
+      {/* Full-screen iOS push page */}
       <IosSpringSheet
         open={activeApp !== null}
         title={activeApp ? APP_TITLES[activeApp] : ""}
+        time={timeLabel}
         onClose={() => setActiveApp(null)}
       >
-        {activeApp ? <MobileAppContent appId={activeApp} /> : null}
+        {activeApp ? (
+          <MobileAppContent
+            appId={activeApp}
+            onClose={() => setActiveApp(null)}
+          />
+        ) : null}
       </IosSpringSheet>
     </div>
   );

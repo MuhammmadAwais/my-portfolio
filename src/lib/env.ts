@@ -51,10 +51,9 @@ export function getServerEnv() {
     smtpPass: readTrimmed(process.env.SMTP_PASS),
     contactFromEmail:
       readTrimmed(process.env.CONTACT_FROM_EMAIL) ||
-      "Awais Latif <onboarding@resend.dev>",
+      "Awais Latif <contact@awais-latif.dev>",
     contactToEmail:
-      readTrimmed(process.env.CONTACT_TO_EMAIL) ||
-      "awaisbusinessofficial@gmail.com",
+      readTrimmed(process.env.CONTACT_TO_EMAIL) || "contact@awais-latif.dev",
     googleAiApiKey: readTrimmed(process.env.GOOGLE_GENERATIVE_AI_API_KEY),
     githubToken: readTrimmed(process.env.GITHUB_TOKEN),
     cronSecret: readTrimmed(process.env.CRON_SECRET),

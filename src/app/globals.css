@@ -688,3 +688,62 @@ body {
     animation: none;
   }
 }
+
+/* ── iOS Mobile Shell (Figma iPhone frames 402×874) ── */
+.ios-icon-label {
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.ios-search-pill {
+  background-color: rgba(10, 40, 60, 0.38);
+  color: #ffffff;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.ios-round-glass {
+  background-color: rgba(10, 40, 60, 0.32);
+  color: #ffffff;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.ios-dock-glass {
+  background-color: rgba(20, 70, 96, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(26px) saturate(1.3);
+  backdrop-filter: blur(26px) saturate(1.3);
+}
+
+.ios-status-ink {
+  color: #000000;
+}
+
+.ios-island {
+  background-color: #000000;
+}
+
+.ios-calendar-day {
+  color: #111111;
+}
+
+.ios-card-red {
+  background-image: linear-gradient(180deg, #f56f7a 0%, #f2545f 100%);
+}
+
+.ios-card-green {
+  background-image: linear-gradient(180deg, #58d170 0%, #34c759 100%);
+}
+
+.ios-card-orange {
+  background-image: linear-gradient(180deg, #ff9774 0%, #ff7c5c 100%);
+}
+
+.ios-card-blue {
+  background-image: linear-gradient(180deg, #14bcff 0%, #00a3f5 100%);
+}

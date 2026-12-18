@@ -1,6 +1,5 @@
 const rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-  "https://my-portfolio-awais.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://awais-latif.dev";
 
 export const SITE_CONFIG = {
   name: "Awais Latif",
@@ -8,7 +7,7 @@ export const SITE_CONFIG = {
   description:
     "Portfolio of Awais Latif — Lead Frontend Engineer building high-performance React, Next.js, and GSAP/3D web experiences that convert. Emerging full-stack developer based in Rawalpindi/Islamabad, available for remote work.",
   url: rawSiteUrl.endsWith("/") ? rawSiteUrl.slice(0, -1) : rawSiteUrl,
-  email: "awaisbusinessofficial@gmail.com",
+  email: "contact@awais-latif.dev",
   github: "https://github.com/MuhammmadAwais",
   linkedin: "https://www.linkedin.com/in/awais-latif-05893b381",
   instagram: "https://www.instagram.com/awaisbusinessofficial/",

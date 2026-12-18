@@ -705,7 +705,7 @@ export const SOCIAL_LINKS = [
     handle: "Direct Message",
     icon: "/assets/icons/user.svg",
     accentToken: "bg-terminal-green",
-    href: "mailto:awaisbusinessofficial@gmail.com",
+    href: "mailto:contact@awais-latif.dev",
   },
 ] as const satisfies readonly SocialLinkItem[];
 
@@ -732,8 +732,8 @@ export const RESUME_DATA = {
   name: "Awais Latif",
   title: "Lead Frontend Engineer & Emerging Full-Stack Developer",
   location: "Rawalpindi / Islamabad · Remote · PKT (UTC+5)",
-  email: "awaisbusinessofficial@gmail.com",
-  website: "https://github.com/MuhammmadAwais",
+  email: "contact@awais-latif.dev",
+  website: "https://awais-latif.dev",
   summary:
     "Lead Frontend Engineer (nearly 3 years, 15+ shipped websites) specializing in React 19, Next.js, TypeScript, GSAP/WebGL motion, and Supabase/Firebase integrations — growing into full-stack with Node.js, system design, and real-time architectures.",
   pdfUrl: "/assets/resume.pdf",
