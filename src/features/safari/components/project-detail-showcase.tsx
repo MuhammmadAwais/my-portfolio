@@ -275,7 +275,6 @@ export function ProjectDetailShowcase({
   }, [activeTabId, inspectorState.open, tabIds]);
 
   const activeGroup = featureGroups.find((g) => g.id === activeTabId) ?? null;
-  const activeTabIndex = Math.max(0, tabIds.indexOf(activeTabId));
 
   const bgLineOne = activeGroup
     ? activeGroup.lineOne
@@ -314,31 +313,25 @@ export function ProjectDetailShowcase({
 
   return (
     <div className="bg-showcase-bg text-showcase-ink relative min-h-dvh w-full transition-colors duration-300 lg:grid lg:h-dvh lg:grid-cols-[290px_1fr] lg:overflow-hidden xl:grid-cols-[330px_1fr]">
-      {/* ── FLOATING TOP-RIGHT STAGE CHROME (Counter + Bare Theme Icon) ──────── */}
-      <div className="fixed top-5 right-5 z-40 flex items-center gap-3 lg:top-8 lg:right-9">
-        <span className="text-showcase-ink-muted hidden font-mono text-[11px] tracking-widest tabular-nums sm:inline">
-          {String(activeTabIndex + 1).padStart(2, "0")} /{" "}
-          {String(tabIds.length).padStart(2, "0")}
-        </span>
+      {/* ── FLOATING TOP-RIGHT STAGE CHROME (Bare Theme Icon Only) ───────────── */}
+      <div className="fixed top-5 right-5 z-40 flex items-center lg:top-8 lg:right-9">
         <ThemeToggle variant="bare" />
       </div>
 
       {/* ── LEFT FLOATING EDITORIAL COLUMN ───────────────────────────────────── */}
       <aside className="relative z-30 flex flex-col justify-between gap-7 px-6 py-6 sm:px-9 lg:h-dvh lg:py-9 lg:pr-2 lg:pl-11">
-        {/* Top Back Navigation Mark + 2-Line Headline */}
+        {/* Top Back Navigation + 2-Line Headline */}
         <div className="space-y-8">
           <div className="flex items-center">
             <Link
               href="/editorial"
-              className="group text-showcase-ink-muted hover:text-showcase-ink focus-visible:outline-ring inline-flex items-center gap-2 text-xs tracking-tight transition-colors focus-visible:outline-2"
+              className="group text-showcase-ink-muted hover:text-showcase-ink focus-visible:outline-ring inline-flex items-center gap-2 font-sans text-xs tracking-normal transition-colors focus-visible:outline-2"
             >
               <ArrowLeft
                 className="size-3.5 transition-transform group-hover:-translate-x-0.5"
                 aria-hidden="true"
               />
-              <span className="font-display text-showcase-ink text-lg leading-none">
-                Awais
-              </span>
+              <span className="text-showcase-ink font-medium">Awais</span>
               <span className="text-showcase-ink-muted/70">/ Work</span>
             </Link>
           </div>
@@ -585,9 +578,6 @@ export function ProjectDetailShowcase({
                         />
                       </div>
                     </button>
-                    <span className="text-showcase-ink-muted mt-1.5 block font-mono text-[9.5px] tracking-wider uppercase">
-                      Fig. 02 · {supportingSlides[0].tag}
-                    </span>
                   </motion.div>
                 ) : null}
 
@@ -635,9 +625,6 @@ export function ProjectDetailShowcase({
                         />
                       </div>
                     </button>
-                    <span className="text-showcase-ink-muted mt-1.5 block font-mono text-[9.5px] tracking-wider uppercase">
-                      Fig. 03 · {supportingSlides[1].tag}
-                    </span>
                   </motion.div>
                 ) : null}
 
@@ -742,30 +729,23 @@ export function ProjectDetailShowcase({
                     </div>
                   </div>
 
-                  {/* Minimal Editorial Caption + Hairline Reel Ticks */}
-                  {activeReelSlide ? (
-                    <div className="mt-2 flex items-center justify-between gap-3 px-0.5">
-                      <span className="text-showcase-ink-muted truncate font-mono text-[10px] tracking-wider uppercase">
-                        Fig. 01 · {activeReelSlide.title}
-                      </span>
-                      {!walkthroughSrc ? (
-                        <div className="flex shrink-0 items-center gap-1.5">
-                          {overviewSlides.map((slide, idx) => (
-                            <button
-                              key={slide.id}
-                              type="button"
-                              onClick={() => setReelIndex(idx)}
-                              aria-label={`Jump to ${slide.title}`}
-                              className={cn(
-                                "h-[2px] cursor-pointer transition-all",
-                                idx === safeReelIndex
-                                  ? "bg-showcase-accent w-6"
-                                  : "bg-showcase-border hover:bg-showcase-ink-muted w-2.5"
-                              )}
-                            />
-                          ))}
-                        </div>
-                      ) : null}
+                  {/* Hairline Reel Ticks Only (Zero Text Below Video) */}
+                  {activeReelSlide && !walkthroughSrc ? (
+                    <div className="mt-2.5 flex items-center justify-end gap-1.5 px-0.5">
+                      {overviewSlides.map((slide, idx) => (
+                        <button
+                          key={slide.id}
+                          type="button"
+                          onClick={() => setReelIndex(idx)}
+                          aria-label={`Jump to ${slide.title}`}
+                          className={cn(
+                            "h-[2px] cursor-pointer transition-all",
+                            idx === safeReelIndex
+                              ? "bg-showcase-accent w-6"
+                              : "bg-showcase-border hover:bg-showcase-ink-muted w-2.5"
+                          )}
+                        />
+                      ))}
                     </div>
                   ) : null}
                 </motion.div>
@@ -795,23 +775,6 @@ export function ProjectDetailShowcase({
                     ) : null}
                   </div>
                 </div>
-                {activeReelSlide ? (
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-showcase-ink-muted truncate font-mono text-[10.5px] uppercase">
-                      Fig. 01 · {activeReelSlide.title}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openInspector(overviewSlides, safeReelIndex)
-                      }
-                      className="text-showcase-accent inline-flex items-center gap-1 text-xs font-medium"
-                    >
-                      <Expand className="size-3" aria-hidden="true" />
-                      <span>Zoom</span>
-                    </button>
-                  </div>
-                ) : null}
               </div>
             </motion.section>
           ) : activeGroup ? (
@@ -889,13 +852,7 @@ export function ProjectDetailShowcase({
                         </div>
                       </button>
 
-                      {/* Quiet Editorial Figure Index */}
-                      <span className="text-showcase-ink-muted mt-1.5 block font-mono text-[9.5px] tracking-wider uppercase">
-                        Fig. {String(idx + 1).padStart(2, "0")} ·{" "}
-                        {slide.calloutTag}
-                      </span>
-
-                      {/* Architectural Hover Hairline Callout Bar */}
+                      {/* Architectural Hover Linear Callout Bar */}
                       <div
                         aria-hidden={!isHovered}
                         className={cn(
