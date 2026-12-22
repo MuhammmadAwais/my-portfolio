@@ -314,10 +314,10 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 - **Last updated:** 2026-12-22
 - **Role:** Two-route theme-aware editorial architecture (`bg-showcase-bg` Warm Paper `#FAF6F2` light / Obsidian Dark `#07080d` dark): (1) `/projects/[slug]` pure `100vh` zero-scroll interactive canvas with floating left feature tabs, giant italic `Instrument Serif` watermark, default Ken Burns Showreel, scattered interactive screens with hover architectural hairline leader bars, and portal `FullscreenImageInspector`; (2) `/projects/[slug]/case-study` classic technical blog/paper with full-width header banner, data tables, arrowed SVG flowchart, highlighted callouts, and sticky Technical Sidebar TOC.
 
-| Property           | Classes                                                                                                                               |
-| :----------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
-| 100vh Showcase     | `bg-showcase-bg text-showcase-ink lg:grid lg:h-dvh lg:grid-cols-[310px_1fr] lg:overflow-hidden xl:grid-cols-[345px_1fr]`             |
-| Giant Italic Serif | `font-display text-showcase-watermark text-[clamp(5.2rem,15.5vw,16.5rem)] leading-[0.86] tracking-[-0.03em] italic`                   |
-| Hover Callout Bar  | `bg-showcase-accent h-px w-8 xl:w-12` + `border-showcase-border bg-showcase-surface/95 showcase-card-frame rounded-xl border`        |
-| Fullscreen Modal   | `bg-showcase-bg/95 text-showcase-ink fixed inset-0 z-[1200] flex flex-col backdrop-blur-2xl`                                          |
-| Classic Case Study | `border-showcase-border bg-showcase-surface rounded-2xl border` + `lg:grid-cols-12` (`lg:col-span-8` article + `lg:col-span-4` TOC)   |
+| Property           | Classes                                                                                                                             |
+| :----------------- | :---------------------------------------------------------------------------------------------------------------------------------- |
+| 100vh Showcase     | `bg-showcase-bg text-showcase-ink lg:grid lg:h-dvh lg:grid-cols-[310px_1fr] lg:overflow-hidden xl:grid-cols-[345px_1fr]`            |
+| Giant Italic Serif | `font-display text-showcase-watermark text-[clamp(5.2rem,15.5vw,16.5rem)] leading-[0.86] tracking-[-0.03em] italic`                 |
+| Hover Callout Bar  | `bg-showcase-accent h-px w-8 xl:w-12` + `border-showcase-border bg-showcase-surface/95 showcase-card-frame rounded-xl border`       |
+| Fullscreen Modal   | `bg-showcase-bg/95 text-showcase-ink fixed inset-0 z-[1200] flex flex-col backdrop-blur-2xl`                                        |
+| Classic Case Study | `border-showcase-border bg-showcase-surface rounded-2xl border` + `lg:grid-cols-12` (`lg:col-span-8` article + `lg:col-span-4` TOC) |

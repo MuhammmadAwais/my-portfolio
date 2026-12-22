@@ -248,7 +248,7 @@ export const DEMO_PROJECTS = [
           id: "landing",
           label: "Enterprise Funnel",
           subtitle: "8 WebGL/Three.js scenes & 6,000px ScrollTrigger",
-          displayWord: "Conversion",
+          displayWord: "3D Funnel",
           slides: [
             {
               id: "ig-ld-1",
@@ -286,7 +286,7 @@ export const DEMO_PROJECTS = [
           id: "admin",
           label: "Ops & Publishing",
           subtitle: "31k-LOC virtualized admin & 29-locale CMS",
-          displayWord: "Operations",
+          displayWord: "Ops Admin",
           slides: [
             {
               id: "ig-ad-1",
@@ -664,7 +664,7 @@ export const DEMO_PROJECTS = [
           id: "telemetry",
           label: "GPX Route Telemetry",
           subtitle: "Zero-dep DOMParser GPX 1.1 & Haversine grades",
-          displayWord: "Telemetry",
+          displayWord: "GPX Routes",
           slides: [
             {
               id: "rwp-tl-1",
@@ -702,7 +702,7 @@ export const DEMO_PROJECTS = [
           id: "admin",
           label: "Admin & Payouts",
           subtitle: "5-flag RBAC, HTTP 402 recovery & Stripe Connect",
-          displayWord: "Governance",
+          displayWord: "Admin Ops",
           slides: [
             {
               id: "rwp-ad-1",
@@ -1439,7 +1439,7 @@ export const DEMO_PROJECTS = [
           id: "consumer",
           label: "VIN Valuation Funnel",
           subtitle: "Warm bilingual EN/FR appraisal & trust matrix",
-          displayWord: "Appraisal",
+          displayWord: "VIN Funnel",
           slides: [
             {
               id: "an-cn-1",
@@ -1505,7 +1505,7 @@ export const DEMO_PROJECTS = [
           id: "compliance",
           label: "Compliance & Admin",
           subtitle: "23 PostGIS/RLS tables & Law-25 SHA-256 chain",
-          displayWord: "Compliance",
+          displayWord: "Audit Core",
           slides: [
             {
               id: "an-cm-1",
@@ -1876,7 +1876,7 @@ export const DEMO_PROJECTS = [
           id: "nexar",
           label: "Nexar Dispatch",
           subtitle: "400vh GSAP MotionPath freight storytelling",
-          displayWord: "Dispatch",
+          displayWord: "Nexar Dispatch",
           slides: [
             {
               id: "lb-nx-1",
@@ -1916,7 +1916,7 @@ export const DEMO_PROJECTS = [
           id: "lotessa",
           label: "Lotessa · UK Health",
           subtitle: "10 Supabase tables & zero-cookie UUID telemetry",
-          displayWord: "Lotessa",
+          displayWord: "UK Health",
           slides: [
             {
               id: "lb-lt-1",
@@ -1945,7 +1945,7 @@ export const DEMO_PROJECTS = [
           id: "mrdentist",
           label: "Mr. Dentist",
           subtitle: "Luxury clinical UX & masked arch video funnel",
-          displayWord: "NovaSmile",
+          displayWord: "Nova Smile",
           slides: [
             {
               id: "lb-md-1",
