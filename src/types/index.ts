@@ -167,7 +167,41 @@ export interface CaseStudyTradeOff {
   impact: string;
 }
 
+export type FeatureShowcaseSlot =
+  | "top-right"
+  | "center-left"
+  | "mid-right"
+  | "bottom-left"
+  | "top-left"
+  | "bottom-right";
+
+export interface FeatureShowcaseImage {
+  id: string;
+  image: string;
+  title: string;
+  calloutTag: string;
+  calloutNote: string;
+  desktopSlot: FeatureShowcaseSlot;
+  calloutSide?: "left" | "right";
+}
+
+export interface ProjectFeatureGroup {
+  id: string;
+  label: string;
+  subtitle: string;
+  displayWord: string;
+  slides: readonly FeatureShowcaseImage[];
+}
+
+export interface CaseStudySpecRow {
+  layer: string;
+  technology: string;
+  purpose: string;
+}
+
 export interface ProjectCaseStudy {
+  headlineLead?: string;
+  headlineItalic?: string;
   summary: string;
   problem: string;
   solution: string;
@@ -180,6 +214,8 @@ export interface ProjectCaseStudy {
   storyChapters?: readonly CaseStudyStoryChapter[];
   tradeOffs?: readonly CaseStudyTradeOff[];
   gallerySlides?: readonly CaseStudyGallerySlide[];
+  featureGroups?: readonly ProjectFeatureGroup[];
+  specTable?: readonly CaseStudySpecRow[];
 }
 
 export interface PortfolioProject {

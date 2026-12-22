@@ -193,6 +193,160 @@ export const DEMO_PROJECTS = [
       },
     ],
     caseStudy: {
+      headlineLead: "Multi-LLM AI",
+      headlineItalic: "ecosystem",
+      featureGroups: [
+        {
+          id: "multichat",
+          label: "Multi-Chat Engine",
+          subtitle: "6 concurrent WebSocket lanes & global memory",
+          displayWord: "Multi Chat",
+          slides: [
+            {
+              id: "ig-mc-1",
+              image: "/assets/projects/integri-ai/app-multichat.webp",
+              title: "4-Column Concurrent LLM Streaming",
+              calloutTag: "6 WS Lanes",
+              calloutNote:
+                "Grok 4, Claude Haiku 4.5, Gemini 3 & GPT-5.2 stream side by side via one singleton socket.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "ig-mc-2",
+              image: "/assets/projects/integri-ai/app-agents.webp",
+              title: "Custom Agent Directives Modal",
+              calloutTag: "7 Redux Slices",
+              calloutNote:
+                "Isolated agent prompt directives & quota state prevent cross-lane re-render cascades.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "ig-mc-3",
+              image: "/assets/projects/integri-ai/landing-memory.webp",
+              title: "Persistent Cross-Model Memory",
+              calloutTag: "Global Memory",
+              calloutNote:
+                "Shares structured preferences across 28 models & 9 providers without re-prompting.",
+              desktopSlot: "bottom-left",
+              calloutSide: "right",
+            },
+            {
+              id: "ig-mc-4",
+              image: "/assets/projects/integri-ai/app-imagegen.webp",
+              title: "Image Studio & Light Theme Parity",
+              calloutTag: "Dual Theme",
+              calloutNote:
+                "Full Light/Dark parity paired with 4-step S3 OCR ingestion & 29-locale RTL/LTR support.",
+              desktopSlot: "mid-right",
+              calloutSide: "left",
+            },
+          ],
+        },
+        {
+          id: "landing",
+          label: "Enterprise Funnel",
+          subtitle: "8 WebGL/Three.js scenes & 6,000px ScrollTrigger",
+          displayWord: "Conversion",
+          slides: [
+            {
+              id: "ig-ld-1",
+              image: "/assets/projects/integri-ai/landing-hero.webp",
+              title: "Enterprise Hero & Split Theme Preview",
+              calloutTag: "B2B Funnel",
+              calloutNote:
+                "Communicates 28-model breadth & dark/light parity in under 5 seconds above the fold.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "ig-ld-2",
+              image: "/assets/projects/integri-ai/landing-highlights.webp",
+              title: "Isometric Multi-Modal Bento",
+              calloutTag: "Visual Proof",
+              calloutNote:
+                "Translates 16kHz PCM voice, agents & Slack/Discord sync into scannable buyer cards.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "ig-ld-3",
+              image: "/assets/projects/integri-ai/landing-memory.webp",
+              title: "Zero-Friction Memory Architecture",
+              calloutTag: "Brevo Lead API",
+              calloutNote:
+                "Backed by direct Brevo REST capture with zero heavy third-party form SDK bloat.",
+              desktopSlot: "bottom-left",
+              calloutSide: "right",
+            },
+          ],
+        },
+        {
+          id: "admin",
+          label: "Ops & Publishing",
+          subtitle: "31k-LOC virtualized admin & 29-locale CMS",
+          displayWord: "Operations",
+          slides: [
+            {
+              id: "ig-ad-1",
+              image: "/assets/projects/integri-ai/app-agents.webp",
+              title: "Agent Calibration & Directive Control",
+              calloutTag: "31,842 LOC Admin",
+              calloutNote:
+                "27-route admin console with TanStack Virtual tables & 5-page Memory Calibration.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "ig-ad-2",
+              image: "/assets/projects/integri-ai/app-blogs.webp",
+              title: "29-Locale Content & Knowledge Hub",
+              calloutTag: "i18n Publishing",
+              calloutNote:
+                "Synchronized editorial hub maintaining near-zero CLS across 29 localized editions.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "ig-ad-3",
+              image: "/assets/projects/integri-ai/app-imagegen.webp",
+              title: "Moderation & Media Synthesis Surface",
+              calloutTag: "Dual-Token Auth",
+              calloutNote:
+                "Firebase ID + Backend JWT verification plus RevenueCat/Stripe subscription sync.",
+              desktopSlot: "mid-right",
+              calloutSide: "left",
+            },
+          ],
+        },
+      ],
+      specTable: [
+        {
+          layer: "Web Client",
+          technology: "React 19 · TypeScript · Redux Toolkit (7 slices)",
+          purpose:
+            "31 routes, 4–6 column Multi-Chat streaming, Custom Agents, Image Studio & 29 locales",
+        },
+        {
+          layer: "Realtime & Worker",
+          technology: "Native WebSockets · Web Worker · 16kHz PCM VAD",
+          purpose:
+            "Pre-connection message queue, 1M-token GitHub ZIP packing & bidirectional voice",
+        },
+        {
+          layer: "Marketing Funnel",
+          technology: "Three.js / R3F · GSAP ScrollTrigger · Brevo API",
+          purpose:
+            "8 WebGL scenes, 23-card 3D ring, 6,000px scroll choreography & direct lead capture",
+        },
+        {
+          layer: "Ops Admin Portal",
+          technology: "React · TanStack Virtual · Dual-Token (Firebase + JWT)",
+          purpose:
+            "31,842 LOC across 27 routes for virtualized user management & Memory Calibration",
+        },
+      ],
       summary:
         "Architected a 3-surface AI SaaS ecosystem — the 31-route multi-model web client, an 8-scene WebGL/GSAP enterprise landing platform, and a 27-route virtualized admin console — sharing dual-token auth, global memory, and strict state boundaries.",
       problem:
@@ -465,6 +619,151 @@ export const DEMO_PROJECTS = [
       },
     ],
     caseStudy: {
+      headlineLead: "Geospatial endurance",
+      headlineItalic: "platform",
+      featureGroups: [
+        {
+          id: "discovery",
+          label: "Geospatial Discovery",
+          subtitle: "69-club clustered map & 7-stage geocoder",
+          displayWord: "Club Map",
+          slides: [
+            {
+              id: "rwp-ds-1",
+              image: "/assets/projects/ride-with-pals/map-clubs.webp",
+              title: "Regional Clustered Club Map",
+              calloutTag: "7-Stage Geocoder",
+              calloutNote:
+                "Clusters 69+ cycling & running clubs with floating dark-glass sport filters.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "rwp-ds-2",
+              image: "/assets/projects/ride-with-pals/explore-grid.webp",
+              title: "Explore Clubs Discipline Grid",
+              calloutTag: "158 RTK Endpoints",
+              calloutNote:
+                "Tag-invalidated RTK Query cache prefetches road, gravel & trail club pages.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "rwp-ds-3",
+              image: "/assets/projects/ride-with-pals/onboarding-split.webp",
+              title: "Editorial Split-Screen Club Onboarding",
+              calloutTag: "17 Lingui Locales",
+              calloutNote:
+                "Phase-guided club registration pairing misty endurance visuals with strict validation.",
+              desktopSlot: "bottom-left",
+              calloutSide: "right",
+            },
+          ],
+        },
+        {
+          id: "telemetry",
+          label: "GPX Route Telemetry",
+          subtitle: "Zero-dep DOMParser GPX 1.1 & Haversine grades",
+          displayWord: "Telemetry",
+          slides: [
+            {
+              id: "rwp-tl-1",
+              image: "/assets/projects/ride-with-pals/cornisas-tall.webp",
+              title: "Cornisas Ride — Full GPX & Slope Profile",
+              calloutTag: "0ms Browser GPX",
+              calloutNote:
+                "Parses GPX 1.1 XML locally with DOMParser + Haversine slope math — zero GIS bloat.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "rwp-tl-2",
+              image: "/assets/projects/ride-with-pals/schedule.webp",
+              title: "Monthly Ride Agenda & RSVP Sync",
+              calloutTag: "Strava OAuth",
+              calloutNote:
+                "Synchronizes recurring departures, pace targets & Strava activity history cleanly.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "rwp-tl-3",
+              image: "/assets/projects/ride-with-pals/map-clubs.webp",
+              title: "Viewport-Bounded Geospatial Filtering",
+              calloutTag: "Socket.IO 8s ACK",
+              calloutNote:
+                "Paired with real-time club ride chat featuring 8s ACK retries on cellular networks.",
+              desktopSlot: "mid-right",
+              calloutSide: "left",
+            },
+          ],
+        },
+        {
+          id: "admin",
+          label: "Admin & Payouts",
+          subtitle: "5-flag RBAC, HTTP 402 recovery & Stripe Connect",
+          displayWord: "Governance",
+          slides: [
+            {
+              id: "rwp-ad-1",
+              image: "/assets/projects/ride-with-pals/stripe-payouts.webp",
+              title: "Stripe Connect Commercial Payouts",
+              calloutTag: "HTTP 402 Recovery",
+              calloutNote:
+                "Deterministic subscription recovery & PCI-DSS payout ledgers for club treasurers.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "rwp-ad-2",
+              image: "/assets/projects/ride-with-pals/club-admin.webp",
+              title: "Dark Bento Club Governance Console",
+              calloutTag: "5-Flag RBAC",
+              calloutNote:
+                "Granular role separation across athletes, captains, treasurers & platform admins.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "rwp-ad-3",
+              image: "/assets/projects/ride-with-pals/onboarding-split.webp",
+              title: "Multi-Phase Club Verification Pipeline",
+              calloutTag: "302 TS Modules",
+              calloutNote:
+                "Shared strict TypeScript contracts spanning 156 routes across Web App & Admin.",
+              desktopSlot: "bottom-left",
+              calloutSide: "right",
+            },
+          ],
+        },
+      ],
+      specTable: [
+        {
+          layer: "Core Architecture",
+          technology: "React 19 · TypeScript (302 modules) · 156 Routes",
+          purpose:
+            "Dual-app endurance platform uniting public landing, athlete web app & club admin",
+        },
+        {
+          layer: "State & API",
+          technology: "RTK Query (158 endpoints) · 5-Flag RBAC",
+          purpose:
+            "Normalized cache invalidation, role gating & deterministic HTTP 402 billing recovery",
+        },
+        {
+          layer: "Geospatial & GPX",
+          technology: "Native DOMParser GPX 1.1 · Haversine · 7-Stage Geocoder",
+          purpose:
+            "Zero-dependency browser elevation/slope parsing & clustered 69+ club regional maps",
+        },
+        {
+          layer: "Realtime & Payments",
+          technology:
+            "Socket.IO (8s ACK) · Stripe Connect · Strava OAuth · Lingui",
+          purpose:
+            "Resilient group ride chat, commercial payouts, activity sync & 17 localized languages",
+        },
+      ],
       summary:
         "Engineered a large-scale dual-app geospatial endurance platform (302 TypeScript modules, 156 routes, 158 RTK Query endpoints) uniting club discovery, GPX route telemetry, real-time rider chat, Strava sync, and Stripe Connect administration.",
       problem:
@@ -732,6 +1031,142 @@ export const DEMO_PROJECTS = [
       },
     ],
     caseStudy: {
+      headlineLead: "Multimodal AI",
+      headlineItalic: "learning suite",
+      featureGroups: [
+        {
+          id: "forge",
+          label: "Forge Studio",
+          subtitle: "Gemini Live PCM16 voice + live ELKjs whiteboard",
+          displayWord: "Forge Studio",
+          slides: [
+            {
+              id: "zn-fg-1",
+              image: "/assets/projects/zentris/forge-whiteboard.webp",
+              title: "Dr. Aris Voice Tutor + Star-Topology Board",
+              calloutTag: "24-Tok Cue Sync",
+              calloutNote:
+                "StreamingCueMatcher triggers 9-grammar ELKjs layouts mid-sentence while voice streams.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "zn-fg-2",
+              image: "/assets/projects/zentris/dashboard.webp",
+              title: "Student Mastery & Study Books Hub",
+              calloutTag: "13 pgvector Tables",
+              calloutNote:
+                "Tracks topic mastery (88% ring) & pgvector-indexed textbooks feeding live tutoring.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "zn-fg-3",
+              image: "/assets/projects/zentris/auth-glass.webp",
+              title: "Iridescent Dark-Glass Auth Gateway",
+              calloutTag: "Supabase RLS",
+              calloutNote:
+                "Strict Row-Level Security isolates each student's study chunks & transcripts.",
+              desktopSlot: "mid-right",
+              calloutSide: "left",
+            },
+          ],
+        },
+        {
+          id: "viva",
+          label: "Viva Oral Defense",
+          subtitle: "100% browser WASM MediaPipe CV proctoring",
+          displayWord: "Viva Exam",
+          slides: [
+            {
+              id: "zn-vv-1",
+              image: "/assets/projects/zentris/viva-rubric-tall.webp",
+              title: "Spoken-Transcript Oral Rubric Report",
+              calloutTag: "0 KB Video Upload",
+              calloutNote:
+                "MediaPipe runs 100% in browser WASM — webcam frames never leave the student's device.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "zn-vv-2",
+              image: "/assets/projects/zentris/dashboard.webp",
+              title: "Targeted Mastery Remediation Loop",
+              calloutTag: "Spaced Review",
+              calloutNote:
+                "Surfaces weak rubric concepts back to the dashboard for 3-minute focused refreshers.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+          ],
+        },
+        {
+          id: "career",
+          label: "Career Risk Guide",
+          subtitle: "0ms Shannon-entropy matrix & 5-year budget model",
+          displayWord: "Risk Engine",
+          slides: [
+            {
+              id: "zn-cr-1",
+              image: "/assets/projects/zentris/career-risk.webp",
+              title: "8-Factor University & Career Risk Matrix",
+              calloutTag: "0ms Entropy Math",
+              calloutNote:
+                "Deterministic Shannon-entropy scoring compares VU vs NUST SEECS without LLM guesses.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "zn-cr-2",
+              image: "/assets/projects/zentris/career-budget.webp",
+              title: "5-Year Financial Trajectory Chart",
+              calloutTag: "Instant Recalc",
+              calloutNote:
+                "Models cumulative tuition, living costs & ROI with zero server round-trip latency.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "zn-cr-3",
+              image: "/assets/projects/zentris/auth-glass.webp",
+              title: "Persisted Decision Profiles",
+              calloutTag: "Next.js 16.3",
+              calloutNote:
+                "Saves scenario snapshots per authenticated student across 21 App Router pages.",
+              desktopSlot: "bottom-left",
+              calloutSide: "right",
+            },
+          ],
+        },
+      ],
+      specTable: [
+        {
+          layer: "Application Core",
+          technology: "Next.js 16.3.6 · React 19 · TypeScript · Tailwind v4",
+          purpose:
+            "21 App Router pages engineered solo end-to-end as personal flagship",
+        },
+        {
+          layer: "Voice ↔ Whiteboard",
+          technology:
+            "Gemini Live PCM16 · 24-Tok CueMatcher · ELKjs (9 grammars)",
+          purpose:
+            "Non-blocking <35-token voice Director synchronized to live automated STEM diagrams",
+        },
+        {
+          layer: "Edge Integrity CV",
+          technology: "MediaPipe Face/Gaze Tracking (100% Browser WASM)",
+          purpose:
+            "Proctored oral defense scoring with 0 KB webcam video uploaded & $0 GPU cost",
+        },
+        {
+          layer: "Database & Modeling",
+          technology:
+            "Supabase PostgreSQL · 13 pgvector + RLS Tables · Entropy Engine",
+          purpose:
+            "Tenant-isolated RAG study books, rubric persistence & 0ms career financial simulation",
+        },
+      ],
       summary:
         "Solo-architected multimodal AI learning platform uniting a live Gemini PCM16 voice tutor synchronized with an ELKjs whiteboard compiler, privacy-first browser WASM proctored oral exams, and a deterministic career risk engine backed by 13 pgvector/RLS Supabase tables.",
       problem:
@@ -997,6 +1432,141 @@ export const DEMO_PROJECTS = [
       },
     ],
     caseStudy: {
+      headlineLead: "24h sealed-bid",
+      headlineItalic: "exchange",
+      featureGroups: [
+        {
+          id: "consumer",
+          label: "VIN Valuation Funnel",
+          subtitle: "Warm bilingual EN/FR appraisal & trust matrix",
+          displayWord: "Appraisal",
+          slides: [
+            {
+              id: "an-cn-1",
+              image: "/assets/projects/autonexa/hero-valuation.webp",
+              title: "Twilight Hero & 17-Char VIN Appraisal",
+              calloutTag: "115 Postal FSAs",
+              calloutNote:
+                "Validates 17-char VINs & matches Canadian dealers in <20ms via PostGIS centroids.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "an-cn-2",
+              image: "/assets/projects/autonexa/trust-matrix.webp",
+              title: "Competitive Sealed-Bid Trust Matrix",
+              calloutTag: "Conversion UX",
+              calloutNote:
+                "Warm editorial proof contrasting 24h competitive bidding against dealer haggling.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "an-cn-3",
+              image: "/assets/projects/autonexa/about-metrics.webp",
+              title: "Dual-Hub Platform Volume Proof",
+              calloutTag: "36 EN/FR Pages",
+              calloutNote:
+                "Clearly routes private sellers & OMVIC wholesale dealers across bilingual funnels.",
+              desktopSlot: "bottom-left",
+              calloutSide: "right",
+            },
+          ],
+        },
+        {
+          id: "seller",
+          label: "Seller Telemetry",
+          subtitle: "Atomic FOR UPDATE bids in bigint CAD cents",
+          displayWord: "Sealed Bids",
+          slides: [
+            {
+              id: "an-sl-1",
+              image: "/assets/projects/autonexa/seller-dashboard.webp",
+              title: "Seller Offer Telemetry ($36,500 CAD)",
+              calloutTag: "FOR UPDATE RPC",
+              calloutNote:
+                "submit_dealer_bid locks auction rows atomically & stores exact integer bigint CAD cents.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "an-sl-2",
+              image: "/assets/projects/autonexa/auth-split.webp",
+              title: "Role-Aware BID · WIN · DRIVE Gateway",
+              calloutTag: "AAL2 TOTP MFA",
+              calloutNote:
+                "Enforces multi-factor auth for verified OMVIC dealer floors & moderation staff.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+          ],
+        },
+        {
+          id: "compliance",
+          label: "Compliance & Admin",
+          subtitle: "23 PostGIS/RLS tables & Law-25 SHA-256 chain",
+          displayWord: "Compliance",
+          slides: [
+            {
+              id: "an-cm-1",
+              image: "/assets/projects/autonexa/admin-moderation.webp",
+              title: "Listing Moderation & Dossier Queue",
+              calloutTag: "Law-25 Audit",
+              calloutNote:
+                "Erasure-safe SHA-256 hash chain preserves compliance integrity even after PII deletion.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "an-cm-2",
+              image: "/assets/projects/autonexa/seller-dashboard.webp",
+              title: "OMVIC Verified Telemetry Pipeline",
+              calloutTag: "57 API Routes",
+              calloutNote:
+                "Zod-validated Next.js BFF routes enforce strict role isolation across 23 RLS tables.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "an-cm-3",
+              image: "/assets/projects/autonexa/auth-split.webp",
+              title: "Privileged Access Enforcement",
+              calloutTag: "23 RLS Tables",
+              calloutNote:
+                "Zero client trust — every dealer bid & admin action verifies AAL2 claims server-side.",
+              desktopSlot: "mid-right",
+              calloutSide: "left",
+            },
+          ],
+        },
+      ],
+      specTable: [
+        {
+          layer: "Frontend & i18n",
+          technology: "Next.js 16.3.5 · TypeScript · 36 EN/FR Pages",
+          purpose:
+            "Warm consumer VIN appraisal paired with dark Seller, Dealer & Compliance Admin portals",
+        },
+        {
+          layer: "BFF API Surface",
+          technology: "57 Next.js API Routes · Zod · AAL2 TOTP MFA",
+          purpose:
+            "Role-gated dealer onboarding, dossier moderation & auction lifecycle transitions",
+        },
+        {
+          layer: "Auction Integrity",
+          technology:
+            "Postgres FOR UPDATE RPC (submit_dealer_bid) · bigint CAD",
+          purpose:
+            "Eliminates final-second bid race conditions & floating-point currency rounding bugs",
+        },
+        {
+          layer: "Geo & Regulatory",
+          technology: "23 PostGIS/RLS Tables · 115 FSAs · Law-25 SHA-256 Chain",
+          purpose:
+            "Sub-20ms Canadian dealer matching & erasure-safe immutable compliance audit trail",
+        },
+      ],
       summary:
         "Full-stack bilingual (EN/FR) Canadian wholesale vehicle exchange pairing a warm luxury consumer valuation funnel with a high-integrity 3-portal B2B backend: 57 API routes, 23 PostGIS/RLS tables, atomic FOR UPDATE sealed-bid RPCs, and Law-25 compliance.",
       problem:
@@ -1261,6 +1831,176 @@ export const DEMO_PROJECTS = [
       },
     ],
     caseStudy: {
+      headlineLead: "Conversion &",
+      headlineItalic: "motion lab",
+      featureGroups: [
+        {
+          id: "db10",
+          label: "DB10 · Bergkamp",
+          subtitle: "60fps Lenis-in-GSAP-ticker sports editorial",
+          displayWord: "The Iceman",
+          slides: [
+            {
+              id: "lb-db-1",
+              image: "/assets/projects/conversion-motion-lab/db10-journey.webp",
+              title: "Sticky Career Journey Split",
+              calloutTag: "Lenis + GSAP",
+              calloutNote:
+                "Slaving Lenis inside gsap.ticker (lagSmoothing 0) eliminated RAF scroll jitter.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "lb-db-2",
+              image: "/assets/projects/conversion-motion-lab/db10-artist.webp",
+              title: "Minimalist Pitch Line-Art Canvas",
+              calloutTag: "SVG Geometry",
+              calloutNote:
+                "Precision SVG Bézier masks respond cleanly without JS resize overhead or CLS.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "lb-db-3",
+              image: "/assets/projects/conversion-motion-lab/db10-nav.webp",
+              title: "Full-Bleed Arsenal Burgundy Nav",
+              calloutTag: "EN · IT · FR UI",
+              calloutNote:
+                "Full-screen navigation modal with interactive hover art & language switcher UI.",
+              desktopSlot: "bottom-left",
+              calloutSide: "right",
+            },
+          ],
+        },
+        {
+          id: "nexar",
+          label: "Nexar Dispatch",
+          subtitle: "400vh GSAP MotionPath freight storytelling",
+          displayWord: "Dispatch",
+          slides: [
+            {
+              id: "lb-nx-1",
+              image: "/assets/projects/conversion-motion-lab/nexar-hero.webp",
+              title: "Obsidian Freight Operations Hero",
+              calloutTag: "B2B Authority",
+              calloutNote:
+                "High-contrast obsidian + emerald positioning engineered for US carrier conversion.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "lb-nx-2",
+              image:
+                "/assets/projects/conversion-motion-lab/nexar-highway.webp",
+              title: "400vh Highway MotionPath Sequence",
+              calloutTag: "GSAP MotionPath",
+              calloutNote:
+                "Scroll-scrubbed highway rail turns dry logistics copy into an interactive journey.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+            {
+              id: "lb-nx-3",
+              image:
+                "/assets/projects/conversion-motion-lab/nexar-workflow-tall.webp",
+              title: "4-Step Dispatch Lifecycle Blueprint",
+              calloutTag: "R3F Contact Desk",
+              calloutNote:
+                "Guides owner-operators from onboarding to detention recovery, ending at a 3D desk.",
+              desktopSlot: "mid-right",
+              calloutSide: "left",
+            },
+          ],
+        },
+        {
+          id: "lotessa",
+          label: "Lotessa · UK Health",
+          subtitle: "10 Supabase tables & zero-cookie UUID telemetry",
+          displayWord: "Lotessa",
+          slides: [
+            {
+              id: "lb-lt-1",
+              image: "/assets/projects/conversion-motion-lab/lotessa-hero.webp",
+              title: "UK GLP-1 Clinical Aftercare Launch",
+              calloutTag: "10 Supabase Tables",
+              calloutNote:
+                "94-file React + Supabase platform with Deno Resend Edge Function lead delivery.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "lb-lt-2",
+              image:
+                "/assets/projects/conversion-motion-lab/lotessa-bento.webp",
+              title: "6-Card Clinical Bento & Telemetry",
+              calloutTag: "0-Cookie Analytics",
+              calloutNote:
+                "Custom UUID session events power an 11-tab Recharts CMS with zero third-party scripts.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+          ],
+        },
+        {
+          id: "mrdentist",
+          label: "Mr. Dentist",
+          subtitle: "Luxury clinical UX & masked arch video funnel",
+          displayWord: "NovaSmile",
+          slides: [
+            {
+              id: "lb-md-1",
+              image:
+                "/assets/projects/conversion-motion-lab/mrdentist-hero.webp",
+              title: "Hospitality-Grade Clinical Hero",
+              calloutTag: "Trust Hierarchy",
+              calloutNote:
+                "Replaces sterile dental clichés with warm editorial spacing & immediate booking CTAs.",
+              desktopSlot: "center-left",
+              calloutSide: "right",
+            },
+            {
+              id: "lb-md-2",
+              image:
+                "/assets/projects/conversion-motion-lab/mrdentist-video.webp",
+              title: "Inline Arch Video Storytelling",
+              calloutTag: "GPU-Only Motion",
+              calloutNote:
+                "Masked editorial video framing maintains green Core Web Vitals on local search traffic.",
+              desktopSlot: "top-right",
+              calloutSide: "left",
+            },
+          ],
+        },
+      ],
+      specTable: [
+        {
+          layer: "DB10 (Sports Editorial)",
+          technology: "React 19 · GSAP 3.14 · Lenis Ticker Sync · SVG Masks",
+          purpose:
+            "60fps archival tribute with sticky career splits, skew marquees & zero RAF conflict",
+        },
+        {
+          layer: "Nexar Dispatch (B2B)",
+          technology:
+            "Next.js · GSAP MotionPathPlugin (400vh) · React Three Fiber",
+          purpose:
+            "Interactive freight storytelling, carrier onboarding funnel & 3D Contact Desk",
+        },
+        {
+          layer: "Lotessa (Healthtech)",
+          technology:
+            "React (11k LOC) · Supabase (10 tables) · Deno Resend · Recharts",
+          purpose:
+            "Zero-cookie UUID interaction telemetry & 11-tab analytics CMS replacing paid SaaS tools",
+        },
+        {
+          layer: "Mr. Dentist (Local UX)",
+          technology:
+            "React · Tailwind CSS · Masked Arch Video · Framer Motion",
+          purpose:
+            "Warm luxury clinical trust hierarchy engineered to lift cosmetic appointment bookings",
+        },
+      ],
       summary:
         "Four shipped commercial & editorial builds demonstrating UI/UX conversion psychology, hardware-accelerated 60fps GSAP/Lenis choreography, and zero-bloat Supabase telemetry across sports editorial, US freight logistics, UK healthtech, and luxury healthcare.",
       problem:

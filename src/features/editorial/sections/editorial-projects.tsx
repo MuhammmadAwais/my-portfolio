@@ -112,7 +112,7 @@ export function EditorialProjects() {
                 className="text-editorial-text-600 hover:text-editorial-text flex cursor-pointer items-center gap-2 transition-colors"
                 href={currentProject.href}
               >
-                <span>Open Case Study</span>
+                <span>View Project in Detail</span>
                 <Image
                   src="/editorial/assets/arrow-up.png"
                   alt=""

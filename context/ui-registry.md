@@ -308,14 +308,16 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Form Card      | `border-editorial-elevated bg-editorial-surface flex flex-col overflow-hidden rounded-2xl border shadow-2xl lg:col-span-7`                     |
 | Chrome Top Bar | `border-editorial-elevated bg-editorial-bg/60 flex items-center justify-between border-b px-5 py-3.5` + `bg-traffic-{close,minimize,maximize}` |
 
-### CaseStudy3ActComponents (`ProjectCarousel3D`, `CaseStudyStickySplit`, `CaseStudyLightboxModal`)
+### ProjectDetailShowcase, FullscreenImageInspector & Classic CaseStudyReader
 
-- **Files:** `src/features/safari/components/project-carousel-3d.tsx`, `src/features/safari/components/case-study-sticky-split.tsx`, `src/features/safari/components/case-study-lightbox-modal.tsx`
-- **Last updated:** 2026-12-18
-- **Role:** 3-Act Case Study showcase architecture: pure CSS 3D cylindrical `16:10` orbital carousel (0 extra WebGL canvases, pointer drag + depth shading), refined DB10 two-column sticky UX split with tall-capture vertical pan, and a portal-rendered DB10 full-screen wheel-to-horizontal exhibition lightbox (`z-[1200]`).
+- **Files:** `src/features/safari/components/project-detail-showcase.tsx`, `src/features/safari/components/fullscreen-image-inspector.tsx`, `src/features/safari/components/case-study-reader.tsx`
+- **Last updated:** 2026-12-22
+- **Role:** Two-route theme-aware editorial architecture (`bg-showcase-bg` Warm Paper `#FAF6F2` light / Obsidian Dark `#07080d` dark): (1) `/projects/[slug]` pure `100vh` zero-scroll interactive canvas with floating left feature tabs, giant italic `Instrument Serif` watermark, default Ken Burns Showreel, scattered interactive screens with hover architectural hairline leader bars, and portal `FullscreenImageInspector`; (2) `/projects/[slug]/case-study` classic technical blog/paper with full-width header banner, data tables, arrowed SVG flowchart, highlighted callouts, and sticky Technical Sidebar TOC.
 
-| Property          | Classes                                                                                                                                            |
-| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 3D Orbit Card     | `border-glass-highlight bg-canvas shadow-window-focused absolute aspect-[16/10] overflow-hidden rounded-2xl border`                                 |
-| Sticky Split Card | `border-os-accent/60 bg-surface-elevated/85 shadow-window rounded-2xl border p-5` + `sticky top-20 aspect-[16/10] rounded-2xl`                     |
-| Lightbox Modal    | `bg-canvas/95 fixed inset-0 z-[1200] flex flex-col backdrop-blur-2xl` + `border-glass-highlight bg-surface/70 aspect-[16/10] max-h-[68vh] rounded-2xl` |
+| Property           | Classes                                                                                                                               |
+| :----------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| 100vh Showcase     | `bg-showcase-bg text-showcase-ink lg:grid lg:h-dvh lg:grid-cols-[310px_1fr] lg:overflow-hidden xl:grid-cols-[345px_1fr]`             |
+| Giant Italic Serif | `font-display text-showcase-watermark text-[clamp(5.2rem,15.5vw,16.5rem)] leading-[0.86] tracking-[-0.03em] italic`                   |
+| Hover Callout Bar  | `bg-showcase-accent h-px w-8 xl:w-12` + `border-showcase-border bg-showcase-surface/95 showcase-card-frame rounded-xl border`        |
+| Fullscreen Modal   | `bg-showcase-bg/95 text-showcase-ink fixed inset-0 z-[1200] flex flex-col backdrop-blur-2xl`                                          |
+| Classic Case Study | `border-showcase-border bg-showcase-surface rounded-2xl border` + `lg:grid-cols-12` (`lg:col-span-8` article + `lg:col-span-4` TOC)   |

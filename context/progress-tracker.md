@@ -9,7 +9,7 @@
 ## Live Status
 
 - **Active Phase:** Phase 8 — Full-App Bug Hunt, Cross-Mode QA & Additional Features (plus Cloudinary video + final `resume.pdf` drop when ready)
-- **Last Completed:** `7.1` — Real 5-Project Showcase (`Integri AI`, `Ride With Pals`, `Zentris`, `AutoNexa`, `Conversion & Motion Lab`), Unified `16:10` WebP Asset Pipeline (`36` optimized assets) & 3-Act Awwwards Case Study Page (`3D Carousel` + `DB10 Sticky Split` + `Horizontal Lightbox Modal`)
+- **Last Completed:** `7.1` — Real 5-Project Showcase (`Integri AI`, `Ride With Pals`, `Zentris`, `AutoNexa`, `Conversion & Motion Lab`), Unified `16:10` WebP Pipeline (`36` assets), Two-Route `100vh` Editorial Project Detail (`/projects/[slug]`) & Classic Technical Case Study (`/projects/[slug]/case-study`)
 - **Next Command to Run:** Preview `/`, `/editorial`, and `/projects/integri-ai` → confirm any final copy/video/UI polish tweaks before Phase 8 QA & Phase 9 `awais-latif.dev` Vercel deploy
 
 ---

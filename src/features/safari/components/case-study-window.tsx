@@ -42,14 +42,21 @@ export function CaseStudyWindow() {
       </h2>
 
       {project ? (
-        <Link
-          href={`/projects/${project.slug}`}
-          data-no-drag
-          className="border-divider bg-surface/70 text-text-primary hover:bg-surface-elevated focus-visible:outline-ring inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2"
-        >
-          <span>Standalone URL</span>
-          <ArrowUpRight className="size-3" aria-hidden="true" />
-        </Link>
+        <div className="flex shrink-0 items-center gap-1.5" data-no-drag>
+          <Link
+            href={`/projects/${project.slug}/case-study`}
+            className="border-divider bg-surface/70 text-text-secondary hover:bg-surface-elevated hover:text-text-primary focus-visible:outline-ring hidden items-center gap-1 rounded-md border px-2 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2 sm:inline-flex"
+          >
+            <span>Full Article</span>
+          </Link>
+          <Link
+            href={`/projects/${project.slug}`}
+            className="border-divider bg-surface/70 text-text-primary hover:bg-surface-elevated focus-visible:outline-ring inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2"
+          >
+            <span>Interactive Showcase</span>
+            <ArrowUpRight className="size-3" aria-hidden="true" />
+          </Link>
+        </div>
       ) : null}
     </div>
   );
