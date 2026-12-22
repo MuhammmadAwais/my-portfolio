@@ -1,7 +1,7 @@
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, FileText, ShieldCheck } from "lucide-react";
+import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/utils";
 
@@ -34,20 +34,7 @@ export function LegalReader({
               aria-label="Awais — Home"
               className="inline-flex items-center opacity-90 transition-opacity hover:opacity-100"
             >
-              <Image
-                src="/assets/logos/white-theme-logo.svg"
-                alt="Awais"
-                width={82}
-                height={26}
-                className="h-5 w-auto object-contain dark:hidden"
-              />
-              <Image
-                src="/assets/logos/black-theme-logo.svg"
-                alt="Awais"
-                width={82}
-                height={26}
-                className="hidden h-5 w-auto object-contain dark:block"
-              />
+              <BrandWordmark size="sm" />
             </Link>
             <Link
               href="/"

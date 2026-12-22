@@ -22,12 +22,12 @@ export function EditorialContactPage() {
   };
 
   return (
-    <div className="bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-hidden font-sans">
+    <div className="bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-hidden font-sans transition-colors duration-300">
       <EditorialNavbar
         onSwitchToOs={handleSwitchToOs}
         sectionPrefix="/editorial"
       />
-      <main className="relative mx-auto max-w-7xl pt-20">
+      <main className="relative mx-auto max-w-7xl pt-24 sm:pt-28">
         <EditorialContact />
         <EditorialFooter sectionPrefix="/editorial" />
       </main>

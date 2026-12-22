@@ -4,6 +4,7 @@ import * as React from "react";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Check, Copy } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { EditorialButton } from "@/features/editorial/components/editorial-ui";
 import { NightEarthGlobe } from "@/features/editorial/components/night-earth-globe";
@@ -101,7 +102,7 @@ export function EditorialAbout() {
         {/* Card 4 — Passion for Coding */}
         <div className="xl:col-span-2 xl:row-span-3">
           <div className="editorial-grid-container">
-            <div className="relative h-[220px] w-full sm:h-[266px]">
+            <div className="bg-editorial-badge/65 relative h-[220px] w-full rounded-xl sm:h-[266px] dark:bg-transparent">
               <Image
                 src="/editorial/assets/grid3.png"
                 alt="Coding keyboard visualization"
@@ -142,17 +143,17 @@ export function EditorialAbout() {
                 className="mx-auto flex cursor-pointer items-center justify-center gap-2"
                 onClick={handleCopy}
               >
-                <Image
-                  src={
-                    hasCopied
-                      ? "/editorial/assets/tick.svg"
-                      : "/editorial/assets/copy.svg"
-                  }
-                  alt="copy email"
-                  width={20}
-                  height={20}
-                  className="h-5 w-5 shrink-0"
-                />
+                {hasCopied ? (
+                  <Check
+                    className="text-terminal-green h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Copy
+                    className="text-editorial-accent-bright h-4 w-4 shrink-0"
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="editorial-gray-gradient truncate text-sm font-medium md:text-base lg:text-lg">
                   {hasCopied ? "Email Copied!" : SITE_CONFIG.email}
                 </span>

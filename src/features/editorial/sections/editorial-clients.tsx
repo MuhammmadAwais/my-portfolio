@@ -46,10 +46,10 @@ export function EditorialClients() {
               aria-hidden="true"
               className="bg-editorial-bg pointer-events-none absolute inset-0"
             />
-            {/* Darkened stone texture tuned to --editorial-surface / --editorial-elevated */}
+            {/* Stone grain tuned softly for Light Mode and richly for Dark Mode */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.16] mix-blend-luminosity contrast-125"
+              className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.04] mix-blend-luminosity contrast-125 dark:opacity-[0.16]"
               style={{
                 backgroundImage: 'url("/assets/textures/download.webp")',
               }}

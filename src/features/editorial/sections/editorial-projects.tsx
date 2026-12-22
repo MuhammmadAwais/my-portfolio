@@ -4,6 +4,7 @@ import * as React from "react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Center, OrbitControls } from "@react-three/drei";
 import { EDITORIAL_PROJECTS } from "@/features/editorial/data/editorial-data";
 import {
@@ -53,16 +54,20 @@ export function EditorialProjects() {
   const currentProject = EDITORIAL_PROJECTS[selectedProjectIndex];
 
   return (
-    <section className="editorial-c-space my-20">
+    <section className="editorial-c-space my-20" id="projects">
       <p className="editorial-head-text">My Selected Work</p>
 
       <div className="mt-12 grid w-full grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Left Project Card */}
         <div
           ref={textContainerRef}
-          className="shadow-editorial-surface relative flex flex-col gap-5 overflow-hidden rounded-xl px-5 py-10 shadow-2xl sm:p-10"
+          className="border-editorial-elevated bg-editorial-surface relative flex flex-col gap-5 overflow-hidden rounded-xl border px-5 py-10 shadow-sm sm:p-10 dark:shadow-2xl"
         >
-          <div className="pointer-events-none absolute top-0 right-0 h-96 w-full">
+          <div
+            aria-hidden="true"
+            className="bg-editorial-accent/10 pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full blur-3xl dark:hidden"
+          />
+          <div className="pointer-events-none absolute top-0 right-0 hidden h-96 w-full dark:block">
             <Image
               src={currentProject.spotlight}
               alt=""
@@ -109,32 +114,26 @@ export function EditorialProjects() {
 
             {currentProject.href.startsWith("/") ? (
               <Link
-                className="text-editorial-text-600 hover:text-editorial-text flex cursor-pointer items-center gap-2 transition-colors"
+                className="border-editorial-accent/35 bg-editorial-accent/10 text-editorial-accent-bright hover:bg-editorial-accent hover:text-editorial-accent-foreground group inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all"
                 href={currentProject.href}
               >
                 <span>View Project in Detail</span>
-                <Image
-                  src="/editorial/assets/arrow-up.png"
-                  alt=""
-                  width={12}
-                  height={12}
-                  className="h-3 w-3"
+                <ArrowUpRight
+                  className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
                 />
               </Link>
             ) : (
               <a
-                className="text-editorial-text-600 hover:text-editorial-text flex cursor-pointer items-center gap-2 transition-colors"
+                className="border-editorial-accent/35 bg-editorial-accent/10 text-editorial-accent-bright hover:bg-editorial-accent hover:text-editorial-accent-foreground group inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all"
                 href={currentProject.href}
                 target="_blank"
                 rel="noreferrer"
               >
                 <span>Check Live Site</span>
-                <Image
-                  src="/editorial/assets/arrow-up.png"
-                  alt=""
-                  width={12}
-                  height={12}
-                  className="h-3 w-3"
+                <ArrowUpRight
+                  className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
                 />
               </a>
             )}
@@ -143,32 +142,20 @@ export function EditorialProjects() {
           <div className="relative z-10 mt-7 flex items-center justify-between">
             <button
               type="button"
-              className="editorial-arrow-btn flex items-center justify-center"
+              className="editorial-arrow-btn"
               onClick={() => handleNavigation("previous")}
               aria-label="Previous project"
             >
-              <Image
-                src="/editorial/assets/left-arrow.png"
-                alt=""
-                width={16}
-                height={16}
-                className="h-4 w-4"
-              />
+              <ArrowLeft className="size-4" aria-hidden="true" />
             </button>
 
             <button
               type="button"
-              className="editorial-arrow-btn flex items-center justify-center"
+              className="editorial-arrow-btn"
               onClick={() => handleNavigation("next")}
               aria-label="Next project"
             >
-              <Image
-                src="/editorial/assets/right-arrow.png"
-                alt=""
-                width={16}
-                height={16}
-                className="h-4 w-4"
-              />
+              <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -18,59 +18,59 @@ interface FloatingThumb {
 
 const FLOATING_PORTFOLIO_CARDS: readonly FloatingThumb[] = [
   {
-    src: "/assets/placeholders/project-1.png",
-    alt: "Featured project preview 1",
+    src: "/assets/projects/integri-ai/app-multichat-dark.webp",
+    alt: "Integri AI multi-LLM workspace",
     top: "10%",
     left: "12%",
-    width: 210,
-    height: 150,
+    width: 220,
+    height: 145,
     delay: "0s",
     mobileVisible: true,
   },
   {
-    src: "/assets/placeholders/gal1.png",
-    alt: "Workspace preview",
+    src: "/assets/projects/ride-with-pals/landing-hero.webp",
+    alt: "Ride With Pals carpooling platform",
     top: "60%",
     left: "8%",
-    width: 185,
-    height: 215,
+    width: 205,
+    height: 140,
     delay: "2s",
   },
   {
-    src: "/assets/placeholders/project-2.png",
-    alt: "Featured project preview 2",
+    src: "/assets/projects/zentris/dashboard-dark.webp",
+    alt: "Zentris scheduling workspace",
     top: "18%",
     left: "74%",
     width: 225,
-    height: 160,
+    height: 148,
     delay: "1s",
   },
   {
-    src: "/assets/placeholders/gal2.png",
-    alt: "Engineering preview",
+    src: "/assets/projects/autonexa/hero-search.webp",
+    alt: "AutoNexa vehicle marketplace",
     top: "68%",
-    left: "78%",
-    width: 195,
-    height: 200,
+    left: "76%",
+    width: 210,
+    height: 142,
     delay: "3s",
     mobileVisible: true,
   },
   {
-    src: "/assets/placeholders/project-3.png",
-    alt: "Featured project preview 3",
-    top: "5%",
-    left: "44%",
-    width: 160,
-    height: 145,
+    src: "/assets/projects/conversion-motion-lab/db10-hero.webp",
+    alt: "DB10 editorial motion funnel",
+    top: "6%",
+    left: "43%",
+    width: 195,
+    height: 130,
     delay: "1.5s",
   },
   {
-    src: "/assets/placeholders/gal3.png",
-    alt: "Design preview",
-    top: "82%",
+    src: "/assets/projects/integri-ai/landing-hero.webp",
+    alt: "Integri AI 3D marketing showcase",
+    top: "80%",
     left: "40%",
-    width: 245,
-    height: 175,
+    width: 240,
+    height: 155,
     delay: "0.5s",
   },
 ];
@@ -89,12 +89,12 @@ export function EditorialCta() {
       {/* Floating Blurred Background Portfolio Cards */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 opacity-30 md:opacity-35"
+        className="pointer-events-none absolute inset-0 z-0 opacity-20 md:opacity-25 dark:opacity-30 dark:md:opacity-35"
       >
         {FLOATING_PORTFOLIO_CARDS.map((card) => (
           <div
             key={card.src}
-            className={`animate-editorial-float-slow absolute overflow-hidden rounded-2xl shadow-2xl blur-[6px] brightness-75 ${
+            className={`animate-editorial-float-slow absolute overflow-hidden rounded-2xl shadow-lg blur-[5px] dark:shadow-2xl dark:brightness-75 ${
               card.mobileVisible ? "block" : "hidden md:block"
             }`}
             style={{
@@ -122,7 +122,7 @@ export function EditorialCta() {
 
       {/* Foreground Content */}
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center justify-center px-6 text-center">
-        <h2 className="text-editorial-text mb-8 font-sans text-3xl leading-[1.3] font-black tracking-tight drop-shadow-lg sm:text-4xl md:text-5xl md:leading-[1.2] lg:text-[4rem]">
+        <h2 className="text-editorial-text mb-8 font-sans text-3xl leading-[1.3] font-black tracking-tight sm:text-4xl md:text-5xl md:leading-[1.2] lg:text-[4rem] dark:drop-shadow-lg">
           Build Your Product Like a{" "}
           <span className="border-editorial-accent-bright/40 bg-editorial-accent/20 relative mx-1 inline-block -translate-y-[2px] border px-3 py-1 align-middle md:px-5 md:py-2">
             {/* Corner Selection Handles */}

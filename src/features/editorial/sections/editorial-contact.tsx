@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { DeveloperAnimationName } from "@/features/editorial/data/editorial-data";
 import type { AvatarReactionMood } from "@/features/editorial/components/developer-avatar";
@@ -428,7 +428,7 @@ export function EditorialContact() {
         </div>
 
         {/* Right Column — macOS Terminal-Framed Contact Form */}
-        <div className="border-editorial-elevated bg-editorial-surface flex flex-col overflow-hidden rounded-2xl border shadow-2xl lg:col-span-7">
+        <div className="border-editorial-elevated bg-editorial-surface flex flex-col overflow-hidden rounded-2xl border shadow-lg lg:col-span-7 dark:shadow-2xl">
           {/* macOS Terminal Chrome Header */}
           <div className="border-editorial-elevated bg-editorial-bg/60 flex items-center justify-between border-b px-5 py-3.5">
             <div className="flex items-center gap-2" aria-hidden="true">
@@ -575,13 +575,7 @@ export function EditorialContact() {
                 disabled={loading}
               >
                 <span>{loading ? "Sending..." : "Send Message"}</span>
-                <Image
-                  src="/editorial/assets/arrow-up.png"
-                  alt=""
-                  width={10}
-                  height={10}
-                  className="h-2.5 w-2.5 object-contain brightness-0 invert"
-                />
+                <ArrowUpRight className="size-4" aria-hidden="true" />
               </button>
             </form>
           </div>

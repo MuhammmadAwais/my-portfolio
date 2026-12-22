@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 export type SpotlightTone = "white" | "accent" | "slate";
 
 const TONE_FILL: Record<SpotlightTone, string> = {
-  white: "var(--editorial-text)",
+  white: "var(--editorial-spotlight-main)",
   accent: "var(--editorial-accent-bright)",
-  slate: "var(--editorial-text-700)",
+  slate: "var(--editorial-accent)",
 };
 
 const TONE_OPACITY: Record<SpotlightTone, number> = {

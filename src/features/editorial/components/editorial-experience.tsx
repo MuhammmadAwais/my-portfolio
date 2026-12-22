@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useWindowStore } from "@/features/window-manager";
 import { EditorialNavbar } from "@/features/editorial/sections/editorial-navbar";
@@ -29,6 +30,7 @@ export function EditorialExperience({
 }: EditorialExperienceProps) {
   const router = useRouter();
   const setViewMode = useWindowStore((s) => s.setViewMode);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const handleSwitchToOs = () => {
     setViewMode("os");
@@ -39,16 +41,20 @@ export function EditorialExperience({
 
   const wrapperClass =
     mode === "overlay"
-      ? "bg-editorial-bg text-editorial-text fixed inset-0 z-[960] overflow-x-hidden overflow-y-auto scroll-smooth font-sans"
-      : "bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-hidden scroll-smooth font-sans";
+      ? "bg-editorial-bg text-editorial-text fixed inset-0 z-[960] overflow-x-hidden overflow-y-auto scroll-smooth font-sans transition-colors duration-300"
+      : "bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-hidden scroll-smooth font-sans transition-colors duration-300";
 
   return (
     <div
+      ref={containerRef}
       role="region"
       aria-label="3D Editorial Portfolio View"
       className={wrapperClass}
     >
-      <EditorialNavbar onSwitchToOs={handleSwitchToOs} />
+      <EditorialNavbar
+        onSwitchToOs={handleSwitchToOs}
+        scrollContainerRef={containerRef}
+      />
       <main className="relative mx-auto max-w-7xl">
         <EditorialHero />
         <EditorialAbout />

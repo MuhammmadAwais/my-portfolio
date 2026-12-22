@@ -320,3 +320,16 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Gallery Print Mat  | `.showcase-print-mat` (`background: var(--showcase-mat)`, `padding: 5px`, `box-shadow: var(--showcase-card-shadow)`)                |
 | Solid 2-Line Serif | `font-display text-showcase-watermark leading-[0.76] tracking-[-0.03em] italic` (`#1c1d24` light / `#272a34` dark, zero alpha)      |
 | Narrative Reader   | Centered Hero + Unboxed Stats + `lg:grid-cols-12` (`lg:col-span-8` `max-w-[68ch]` `16–17px` prose + `lg:col-span-4` sticky Summary) |
+
+### BrandWordmark, Unified Transparent Navbars & InteractiveGridBackdrop
+
+- **Files:** `src/components/ui/brand-wordmark.tsx`, `src/features/editorial/sections/editorial-navbar.tsx`, `src/features/safari/components/case-study-navbar.tsx`, `src/features/safari/components/interactive-grid-backdrop.tsx`
+- **Last updated:** 2026-12-22
+- **Role:** Cohesive Editorial Light/Dark Theme (`#faf6f2` Warm Editorial Paper in `:root`, `#010103` Obsidian Dark in `.dark`), shared `AWAIS°` `BrandWordmark` (`white-theme-logo.svg` in light / `black-theme-logo.svg` in dark), sibling transparent-at-top navbars (`py-6` transparent at `scrollY <= 18` → `py-3.5 backdrop-blur-xl` on scroll) sharing `.unified-nav-link` animated accent underlines + `.unified-nav-cta` prominent primary pills, and `Ride-WP` `64px × 64px` dimmed boxes background with `400px` `requestAnimationFrame` radial hover glow (`.case-study-grid-bg`) way behind `/projects/[slug]/case-study`.
+
+| Property              | Classes                                                                                                                                |
+| :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| Top-of-Page Navbar    | `fixed top-0 right-0 left-0 z-50 border-b border-transparent bg-transparent py-6 transition-all duration-300`                          |
+| Scrolled Navbar       | `bg-editorial-overlay border-editorial-elevated/80 py-3.5 backdrop-blur-xl` / `bg-showcase-bg/84 border-showcase-border py-3.5`        |
+| Nav Link & PrimaryCTA | `.unified-nav-link` (`scaleX(0 -> 1)` `2px` underline + accent hover) + `.unified-nav-cta` (`bg-editorial-accent rounded-full px-4.5`) |
+| Case Study Boxes Grid | `.case-study-grid-bg` (`::before` dimmed `64px` boxes + `::after` `400px` cursor-masked radial glow grid at `z-0 pointer-events-none`) |

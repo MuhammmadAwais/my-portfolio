@@ -71,17 +71,17 @@ export function DiagonalRibbons() {
         </div>
       </div>
 
-      {/* Bottom Boundary Ribbon — Petrol-Blue angled edge + flush #010103 floor below */}
+      {/* Bottom Boundary Ribbon — Petrol-Blue angled edge + flush editorial floor below */}
       <div className="absolute bottom-[9%] -left-[12%] z-[26] w-[124%] rotate-[3.6deg] lg:bottom-[11%] lg:rotate-[3.8deg]">
         <div className="editorial-ribbon-petrol flex w-full overflow-hidden py-2.5 lg:py-3">
-          <div className="animate-editorial-ribbon text-editorial-text flex w-max">
+          <div className="animate-editorial-ribbon text-editorial-accent-foreground flex w-max">
             <TickerTrack
               items={RIBBON_ITEMS_PETROL}
-              separatorClass="text-editorial-text-700/70"
+              separatorClass="text-editorial-accent-foreground/70"
             />
             <TickerTrack
               items={RIBBON_ITEMS_PETROL}
-              separatorClass="text-editorial-text-700/70"
+              separatorClass="text-editorial-accent-foreground/70"
             />
           </div>
         </div>

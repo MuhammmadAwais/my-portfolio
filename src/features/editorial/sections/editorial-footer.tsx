@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import { SITE_CONFIG } from "@/config/site";
 import { useWindowStore } from "@/features/window-manager";
 
@@ -63,15 +63,9 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
           <Link
             href={anchor("#home")}
             aria-label="Awais — Home"
-            className="mb-6 inline-flex items-center opacity-90 transition-opacity hover:opacity-100 md:mb-8"
+            className="mb-6 inline-flex items-center opacity-95 transition-opacity hover:opacity-100 md:mb-8"
           >
-            <Image
-              src="/assets/logos/black-theme-logo.svg"
-              alt="Awais"
-              width={136}
-              height={43}
-              className="h-9 w-auto object-contain"
-            />
+            <BrandWordmark size="lg" />
           </Link>
 
           <div className="text-editorial-text-600 flex gap-5">

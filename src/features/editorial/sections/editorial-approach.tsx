@@ -87,7 +87,7 @@ function ApproachCard({ phase }: { phase: EditorialApproachPhase }) {
         </div>
 
         <h3
-          className={`text-editorial-text relative z-10 mt-4 text-center text-2xl font-bold transition duration-200 sm:text-3xl ${
+          className={`text-editorial-accent-foreground relative z-10 mt-4 text-center text-2xl font-bold transition duration-200 sm:text-3xl ${
             active ? "-translate-y-2 opacity-100" : "translate-y-1 opacity-0"
           }`}
         >
@@ -95,7 +95,7 @@ function ApproachCard({ phase }: { phase: EditorialApproachPhase }) {
         </h3>
 
         <p
-          className={`text-editorial-text-700 relative z-10 mt-4 text-center text-sm leading-relaxed transition duration-200 ${
+          className={`text-editorial-accent-foreground/85 relative z-10 mt-4 text-center text-sm leading-relaxed transition duration-200 ${
             active ? "-translate-y-2 opacity-100" : "translate-y-1 opacity-0"
           }`}
         >
