@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  ExternalLink,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { DEMO_PROJECTS, getProjectBySlug } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
@@ -51,6 +46,7 @@ export default async function ProjectCaseStudyArticlePage({
   const currentIndex = DEMO_PROJECTS.findIndex((p) => p.slug === project.slug);
   const nextProject =
     DEMO_PROJECTS[(currentIndex + 1) % DEMO_PROJECTS.length] ?? null;
+  const otherProjects = DEMO_PROJECTS.filter((p) => p.slug !== project.slug);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -75,45 +71,33 @@ export default async function ProjectCaseStudyArticlePage({
         }}
       />
 
-      {/* Sticky Classic Editorial Top Nav */}
+      {/* Minimal Editorial Top Nav (Clean Back Nav + Bare Theme Toggle Top-Right) */}
       <header className="border-showcase-border bg-showcase-bg/85 sticky top-0 z-50 border-b backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-8">
-          <div className="flex items-center gap-2">
-            <Link
-              href={`/projects/${project.slug}`}
-              className="border-showcase-border bg-showcase-surface text-showcase-ink hover:border-showcase-accent focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
-            >
-              <ArrowLeft className="size-3.5" aria-hidden="true" />
-              <span>Project Detail</span>
-            </Link>
-            <Link
-              href="/"
-              className="text-showcase-ink-muted hover:text-showcase-ink hidden px-2 py-1 text-xs font-medium transition-colors sm:inline-block"
-            >
-              Desktop
-            </Link>
-            <Link
-              href="/editorial"
-              className="text-showcase-ink-muted hover:text-showcase-ink hidden px-2 py-1 text-xs font-medium transition-colors sm:inline-block"
-            >
-              Editorial
-            </Link>
-          </div>
+          <Link
+            href={`/projects/${project.slug}`}
+            className="group text-showcase-ink-muted hover:text-showcase-ink focus-visible:outline-ring inline-flex items-center gap-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
+          >
+            <ArrowLeft
+              className="size-3.5 transition-transform group-hover:-translate-x-0.5"
+              aria-hidden="true"
+            />
+            <span>{project.shortName}</span>
+          </Link>
 
-          <span className="text-showcase-ink-secondary hidden truncate text-xs font-semibold md:block">
-            {project.shortName} · Case Study
+          <span className="text-showcase-ink-muted hidden truncate text-xs font-medium md:block">
+            Case Study
           </span>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-4">
             {project.liveUrl ? (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-showcase-accent text-editorial-accent-foreground focus-visible:outline-ring hidden items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90 focus-visible:outline-2 sm:inline-flex"
+                className="text-showcase-ink-secondary hover:text-showcase-ink hidden text-xs font-medium transition-colors sm:inline"
               >
-                <span>Live</span>
-                <ArrowUpRight className="size-3" aria-hidden="true" />
+                Live ↗
               </a>
             ) : null}
             {project.githubUrl ? (
@@ -121,36 +105,39 @@ export default async function ProjectCaseStudyArticlePage({
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-showcase-border bg-showcase-surface text-showcase-ink hover:border-showcase-accent focus-visible:outline-ring hidden items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 sm:inline-flex"
+                className="text-showcase-ink-secondary hover:text-showcase-ink hidden text-xs font-medium transition-colors sm:inline"
               >
-                <span>GitHub</span>
-                <ExternalLink className="size-3" aria-hidden="true" />
+                GitHub ↗
               </a>
             ) : null}
-            <ThemeToggle />
+            <ThemeToggle variant="bare" />
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-10">
-        <CaseStudyReader project={project} mode="page" />
+      <main className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-14">
+        <CaseStudyReader
+          project={project}
+          otherProjects={otherProjects}
+          mode="page"
+        />
 
         {nextProject ? (
-          <footer className="border-showcase-border mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-8">
+          <footer className="border-showcase-border mt-4 flex flex-wrap items-center justify-between gap-4 border-t pt-8">
             <Link
-              href={`/projects/${project.slug}`}
-              className="text-showcase-ink-secondary hover:text-showcase-ink inline-flex items-center gap-1.5 text-xs font-medium transition-colors"
+              href="/editorial"
+              className="text-showcase-ink-muted hover:text-showcase-ink inline-flex items-center gap-1.5 text-xs font-medium transition-colors"
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" />
-              <span>Back to {project.shortName} Interactive Stage</span>
+              <span>All Selected Work</span>
             </Link>
 
             <Link
               href={`/projects/${nextProject.slug}/case-study`}
-              className="border-showcase-border bg-showcase-surface text-showcase-ink hover:border-showcase-accent focus-visible:outline-ring inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-2"
+              className="text-showcase-ink hover:text-showcase-accent inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
             >
-              <span>Next Case Study: {nextProject.shortName}</span>
-              <ArrowRight className="size-3.5" aria-hidden="true" />
+              <span>Next: {nextProject.shortName}</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
           </footer>
         ) : null}

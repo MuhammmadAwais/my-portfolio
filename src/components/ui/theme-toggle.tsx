@@ -7,10 +7,16 @@ import { cn } from "@/lib/utils";
 
 const emptySubscribe = () => () => {};
 
+export interface ThemeToggleProps {
+  className?: string;
+  variant?: "pill" | "bare";
+}
+
 /**
  * Accessible light/dark theme toggle button.
+ * Supports `variant="bare"` for minimal editorial chrome without a bordered circle.
  */
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle({ className, variant = "pill" }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     emptySubscribe,
@@ -26,7 +32,10 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       className={cn(
-        "border-border bg-surface text-foreground hover:bg-muted focus-visible:outline-ring inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+        "focus-visible:outline-ring inline-flex cursor-pointer items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+        variant === "bare"
+          ? "text-showcase-ink-muted hover:text-showcase-ink h-8 w-8 rounded-md"
+          : "border-border bg-surface text-foreground hover:bg-muted h-9 w-9 rounded-full border",
         className
       )}
     >

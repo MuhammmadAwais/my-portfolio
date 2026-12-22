@@ -41,6 +41,10 @@ export default async function ProjectDetailPage({
   }
 
   const currentIndex = DEMO_PROJECTS.findIndex((p) => p.slug === project.slug);
+  const prevProject =
+    DEMO_PROJECTS[
+      (currentIndex - 1 + DEMO_PROJECTS.length) % DEMO_PROJECTS.length
+    ] ?? null;
   const nextProject =
     DEMO_PROJECTS[(currentIndex + 1) % DEMO_PROJECTS.length] ?? null;
 
@@ -80,7 +84,11 @@ export default async function ProjectDetailPage({
           __html: JSON.stringify(projectJsonLd),
         }}
       />
-      <ProjectDetailShowcase project={project} nextProject={nextProject} />
+      <ProjectDetailShowcase
+        project={project}
+        prevProject={prevProject}
+        nextProject={nextProject}
+      />
     </>
   );
 }

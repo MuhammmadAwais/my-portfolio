@@ -308,16 +308,15 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Form Card      | `border-editorial-elevated bg-editorial-surface flex flex-col overflow-hidden rounded-2xl border shadow-2xl lg:col-span-7`                     |
 | Chrome Top Bar | `border-editorial-elevated bg-editorial-bg/60 flex items-center justify-between border-b px-5 py-3.5` + `bg-traffic-{close,minimize,maximize}` |
 
-### ProjectDetailShowcase, FullscreenImageInspector & Classic CaseStudyReader
+### ProjectDetailShowcase, FullscreenImageInspector & Narrative CaseStudyReader
 
 - **Files:** `src/features/safari/components/project-detail-showcase.tsx`, `src/features/safari/components/fullscreen-image-inspector.tsx`, `src/features/safari/components/case-study-reader.tsx`
 - **Last updated:** 2026-12-22
-- **Role:** Two-route theme-aware editorial architecture (`bg-showcase-bg` Warm Paper `#FAF6F2` light / Obsidian Dark `#07080d` dark): (1) `/projects/[slug]` pure `100vh` zero-scroll interactive canvas with floating left feature tabs, giant italic `Instrument Serif` watermark, default Ken Burns Showreel, scattered interactive screens with hover architectural hairline leader bars, and portal `FullscreenImageInspector`; (2) `/projects/[slug]/case-study` classic technical blog/paper with full-width header banner, data tables, arrowed SVG flowchart, highlighted callouts, and sticky Technical Sidebar TOC.
+- **Role:** Theme-aware dual-route editorial system (`#FAF6F2` warm museum paper light / `#111216` warm architectural charcoal dark with solid tone-on-tone printed watermark `#1c1d24` / `#272a34` and `.showcase-print-mat` gallery framing): (1) `/projects/[slug]` pure `100vh` zero-scroll interactive canvas with Overview Hero Showreel + 2 supporting prints, counter-space 2/3/4-print feature presets, mouse parallax, `↑`/`↓`/`Esc` keyboard navigation, bare top-right `ThemeToggle`, `01 / 04` counter, and hover hairline callout bars; (2) `/projects/[slug]/case-study` narrative editorial page with centered hero, unboxed large stats, 16–17px story prose + inline figures, full-width SVG flowchart, borderless hairline spec table, sticky Summary + Other Case Studies rail, and end CTA banner.
 
 | Property           | Classes                                                                                                                             |
 | :----------------- | :---------------------------------------------------------------------------------------------------------------------------------- |
-| 100vh Showcase     | `bg-showcase-bg text-showcase-ink lg:grid lg:h-dvh lg:grid-cols-[310px_1fr] lg:overflow-hidden xl:grid-cols-[345px_1fr]`            |
-| Giant Italic Serif | `font-display text-showcase-watermark text-[clamp(5.2rem,15.5vw,16.5rem)] leading-[0.86] tracking-[-0.03em] italic`                 |
-| Hover Callout Bar  | `bg-showcase-accent h-px w-8 xl:w-12` + `border-showcase-border bg-showcase-surface/95 showcase-card-frame rounded-xl border`       |
-| Fullscreen Modal   | `bg-showcase-bg/95 text-showcase-ink fixed inset-0 z-[1200] flex flex-col backdrop-blur-2xl`                                        |
-| Classic Case Study | `border-showcase-border bg-showcase-surface rounded-2xl border` + `lg:grid-cols-12` (`lg:col-span-8` article + `lg:col-span-4` TOC) |
+| 100vh Showcase     | `bg-showcase-bg text-showcase-ink lg:grid lg:h-dvh lg:grid-cols-[290px_1fr] lg:overflow-hidden xl:grid-cols-[330px_1fr]`            |
+| Gallery Print Mat  | `.showcase-print-mat` (`background: var(--showcase-mat)`, `padding: 5px`, `box-shadow: var(--showcase-card-shadow)`)                |
+| Solid 2-Line Serif | `font-display text-showcase-watermark leading-[0.76] tracking-[-0.03em] italic` (`#1c1d24` light / `#272a34` dark, zero alpha)      |
+| Narrative Reader   | Centered Hero + Unboxed Stats + `lg:grid-cols-12` (`lg:col-span-8` `max-w-[68ch]` `16–17px` prose + `lg:col-span-4` sticky Summary) |

@@ -189,7 +189,8 @@ export interface ProjectFeatureGroup {
   id: string;
   label: string;
   subtitle: string;
-  displayWord: string;
+  lineOne: string;
+  lineTwo: string;
   slides: readonly FeatureShowcaseImage[];
 }
 
@@ -199,9 +200,40 @@ export interface CaseStudySpecRow {
   purpose: string;
 }
 
+export interface CaseStudyStatItem {
+  value: string;
+  label: string;
+}
+
+export interface CaseStudyInlineFigure {
+  image: string;
+  title: string;
+  caption: string;
+  tag: string;
+}
+
+export interface CaseStudyNarrative {
+  heroHeadline: string;
+  heroItalic: string;
+  tags: readonly string[];
+  stats: readonly CaseStudyStatItem[];
+  sidebarSummary: string;
+  challenge: readonly string[];
+  goals: readonly string[];
+  approach: readonly string[];
+  approachFigure: CaseStudyInlineFigure;
+  architectureIntro: string;
+  decisionsIntro: string;
+  decisionsFigure: CaseStudyInlineFigure;
+  resultsIntro: string;
+  results: readonly string[];
+}
+
 export interface ProjectCaseStudy {
   headlineLead?: string;
   headlineItalic?: string;
+  overviewLineOne?: string;
+  overviewLineTwo?: string;
   summary: string;
   problem: string;
   solution: string;
@@ -216,6 +248,7 @@ export interface ProjectCaseStudy {
   gallerySlides?: readonly CaseStudyGallerySlide[];
   featureGroups?: readonly ProjectFeatureGroup[];
   specTable?: readonly CaseStudySpecRow[];
+  narrative?: CaseStudyNarrative;
 }
 
 export interface PortfolioProject {
