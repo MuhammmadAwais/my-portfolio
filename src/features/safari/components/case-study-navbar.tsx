@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
@@ -54,6 +55,13 @@ export function CaseStudyNavbar({
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
+
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -198,6 +206,16 @@ export function CaseStudyNavbar({
           </button>
         </div>
       </div>
+
+      {/* Horizontal Reading Progress Hairline (Left -> Right Below Navbar) */}
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: smoothProgress }}
+        className={cn(
+          "bg-showcase-accent pointer-events-none absolute right-0 -bottom-px left-0 h-[2px] origin-left transition-opacity duration-300",
+          isScrolled ? "opacity-100" : "opacity-0"
+        )}
+      />
 
       {/* Mobile / Tablet Section & CTA Drawer */}
       <div

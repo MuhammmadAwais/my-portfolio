@@ -4,11 +4,9 @@ import * as React from "react";
 import { useEffect, useRef } from "react";
 
 /**
- * Background `64px × 64px` dimmed boxes grid with cursor-tracked radial glow,
- * ported from `Ride-WP/src/features/landing/LandingPage.tsx`.
- * Uses passive listeners + `requestAnimationFrame` CSS variable mutation
- * (`--mouse-x`, `--mouse-y`) so hover tracking triggers zero React re-renders
- * and zero forced `getBoundingClientRect` reflows.
+ * Hero-only `64px × 64px` dimmed boxes grid with cursor-tracked radial glow
+ * (`Ride-WP` pattern) that fades smoothly out at the bottom of the hero band
+ * via `.case-study-grid-bg` mask-image—keeping the editorial reading column clean.
  */
 export function InteractiveGridBackdrop() {
   const gridRef = useRef<HTMLDivElement>(null);
@@ -24,13 +22,21 @@ export function InteractiveGridBackdrop() {
 
     const flushCoordinates = () => {
       rafId = null;
-      if (!gridRef.current || !hasPointer) return;
-      gridRef.current.style.setProperty("--mouse-x", `${lastClientX}px`);
-      gridRef.current.style.setProperty(
-        "--mouse-y",
-        `${lastClientY + window.scrollY}px`
-      );
-      gridRef.current.dataset.active = "true";
+      const node = gridRef.current;
+      if (!node || !hasPointer) return;
+
+      const rect = node.getBoundingClientRect();
+      const insideVertical =
+        lastClientY >= rect.top - 160 && lastClientY <= rect.bottom + 120;
+
+      if (!insideVertical) {
+        node.dataset.active = "false";
+        return;
+      }
+
+      node.style.setProperty("--mouse-x", `${lastClientX - rect.left}px`);
+      node.style.setProperty("--mouse-y", `${lastClientY - rect.top}px`);
+      node.dataset.active = "true";
     };
 
     const scheduleFlush = () => {
@@ -65,9 +71,7 @@ export function InteractiveGridBackdrop() {
     document.documentElement.addEventListener(
       "mouseleave",
       handlePointerLeave,
-      {
-        passive: true,
-      }
+      { passive: true }
     );
 
     return () => {

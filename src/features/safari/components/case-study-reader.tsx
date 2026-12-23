@@ -1,14 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import {
   FullscreenImageInspector,
   type InspectorSlide,
 } from "@/features/safari/components/fullscreen-image-inspector";
+import { InteractiveGridBackdrop } from "@/features/safari/components/interactive-grid-backdrop";
 import { ProjectMetricsBar } from "@/features/safari/components/project-metrics-bar";
 import {
   ScrollTiltVideoStage,
@@ -23,22 +24,8 @@ import type { ArchitectureNode, PortfolioProject } from "@/types";
 
 export interface CaseStudyReaderProps {
   project: PortfolioProject;
-  otherProjects?: readonly PortfolioProject[];
   mode: "window" | "page";
 }
-
-interface TocItem {
-  id: string;
-  label: string;
-}
-
-const TOC_ITEMS: readonly TocItem[] = [
-  { id: "challenge", label: "The Challenge" },
-  { id: "approach", label: "The Approach" },
-  { id: "architecture", label: "Architecture" },
-  { id: "decisions", label: "Key Decisions" },
-  { id: "results", label: "The Results" },
-];
 
 function nodeCoordinates(node: ArchitectureNode): { x: number; y: number } {
   const xMap: Record<0 | 1 | 2, number> = { 0: 16, 1: 274, 2: 532 };
@@ -47,20 +34,16 @@ function nodeCoordinates(node: ArchitectureNode): { x: number; y: number } {
 }
 
 /**
- * Editorial Narrative Case Study Reader (`/projects/[slug]/case-study` & macOS window).
- * Modeled on calm, high-readability editorial storytelling:
- * - Centered hero headline + category tags + unboxed large stats + full-width hero visual
- * - Prose-first 16–17px left reading column with inline figures, full-width SVG flowchart &
- *   borderless hairline spec table (zero stacked cards, zero mono-uppercase template noise)
- * - Sticky right Summary card, quiet TOC, and Other Case Studies rail
- * - Soft-tinted end CTA banner routing directly to `/contact`
+ * Cardless Luxury Editorial Monograph (`/projects/[slug]/case-study` & macOS window):
+ * - Full-bleed Hero Band with dimmed + hover-glow boxes grid fading seamlessly out
+ *   before the story begins
+ * - Tight editorial headline/subtitle directly above the sticky 3D scroll-straightening
+ *   video runway (`17deg -> 0deg`)
+ * - 100% cardless body: hairline-numbered objectives, left-ruled italic thesis callout,
+ *   open-canvas architecture diagram + hairline table, frameless floating inline figures,
+ *   borderless sticky Summary margin rail, and open-air closing CTA
  */
-export function CaseStudyReader({
-  project,
-  otherProjects = [],
-  mode,
-}: CaseStudyReaderProps) {
-  const [activeSectionId, setActiveSectionId] = useState<string>("challenge");
+export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
   const [inspectorState, setInspectorState] = useState<{
     open: boolean;
     initialIndex: number;
@@ -125,28 +108,6 @@ export function CaseStudyReader({
     project.year,
   ]);
 
-  useEffect(() => {
-    if (mode !== "page") return;
-    const sections = TOC_ITEMS.map((item) =>
-      document.getElementById(item.id)
-    ).filter((el): el is HTMLElement => el !== null);
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSectionId(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: "-22% 0px -64% 0px", threshold: 0.05 }
-    );
-
-    sections.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [mode]);
-
   const nodeMap = new Map(
     project.caseStudy.architectureNodes.map((n) => [n.id, n])
   );
@@ -163,6 +124,7 @@ export function CaseStudyReader({
     project.caseStudy.solution,
   ];
   const resultBullets = narrative?.results ?? project.caseStudy.highlights;
+  const keyTakeaway = project.caseStudy.highlights[0] ?? null;
 
   const openInspectorAt = (index: number) => {
     setInspectorState((prev) => ({
@@ -173,140 +135,179 @@ export function CaseStudyReader({
   };
 
   const articleContent = (
-    <div className={cn("pb-12", isPage ? "space-y-16" : "space-y-10")}>
-      {/* ── MINIMALIST EDITORIAL HERO + 3D SCROLL-TILTED VIDEO STAGE ───────── */}
-      <header className="mx-auto max-w-5xl text-center">
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 text-xs font-medium">
-          {isPage ? (
-            <Link
-              href={`/projects/${project.slug}`}
-              className="group text-showcase-ink-secondary hover:text-showcase-ink inline-flex items-center gap-1 transition-colors"
-            >
-              <ArrowLeft
-                className="size-3.5 transition-transform group-hover:-translate-x-0.5"
-                aria-hidden="true"
-              />
-              <span>{project.shortName}</span>
-            </Link>
-          ) : (
-            <span className="text-showcase-accent font-semibold">
-              {project.shortName}
-            </span>
-          )}
-          <span className="text-showcase-ink-muted">·</span>
-          <span className="text-showcase-ink-muted">{project.year}</span>
-          <span className="text-showcase-ink-muted">·</span>
-          <span className="text-showcase-ink-muted">{project.role}</span>
-        </div>
+    <div
+      className={cn(
+        "pb-12",
+        isPage ? "space-y-16 sm:space-y-20" : "space-y-10"
+      )}
+    >
+      {/* ── FULL-BLEED HERO BAND (Hero-Only Fading Boxes Grid + Sticky 3D Video) ─ */}
+      <header
+        className={cn(
+          "relative text-center",
+          isPage
+            ? "left-1/2 w-screen -translate-x-1/2 pt-24 pb-8 sm:pt-28 sm:pb-12"
+            : "mx-auto max-w-4xl"
+        )}
+      >
+        {/* Dimmed + Radial Hover-Glow Boxes Strictly on Hero, Fading Smoothly Out */}
+        {isPage ? <InteractiveGridBackdrop /> : null}
 
-        <h1
-          className={cn(
-            "text-showcase-ink mx-auto mt-4 font-semibold tracking-[-0.035em] text-balance",
-            isPage
-              ? "max-w-3xl text-3xl leading-[1.1] sm:text-5xl"
-              : "text-2xl leading-[1.15] sm:text-3xl"
-          )}
-        >
-          {narrative ? (
-            <>
-              {narrative.heroHeadline}{" "}
-              <em className="font-display text-showcase-accent text-[1.12em] font-normal italic">
-                {narrative.heroItalic}
-              </em>
-            </>
-          ) : (
-            project.name
-          )}
-        </h1>
-
-        <p className="text-showcase-ink-secondary mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-balance sm:text-base">
-          {project.tagline}
-        </p>
-
-        {/* 3D Scroll-Tilted Video Stage (Upward Tilt -> Smooth Flat on Scroll) */}
-        <div className="text-left">
-          <ScrollTiltVideoStage
-            projectName={project.shortName}
-            walkthroughSrc={walkthroughSrc}
-            captionsUrl={project.walkthroughCaptionsUrl}
-            posterImage={heroPoster}
-            reelScenes={reelScenes}
-            enableScrollTilt={isPage}
-            onOpenFullscreen={openInspectorAt}
-          />
-        </div>
-
-        {/* Clean Unboxed Engineering Ledger Strip Beneath the Flattened Video */}
         <div
           className={cn(
-            "border-showcase-border mx-auto mt-12 grid max-w-4xl gap-x-6 gap-y-6 border-y py-8",
-            stats.length >= 5
-              ? "grid-cols-2 sm:grid-cols-5"
-              : "grid-cols-2 sm:grid-cols-3"
+            "relative z-10 mx-auto",
+            isPage ? "max-w-5xl px-4 sm:px-8" : "w-full"
           )}
         >
-          {stats.map((stat) => (
-            <div key={stat.label} className="space-y-1">
-              <p className="text-showcase-ink text-2xl font-semibold tracking-[-0.03em] tabular-nums sm:text-3xl">
-                {stat.value}
-              </p>
-              <p className="text-showcase-ink-muted text-xs leading-snug">
-                {stat.label}
-              </p>
-            </div>
-          ))}
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 text-xs font-medium">
+            {isPage ? (
+              <Link
+                href={`/projects/${project.slug}`}
+                className="group text-showcase-ink-secondary hover:text-showcase-ink inline-flex items-center gap-1 transition-colors"
+              >
+                <ArrowLeft
+                  className="size-3.5 transition-transform group-hover:-translate-x-0.5"
+                  aria-hidden="true"
+                />
+                <span>{project.shortName}</span>
+              </Link>
+            ) : (
+              <span className="text-showcase-accent font-semibold">
+                {project.shortName}
+              </span>
+            )}
+            <span className="text-showcase-ink-muted">·</span>
+            <span className="text-showcase-ink-muted">{project.year}</span>
+            <span className="text-showcase-ink-muted">·</span>
+            <span className="text-showcase-ink-muted">{project.role}</span>
+          </div>
+
+          <h1
+            className={cn(
+              "text-showcase-ink mx-auto mt-3.5 font-semibold tracking-[-0.035em] text-balance",
+              isPage
+                ? "max-w-4xl text-3xl leading-[1.08] sm:text-5xl"
+                : "text-2xl leading-[1.15] sm:text-3xl"
+            )}
+          >
+            {narrative ? (
+              <>
+                {narrative.heroHeadline}{" "}
+                <em className="font-display text-showcase-accent text-[1.12em] font-normal italic">
+                  {narrative.heroItalic}
+                </em>
+              </>
+            ) : (
+              project.name
+            )}
+          </h1>
+
+          <p className="text-showcase-ink-secondary mx-auto mt-3 max-w-xl text-sm leading-relaxed text-balance sm:text-[15px]">
+            {project.tagline}
+          </p>
+
+          {/* 3D Scroll-Straightening Sticky Video Runway */}
+          <div className="text-left">
+            <ScrollTiltVideoStage
+              projectName={project.shortName}
+              walkthroughSrc={walkthroughSrc}
+              captionsUrl={project.walkthroughCaptionsUrl}
+              posterImage={heroPoster}
+              reelScenes={reelScenes}
+              enableScrollTilt={isPage}
+              onOpenFullscreen={openInspectorAt}
+            />
+          </div>
         </div>
       </header>
 
-      {/* ── 2-COLUMN NARRATIVE BODY (Prose Left · Sticky Summary & Related Right) ── */}
+      {/* Clean Unboxed Engineering Ledger Strip (Pure Canvas Below Hero Fade) */}
       <div
         className={cn(
-          "grid gap-12",
+          "border-showcase-border mx-auto grid max-w-5xl gap-x-6 gap-y-6 border-y py-8 text-center",
+          stats.length >= 5
+            ? "grid-cols-2 sm:grid-cols-5"
+            : "grid-cols-2 sm:grid-cols-3"
+        )}
+      >
+        {stats.map((stat) => (
+          <div key={stat.label} className="space-y-1">
+            <p className="text-showcase-ink text-2xl font-semibold tracking-[-0.03em] tabular-nums sm:text-3xl">
+              {stat.value}
+            </p>
+            <p className="text-showcase-ink-muted text-xs leading-snug">
+              {stat.label}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* ── 2-COLUMN CARDLESS MONOGRAPH BODY (Prose Left · Borderless Summary Rail Right) ── */}
+      <div
+        className={cn(
+          "grid gap-12 lg:gap-16",
           isPage ? "lg:grid-cols-12 lg:items-start" : "grid-cols-1"
         )}
       >
-        {/* LEFT COLUMN: Clean Story-First Editorial Prose */}
+        {/* LEFT COLUMN: Story-First Editorial Monograph */}
         <article
           className={cn(
-            "min-w-0 space-y-14",
-            isPage ? "lg:col-span-8 lg:pr-4" : ""
+            "min-w-0 space-y-16",
+            isPage ? "lg:col-span-8 lg:pr-2" : ""
           )}
         >
-          {/* The Challenge + Numbered Goals */}
-          <section id="challenge" className="scroll-mt-24 space-y-5">
+          {/* The Challenge + Hairline-Numbered Objectives */}
+          <section id="challenge" className="scroll-mt-24 space-y-6">
             <h2 className="text-showcase-ink text-2xl font-semibold tracking-[-0.025em] sm:text-[28px]">
               The Challenge
             </h2>
 
-            <div className="text-showcase-ink-secondary max-w-[68ch] space-y-4 text-base leading-[1.78] sm:text-[17px]">
+            <div className="text-showcase-ink-secondary max-w-[66ch] space-y-4 text-base leading-[1.8] sm:text-[17px]">
               {challengeParagraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
             {goals.length > 0 ? (
-              <div className="max-w-[68ch] space-y-3 pt-2">
-                <p className="text-showcase-ink text-sm font-semibold">
-                  Key objectives going into the build:
+              <div className="max-w-[66ch] pt-3">
+                <p className="text-showcase-ink-muted mb-3 font-mono text-[11px] tracking-[0.18em] uppercase">
+                  Key Objectives
                 </p>
-                <ol className="text-showcase-ink-secondary list-decimal space-y-2.5 pl-5 text-base leading-[1.7] sm:text-[16.5px]">
-                  {goals.map((goal) => (
-                    <li key={goal} className="pl-1">
-                      {goal}
+                <ol className="divide-showcase-border border-showcase-border divide-y border-y">
+                  {goals.map((goal, idx) => (
+                    <li
+                      key={goal}
+                      className="flex items-baseline gap-4 py-3.5 text-sm leading-relaxed sm:text-[15.5px]"
+                    >
+                      <span className="text-showcase-accent shrink-0 font-mono text-xs tabular-nums">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-showcase-ink-secondary">
+                        {goal}
+                      </span>
                     </li>
                   ))}
                 </ol>
               </div>
             ) : null}
+
+            {/* Borderless Left-Ruled Editorial Pull-Quote for Executive Scanning */}
+            {keyTakeaway ? (
+              <blockquote className="border-showcase-accent max-w-[62ch] border-l-2 py-1 pl-6">
+                <p className="font-display text-showcase-ink text-xl leading-[1.35] font-normal italic sm:text-2xl">
+                  &ldquo;{keyTakeaway}&rdquo;
+                </p>
+              </blockquote>
+            ) : null}
           </section>
 
-          {/* The Approach + Inline Figure 1 */}
-          <section id="approach" className="scroll-mt-24 space-y-5">
+          {/* The Approach + Frameless Inline Figure 1 */}
+          <section id="approach" className="scroll-mt-24 space-y-6">
             <h2 className="text-showcase-ink text-2xl font-semibold tracking-[-0.025em] sm:text-[28px]">
               The Approach
             </h2>
 
-            <div className="text-showcase-ink-secondary max-w-[68ch] space-y-4 text-base leading-[1.78] sm:text-[17px]">
+            <div className="text-showcase-ink-secondary max-w-[66ch] space-y-4 text-base leading-[1.8] sm:text-[17px]">
               {approachParagraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -318,44 +319,46 @@ export function CaseStudyReader({
                   type="button"
                   onClick={() => openInspectorAt(1)}
                   aria-label={`Inspect ${narrative.approachFigure.title} fullscreen`}
-                  className="group showcase-print-mat block w-full cursor-pointer rounded-xl text-left"
+                  className="group inspector-plate relative block w-full cursor-pointer overflow-hidden rounded-xl text-left"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
                     <Image
                       src={narrative.approachFigure.image}
                       alt={narrative.approachFigure.title}
                       fill
-                      sizes="(max-width: 1024px) 94vw, 720px"
-                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
+                      sizes="(max-width: 1024px) 94vw, 760px"
+                      className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
                     />
                   </div>
-                </button>
-                <figcaption className="text-showcase-ink-muted mt-3 flex flex-wrap items-baseline justify-between gap-2 text-xs leading-relaxed sm:text-[13px]">
-                  <span>
-                    <strong className="text-showcase-ink font-medium">
-                      {narrative.approachFigure.title}
-                    </strong>{" "}
-                    — {narrative.approachFigure.caption}
+                  <span className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex items-center gap-1 rounded-full bg-black/60 px-3 py-1.5 text-[11px] font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
+                    <span>Inspect</span>
+                    <ArrowUpRight className="size-3" aria-hidden="true" />
                   </span>
+                </button>
+                <figcaption className="text-showcase-ink-muted mt-3.5 text-xs leading-relaxed sm:text-[13px]">
+                  <strong className="text-showcase-ink font-medium">
+                    {narrative.approachFigure.title}
+                  </strong>{" "}
+                  — {narrative.approachFigure.caption}
                 </figcaption>
               </figure>
             ) : null}
           </section>
 
-          {/* System Architecture: Full-Width Flowchart + Borderless Hairline Table */}
+          {/* System Architecture: Open-Canvas Flowchart + Hairline Spec Table */}
           <section id="architecture" className="scroll-mt-24 space-y-6">
             <h2 className="text-showcase-ink text-2xl font-semibold tracking-[-0.025em] sm:text-[28px]">
               Architecture &amp; Stack
             </h2>
 
             {narrative?.architectureIntro ? (
-              <p className="text-showcase-ink-secondary max-w-[68ch] text-base leading-[1.78] sm:text-[17px]">
+              <p className="text-showcase-ink-secondary max-w-[66ch] text-base leading-[1.8] sm:text-[17px]">
                 {narrative.architectureIntro}
               </p>
             ) : null}
 
-            {/* Clean Full-Column SVG Flowchart */}
-            <div className="border-showcase-border bg-showcase-surface/75 w-full overflow-x-auto rounded-xl border p-5 sm:p-6">
+            {/* Open-Canvas Architecture Diagram (Zero Outer Card Box) */}
+            <div className="border-showcase-border w-full overflow-x-auto border-y py-6">
               <svg
                 viewBox="0 0 744 234"
                 className="h-auto w-full min-w-[560px]"
@@ -455,9 +458,9 @@ export function CaseStudyReader({
               </svg>
             </div>
 
-            {/* Clean Hairline Spec Table (Zero Outer Card Box · Readable 14px) */}
+            {/* Clean Hairline Spec Table */}
             {specTable.length > 0 ? (
-              <div className="w-full overflow-x-auto pt-2">
+              <div className="w-full overflow-x-auto pt-1">
                 <table className="w-full min-w-[520px] border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-showcase-border border-b">
@@ -492,7 +495,7 @@ export function CaseStudyReader({
             ) : null}
           </section>
 
-          {/* Key Decisions + Inline Figure 2 */}
+          {/* Key Decisions + Frameless Inline Figure 2 */}
           {tradeOffs.length > 0 ? (
             <section id="decisions" className="scroll-mt-24 space-y-6">
               <h2 className="text-showcase-ink text-2xl font-semibold tracking-[-0.025em] sm:text-[28px]">
@@ -500,21 +503,18 @@ export function CaseStudyReader({
               </h2>
 
               {narrative?.decisionsIntro ? (
-                <p className="text-showcase-ink-secondary max-w-[68ch] text-base leading-[1.78] sm:text-[17px]">
+                <p className="text-showcase-ink-secondary max-w-[66ch] text-base leading-[1.8] sm:text-[17px]">
                   {narrative.decisionsIntro}
                 </p>
               ) : null}
 
-              <div className="divide-showcase-border max-w-[68ch] divide-y">
+              <div className="divide-showcase-border border-showcase-border max-w-[66ch] divide-y border-y">
                 {tradeOffs.map((item) => (
-                  <div
-                    key={item.title}
-                    className="space-y-2 py-5 first:pt-1 last:pb-1"
-                  >
+                  <div key={item.title} className="space-y-2 py-5">
                     <h3 className="text-showcase-ink text-lg font-semibold tracking-[-0.015em]">
                       {item.title}
                     </h3>
-                    <p className="text-showcase-ink-secondary text-base leading-[1.72]">
+                    <p className="text-showcase-ink-secondary text-base leading-[1.74]">
                       {item.decision}
                     </p>
                     <p className="text-showcase-ink text-sm leading-relaxed">
@@ -528,24 +528,28 @@ export function CaseStudyReader({
               </div>
 
               {narrative?.decisionsFigure ? (
-                <figure className="pt-2">
+                <figure className="pt-3">
                   <button
                     type="button"
                     onClick={() => openInspectorAt(2)}
                     aria-label={`Inspect ${narrative.decisionsFigure.title} fullscreen`}
-                    className="group showcase-print-mat block w-full cursor-pointer rounded-xl text-left"
+                    className="group inspector-plate relative block w-full cursor-pointer overflow-hidden rounded-xl text-left"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden">
                       <Image
                         src={narrative.decisionsFigure.image}
                         alt={narrative.decisionsFigure.title}
                         fill
-                        sizes="(max-width: 1024px) 94vw, 720px"
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
+                        sizes="(max-width: 1024px) 94vw, 760px"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
                       />
                     </div>
+                    <span className="pointer-events-none absolute right-3.5 bottom-3.5 inline-flex items-center gap-1 rounded-full bg-black/60 px-3 py-1.5 text-[11px] font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover:opacity-100">
+                      <span>Inspect</span>
+                      <ArrowUpRight className="size-3" aria-hidden="true" />
+                    </span>
                   </button>
-                  <figcaption className="text-showcase-ink-muted mt-3 text-xs leading-relaxed sm:text-[13px]">
+                  <figcaption className="text-showcase-ink-muted mt-3.5 text-xs leading-relaxed sm:text-[13px]">
                     <strong className="text-showcase-ink font-medium">
                       {narrative.decisionsFigure.title}
                     </strong>{" "}
@@ -557,195 +561,135 @@ export function CaseStudyReader({
           ) : null}
 
           {/* The Results */}
-          <section id="results" className="scroll-mt-24 space-y-5">
+          <section id="results" className="scroll-mt-24 space-y-6">
             <h2 className="text-showcase-ink text-2xl font-semibold tracking-[-0.025em] sm:text-[28px]">
               The Results
             </h2>
 
             {narrative?.resultsIntro ? (
-              <p className="text-showcase-ink-secondary max-w-[68ch] text-base leading-[1.78] sm:text-[17px]">
+              <p className="text-showcase-ink-secondary max-w-[66ch] text-base leading-[1.8] sm:text-[17px]">
                 {narrative.resultsIntro}
               </p>
             ) : null}
 
-            <ul className="text-showcase-ink-secondary max-w-[68ch] list-disc space-y-3 pl-5 text-base leading-[1.75] sm:text-[16.5px]">
+            <ul className="divide-showcase-border border-showcase-border max-w-[66ch] divide-y border-y">
               {resultBullets.map((item) => (
-                <li key={item} className="pl-1">
-                  {item}
+                <li
+                  key={item}
+                  className="flex items-baseline gap-4 py-4 text-sm leading-relaxed sm:text-[16px]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="text-showcase-accent shrink-0 font-mono text-xs"
+                  >
+                    —
+                  </span>
+                  <span className="text-showcase-ink-secondary">{item}</span>
                 </li>
               ))}
             </ul>
           </section>
         </article>
 
-        {/* RIGHT COLUMN (Page Mode): Sticky Summary Card + TOC + Other Case Studies */}
+        {/* RIGHT COLUMN (Page Mode): Cardless Swiss Editorial Margin Rail */}
         {isPage ? (
-          <aside className="space-y-8 lg:sticky lg:top-20 lg:col-span-4">
-            {/* Summary Card (Matches Reference Right Column) */}
-            <div className="border-showcase-border bg-showcase-surface space-y-5 rounded-2xl border p-6">
-              <div className="space-y-2">
-                <h2 className="text-showcase-ink text-sm font-semibold">
-                  Summary
-                </h2>
-                <p className="text-showcase-ink-secondary text-sm leading-relaxed">
-                  {narrative?.sidebarSummary ?? project.caseStudy.summary}
-                </p>
+          <aside className="border-showcase-border space-y-6 border-t pt-6 lg:sticky lg:top-24 lg:col-span-4">
+            <div className="space-y-2.5">
+              <h2 className="text-showcase-ink-muted font-mono text-[11px] tracking-[0.2em] uppercase">
+                Summary
+              </h2>
+              <p className="text-showcase-ink-secondary text-sm leading-[1.7]">
+                {narrative?.sidebarSummary ?? project.caseStudy.summary}
+              </p>
+            </div>
+
+            <dl className="border-showcase-border grid grid-cols-2 gap-4 border-t pt-5 text-xs">
+              <div>
+                <dt className="text-showcase-ink-muted font-mono text-[10.5px] tracking-wider uppercase">
+                  Role
+                </dt>
+                <dd className="text-showcase-ink mt-1 font-medium">
+                  {project.role}
+                </dd>
               </div>
+              <div>
+                <dt className="text-showcase-ink-muted font-mono text-[10.5px] tracking-wider uppercase">
+                  Year
+                </dt>
+                <dd className="text-showcase-ink mt-1 font-medium tabular-nums">
+                  {project.year}
+                </dd>
+              </div>
+            </dl>
 
-              <dl className="border-showcase-border grid grid-cols-2 gap-3 border-t pt-4 text-xs">
-                <div>
-                  <dt className="text-showcase-ink-muted">Role</dt>
-                  <dd className="text-showcase-ink mt-0.5 font-medium">
-                    {project.role}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-showcase-ink-muted">Year</dt>
-                  <dd className="text-showcase-ink mt-0.5 font-medium">
-                    {project.year}
-                  </dd>
-                </div>
-              </dl>
+            <div className="border-showcase-border space-y-2 border-t pt-5">
+              <p className="text-showcase-ink-muted font-mono text-[10.5px] tracking-wider uppercase">
+                Core Stack
+              </p>
+              <p className="text-showcase-ink-secondary font-mono text-xs leading-relaxed">
+                {project.stack.join(" · ")}
+              </p>
+            </div>
 
-              <div className="flex flex-wrap gap-1.5">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="bg-showcase-surface-muted text-showcase-ink-secondary rounded-md px-2 py-0.5 font-mono text-[11px]"
+            <div className="border-showcase-border flex flex-wrap items-center justify-between gap-3 border-t pt-5">
+              <ProjectMetricsBar slug={project.slug} />
+              <div className="flex items-center gap-4 text-xs font-medium">
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-showcase-accent hover:text-showcase-ink transition-colors"
                   >
-                    {tech}
-                  </span>
-                ))}
+                    Live ↗
+                  </a>
+                ) : null}
+                {project.githubUrl ? (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-showcase-ink-secondary hover:text-showcase-ink transition-colors"
+                  >
+                    GitHub ↗
+                  </a>
+                ) : null}
               </div>
+            </div>
 
-              <div className="border-showcase-border flex flex-wrap items-center justify-between gap-2 border-t pt-4">
-                <ProjectMetricsBar slug={project.slug} />
-                <div className="flex items-center gap-3 text-xs font-medium">
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-showcase-accent hover:text-showcase-ink transition-colors"
-                    >
-                      Live ↗
-                    </a>
-                  ) : null}
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-showcase-ink-secondary hover:text-showcase-ink transition-colors"
-                    >
-                      GitHub ↗
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-
+            <div className="border-showcase-border border-t pt-5">
               <Link
                 href={`/projects/${project.slug}`}
-                className="text-showcase-ink-secondary hover:text-showcase-ink inline-flex items-center gap-1.5 text-xs font-medium transition-colors"
+                className="group text-showcase-ink-secondary hover:text-showcase-ink inline-flex items-center gap-1.5 text-xs font-medium transition-colors"
               >
-                <ArrowLeft className="size-3.5" aria-hidden="true" />
+                <ArrowLeft
+                  className="size-3.5 transition-transform group-hover:-translate-x-0.5"
+                  aria-hidden="true"
+                />
                 <span>Back to interactive gallery</span>
               </Link>
             </div>
-
-            {/* Quiet On This Page Navigation */}
-            <nav aria-label="On this page" className="px-1">
-              <p className="text-showcase-ink-muted text-xs font-semibold">
-                On this page
-              </p>
-              <ul className="border-showcase-border mt-3 space-y-1.5 border-l pl-3.5">
-                {TOC_ITEMS.map((item) => {
-                  const isActive = activeSectionId === item.id;
-                  return (
-                    <li key={item.id}>
-                      <a
-                        href={`#${item.id}`}
-                        className={cn(
-                          "block py-0.5 text-sm transition-colors",
-                          isActive
-                            ? "text-showcase-accent font-medium"
-                            : "text-showcase-ink-muted hover:text-showcase-ink"
-                        )}
-                      >
-                        {item.label}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-
-            {/* Other Case Studies (Reference Right Rail Pattern) */}
-            {otherProjects.length > 0 ? (
-              <div className="space-y-4">
-                <div>
-                  <h2 className="text-showcase-ink text-sm font-semibold">
-                    Other Case Studies
-                  </h2>
-                  <p className="text-showcase-ink-muted mt-0.5 text-xs">
-                    Explore architecture &amp; outcomes across more builds.
-                  </p>
-                </div>
-
-                <div className="space-y-4">
-                  {otherProjects.slice(0, 3).map((other) => (
-                    <div
-                      key={other.slug}
-                      className="border-showcase-border bg-showcase-surface overflow-hidden rounded-2xl border p-4"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg">
-                        <Image
-                          src={other.posterImage}
-                          alt={other.shortName}
-                          fill
-                          sizes="320px"
-                          className="object-cover object-top"
-                        />
-                      </div>
-                      <h3 className="text-showcase-ink mt-3.5 text-sm leading-snug font-semibold">
-                        {other.name}
-                      </h3>
-                      <p className="text-showcase-ink-muted mt-1 line-clamp-2 text-xs leading-relaxed">
-                        {other.tagline}
-                      </p>
-                      <Link
-                        href={`/projects/${other.slug}/case-study`}
-                        className="bg-showcase-ink text-showcase-bg mt-3.5 flex w-full items-center justify-center gap-1.5 rounded-full py-2 text-xs font-semibold transition-opacity hover:opacity-85"
-                      >
-                        <span>Read Case Study</span>
-                        <ArrowRight className="size-3.5" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : null}
           </aside>
         ) : null}
       </div>
 
-      {/* ── END CONVERSION CTA BANNER (Matches Nectar Bottom CTA) ──────────── */}
+      {/* ── OPEN-AIR HAIRLINE CLOSING CTA (Zero Outer Card Box) ─────────────── */}
       {isPage ? (
-        <section className="showcase-cta-banner border-showcase-border rounded-3xl border px-6 py-12 text-center sm:px-12 sm:py-16">
-          <p className="text-showcase-accent text-xs font-semibold">
+        <section className="border-showcase-border border-t pt-16 pb-4 text-center sm:pt-24 sm:pb-6">
+          <p className="text-showcase-ink-muted font-mono text-[11px] tracking-[0.2em] uppercase">
             Available for Lead Frontend &amp; Full-Stack Roles
           </p>
-          <h2 className="text-showcase-ink mx-auto mt-3 max-w-2xl text-2xl font-semibold tracking-[-0.03em] sm:text-4xl">
+          <h2 className="text-showcase-ink mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
             Have a product or system to{" "}
             <em className="font-display text-showcase-accent text-[1.12em] font-normal italic">
               architect &amp; ship?
             </em>
           </h2>
-          <p className="text-showcase-ink-secondary mx-auto mt-3 max-w-xl text-sm leading-relaxed sm:text-base">
+          <p className="text-showcase-ink-secondary mx-auto mt-3.5 max-w-xl text-sm leading-relaxed sm:text-base">
             Let&apos;s talk architecture, performance, and motion craft — I
             reply personally within one business day.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact"
               className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
@@ -758,9 +702,12 @@ export function CaseStudyReader({
             </Link>
             <Link
               href={`/projects/${project.slug}`}
-              className="border-showcase-border bg-showcase-surface text-showcase-ink hover:border-showcase-ink/40 inline-flex items-center gap-1.5 rounded-full border px-5 py-3 text-sm font-medium transition-colors"
+              className="group text-showcase-ink-secondary hover:text-showcase-ink inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-medium transition-colors"
             >
-              <ArrowLeft className="size-4" aria-hidden="true" />
+              <ArrowLeft
+                className="size-4 transition-transform group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
               <span>Interactive Stage</span>
             </Link>
           </div>

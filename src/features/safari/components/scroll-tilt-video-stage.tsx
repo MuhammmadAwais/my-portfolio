@@ -33,12 +33,12 @@ export interface ScrollTiltVideoStageProps {
 const SCENE_DURATION_MS = 4200;
 
 /**
- * 3D perspective scroll-scrubbed video stage for the Case Study hero:
- * - Tilted cleanly upward (`rotateX: 18deg`, `scale: 0.92`) at initial load (`scrollY = 0`)
- * - Smooth spring-damped flattening (`18deg -> 0deg`, `0.92 -> 1.0`) as the user scrolls down
- * - Video-first playback: renders a custom-chrome `<video>` when `walkthroughSrc` is set,
- *   or an auto-playing multi-scene kinetic product reel across real project screens until
- *   custom walkthrough recordings are uploaded.
+ * 3D perspective scroll-scrubbed sticky video stage for the Case Study hero:
+ * - Uses `transformOrigin: "center top"` so the tilted plate sits tight beneath
+ *   the headline with zero artificial top gap.
+ * - Gentle sticky runway (`md:pb-[360px]`) holds the video centered below the
+ *   navbar while `rotateX` smoothly glides from `17deg -> 0deg` (`scrollY 0..420px`)
+ *   and pauses cleanly flat for a calm visual beat before scrolling into the story.
  */
 export function ScrollTiltVideoStage({
   projectName,
@@ -54,21 +54,18 @@ export function ScrollTiltVideoStage({
 
   const { scrollY } = useScroll();
   const smoothScroll = useSpring(scrollY, {
-    stiffness: 130,
-    damping: 26,
-    mass: 0.35,
+    stiffness: 105,
+    damping: 28,
+    mass: 0.42,
   });
 
-  const rotateX = useTransform(smoothScroll, [0, 340], [18, 0], {
+  const rotateX = useTransform(smoothScroll, [0, 420], [17, 0], {
     clamp: true,
   });
-  const scale = useTransform(smoothScroll, [0, 340], [0.92, 1], {
+  const scale = useTransform(smoothScroll, [0, 420], [0.94, 1], {
     clamp: true,
   });
-  const translateY = useTransform(smoothScroll, [0, 340], [16, 0], {
-    clamp: true,
-  });
-  const shadowOpacity = useTransform(smoothScroll, [0, 340], [0.42, 0.18], {
+  const shadowOpacity = useTransform(smoothScroll, [0, 420], [0.42, 0.16], {
     clamp: true,
   });
 
@@ -115,22 +112,26 @@ export function ScrollTiltVideoStage({
   const activeScene = scenes[sceneIndex] ?? scenes[0];
 
   return (
-    <div className="relative mt-8 [perspective:1600px] sm:mt-10">
-      <motion.div
-        style={
-          shouldTilt
-            ? {
-                rotateX,
-                scale,
-                y: translateY,
-                transformOrigin: "center bottom",
-              }
-            : undefined
-        }
-        className="relative will-change-transform"
+    <div className={cn("relative mt-6 sm:mt-8", shouldTilt && "md:pb-[360px]")}>
+      <div
+        className={cn(
+          "[perspective:1600px]",
+          shouldTilt && "md:sticky md:top-24"
+        )}
       >
-        <div className="showcase-print-mat rounded-2xl">
-          <div className="bg-showcase-surface-muted group relative aspect-[16/9] w-full overflow-hidden rounded-[10px]">
+        <motion.div
+          style={
+            shouldTilt
+              ? {
+                  rotateX,
+                  scale,
+                  transformOrigin: "center top",
+                }
+              : undefined
+          }
+          className="relative will-change-transform"
+        >
+          <div className="inspector-plate bg-showcase-surface-muted group relative aspect-[16/9] w-full overflow-hidden rounded-2xl">
             {walkthroughSrc ? (
               <>
                 <video
@@ -230,7 +231,6 @@ export function ScrollTiltVideoStage({
 
                 {/* Minimal Cinema Scrub Bar & Transport Controls */}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-4 bg-gradient-to-t from-black/55 via-black/15 to-transparent px-4 pt-12 pb-3.5">
-                  {/* Segmented Timeline Scrubber */}
                   <div className="pointer-events-auto flex max-w-xs flex-1 items-center gap-1.5">
                     {scenes.map((scene, idx) => {
                       const isActive = idx === sceneIndex;
@@ -258,7 +258,6 @@ export function ScrollTiltVideoStage({
                     })}
                   </div>
 
-                  {/* Subtle Transport Controls */}
                   <div className="pointer-events-auto flex items-center gap-1.5">
                     {scenes.length > 1 ? (
                       <button
@@ -301,17 +300,17 @@ export function ScrollTiltVideoStage({
               </>
             )}
           </div>
-        </div>
-      </motion.div>
+        </motion.div>
 
-      {/* Subtle Grounded 3D Contact Shadow Beneath Tilted Frame */}
-      {shouldTilt ? (
-        <motion.div
-          aria-hidden="true"
-          style={{ opacity: shadowOpacity }}
-          className="pointer-events-none mx-auto -mt-3 h-7 w-[86%] rounded-full bg-black/40 blur-2xl"
-        />
-      ) : null}
+        {/* Subtle Grounded 3D Contact Shadow Beneath Tilted Plate */}
+        {shouldTilt ? (
+          <motion.div
+            aria-hidden="true"
+            style={{ opacity: shadowOpacity }}
+            className="pointer-events-none mx-auto -mt-3 h-7 w-[86%] rounded-full bg-black/40 blur-2xl"
+          />
+        ) : null}
+      </div>
     </div>
   );
 }

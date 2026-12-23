@@ -4,11 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { DEMO_PROJECTS, getProjectBySlug } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
-import {
-  CaseStudyNavbar,
-  CaseStudyReader,
-  InteractiveGridBackdrop,
-} from "@/features/safari";
+import { CaseStudyNavbar, CaseStudyReader } from "@/features/safari";
 
 export function generateStaticParams() {
   return DEMO_PROJECTS.map((project) => ({
@@ -49,7 +45,6 @@ export default async function ProjectCaseStudyArticlePage({
   const currentIndex = DEMO_PROJECTS.findIndex((p) => p.slug === project.slug);
   const nextProject =
     DEMO_PROJECTS[(currentIndex + 1) % DEMO_PROJECTS.length] ?? null;
-  const otherProjects = DEMO_PROJECTS.filter((p) => p.slug !== project.slug);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -74,10 +69,7 @@ export default async function ProjectCaseStudyArticlePage({
         }}
       />
 
-      {/* Dimmed Boxes Grid + Radial Hover Glow Way Behind Content (Ride-WP Pattern) */}
-      <InteractiveGridBackdrop />
-
-      {/* Unified Sibling Navbar: Transparent at Top, Same AWAIS° Wordmark & Hover Family */}
+      {/* Unified Sibling Navbar + Left-to-Right Reading Progress Hairline */}
       <CaseStudyNavbar
         projectSlug={project.slug}
         projectShortName={project.shortName}
@@ -85,15 +77,11 @@ export default async function ProjectCaseStudyArticlePage({
         githubUrl={project.githubUrl}
       />
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 pt-24 pb-12 sm:px-8 sm:pt-28 sm:pb-16">
-        <CaseStudyReader
-          project={project}
-          otherProjects={otherProjects}
-          mode="page"
-        />
+      <main className="relative z-10 mx-auto max-w-6xl px-4 pb-12 sm:px-8 sm:pb-16">
+        <CaseStudyReader project={project} mode="page" />
 
         {nextProject ? (
-          <footer className="border-showcase-border mt-4 flex flex-wrap items-center justify-between gap-4 border-t pt-8">
+          <footer className="border-showcase-border mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-8">
             <Link
               href="/editorial"
               className="text-showcase-ink-muted hover:text-showcase-ink inline-flex items-center gap-1.5 text-xs font-medium transition-colors"

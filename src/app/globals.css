@@ -1195,13 +1195,20 @@ body {
   transform: translate(0, 0);
 }
 
-/* ── Case Study Background: Dimmed Boxes + Radial Hover Glow (Ride-WP) ─────── */
+/* ── Case Study Hero Background: Dimmed Boxes + Radial Hover Glow (Fade Out) ─ */
 .case-study-grid-bg {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 66%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, #000 0%, #000 66%, transparent 100%);
 }
 
 .case-study-grid-bg::before {

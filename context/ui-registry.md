@@ -370,3 +370,15 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Backdrop       | `.inspector-backdrop` (`rgba(247,244,239,0.96)` light / `rgba(9,10,14,0.95)` dark + `blur(28px)`)                                 |
 | Floating Plate | `.inspector-plate relative overflow-hidden rounded-xl` + `h-auto max-h-[78vh] w-auto max-w-[88vw] object-contain`                 |
 | Bottom Float   | Single-line `text-showcase-ink-secondary text-xs sm:text-sm` + hairline progress dashes (`w-5` -> `w-10 bg-showcase-ink h-[2px]`) |
+
+### Cardless Luxury CaseStudyReader, Sticky Tilt Runway & Navbar Reading Progress
+
+- **Files:** `src/features/safari/components/case-study-reader.tsx`, `src/features/safari/components/scroll-tilt-video-stage.tsx`, `src/features/safari/components/case-study-navbar.tsx`, `src/features/safari/components/interactive-grid-backdrop.tsx`
+- **Last updated:** 2026-12-23
+- **Role:** Full cardless editorial monograph for `/projects/[slug]/case-study`: hero-only fading `64px` hover-glow boxes grid (`.case-study-grid-bg` bottom fade mask), tightened top typography + `md:pb-[360px]` sticky video straightening runway (`transformOrigin: "center top"`, `17deg -> 0deg` across `0..420px` + flat beat), left-to-right `2px` Petrol reading progress bar directly beneath `CaseStudyNavbar`, borderless sticky `Summary` margin rail (zero pills, zero `Other Case Studies` cards), open-canvas Architecture section, hairline-numbered `01..04` objectives, left-ruled italic thesis callout, frameless `.inspector-plate` inline figures, and open hairline closing CTA.
+
+| Property          | Classes                                                                                                                              |
+| :---------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
+| Sticky Runway     | `relative mt-6 sm:mt-8 md:pb-[360px]` + `md:sticky md:top-24 [perspective:1600px]` (`transformOrigin: "center top"`)                 |
+| Navbar Progress   | `bg-showcase-accent pointer-events-none absolute right-0 -bottom-px left-0 h-[2px] origin-left` (`scaleX: smoothProgress`)           |
+| Borderless Margin | `border-showcase-border space-y-6 border-t pt-6 lg:sticky lg:top-24 lg:col-span-4` (zero card background, plain dot-separated stack) |
