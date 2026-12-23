@@ -382,3 +382,15 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Sticky Runway     | `relative mt-6 sm:mt-8 md:pb-[360px]` + `md:sticky md:top-24 [perspective:1600px]` (`transformOrigin: "center top"`)                 |
 | Navbar Progress   | `bg-showcase-accent pointer-events-none absolute right-0 -bottom-px left-0 h-[2px] origin-left` (`scaleX: smoothProgress`)           |
 | Borderless Margin | `border-showcase-border space-y-6 border-t pt-6 lg:sticky lg:top-24 lg:col-span-4` (zero card background, plain dot-separated stack) |
+
+### EditorialRichText & Luxury Textured ArchitectureSpecTable
+
+- **Files:** `src/features/safari/components/editorial-rich-text.tsx`, `src/features/safari/components/architecture-spec-table.tsx`, `src/features/safari/components/case-study-reader.tsx`
+- **Last updated:** 2026-12-23
+- **Role:** Inline editorial emphasis parser (`**bold**`, `*italic Instrument Serif*`, `==scroll-sweeping highlight==`, `__hover underline__`) applied across all 5 Case Studies, paired with a luxury textured focus-lens ARIA grid specification table (`.spec-table-header` basalt/marble header, 4 curated tier color spines `--spec-tone-1..4`, `.spec-row-texture` micro-grain hover wash, sibling focus dimming) and sculpted untruncated `Core Stack` inline Petrol-slash typography.
+
+| Property      | Classes                                                                                                                              |
+| :------------ | :----------------------------------------------------------------------------------------------------------------------------------- |
+| Textured Head | `.spec-table-header` (`download.webp` basalt dark / `marble-texture-3-1.jpg` light + hairline border)                                |
+| Tier & Focus  | `.spec-tier-{1..4}` + `.spec-tier-spine` (`w-[2px]`) + `.spec-row-texture` (`custom-graphics-grey.png`) + `md:opacity-45` focus lens |
+| Core Stack    | `flex flex-wrap items-baseline gap-x-2.5 gap-y-2` + `unified-nav-link` untruncated names separated by `text-showcase-accent/45` `/`  |

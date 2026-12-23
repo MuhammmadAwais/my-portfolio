@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArchitectureSpecTable } from "@/features/safari/components/architecture-spec-table";
+import { EditorialRichText } from "@/features/safari/components/editorial-rich-text";
 import {
   FullscreenImageInspector,
   type InspectorSlide,
@@ -262,9 +264,11 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
               The Challenge
             </h2>
 
-            <div className="text-showcase-ink-secondary max-w-[66ch] space-y-4 text-base leading-[1.8] sm:text-[17px]">
+            <div className="text-showcase-ink-secondary max-w-[66ch] space-y-4 text-base leading-[1.82] sm:text-[17px]">
               {challengeParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph}>
+                  <EditorialRichText text={paragraph} />
+                </p>
               ))}
             </div>
 
@@ -283,7 +287,7 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <span className="text-showcase-ink-secondary">
-                        {goal}
+                        <EditorialRichText text={goal} />
                       </span>
                     </li>
                   ))}
@@ -307,9 +311,11 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
               The Approach
             </h2>
 
-            <div className="text-showcase-ink-secondary max-w-[66ch] space-y-4 text-base leading-[1.8] sm:text-[17px]">
+            <div className="text-showcase-ink-secondary max-w-[66ch] space-y-4 text-base leading-[1.82] sm:text-[17px]">
               {approachParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+                <p key={paragraph}>
+                  <EditorialRichText text={paragraph} />
+                </p>
               ))}
             </div>
 
@@ -352,8 +358,8 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
             </h2>
 
             {narrative?.architectureIntro ? (
-              <p className="text-showcase-ink-secondary max-w-[66ch] text-base leading-[1.8] sm:text-[17px]">
-                {narrative.architectureIntro}
+              <p className="text-showcase-ink-secondary max-w-[66ch] text-base leading-[1.82] sm:text-[17px]">
+                <EditorialRichText text={narrative.architectureIntro} />
               </p>
             ) : null}
 
@@ -458,80 +464,8 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
               </svg>
             </div>
 
-            {/* Luxury Editorial Architecture Specification Ledger */}
-            {specTable.length > 0 ? (
-              <div className="w-full overflow-x-auto pt-3">
-                <table className="w-full min-w-[560px] border-collapse text-left">
-                  <thead>
-                    <tr className="border-showcase-border border-b">
-                      <th
-                        scope="col"
-                        className="text-showcase-ink-muted w-[24%] pr-4 pb-3.5 font-mono text-[10.5px] font-medium tracking-[0.18em] uppercase"
-                      >
-                        Layer
-                      </th>
-                      <th
-                        scope="col"
-                        className="text-showcase-ink-muted w-[30%] px-4 pb-3.5 font-mono text-[10.5px] font-medium tracking-[0.18em] uppercase"
-                      >
-                        Technologies
-                      </th>
-                      <th
-                        scope="col"
-                        className="text-showcase-ink-muted w-[46%] pb-3.5 pl-4 font-mono text-[10.5px] font-medium tracking-[0.18em] uppercase"
-                      >
-                        Engineering Scope
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-showcase-border border-showcase-border divide-y border-b">
-                    {specTable.map((row, rowIdx) => {
-                      const techItems = row.technology
-                        .split("·")
-                        .map((item) => item.trim())
-                        .filter(Boolean);
-
-                      return (
-                        <tr
-                          key={row.layer}
-                          className="group hover:bg-showcase-ink/[0.025] transition-colors duration-200"
-                        >
-                          <td className="py-5 pr-4 align-top">
-                            <div className="flex items-baseline gap-2.5">
-                              <span className="text-showcase-accent/80 font-mono text-[11px] tabular-nums">
-                                {String(rowIdx + 1).padStart(2, "0")}
-                              </span>
-                              <span className="text-showcase-ink text-[15px] font-semibold tracking-[-0.015em]">
-                                {row.layer}
-                              </span>
-                            </div>
-                          </td>
-                          <td className="px-4 py-5 align-top">
-                            <ul className="space-y-1 font-mono text-xs leading-relaxed">
-                              {techItems.map((tech, techIdx) => (
-                                <li
-                                  key={tech}
-                                  className={
-                                    techIdx === 0
-                                      ? "text-showcase-ink font-medium"
-                                      : "text-showcase-ink-muted"
-                                  }
-                                >
-                                  {tech}
-                                </li>
-                              ))}
-                            </ul>
-                          </td>
-                          <td className="text-showcase-ink-secondary py-5 pl-4 align-top text-sm leading-[1.72]">
-                            {row.purpose}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
+            {/* Luxury Textured Focus-Lens Architecture Specification Table */}
+            <ArchitectureSpecTable rows={specTable} />
           </section>
 
           {/* Key Decisions + Frameless Inline Figure 2 */}
@@ -542,8 +476,8 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
               </h2>
 
               {narrative?.decisionsIntro ? (
-                <p className="text-showcase-ink-secondary max-w-[66ch] text-base leading-[1.8] sm:text-[17px]">
-                  {narrative.decisionsIntro}
+                <p className="text-showcase-ink-secondary max-w-[66ch] text-base leading-[1.82] sm:text-[17px]">
+                  <EditorialRichText text={narrative.decisionsIntro} />
                 </p>
               ) : null}
 
@@ -553,14 +487,14 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
                     <h3 className="text-showcase-ink text-lg font-semibold tracking-[-0.015em]">
                       {item.title}
                     </h3>
-                    <p className="text-showcase-ink-secondary text-base leading-[1.74]">
-                      {item.decision}
+                    <p className="text-showcase-ink-secondary text-base leading-[1.76]">
+                      <EditorialRichText text={item.decision} />
                     </p>
                     <p className="text-showcase-ink text-sm leading-relaxed">
                       <span className="text-showcase-accent font-medium">
                         Outcome:
                       </span>{" "}
-                      {item.impact}
+                      <EditorialRichText text={item.impact} />
                     </p>
                   </div>
                 ))}
@@ -606,8 +540,8 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
             </h2>
 
             {narrative?.resultsIntro ? (
-              <p className="text-showcase-ink-secondary max-w-[66ch] text-base leading-[1.8] sm:text-[17px]">
-                {narrative.resultsIntro}
+              <p className="text-showcase-ink-secondary max-w-[66ch] text-base leading-[1.82] sm:text-[17px]">
+                <EditorialRichText text={narrative.resultsIntro} />
               </p>
             ) : null}
 
@@ -623,7 +557,9 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
                   >
                     —
                   </span>
-                  <span className="text-showcase-ink-secondary">{item}</span>
+                  <span className="text-showcase-ink-secondary">
+                    <EditorialRichText text={item} />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -638,52 +574,55 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
               <h2 className="text-showcase-accent font-mono text-[10.5px] font-medium tracking-[0.22em] uppercase">
                 Project Brief
               </h2>
-              <p className="text-showcase-ink/85 text-[15px] leading-[1.75] font-normal">
-                {narrative?.sidebarSummary ?? project.caseStudy.summary}
+              <p className="text-showcase-ink-secondary text-[15px] leading-[1.78] font-normal">
+                <EditorialRichText
+                  text={narrative?.sidebarSummary ?? project.caseStudy.summary}
+                />
               </p>
             </div>
 
-            {/* Clean Metadata Ledger */}
-            <dl className="border-showcase-border space-y-4 border-t pt-6">
-              <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-showcase-ink-muted font-mono text-[10.5px] tracking-[0.16em] uppercase">
+            {/* Clean Non-Wrapping Metadata Ledger */}
+            <dl className="border-showcase-border space-y-5 border-t pt-6">
+              <div>
+                <dt className="text-showcase-ink-muted font-mono text-[10.5px] tracking-[0.18em] uppercase">
                   Role
                 </dt>
-                <dd className="text-showcase-ink text-right text-sm font-medium">
+                <dd className="text-showcase-ink mt-1.5 text-[14.5px] leading-snug font-medium">
                   {project.role}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-4">
-                <dt className="text-showcase-ink-muted font-mono text-[10.5px] tracking-[0.16em] uppercase">
-                  Year
+                <dt className="text-showcase-ink-muted font-mono text-[10.5px] tracking-[0.18em] uppercase">
+                  Timeline
                 </dt>
-                <dd className="text-showcase-ink text-right font-mono text-sm font-medium tabular-nums">
+                <dd className="text-showcase-ink font-mono text-sm font-medium tabular-nums">
                   {project.year}
                 </dd>
               </div>
             </dl>
 
-            {/* Structured 2-Column Stack List (Zero Grey Pill Chips) */}
-            <div className="border-showcase-border space-y-3 border-t pt-6">
-              <p className="text-showcase-ink-muted font-mono text-[10.5px] tracking-[0.18em] uppercase">
+            {/* Sculpted Inline Editorial Core Stack (Zero Truncation, Petrol Slashes) */}
+            <div className="border-showcase-border space-y-3.5 border-t pt-6">
+              <p className="text-showcase-ink-muted font-mono text-[10.5px] tracking-[0.2em] uppercase">
                 Core Stack
               </p>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
-                {project.stack.map((tech) => (
-                  <li
-                    key={tech}
-                    className="text-showcase-ink-secondary flex items-baseline gap-2 font-mono text-xs leading-snug"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="text-showcase-accent/70 text-[10px]"
-                    >
-                      ·
+              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-2 leading-snug">
+                {project.stack.map((tech, idx) => (
+                  <React.Fragment key={tech}>
+                    <span className="unified-nav-link text-showcase-ink/90 hover:text-showcase-accent cursor-default !py-0.5 text-[13.5px] font-medium tracking-[-0.01em]">
+                      {tech}
                     </span>
-                    <span className="truncate">{tech}</span>
-                  </li>
+                    {idx < project.stack.length - 1 ? (
+                      <span
+                        aria-hidden="true"
+                        className="text-showcase-accent/45 font-mono text-xs select-none"
+                      >
+                        /
+                      </span>
+                    ) : null}
+                  </React.Fragment>
                 ))}
-              </ul>
+              </div>
             </div>
 
             {/* Quiet Metrics & Direct Actions */}

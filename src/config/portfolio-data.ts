@@ -343,20 +343,20 @@ export const DEMO_PROJECTS = [
           { value: "31.8k", label: "Admin Lines of Code" },
         ],
         sidebarSummary:
-          "Integri AI is a cross-platform multi-model AI workspace (web client, 3D enterprise marketing funnel, and internal operations admin). Led frontend architecture at Nexar Solutions across 58 combined routes, real-time token streaming, and 29-locale publishing.",
+          "**Integri AI** is a cross-platform multi-model AI workspace uniting a daily web client, 3D enterprise funnel, and internal operations admin. Led frontend architecture at Nexar Solutions across ==58 combined routes==, real-time token streaming, and *29-locale publishing*.",
         challenge: [
-          "Power users rarely rely on a single AI model — they draft with Claude, cross-check reasoning with GPT or Grok, and generate visuals elsewhere. Juggling subscriptions meant constant context loss and tab fatigue, while early prototypes froze the browser whenever users streamed multiple columns at once or uploaded full GitHub repositories.",
-          "At the same time, the business needed three tightly aligned surfaces that shared one authentication and monetization truth: a high-concurrency daily web client, an enterprise marketing site capable of communicating multi-model breadth in seconds, and an internal admin console able to inspect high-volume user datasets and calibrate Global Memory without choking.",
+          "Power users rarely rely on a single AI model — they draft with Claude, cross-check reasoning with GPT or Grok, and generate visuals elsewhere. Juggling subscriptions meant **constant context loss and tab fatigue**, while early prototypes froze the browser whenever users streamed multiple columns at once or uploaded full GitHub repositories.",
+          "At the same time, the business needed **three tightly aligned surfaces** sharing *one authentication and monetization truth*: a high-concurrency daily web client, an enterprise marketing site communicating multi-model breadth in seconds, and an internal admin console inspecting high-volume user datasets and calibrating __Global Memory__ without choking.",
         ],
         goals: [
-          "Stream up to six frontier LLMs side-by-side over a single resilient socket without cross-lane React re-render cascades.",
-          "Eliminate main-thread freezes during 1M-token GitHub repository ZIP ingestion and 16kHz PCM bidirectional voice sessions.",
-          "Unify Firebase ID authentication, backend JWT authorization, and RevenueCat/Stripe subscription gating across every surface.",
-          "Ship full Light/Dark theme parity and RTL/LTR localization across 29 languages with clean virtualized operations tooling.",
+          "Stream up to ==six frontier LLMs== side-by-side over a single resilient socket without cross-lane React re-render cascades.",
+          "Eliminate main-thread freezes during ==1M-token ZIP== repository ingestion and __16kHz PCM bidirectional voice__ sessions.",
+          "Unify **Firebase ID authentication**, backend JWT authorization, and __RevenueCat / Stripe__ subscription gating across every surface.",
+          "Ship full Light/Dark theme parity and RTL/LTR localization across ==29 languages== with virtualized operations tooling.",
         ],
         approach: [
-          "Instead of wiring ad-hoc fetch streams inside components, we designed a singleton WebSocket multiplexer with an imperative pre-connection message queue. Users can submit a prompt the millisecond the workspace opens; queued frames flush cleanly once the handshake completes, while optimistic quota updates keep the UI feeling instant.",
-          "State was partitioned into seven strict Redux Toolkit slices so rapid token chunks arriving in lane two never trigger layout or memoization work in lane four, the sidebar, or the billing badge. Heavy GitHub repository ZIP extraction and AST filtering were moved completely off the UI thread into a dedicated Web Worker transferring structured ArrayBuffers.",
+          "Instead of wiring ad-hoc fetch streams inside components, we engineered a __singleton WebSocket multiplexer__ with an **imperative pre-connection message queue**. Users can submit a prompt the millisecond the workspace opens; queued frames flush cleanly once the handshake completes, while *optimistic quota updates* keep the UI feeling instantaneous.",
+          "State was partitioned into ==seven strict Redux slices== so rapid token chunks arriving in lane two never trigger layout or memoization work in lane four, the sidebar, or the billing badge. Heavy GitHub ZIP extraction and AST filtering were moved completely off the UI thread into a __dedicated Web Worker__ transferring structured *ArrayBuffers*.",
         ],
         approachFigure: {
           image: "/assets/projects/integri-ai/app-multichat.webp",
@@ -366,9 +366,9 @@ export const DEMO_PROJECTS = [
             "One prompt fans out across Grok 4, Claude Haiku 4.5, Gemini 3, and GPT-5.2 simultaneously while sharing a single persistent Global Memory context.",
         },
         architectureIntro:
-          "Across the web client, Web Worker pipeline, enterprise marketing funnel, and 31,842-LOC admin console, every boundary was drawn to keep interactive frame times predictable under heavy streaming load.",
+          "Across the web client, __Web Worker pipeline__, enterprise marketing funnel, and ==31,842-LOC admin console==, every boundary was drawn to keep interactive frame times *predictable under heavy streaming load*.",
         decisionsIntro:
-          "Three architectural trade-offs defined the responsiveness and long-term maintainability of the ecosystem.",
+          "Three architectural trade-offs defined the **responsiveness** and long-term maintainability of the ecosystem.",
         decisionsFigure: {
           image: "/assets/projects/integri-ai/landing-hero.webp",
           title: "Enterprise Marketing Platform & Dual-Theme Preview",
@@ -377,12 +377,12 @@ export const DEMO_PROJECTS = [
             "Eight Three.js/GSAP scenes paired with a live dark/light workspace preview and zero-SDK Brevo REST lead capture.",
         },
         resultsIntro:
-          "Consolidating three separate surfaces around one disciplined frontend architecture gave both end users and internal operators a noticeably faster, more reliable product:",
+          "Consolidating three separate surfaces around **one disciplined frontend architecture** gave both end users and internal operators a noticeably *faster, more reliable product*:",
         results: [
-          "Delivered 58 production routes across the web client (31 routes) and operations admin portal (27 routes) on a shared dual-token Firebase + JWT auth contract.",
-          "Sustained smooth typing and scrolling during concurrent 6-lane LLM streaming and 1M-token GitHub ZIP ingestion by offloading extraction to Web Workers.",
-          "Virtualized high-density operational tables with TanStack Virtual inside the 31,842-LOC admin console, enabling smooth 60fps browsing and 5-page Global Memory calibration.",
-          "Launched full Light/Dark parity and 29-locale publishing alongside an 8-scene WebGL/GSAP enterprise acquisition funnel.",
+          "Delivered ==58 production routes== across the web client (31 routes) and operations admin portal (27 routes) on a shared __dual-token Firebase + JWT__ auth contract.",
+          "Sustained smooth typing and scrolling during concurrent ==6-lane LLM streaming== and **1M-token GitHub ZIP ingestion** by offloading extraction to Web Workers.",
+          "Virtualized high-density operational tables with __TanStack Virtual__ inside the ==31,842-LOC admin console==, enabling smooth 60fps browsing and 5-page *Global Memory* calibration.",
+          "Launched full Light/Dark parity and ==29-locale publishing== alongside an **8-scene WebGL/GSAP** enterprise acquisition funnel.",
         ],
       },
       specTable: [
@@ -390,25 +390,25 @@ export const DEMO_PROJECTS = [
           layer: "Web Client",
           technology: "React 19 · TypeScript · Redux Toolkit (7 slices)",
           purpose:
-            "31 routes, 4–6 column Multi-Chat streaming, Custom Agents, Image Studio & 29 locales",
+            "==31 routes==, 4–6 column __Multi-Chat streaming__, Custom Agents, Image Studio & ==29 locales==",
         },
         {
           layer: "Realtime & Worker",
           technology: "Native WebSockets · Web Worker · 16kHz PCM VAD",
           purpose:
-            "Pre-connection message queue, 1M-token GitHub ZIP packing & bidirectional voice",
+            "__Pre-connection message queue__, ==1M-token ZIP== packing & *bidirectional voice*",
         },
         {
           layer: "Marketing Funnel",
           technology: "Three.js / R3F · GSAP ScrollTrigger · Brevo API",
           purpose:
-            "8 WebGL scenes, 23-card 3D ring, 6,000px scroll choreography & direct lead capture",
+            "==8 WebGL scenes==, 23-card 3D ring, ==6,000px choreography== & direct lead capture",
         },
         {
           layer: "Ops Admin Portal",
           technology: "React · TanStack Virtual · Dual-Token (Firebase + JWT)",
           purpose:
-            "31,842 LOC across 27 routes for virtualized user management & Memory Calibration",
+            "==31,842 LOC== across 27 routes for __virtualized user ops__ & *Memory Calibration*",
         },
       ],
       summary:
@@ -539,23 +539,23 @@ export const DEMO_PROJECTS = [
         {
           title: "Dedicated Web Worker for Repo Packing",
           decision:
-            "Offloaded GitHub ZIP archive extraction and 1M-token file filtering to a Web Worker using transferable ArrayBuffers instead of parsing on the UI thread.",
+            "Offloaded GitHub ZIP archive extraction and ==1M-token filtering== to a __Web Worker__ using transferable *ArrayBuffers* instead of parsing on the UI thread.",
           impact:
-            "Kept typing, scrolling, and concurrent WebSocket rendering fluid during heavy repository ingestion.",
+            "Kept typing, scrolling, and concurrent WebSocket rendering **fluid at 60fps** during heavy repository ingestion.",
         },
         {
           title: "Native WebSocket + 16kHz PCM Voice",
           decision:
-            "Built a custom singleton WebSocket layer with pre-connection queueing and client-side VAD instead of a heavy wrapper SDK.",
+            "Built a custom __singleton WebSocket layer__ with pre-connection queueing and client-side VAD instead of a heavy wrapper SDK.",
           impact:
-            "Predictable reconnect recovery across 6 simultaneous chat lanes and bidirectional audio streams.",
+            "Predictable reconnect recovery across ==6 simultaneous lanes== and bidirectional audio streams.",
         },
         {
           title: "TanStack Virtual in 31k-LOC Admin",
           decision:
-            "Virtualized high-volume user and telemetry tables and isolated 7 Redux Toolkit slices across feature boundaries.",
+            "Virtualized high-volume user and telemetry tables and isolated ==7 Redux Toolkit slices== across strict feature boundaries.",
           impact:
-            "Smooth 60fps scrolling over large operational datasets without cross-slice re-render cascades.",
+            "Smooth *60fps scrolling* over large operational datasets without cross-slice re-render cascades.",
         },
       ],
       architectureNodes: [
@@ -824,20 +824,20 @@ export const DEMO_PROJECTS = [
           { value: "0ms", label: "Client GPX Parse" },
         ],
         sidebarSummary:
-          "Ride With Pals brings cycling, trail running, and triathlon clubs into one dual-app platform (athlete web app + club operations admin) featuring regional discovery maps, browser GPX route analysis, Socket.IO ride chat, and Stripe Connect payouts.",
+          "**Ride With Pals** unifies cycling, trail running, and triathlon clubs in one dual-app platform (athlete web app + club admin) with regional maps, __browser GPX telemetry__, Socket.IO ride chat, and *Stripe Connect payouts*.",
         challenge: [
-          "Endurance clubs historically glue together five separate tools: Strava for GPX routes, WhatsApp for group ride updates, spreadsheets for RSVPs, bank transfers for membership fees, and manual Instagram posts to attract visiting riders. Every handoff creates friction, stale schedules, and silent payment failures.",
-          "From a frontend engineering standpoint, unifying 156 distinct routes across both an athlete-facing web app and a multi-role club administration portal while supporting 17 languages risked massive cache duplication, slow map renders, and subtle permission leaks.",
+          "Endurance clubs historically glue together **five disconnected tools**: Strava for GPX routes, WhatsApp for group ride updates, spreadsheets for RSVPs, bank transfers for membership fees, and manual posts to attract visiting riders. Every handoff creates *friction, stale schedules, and silent payment failures*.",
+          "From a frontend engineering standpoint, unifying ==156 distinct routes== across both an athlete-facing web app and a multi-role club administration portal while supporting ==17 languages== risked massive cache duplication, slow map renders, and subtle __permission leaks__.",
         ],
         goals: [
-          "Normalize 158 REST endpoints into a single typed cache layer with predictable invalidation and deterministic HTTP 402 billing recovery.",
-          "Render GPX 1.1 elevation profiles, Haversine distance, and climb grades directly in the browser without bloating the bundle with heavy GIS packages.",
+          "Normalize ==158 REST endpoints== into a single typed cache layer with predictable invalidation and deterministic __HTTP 402 billing recovery__.",
+          "Render **GPX 1.1 elevation profiles**, Haversine distance, and climb grades directly in the browser without heavy GIS bundle bloat.",
           "Guarantee reliable real-time group ride chat over flaky mountain and rural cellular connections.",
-          "Separate athlete, ride-leader, club-treasurer, and platform-admin capabilities cleanly via 5-flag RBAC across Web App and Admin.",
+          "Separate athlete, ride-leader, club-treasurer, and platform-admin capabilities cleanly via ==5-flag RBAC== across Web App and Admin.",
         ],
         approach: [
-          "We anchored both applications on strict TypeScript contracts (302 modules) and a 158-endpoint RTK Query API layer. Tag-based cache invalidation ensures that approving a club route or updating a membership tier in the Admin portal immediately reflects in athlete schedules without manual refetch waterfalls.",
-          "For route intelligence, we wrote a zero-dependency browser GPX 1.1 engine using native DOMParser and Haversine geometry. Uploading a Mallorca climb track computes distance, elevation gain, and grade segments instantaneously client-side, while a 7-stage fallback geocoder powers the 69-club clustered discovery map.",
+          "We anchored both applications on strict TypeScript contracts (==302 modules==) and a __158-endpoint RTK Query__ API layer. **Tag-based cache invalidation** ensures that approving a club route or updating a membership tier in Admin reflects *immediately* in athlete schedules without manual refetch waterfalls.",
+          "For route intelligence, we wrote a **zero-dependency browser GPX 1.1 engine** using native __DOMParser__ and *Haversine geometry*. Uploading a Mallorca climb track computes distance, elevation gain, and grade segments in ==0ms client-side==, while a __7-stage fallback geocoder__ powers the 69-club clustered discovery map.",
         ],
         approachFigure: {
           image: "/assets/projects/ride-with-pals/map-clubs.webp",
@@ -847,9 +847,9 @@ export const DEMO_PROJECTS = [
             "Viewport-bounded club clustering with floating dark-glass discipline filters and a 7-stage geocoder fallback.",
         },
         architectureIntro:
-          "Separating client-side GPX computation, RTK Query state caching, Socket.IO messaging, and Stripe/Strava integrations kept both applications fast and maintainable at 156-route scale.",
+          "Separating client-side __GPX computation__, RTK Query state caching, Socket.IO messaging, and Stripe/Strava integrations kept both applications fast and *maintainable at 156-route scale*.",
         decisionsIntro:
-          "Key engineering choices focused on removing fragile third-party bloat and hardening real-world mobile rider reliability.",
+          "Key engineering choices focused on removing **third-party bloat** and hardening real-world mobile rider reliability.",
         decisionsFigure: {
           image: "/assets/projects/ride-with-pals/stripe-payouts.webp",
           title: "Stripe Connect Commercial Payouts & Billing Recovery",
@@ -858,12 +858,12 @@ export const DEMO_PROJECTS = [
             "Dedicated club treasurer console handling PCI-DSS payouts, membership tiers, and HTTP 402 recovery states.",
         },
         resultsIntro:
-          "Shipping a unified dual-app architecture gave endurance communities a single operational home across 17 markets:",
+          "Shipping a unified dual-app architecture gave endurance communities **one operational home** across ==17 markets==:",
         results: [
-          "Maintained strict type safety and clean tag invalidation across 302 TypeScript modules, 156 routes, and 158 RTK Query endpoints.",
-          "Eliminated backend round-trips for GPX track previews via a zero-dependency DOMParser + Haversine engine.",
-          "Prevented silent message loss on weak cellular connections using an 8-second Socket.IO ACK timeout and retry queue.",
-          "Unified 5-flag RBAC, Strava OAuth sync, 17 Lingui locales, and Stripe Connect commercial payouts across athlete and admin apps.",
+          "Maintained strict type safety and clean tag invalidation across ==302 TypeScript modules==, 156 routes, and __158 RTK Query endpoints__.",
+          "Eliminated backend round-trips for GPX track previews via a *zero-dependency* __DOMParser + Haversine__ browser engine.",
+          "Prevented silent message loss on weak cellular connections using an ==8-second Socket.IO ACK== timeout and retry queue.",
+          "Unified **5-flag RBAC**, Strava OAuth sync, ==17 Lingui locales==, and *Stripe Connect commercial payouts* across athlete and admin apps.",
         ],
       },
       specTable: [
@@ -871,26 +871,26 @@ export const DEMO_PROJECTS = [
           layer: "Core Architecture",
           technology: "React 19 · TypeScript (302 modules) · 156 Routes",
           purpose:
-            "Dual-app endurance platform uniting public landing, athlete web app & club admin",
+            "Dual-app endurance platform uniting public landing, athlete web app & **club admin**",
         },
         {
           layer: "State & API",
           technology: "RTK Query (158 endpoints) · 5-Flag RBAC",
           purpose:
-            "Normalized cache invalidation, role gating & deterministic HTTP 402 billing recovery",
+            "__Normalized cache invalidation__, role gating & deterministic ==HTTP 402 recovery==",
         },
         {
           layer: "Geospatial & GPX",
           technology: "Native DOMParser GPX 1.1 · Haversine · 7-Stage Geocoder",
           purpose:
-            "Zero-dependency browser elevation/slope parsing & clustered 69+ club regional maps",
+            "==0ms browser elevation== parsing & clustered ==69+ club== regional discovery maps",
         },
         {
           layer: "Realtime & Payments",
           technology:
             "Socket.IO (8s ACK) · Stripe Connect · Strava OAuth · Lingui",
           purpose:
-            "Resilient group ride chat, commercial payouts, activity sync & 17 localized languages",
+            "Resilient group ride chat, *commercial payouts*, activity sync & ==17 locales==",
         },
       ],
       summary:
@@ -1016,23 +1016,23 @@ export const DEMO_PROJECTS = [
         {
           title: "Zero-Dep Browser GPX 1.1 Engine",
           decision:
-            "Parsed GPX XML tracks with native DOMParser + Haversine math in TypeScript instead of importing heavy GIS libraries.",
+            "Parsed GPX XML tracks with native __DOMParser + Haversine math__ in TypeScript instead of importing heavy GIS libraries.",
           impact:
-            "Instant route preview on upload with minimal bundle footprint across mobile and desktop.",
+            "**Instant route preview** on upload with minimal bundle footprint across mobile and desktop.",
         },
         {
           title: "158-Endpoint RTK Query Architecture",
           decision:
-            "Standardized all REST interactions, tag invalidation, and HTTP 402 billing recovery inside typed RTK Query slices.",
+            "Standardized all REST interactions, __tag invalidation__, and **HTTP 402 billing recovery** inside typed RTK Query slices.",
           impact:
-            "Eliminated duplicate fetches and kept Web App + Admin views consistent across 156 routes.",
+            "Eliminated duplicate fetches and kept Web App + Admin views consistent across ==156 routes==.",
         },
         {
           title: "Socket.IO 8-Second ACK Chat Queue",
           decision:
-            "Added explicit 8s server acknowledgment timeouts and retry states for group ride messaging.",
+            "Added explicit ==8s server ACK timeouts== and retry states for group ride messaging.",
           impact:
-            "Prevented silent message drops for riders checking route updates on flaky cellular connections.",
+            "Prevented *silent message drops* for riders checking route updates on flaky cellular connections.",
         },
       ],
       architectureNodes: [
@@ -1301,20 +1301,20 @@ export const DEMO_PROJECTS = [
           { value: "0ms", label: "Entropy Risk Engine" },
         ],
         sidebarSummary:
-          "Zentris is my solo full-stack flagship built with Next.js 16, React 19, Gemini Live PCM16, ELKjs, MediaPipe WASM, and Supabase pgvector — unifying visual STEM tutoring, proctored oral defense exams, and deterministic career risk modeling.",
+          "**Zentris** is my solo full-stack flagship built with Next.js 16, React 19, __Gemini Live PCM16__, ELKjs, MediaPipe WASM, and Supabase pgvector — unifying visual STEM tutoring, *privacy-first proctored exams*, and deterministic career modeling.",
         challenge: [
-          "Text-only AI chatbots break down on real STEM studying. Ask a chat model to explain star network topologies or ATP synthase and you receive a wall of prose rather than a live teacher sketching on a board. Conversely, automated oral exam tools typically stream webcam video to cloud GPUs — raising privacy concerns and prohibitive hosting bills.",
-          "Meanwhile, students making major university and financial decisions get vague, hallucinated advice from generic AI prompts rather than grounded, transparent risk and budget models they can stress-test.",
+          "Text-only AI chatbots break down on real STEM studying. Ask a chat model to explain star network topologies or ATP synthase and you receive a **wall of prose** rather than a *live teacher sketching on a board*. Conversely, automated oral exam tools typically stream webcam video to cloud GPUs — raising privacy concerns and prohibitive hosting bills.",
+          "Meanwhile, students making major university and financial decisions get vague, hallucinated advice from generic AI prompts rather than **grounded, transparent risk models** they can stress-test.",
         ],
         goals: [
-          "Draw structured technical diagrams on a live canvas in exact lockstep with spoken Gemini Live PCM16 voice — without blocking speech latency.",
-          "Run real-time oral exam gaze and integrity proctoring 100% locally in the browser so zero bytes of student video ever touch a server.",
-          "Ground degree and 5-year budget comparisons in deterministic math rather than LLM guesswork.",
-          "Isolate every student's uploaded textbooks, pgvector embeddings, and exam transcripts behind PostgreSQL Row-Level Security.",
+          "Draw structured technical diagrams on a live canvas in exact lockstep with spoken __Gemini Live PCM16 voice__ — without blocking speech latency.",
+          "Run real-time oral exam gaze and integrity proctoring ==100% locally in WASM== so zero bytes of student video ever touch a server.",
+          "Ground degree and 5-year budget comparisons in **deterministic math** rather than LLM guesswork.",
+          "Isolate every student's textbooks, __pgvector embeddings__, and transcripts behind ==13 RLS tables==.",
         ],
         approach: [
-          "In Forge Studio, we decoupled voice generation from diagram rendering via a lightweight <35-token voice Director and a custom 24-token StreamingCueMatcher. As Dr. Aris explains a concept aloud, deterministic cue tokens trigger a 9-grammar ELKjs layout compiler so nodes, ports, and edges appear on beat mid-sentence.",
-          "In Viva Studio, MediaPipe computer-vision inference runs entirely inside client WebAssembly, emitting lightweight integrity timestamps alongside spoken transcripts scored against structured rubrics. Finally, Career Guide computes an 8-factor Shannon-entropy risk matrix and 5-year tuition trajectory in 0ms on the client.",
+          "In **Forge Studio**, we decoupled voice generation from diagram rendering via a lightweight ==<35-token Director== and a custom __24-token StreamingCueMatcher__. As Dr. Aris explains a concept aloud, deterministic cue tokens trigger a **9-grammar ELKjs layout compiler** so nodes, ports, and edges *appear on beat mid-sentence*.",
+          "In **Viva Studio**, __MediaPipe computer-vision__ runs entirely inside client WebAssembly, emitting lightweight integrity timestamps alongside spoken transcripts scored against structured rubrics. Finally, **Career Guide** computes an 8-factor *Shannon-entropy risk matrix* and 5-year tuition trajectory in ==0ms client-side==.",
         ],
         approachFigure: {
           image: "/assets/projects/zentris/forge-whiteboard.webp",
@@ -1324,9 +1324,9 @@ export const DEMO_PROJECTS = [
             "Gemini Live PCM16 audio streams alongside a live ELKjs whiteboard compiled mid-sentence via a 24-token cue matcher.",
         },
         architectureIntro:
-          "Every subsystem was designed to keep inference latency imperceptible and recurring infrastructure costs near zero while preserving strict database isolation.",
+          "Every subsystem was designed to keep inference latency *imperceptible* and recurring infrastructure costs near ==$0 GPU cost== while preserving strict database isolation.",
         decisionsIntro:
-          "Three core engineering decisions kept Zentris fast, private, and economically viable to run solo.",
+          "Three core engineering decisions kept **Zentris** fast, private, and economically viable to operate solo.",
         decisionsFigure: {
           image: "/assets/projects/zentris/career-risk.webp",
           title: "Career Guide — 8-Factor University Risk Comparison",
@@ -1335,12 +1335,12 @@ export const DEMO_PROJECTS = [
             "Shannon-entropy risk scoring comparing VU and NUST SEECS across tuition, curriculum depth, and employability in 0ms.",
         },
         resultsIntro:
-          "Building Zentris end-to-end proved how multimodal AI UX, edge WASM privacy, and PostgreSQL discipline fit together cleanly:",
+          "Building **Zentris** end-to-end proved how multimodal AI UX, __edge WASM privacy__, and *PostgreSQL discipline* fit together cleanly:",
         results: [
-          "Achieved synchronized voice-to-diagram tutoring across 9 ELKjs graph grammars without delaying Gemini Live PCM16 audio playback.",
-          "Reduced oral exam video bandwidth and server GPU proctoring costs to literally 0 KB / $0 by executing MediaPipe in browser WASM.",
-          "Secured 21 Next.js 16 pages and 13 pgvector Supabase tables under strict per-student Row-Level Security policies.",
-          "Delivered instant 0ms university risk and 5-year financial trajectory modeling free of LLM numerical hallucinations.",
+          "Achieved synchronized voice-to-diagram tutoring across ==9 ELKjs grammars== without delaying __Gemini Live PCM16__ audio playback.",
+          "Reduced oral exam video bandwidth and server GPU proctoring costs to ==0 KB / $0== by executing **MediaPipe in browser WASM**.",
+          "Secured ==21 Next.js 16 pages== and ==13 pgvector tables== under strict per-student __Row-Level Security__ policies.",
+          "Delivered instant ==0ms risk modeling== and 5-year financial trajectory comparisons free of *LLM numerical hallucinations*.",
         ],
       },
       specTable: [
@@ -1348,27 +1348,27 @@ export const DEMO_PROJECTS = [
           layer: "Application Core",
           technology: "Next.js 16.3.6 · React 19 · TypeScript · Tailwind v4",
           purpose:
-            "21 App Router pages engineered solo end-to-end as personal flagship",
+            "==21 App Router pages== engineered solo end-to-end as *personal flagship*",
         },
         {
           layer: "Voice ↔ Whiteboard",
           technology:
             "Gemini Live PCM16 · 24-Tok CueMatcher · ELKjs (9 grammars)",
           purpose:
-            "Non-blocking <35-token voice Director synchronized to live automated STEM diagrams",
+            "Non-blocking ==<35-token Director== synchronized to live __automated STEM diagrams__",
         },
         {
           layer: "Edge Integrity CV",
           technology: "MediaPipe Face/Gaze Tracking (100% Browser WASM)",
           purpose:
-            "Proctored oral defense scoring with 0 KB webcam video uploaded & $0 GPU cost",
+            "Proctored oral defense scoring with ==0 KB uploaded== & ==$0 GPU cost==",
         },
         {
           layer: "Database & Modeling",
           technology:
             "Supabase PostgreSQL · 13 pgvector + RLS Tables · Entropy Engine",
           purpose:
-            "Tenant-isolated RAG study books, rubric persistence & 0ms career financial simulation",
+            "__Tenant-isolated RAG__ study books, rubric persistence & ==0ms risk simulation==",
         },
       ],
       summary:
@@ -1492,23 +1492,23 @@ export const DEMO_PROJECTS = [
         {
           title: "24-Token StreamingCueMatcher",
           decision:
-            "Decoupled a lightweight <35-token voice Director from the 9-grammar ELKjs diagram compiler using deterministic cue tokens.",
+            "Decoupled a lightweight ==<35-token Director== from the **9-grammar ELKjs compiler** using deterministic __cue tokens__.",
           impact:
-            "Diagrams appear on-beat while the tutor speaks without blocking audio synthesis latency.",
+            "Diagrams *appear on-beat* while the tutor speaks without blocking audio synthesis latency.",
         },
         {
           title: "100% Browser WASM Proctoring",
           decision:
-            "Ran MediaPipe face/gaze inference in client WebAssembly instead of streaming WebRTC/HLS video to a backend GPU.",
+            "Ran __MediaPipe face/gaze inference__ in client WebAssembly instead of streaming WebRTC/HLS video to a backend GPU.",
           impact:
-            "0 KB webcam upload, instant privacy compliance, and $0 server inference cost.",
+            "==0 KB webcam upload==, instant privacy compliance, and ==$0 GPU cost==.",
         },
         {
           title: "pgvector + RLS Multi-Table Isolation",
           decision:
-            "Enforced PostgreSQL Row-Level Security across all 13 Supabase tables (books, vector embeddings, rubrics, sessions).",
+            "Enforced PostgreSQL __Row-Level Security__ across all ==13 Supabase tables== (books, embeddings, rubrics, sessions).",
           impact:
-            "Student study material and exam evaluations remain strictly tenant-isolated at the database layer.",
+            "Student study material and exam evaluations remain strictly *tenant-isolated* at the database layer.",
         },
       ],
       architectureNodes: [
@@ -1777,20 +1777,20 @@ export const DEMO_PROJECTS = [
           { value: "AAL2", label: "TOTP MFA Security" },
         ],
         sidebarSummary:
-          "AutoNexa is a bilingual (EN/FR) Canadian wholesale vehicle exchange connecting private car sellers with OMVIC-verified dealerships through 24-hour sealed auctions, backed by 57 API routes, PostGIS matching, atomic FOR UPDATE RPCs, and Law-25 compliance.",
+          "**AutoNexa** is a bilingual (EN/FR) Canadian wholesale vehicle exchange connecting sellers with OMVIC-verified dealerships via 24-hour sealed auctions, backed by ==57 API routes==, __PostGIS matching__, and *atomic FOR UPDATE RPCs*.",
         challenge: [
-          "Private vehicle owners dread dealership haggling and opaque trade-in quotes, while wholesale dealers need verified VIN dossiers and trustworthy auction windows. Building a real financial marketplace for $30,000+ transactions introduces far harder engineering constraints than a typical web app.",
-          "Concurrent final-second bids can corrupt auction state if handled in naive read-modify-write API handlers; floating-point dollars introduce rounding drift; and Quebec's Law-25 right-to-erasure directly conflicts with immutable financial audit logs unless PII is cleanly decoupled.",
+          "Private vehicle owners dread dealership haggling and opaque trade-in quotes, while wholesale dealers need verified VIN dossiers and trustworthy auction windows. Building a real financial marketplace for ==$30,000+ transactions== introduces **far harder engineering constraints** than a typical web app.",
+          "Concurrent final-second bids can corrupt auction state in naive read-modify-write handlers; floating-point dollars introduce rounding drift; and __Quebec's Law-25 right-to-erasure__ directly conflicts with *immutable financial audit logs* unless PII is cleanly decoupled.",
         ],
         goals: [
-          "Pair a calm, luxury bilingual (EN/FR) consumer VIN appraisal flow with dense dark-mode Seller, Dealer, and Compliance Admin portals.",
-          "Eliminate concurrent bid race conditions and currency drift at the database transaction layer.",
+          "Pair a calm, luxury bilingual (EN/FR) consumer VIN appraisal flow with dense dark-mode **Seller, Dealer, and Admin portals**.",
+          "Eliminate concurrent bid race conditions and currency drift at the __database transaction layer__.",
           "Match regional Canadian dealers cleanly without recurring third-party geocoding fees.",
-          "Enforce AAL2 TOTP MFA for privileged roles alongside a tamper-evident, erasure-safe Law-25 audit trail.",
+          "Enforce ==AAL2 TOTP MFA== for privileged roles alongside a tamper-evident, erasure-safe __Law-25 audit trail__.",
         ],
         approach: [
-          "We moved auction bid submission entirely into an atomic PostgreSQL RPC (`submit_dealer_bid`) using `FOR UPDATE` row locking and integer `bigint` CAD cents. Every bid validates auction status, dealer verification, and lock ownership inside one serialized transaction.",
-          "Across 57 Zod-validated Next.js API routes and 23 Supabase tables protected by Row-Level Security, we indexed 115 Canadian Forward Sortation Area (FSA) centroids directly in PostGIS for sub-20ms dealer matching, and separated personal identifiers from a SHA-256 hash-chained operational audit table so erasure requests never break cryptographic verification.",
+          "We moved auction bid submission entirely into an **atomic PostgreSQL RPC** (__submit_dealer_bid__) using **FOR UPDATE row locking** and integer ==bigint CAD cents==. Every bid validates auction status, dealer verification, and lock ownership inside *one serialized transaction*.",
+          "Across ==57 Zod-validated API routes== and ==23 RLS tables==, we indexed **115 Canadian FSA centroids** directly in __PostGIS__ for ==sub-20ms matching==, and decoupled personal identifiers from a **SHA-256 hash-chained audit table** so erasure requests *never break cryptographic verification*.",
         ],
         approachFigure: {
           image: "/assets/projects/autonexa/hero-valuation.webp",
@@ -1800,9 +1800,9 @@ export const DEMO_PROJECTS = [
             "Warm luxury editorial entry validating 17-character VINs and Canadian postal codes against PostGIS dealer coverage.",
         },
         architectureIntro:
-          "Three bilingual portals sit cleanly atop 57 BFF routes, PostGIS spatial queries, atomic SQL RPCs, and AAL2 multi-factor authentication.",
+          "Three bilingual portals sit cleanly atop ==57 BFF routes==, __PostGIS spatial queries__, atomic SQL RPCs, and *AAL2 multi-factor authentication*.",
         decisionsIntro:
-          "Every backend choice prioritized financial correctness, zero variable map cost, and Canadian regulatory compliance.",
+          "Every backend choice prioritized **financial correctness**, zero variable map cost, and *Canadian regulatory compliance*.",
         decisionsFigure: {
           image: "/assets/projects/autonexa/admin-moderation.webp",
           title: "Compliance Administration & Dossier Moderation Queue",
@@ -1811,12 +1811,12 @@ export const DEMO_PROJECTS = [
             "Moderators inspect VIN histories, seller photography, and OMVIC credentials prior to releasing a listing to the 24-hour floor.",
         },
         resultsIntro:
-          "AutoNexa stands as a full-system proof of bridging high-trust consumer UX with strict transactional database engineering:",
+          "**AutoNexa** stands as a full-system proof of bridging high-trust consumer UX with *strict transactional database engineering*:",
         results: [
-          "Shipped 36 bilingual (EN/FR) pages, 57 API routes, and 23 PostGIS + Row-Level Security tables serving Seller, Dealer, and Admin roles.",
-          "Eliminated auction race conditions and currency drift with atomic `FOR UPDATE` sealed-bid RPCs storing exact `bigint` CAD cents.",
-          "Replaced per-request geocoding APIs with 115 indexed PostGIS postal centroids achieving sub-20ms regional dealer matching at $0 variable cost.",
-          "Achieved Quebec Law-25 erasure compatibility alongside tamper-evident SHA-256 hash-chained audit logs and AAL2 TOTP MFA.",
+          "Shipped ==36 bilingual pages==, ==57 API routes==, and **23 PostGIS + RLS tables** serving Seller, Dealer, and Admin roles.",
+          "Eliminated auction race conditions and currency drift with atomic __FOR UPDATE sealed-bid RPCs__ storing exact **bigint CAD cents**.",
+          "Replaced per-request geocoding APIs with ==115 PostGIS centroids== achieving ==sub-20ms matching== at *$0 variable cost*.",
+          "Achieved __Quebec Law-25 erasure__ compatibility alongside tamper-evident **SHA-256 hash-chained audit logs** and ==AAL2 TOTP MFA==.",
         ],
       },
       specTable: [
@@ -1824,26 +1824,26 @@ export const DEMO_PROJECTS = [
           layer: "Frontend & i18n",
           technology: "Next.js 16.3.5 · TypeScript · 36 EN/FR Pages",
           purpose:
-            "Warm consumer VIN appraisal paired with dark Seller, Dealer & Compliance Admin portals",
+            "Warm consumer VIN appraisal paired with dark **Seller, Dealer & Compliance** portals",
         },
         {
           layer: "BFF API Surface",
           technology: "57 Next.js API Routes · Zod · AAL2 TOTP MFA",
           purpose:
-            "Role-gated dealer onboarding, dossier moderation & auction lifecycle transitions",
+            "Role-gated dealer onboarding, dossier moderation & __auction lifecycle guards__",
         },
         {
           layer: "Auction Integrity",
           technology:
             "Postgres FOR UPDATE RPC (submit_dealer_bid) · bigint CAD",
           purpose:
-            "Eliminates final-second bid race conditions & floating-point currency rounding bugs",
+            "Eliminates *final-second bid race conditions* & ==floating-point drift==",
         },
         {
           layer: "Geo & Regulatory",
           technology: "23 PostGIS/RLS Tables · 115 FSAs · Law-25 SHA-256 Chain",
           purpose:
-            "Sub-20ms Canadian dealer matching & erasure-safe immutable compliance audit trail",
+            "==Sub-20ms dealer matching== & erasure-safe __immutable audit trail__",
         },
       ],
       summary:
@@ -1966,23 +1966,23 @@ export const DEMO_PROJECTS = [
         {
           title: "PostgreSQL FOR UPDATE Sealed-Bid RPC",
           decision:
-            "Executed bid validation, window checks, and lock acquisition inside an atomic SQL RPC instead of read-modify-write API code.",
+            "Executed bid validation, window checks, and lock acquisition inside an __atomic SQL RPC__ instead of read-modify-write API code.",
           impact:
-            "Guaranteed race-free sealed bids and exact `bigint` CAD cent accounting under concurrent dealer load.",
+            "Guaranteed *race-free sealed bids* and exact ==bigint CAD cents== under concurrent dealer load.",
         },
         {
           title: "Erasure-Safe SHA-256 Audit Chain",
           decision:
-            "Separated PII from hash-chained operational audit records so user deletion satisfies Quebec Law-25 without breaking chain verification.",
+            "Separated PII from __hash-chained operational records__ so user deletion satisfies **Quebec Law-25** without breaking verification.",
           impact:
-            "Tamper-evident regulatory compliance paired with clean right-to-erasure support.",
+            "*Tamper-evident regulatory compliance* paired with clean right-to-erasure support.",
         },
         {
           title: "115 Postal Centroids + PostGIS",
           decision:
-            "Indexed Canadian postal FSA centroids directly in PostGIS rather than paying per-request third-party geocoding API fees.",
+            "Indexed ==115 Canadian FSA centroids== directly in __PostGIS__ rather than paying per-request geocoding API fees.",
           impact:
-            "Sub-20ms regional dealer matching across Canada with $0 variable geocoding cost.",
+            "==Sub-20ms matching== across Canada with ==$0 variable cost==.",
         },
       ],
       architectureNodes: [
@@ -2275,20 +2275,20 @@ export const DEMO_PROJECTS = [
           { value: "0", label: "Analytics Cookies" },
         ],
         sidebarSummary:
-          "A curated anthology of four shipped commercial and editorial experiences — DB10 (Dennis Bergkamp tribute), Nexar Dispatch (US freight logistics), Lotessa (UK GLP-1 healthtech), and Mr. Dentist (luxury dental care) — built to pair award-caliber craft with measurable conversion.",
+          "A curated anthology of ==four shipped builds== — **DB10**, **Nexar Dispatch**, **Lotessa**, and **Mr. Dentist** — built to pair *award-caliber motion craft* with measurable conversion.",
         challenge: [
-          "Creative marketing sites frequently fail on one of two extremes: agency showcases that dazzle on a MacBook Pro while dropping frames, breaking scroll momentum, and hurting Core Web Vitals; or safe SaaS templates that load fast but fail to differentiate the brand or track real funnel engagement without heavy third-party scripts.",
-          "Across four very different sectors — sports heritage, freight dispatch, regulated UK healthcare, and luxury cosmetic dentistry — each client needed an unmistakable visual voice without sacrificing speed, maintainability, or lead capture.",
+          "Creative marketing sites frequently fail on one of two extremes: agency showcases that dazzle on a MacBook Pro while **dropping frames and hurting Core Web Vitals**; or safe SaaS templates that load fast but fail to *differentiate the brand* or measure real funnel engagement without heavy third-party trackers.",
+          "Across **four distinct industries** — sports heritage, freight dispatch, regulated UK healthcare, and luxury cosmetic dentistry — each client needed an unmistakable visual voice without sacrificing speed, maintainability, or lead capture.",
         ],
         goals: [
-          "Eliminate scroll-pin jitter by running Lenis smooth scroll and GSAP ScrollTrigger inside one deterministic ticker loop.",
-          "Keep every animation strictly on GPU-composited properties (`transform` and `opacity`) for near-zero CLS.",
-          "Replace heavy third-party analytics bloat on Lotessa with a clean, zero-cookie Supabase UUID telemetry pipeline.",
-          "Tailor typography, pacing, and visual hierarchy to each buyer's psychology — from football fans to trucking carriers and dental patients.",
+          "Eliminate scroll-pin jitter by running __Lenis smooth scroll__ and **GSAP ScrollTrigger** inside one deterministic ticker loop.",
+          "Keep every animation strictly on GPU-composited properties (__transform & opacity__) for near-zero CLS.",
+          "Replace heavy third-party analytics bloat on **Lotessa** with a clean, ==zero-cookie UUID== Supabase telemetry pipeline.",
+          "Tailor typography, pacing, and visual hierarchy to each buyer's *decision psychology* across four sectors.",
         ],
         approach: [
-          "On DB10 (the official Dennis Bergkamp archival tribute), we slaved Lenis directly inside `gsap.ticker` with `lagSmoothing(0)`, powering asymmetric sticky career splits, SVG Bézier masks, and skewed marquees at a locked 60fps. On Nexar Dispatch, we replaced walls of freight copy with a scroll-scrubbed 400vh GSAP MotionPath highway culminating in an R3F Contact Desk.",
-          "On Lotessa (94 files, 11,063 LOC), we engineered a 10-table Supabase backend with a Deno Resend Edge Function and lightweight UUID interaction telemetry feeding an 11-tab Recharts CMS — giving product owners live funnel insight without shipping third-party tracker scripts. On Mr. Dentist, warm hospitality typography and masked arch video framing lifted trust from the very first viewport.",
+          "On **DB10** (the official Dennis Bergkamp archival tribute), we slaved Lenis directly inside __gsap.ticker__ with lagSmoothing(0), powering asymmetric sticky career splits, **SVG Bézier masks**, and skewed marquees at a ==locked 60fps==. On **Nexar Dispatch**, we replaced walls of freight copy with a scroll-scrubbed ==400vh MotionPath== highway culminating in an *R3F Contact Desk*.",
+          "On **Lotessa** (94 files, ==11,063 LOC==), we engineered a __10-table Supabase backend__ with a Deno Resend Edge Function and lightweight UUID telemetry feeding an **11-tab Recharts CMS** — giving product owners live funnel insight with ==0 analytics cookies==. On **Mr. Dentist**, warm hospitality typography and *masked arch video framing* lifted trust from the very first viewport.",
         ],
         approachFigure: {
           image: "/assets/projects/conversion-motion-lab/db10-journey.webp",
@@ -2298,9 +2298,9 @@ export const DEMO_PROJECTS = [
             "Asymmetric magazine split combining Lenis-in-GSAP-ticker sync with precision SVG masking and near-zero CLS.",
         },
         architectureIntro:
-          "Shared motion discipline and thin serverless lead/telemetry pipelines ensured every creative build shipped with production engineering rigor underneath.",
+          "Shared __GPU-only motion discipline__ and thin serverless lead/telemetry pipelines ensured every creative build shipped with *production engineering rigor* underneath.",
         decisionsIntro:
-          "Three recurring frontend standards carried across all four builds to keep frame times and Core Web Vitals consistently green.",
+          "Three recurring frontend standards carried across **all four builds** to keep frame times and Core Web Vitals consistently green.",
         decisionsFigure: {
           image: "/assets/projects/conversion-motion-lab/lotessa-hero.webp",
           title: "Lotessa — UK GLP-1 Aftercare Platform & Telemetry",
@@ -2309,12 +2309,12 @@ export const DEMO_PROJECTS = [
             "Clinical launch platform backed by 10 Supabase tables, a Deno Resend Edge Function, and zero-cookie UUID funnel tracking.",
         },
         resultsIntro:
-          "Treating motion craft and conversion engineering as one unified discipline delivered standout results across every sector:",
+          "Treating *motion craft* and **conversion engineering** as one unified discipline delivered standout results across every sector:",
         results: [
-          "Locked 60fps scroll choreography across DB10's sticky career splits and Nexar Dispatch's 400vh GSAP MotionPath highway with zero RAF conflict.",
-          "Shipped a 10-table Supabase + Deno Resend platform and custom zero-cookie UUID telemetry CMS for Lotessa with zero third-party heatmap bloat.",
-          "Kept hover tilts (`useMotionValue`) and scroll reveals strictly GPU-composited with zero unnecessary React re-renders.",
-          "Demonstrated adaptable visual art direction across sports heritage, industrial logistics, clinical healthtech, and luxury local services.",
+          "Locked ==60fps scroll choreography== across DB10's sticky career splits and Nexar Dispatch's ==400vh MotionPath== highway with zero RAF conflict.",
+          "Shipped a __10-table Supabase + Deno Resend__ platform and custom ==zero-cookie telemetry== CMS for Lotessa with zero third-party heatmap bloat.",
+          "Kept hover tilts (__useMotionValue__) and scroll reveals strictly GPU-composited with ==0 unnecessary re-renders==.",
+          "Demonstrated adaptable *visual art direction* across sports heritage, industrial logistics, clinical healthtech, and luxury local services.",
         ],
       },
       specTable: [
@@ -2322,28 +2322,28 @@ export const DEMO_PROJECTS = [
           layer: "DB10 (Sports Editorial)",
           technology: "React 19 · GSAP 3.14 · Lenis Ticker Sync · SVG Masks",
           purpose:
-            "60fps archival tribute with sticky career splits, skew marquees & zero RAF conflict",
+            "==60fps archival tribute== with sticky career splits, __skew marquees__ & zero RAF conflict",
         },
         {
           layer: "Nexar Dispatch (B2B)",
           technology:
             "Next.js · GSAP MotionPathPlugin (400vh) · React Three Fiber",
           purpose:
-            "Interactive freight storytelling, carrier onboarding funnel & 3D Contact Desk",
+            "Interactive freight storytelling, ==400vh highway== & *3D Contact Desk*",
         },
         {
           layer: "Lotessa (Healthtech)",
           technology:
             "React (11k LOC) · Supabase (10 tables) · Deno Resend · Recharts",
           purpose:
-            "Zero-cookie UUID interaction telemetry & 11-tab analytics CMS replacing paid SaaS tools",
+            "==Zero-cookie telemetry== & __11-tab analytics CMS__ replacing paid SaaS tools",
         },
         {
           layer: "Mr. Dentist (Local UX)",
           technology:
             "React · Tailwind CSS · Masked Arch Video · Framer Motion",
           purpose:
-            "Warm luxury clinical trust hierarchy engineered to lift cosmetic appointment bookings",
+            "Warm *luxury clinical trust* hierarchy engineered to lift **cosmetic bookings**",
         },
       ],
       summary:
@@ -2520,23 +2520,23 @@ export const DEMO_PROJECTS = [
         {
           title: "Single RAF Loop (Lenis + gsap.ticker)",
           decision:
-            "Removed independent requestAnimationFrame loops and synchronized Lenis inside GSAP's ticker with ScrollTrigger.update().",
+            "Removed independent requestAnimationFrame loops and synchronized Lenis inside __gsap.ticker__ with **ScrollTrigger.update()**.",
           impact:
-            "Eliminated pin-jump artifacts across desktop trackpads and high-refresh monitors.",
+            "Eliminated *pin-jump artifacts* across desktop trackpads and high-refresh monitors.",
         },
         {
           title: "Zero-Cookie UUID Telemetry (Lotessa)",
           decision:
-            "Streamed batched interaction events directly to Supabase PostgreSQL instead of embedding heavy third-party session-replay scripts.",
+            "Streamed batched interaction events directly to __Supabase PostgreSQL__ instead of embedding heavy third-party session-replay scripts.",
           impact:
-            "Kept Core Web Vitals green while giving product owners live funnel charts in Recharts.",
+            "Kept **Core Web Vitals green** while giving product owners live funnel charts in Recharts.",
         },
         {
           title: "GPU-Only Transform Animations",
           decision:
-            "Restricted scroll reveals, card tilts (`useMotionValue`), and MotionPath scenes strictly to `transform` and `opacity`.",
+            "Restricted scroll reveals, card tilts (__useMotionValue__), and MotionPath scenes strictly to **transform and opacity**.",
           impact:
-            "Near-zero Cumulative Layout Shift (CLS) and zero React re-renders during pointer hover tilts.",
+            "==Near-zero CLS== and ==0 React re-renders== during pointer hover tilts.",
         },
       ],
       architectureNodes: [

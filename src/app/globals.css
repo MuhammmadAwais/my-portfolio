@@ -90,6 +90,12 @@
   --showcase-border: rgba(23, 23, 28, 0.1);
   --showcase-card-shadow:
     0 22px 46px rgba(23, 23, 28, 0.13), 0 1px 2px rgba(23, 23, 28, 0.08);
+
+  /* Luxury Architecture Specification Table Tier Tones (Light Mode) */
+  --spec-tone-1: #246179;
+  --spec-tone-2: #4b5d7a;
+  --spec-tone-3: #8a6c47;
+  --spec-tone-4: #3d705c;
 }
 
 /* Default Dark Mode Tokens (macOS Sequoia Dark Liquid Glass) */
@@ -179,6 +185,12 @@
   --showcase-card-shadow:
     0 24px 54px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  /* Luxury Architecture Specification Table Tier Tones (Dark Mode) */
+  --spec-tone-1: #5cb4d1;
+  --spec-tone-2: #8fa3c4;
+  --spec-tone-3: #c8ab83;
+  --spec-tone-4: #73ad96;
 }
 
 @theme inline {
@@ -1283,4 +1295,99 @@ body {
   .case-study-grid-bg::after {
     display: none;
   }
+}
+
+/* ── Luxury Case Study Prose & Textured Specification Table ────────────────── */
+.editorial-inline-underline {
+  color: var(--showcase-ink);
+  border-bottom: 1px dotted
+    color-mix(in srgb, var(--showcase-accent) 55%, transparent);
+  padding-bottom: 1px;
+  transition:
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.editorial-inline-underline:hover {
+  border-bottom-style: solid;
+  border-bottom-color: var(--showcase-accent);
+  color: var(--showcase-accent);
+}
+
+.spec-tier-1 {
+  --tier-color: var(--spec-tone-1);
+}
+
+.spec-tier-2 {
+  --tier-color: var(--spec-tone-2);
+}
+
+.spec-tier-3 {
+  --tier-color: var(--spec-tone-3);
+}
+
+.spec-tier-4 {
+  --tier-color: var(--spec-tone-4);
+}
+
+.spec-tier-ink {
+  color: var(--tier-color);
+}
+
+.spec-tier-spine {
+  background-color: var(--tier-color);
+}
+
+.spec-table-header {
+  background-color: #f0ece5;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(244, 240, 234, 0.88) 0%,
+      rgba(244, 240, 234, 0.78) 55%,
+      rgba(244, 240, 234, 0.9) 100%
+    ),
+    url("/assets/textures/marble-texture-3-1.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.dark .spec-table-header {
+  background-color: #15171e;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(21, 23, 30, 0.9) 0%,
+      rgba(25, 28, 36, 0.82) 55%,
+      rgba(19, 21, 27, 0.92) 100%
+    ),
+    url("/assets/textures/download.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+.spec-row-texture {
+  background-color: rgba(23, 23, 28, 0.025);
+  background-image:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--tier-color) 8%, transparent) 0%,
+      transparent 48%
+    ),
+    url("/assets/textures/custom-graphics-grey.png");
+  background-size:
+    cover,
+    180px 180px;
+  background-blend-mode: normal, soft-light;
+}
+
+.dark .spec-row-texture {
+  background-color: rgba(255, 255, 255, 0.022);
+  background-image:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--tier-color) 11%, transparent) 0%,
+      transparent 52%
+    ),
+    url("/assets/textures/custom-graphics-grey.png");
 }
