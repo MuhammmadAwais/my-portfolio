@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import type { PortfolioProject } from "@/types";
@@ -23,6 +24,14 @@ interface CarouselCardItem {
   viewLabel: string;
 }
 
+interface CarouselGeometry {
+  radius: number;
+  zShift: number;
+  perspective: number;
+  cardW: number;
+  cardH: number;
+}
+
 const AUTO_ROTATE_DEG_PER_SEC = 8.5;
 
 function normalizeAngle(deg: number): number {
@@ -31,28 +40,124 @@ function normalizeAngle(deg: number): number {
   return a;
 }
 
+function getCarouselGeometry(viewportWidth: number): CarouselGeometry {
+  if (viewportWidth < 640) {
+    return {
+      radius: 390,
+      zShift: 280,
+      perspective: 820,
+      cardW: 262,
+      cardH: 196,
+    };
+  }
+  if (viewportWidth < 1024) {
+    return {
+      radius: 500,
+      zShift: 360,
+      perspective: 960,
+      cardW: 336,
+      cardH: 252,
+    };
+  }
+  return {
+    radius: 600,
+    zShift: 440,
+    perspective: 1100,
+    cardW: 400,
+    cardH: 300,
+  };
+}
+
+/**
+ * Exact 3D ray-plane hit test matching CSS `translateZ(zShift) rotateY(a) translateZ(-radius)`
+ * under `perspective`. Immune to browser `preserve-3d` hit-testing quirks and detects
+ * cards gliding beneath a stationary cursor with zero DOM layout reads per frame.
+ */
+function pickCardAtPoint(
+  mx: number,
+  my: number,
+  baseAngle: number,
+  count: number,
+  geo: CarouselGeometry
+): number {
+  const stepDeg = 360 / count;
+  const { radius: R, zShift: Z0, perspective: P, cardW, cardH } = geo;
+  const halfW = cardW * 0.5;
+  const halfH = cardH * 0.5;
+
+  let bestIdx = -1;
+  let bestT = Infinity;
+
+  for (let i = 0; i < count; i++) {
+    const relAngle = normalizeAngle(baseAngle + i * stepDeg);
+    if (Math.abs(relAngle) > 84) continue;
+
+    const rad = (relAngle * Math.PI) / 180;
+    const sinA = Math.sin(rad);
+    const cosA = Math.cos(rad);
+
+    const denom = P * cosA - mx * sinA;
+    if (denom <= 1e-4) continue;
+
+    const num = R + (P - Z0) * cosA;
+    const t = num / denom;
+    if (t <= 0 || t >= bestT) continue;
+
+    const qx = t * mx;
+    const qy = t * my;
+    if (Math.abs(qy) > halfH) continue;
+
+    const qz = P * (1 - t);
+    const cx = -R * sinA;
+    const cz = Z0 - R * cosA;
+    const localX = (qx - cx) * cosA - (qz - cz) * sinA;
+
+    if (Math.abs(localX) <= halfW) {
+      bestT = t;
+      bestIdx = i;
+    }
+  }
+
+  return bestIdx;
+}
+
 /**
  * Concave 3D Cylindrical Infinite Case Study Carousel (Linda Voss geometry):
  * - Pure GPU CSS 3D transforms + single `requestAnimationFrame` loop (zero WebGL overhead,
  *   zero React re-renders per frame)
  * - Populates an 8-card seamless curved horizon with 2 distinct curated screens from each
  *   of the 4 other projects, interleaved so no project repeats side-by-side
- * - Pure images only at rest; hovering any card smoothly decelerates rotation to a stop
- *   and reveals a bottom-to-top Matte Petrol gradient + feathered backdrop blur with title & link
+ * - Shadowless clean plates at rest; analytical 3D ray-plane hover detection guarantees
+ *   every card at every angle smoothly halts rotation and reveals the bottom-to-top Matte
+ *   Petrol gradient + feathered backdrop blur with title & link
  * - Supports interactive mouse-drag & touch-swipe spinning with smooth inertial decay
  */
 export function CaseStudyCarousel3D({
   currentSlug,
   projects,
 }: CaseStudyCarousel3DProps) {
+  const router = useRouter();
   const prefersReducedMotion = Boolean(useReducedMotion());
+  const viewportRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
   const angleRef = useRef(0);
   const speedRef = useRef(AUTO_ROTATE_DEG_PER_SEC);
   const dragVelocityRef = useRef(0);
-  const isHoveredRef = useRef(false);
+
+  const pointerInsideRef = useRef(false);
+  const pointerClientRef = useRef({ x: 0, y: 0 });
+  const viewportRectRef = useRef({
+    left: 0,
+    top: 0,
+    width: 1280,
+    height: 400,
+  });
+
+  const hoveredIndexRef = useRef(-1);
+  const focusedIndexRef = useRef(-1);
+
   const isDraggingRef = useRef(false);
   const lastPointerXRef = useRef(0);
   const lastPointerTimeRef = useRef(0);
@@ -103,6 +208,23 @@ export function CaseStudyCarousel3D({
     return [...firstPass, ...secondPass];
   }, [currentSlug, projects]);
 
+  const applyActiveCardDom = useCallback((nextIdx: number) => {
+    const prevIdx = hoveredIndexRef.current;
+    if (prevIdx === nextIdx) return;
+
+    if (prevIdx >= 0 && cardRefs.current[prevIdx]) {
+      cardRefs.current[prevIdx]!.dataset.hovered = "false";
+    }
+    if (nextIdx >= 0 && cardRefs.current[nextIdx]) {
+      cardRefs.current[nextIdx]!.dataset.hovered = "true";
+    }
+
+    hoveredIndexRef.current = nextIdx;
+    if (viewportRef.current) {
+      viewportRef.current.dataset.cardHovered = nextIdx >= 0 ? "true" : "false";
+    }
+  }, []);
+
   useEffect(() => {
     const count = cards.length;
     if (count === 0) return;
@@ -111,21 +233,25 @@ export function CaseStudyCarousel3D({
     let rafId = 0;
     let prevTime = performance.now();
 
-    const getGeometry = () => {
-      const stageWidth = stageRef.current?.clientWidth ?? 1280;
-      if (stageWidth < 640) {
-        return { radius: 390, zShift: 280, perspective: 820 };
-      }
-      if (stageWidth < 1024) {
-        return { radius: 500, zShift: 360, perspective: 960 };
-      }
-      return { radius: 600, zShift: 440, perspective: 1100 };
+    const syncViewportRect = () => {
+      const rect = viewportRef.current?.getBoundingClientRect();
+      if (!rect) return;
+      viewportRectRef.current = {
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height,
+      };
     };
 
-    const layoutCards = () => {
-      const { radius, zShift, perspective } = getGeometry();
-      if (stageRef.current) {
-        stageRef.current.style.perspective = `${perspective}px`;
+    syncViewportRect();
+    window.addEventListener("resize", syncViewportRect, { passive: true });
+    window.addEventListener("scroll", syncViewportRect, { passive: true });
+
+    const layoutCards = (): CarouselGeometry => {
+      const geo = getCarouselGeometry(window.innerWidth);
+      if (viewportRef.current) {
+        viewportRef.current.style.perspective = `${geo.perspective}px`;
       }
 
       const baseAngle = angleRef.current;
@@ -148,24 +274,40 @@ export function CaseStudyCarousel3D({
 
         el.style.visibility = "visible";
         el.style.opacity = fadeOpacity.toFixed(3);
-        el.style.pointerEvents = absAngle < 76 ? "auto" : "none";
-        el.style.zIndex = String(Math.round(100 - absAngle));
-        el.style.transform = `translateZ(${zShift}px) rotateY(${relAngle.toFixed(3)}deg) translateZ(${-radius}px)`;
+        el.style.pointerEvents = "auto";
+        el.style.transform = `translateZ(${geo.zShift}px) rotateY(${relAngle.toFixed(3)}deg) translateZ(${-geo.radius}px)`;
       }
+
+      return geo;
     };
 
     const tick = (now: number) => {
       const dt = Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000));
       prevTime = now;
 
+      const geo = getCarouselGeometry(window.innerWidth);
+
+      // Analytical 3D ray-plane hover detection (works at every angle & under stationary pointer)
+      if (pointerInsideRef.current && !isDraggingRef.current) {
+        const rect = viewportRectRef.current;
+        const mx = pointerClientRef.current.x - (rect.left + rect.width * 0.5);
+        const my = pointerClientRef.current.y - (rect.top + rect.height * 0.5);
+        const hitIdx = pickCardAtPoint(mx, my, angleRef.current, count, geo);
+        applyActiveCardDom(hitIdx);
+      } else if (hoveredIndexRef.current !== -1) {
+        applyActiveCardDom(-1);
+      }
+
+      const isPaused =
+        prefersReducedMotion ||
+        hoveredIndexRef.current !== -1 ||
+        focusedIndexRef.current !== -1;
+
       if (!isDraggingRef.current) {
-        const targetSpeed =
-          prefersReducedMotion || isHoveredRef.current
-            ? 0
-            : AUTO_ROTATE_DEG_PER_SEC;
+        const targetSpeed = isPaused ? 0 : AUTO_ROTATE_DEG_PER_SEC;
 
         // Smooth exponential deceleration on hover pause & gentle acceleration on leave
-        const damping = isHoveredRef.current ? 8.5 : 3.2;
+        const damping = isPaused ? 10 : 3.2;
         const blend = 1 - Math.exp(-dt * damping);
         speedRef.current += (targetSpeed - speedRef.current) * blend;
 
@@ -189,13 +331,37 @@ export function CaseStudyCarousel3D({
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", syncViewportRect);
+      window.removeEventListener("scroll", syncViewportRect);
     };
-  }, [cards.length, prefersReducedMotion]);
+  }, [applyActiveCardDom, cards.length, prefersReducedMotion]);
 
   if (cards.length === 0) return null;
 
+  const updatePointerCoords = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const rect = viewportRef.current?.getBoundingClientRect();
+    if (rect) {
+      viewportRectRef.current = {
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height,
+      };
+    }
+    pointerInsideRef.current = true;
+    pointerClientRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handlePointerEnter = (e: React.PointerEvent<HTMLDivElement>) => {
+    updatePointerCoords(e);
+  };
+
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
+    if (e.pointerType === "mouse") {
+      updatePointerCoords(e);
+    }
     isDraggingRef.current = true;
     setIsDragging(true);
     lastPointerXRef.current = e.clientX;
@@ -206,6 +372,9 @@ export function CaseStudyCarousel3D({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse") {
+      updatePointerCoords(e);
+    }
     if (!isDraggingRef.current) return;
     const now = performance.now();
     const dx = e.clientX - lastPointerXRef.current;
@@ -236,6 +405,33 @@ export function CaseStudyCarousel3D({
     }
   };
 
+  const handlePointerLeave = () => {
+    pointerInsideRef.current = false;
+    applyActiveCardDom(-1);
+    endDrag();
+  };
+
+  const handleViewportClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (didDragRef.current) return;
+    // If native Link hit-testing already captured the click, let Next.js Link handle it
+    if ((e.target as HTMLElement | null)?.closest("a")) return;
+    // Fallback for recessed center cards if browser 3D hit-test landed on viewport
+    const rect = viewportRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const mx = e.clientX - (rect.left + rect.width * 0.5);
+    const my = e.clientY - (rect.top + rect.height * 0.5);
+    const hitIdx = pickCardAtPoint(
+      mx,
+      my,
+      angleRef.current,
+      cards.length,
+      getCarouselGeometry(window.innerWidth)
+    );
+    if (hitIdx >= 0 && hitIdx < cards.length) {
+      router.push(`/projects/${cards[hitIdx].slug}/case-study`);
+    }
+  };
+
   return (
     <section
       aria-label="More case studies"
@@ -249,20 +445,26 @@ export function CaseStudyCarousel3D({
         </em>
       </h2>
 
-      {/* Concave 3D Cylindrical Stage */}
+      {/* Concave 3D Cylindrical Viewport (`perspective` isolated from `preserve-3d`) */}
       <div
+        ref={viewportRef}
+        data-card-hovered="false"
+        onPointerEnter={handlePointerEnter}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        onPointerLeave={endDrag}
+        onPointerLeave={handlePointerLeave}
+        onClick={handleViewportClick}
         className={`carousel-3d-horizon-mask relative mt-10 h-[270px] w-full overflow-hidden select-none sm:mt-14 sm:h-[340px] lg:h-[400px] ${
-          isDragging ? "cursor-grabbing" : "cursor-grab"
+          isDragging
+            ? "cursor-grabbing"
+            : "cursor-grab data-[card-hovered=true]:cursor-pointer"
         }`}
       >
         <div
           ref={stageRef}
-          className="relative h-full w-full [transform-style:preserve-3d]"
+          className="pointer-events-none relative h-full w-full [transform-style:preserve-3d]"
         >
           {cards.map((item, idx) => (
             <Link
@@ -271,26 +473,23 @@ export function CaseStudyCarousel3D({
               ref={(el) => {
                 cardRefs.current[idx] = el;
               }}
+              data-hovered="false"
               draggable={false}
               onClick={(e) => {
                 if (didDragRef.current) {
                   e.preventDefault();
                 }
               }}
-              onPointerEnter={() => {
-                isHoveredRef.current = true;
-              }}
-              onPointerLeave={() => {
-                isHoveredRef.current = false;
-              }}
               onFocus={() => {
-                isHoveredRef.current = true;
+                focusedIndexRef.current = idx;
               }}
               onBlur={() => {
-                isHoveredRef.current = false;
+                if (focusedIndexRef.current === idx) {
+                  focusedIndexRef.current = -1;
+                }
               }}
               aria-label={`Read ${item.shortName} case study`}
-              className="group inspector-plate focus-visible:outline-ring absolute inset-0 m-auto block h-[196px] w-[262px] overflow-hidden rounded-xl will-change-transform [backface-visibility:hidden] focus-visible:outline-2 sm:h-[252px] sm:w-[336px] lg:h-[300px] lg:w-[400px]"
+              className="group border-showcase-border bg-showcase-surface focus-visible:outline-ring absolute inset-0 m-auto block h-[196px] w-[262px] overflow-hidden rounded-xl border will-change-transform [backface-visibility:hidden] focus-visible:outline-2 sm:h-[252px] sm:w-[336px] lg:h-[300px] lg:w-[400px]"
             >
               {/* Pure Image at Rest */}
               <Image
@@ -299,23 +498,23 @@ export function CaseStudyCarousel3D({
                 fill
                 sizes="(max-width: 640px) 262px, (max-width: 1024px) 336px, 400px"
                 draggable={false}
-                className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.045]"
+                className="object-cover object-top transition-transform duration-500 ease-out group-focus-visible:scale-[1.045] group-data-[hovered=true]:scale-[1.045]"
               />
 
               {/* Bottom-to-Top Feathered Backdrop Blur Mask (Hover Only) */}
               <div
                 aria-hidden="true"
-                className="carousel-hover-blur pointer-events-none absolute inset-x-0 bottom-0 h-[62%] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
+                className="carousel-hover-blur pointer-events-none absolute inset-x-0 bottom-0 h-[62%] opacity-0 transition-opacity duration-300 ease-out group-focus-visible:opacity-100 group-data-[hovered=true]:opacity-100"
               />
 
               {/* Bottom-to-Top Matte Petrol Blue Gradient Wash (Hover Only) */}
               <div
                 aria-hidden="true"
-                className="carousel-hover-petrol pointer-events-none absolute inset-x-0 bottom-0 h-[76%] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100"
+                className="carousel-hover-petrol pointer-events-none absolute inset-x-0 bottom-0 h-[76%] opacity-0 transition-opacity duration-300 ease-out group-focus-visible:opacity-100 group-data-[hovered=true]:opacity-100"
               />
 
               {/* Bottom Hover Editorial Caption & Action */}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex translate-y-3 flex-col gap-1 p-5 opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 sm:p-6">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex translate-y-3 flex-col gap-1 p-5 opacity-0 transition-all duration-300 ease-out group-focus-visible:translate-y-0 group-focus-visible:opacity-100 group-data-[hovered=true]:translate-y-0 group-data-[hovered=true]:opacity-100 sm:p-6">
                 <span className="text-editorial-accent-foreground/75 font-mono text-[10px] tracking-[0.18em] uppercase">
                   {item.year} · {item.viewLabel}
                 </span>

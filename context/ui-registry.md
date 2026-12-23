@@ -401,8 +401,8 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 - **Last updated:** 2026-12-23
 - **Role:** Pure GPU CSS 3D concave cylindrical infinite case study gallery (zero WebGL `<Canvas>`) placed full-bleed directly above the closing CTA on `/projects/[slug]/case-study`: single centered `"More case studies"` heading, 8 interleaved distinct screens across the 4 other projects, continuous auto-rotation with smooth hover-pause deceleration + drag-to-spin inertia, pure images at rest, and bottom-to-top Matte Petrol gradient + feathered `blur(12px)` hover reveal linking directly to `/projects/[slug]/case-study`.
 
-| Property         | Classes                                                                                                                              |
-| :--------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
-| Stage Horizon    | `.carousel-3d-horizon-mask relative mt-10 h-[270px] w-full overflow-hidden select-none sm:mt-14 sm:h-[340px] lg:h-[400px]`           |
-| Concave 3D Plate | `group inspector-plate absolute inset-0 m-auto block overflow-hidden rounded-xl [backface-visibility:hidden] will-change-transform`  |
-| Petrol Blur Veil | `.carousel-hover-blur` (`backdrop-filter: blur(12px)` feathered upward mask) + `.carousel-hover-petrol` (bottom-to-top Matte Petrol) |
+| Property         | Classes                                                                                                                                         |
+| :--------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stage Horizon    | `.carousel-3d-horizon-mask relative mt-10 h-[270px] w-full overflow-hidden select-none sm:mt-14 sm:h-[340px] lg:h-[400px]`                      |
+| Concave 3D Plate | `group border-showcase-border bg-showcase-surface absolute inset-0 m-auto block overflow-hidden rounded-xl border [backface-visibility:hidden]` |
+| Petrol Blur Veil | `.carousel-hover-blur` (`backdrop-filter: blur(12px)` feathered upward mask) + `.carousel-hover-petrol` (bottom-to-top Matte Petrol)            |
