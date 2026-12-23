@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Canvas, type CanvasProps } from "@react-three/fiber";
-import { Box, RotateCcw } from "lucide-react";
+import { ArrowUpRight, Box, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface EditorialButtonProps {
@@ -25,15 +25,19 @@ export function EditorialButton({
     <button
       type={type}
       onClick={onClick}
-      className={cn("editorial-btn", containerClass)}
+      className={cn("group editorial-btn", containerClass)}
     >
       {isBeam && (
-        <span className="relative flex h-3 w-3" aria-hidden="true">
+        <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
           <span className="bg-terminal-green absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
-          <span className="bg-terminal-green relative inline-flex h-3 w-3 rounded-full" />
+          <span className="bg-terminal-green relative inline-flex h-2.5 w-2.5 rounded-full" />
         </span>
       )}
-      {name}
+      <span>{name}</span>
+      <span className="classic-arrow-swap" aria-hidden="true">
+        <ArrowUpRight className="size-3.5" strokeWidth={2} />
+        <ArrowUpRight className="size-3.5" strokeWidth={2} />
+      </span>
     </button>
   );
 }

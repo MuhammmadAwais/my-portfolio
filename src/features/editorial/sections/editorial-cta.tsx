@@ -124,13 +124,13 @@ export function EditorialCta() {
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center justify-center px-6 text-center">
         <h2 className="text-editorial-text mb-8 font-sans text-3xl leading-[1.3] font-black tracking-tight sm:text-4xl md:text-5xl md:leading-[1.2] lg:text-[4rem] dark:drop-shadow-lg">
           Build Your Product Like a{" "}
-          <span className="border-editorial-accent-bright/40 bg-editorial-accent/20 relative mx-1 inline-block -translate-y-[2px] border px-3 py-1 align-middle md:px-5 md:py-2">
+          <span className="border-editorial-accent/45 bg-editorial-accent/10 dark:border-editorial-accent-bright/40 dark:bg-editorial-accent/20 relative mx-1 inline-block -translate-y-[2px] border px-3 py-1 align-middle md:px-5 md:py-2">
             {/* Corner Selection Handles */}
-            <span className="bg-editorial-text absolute -top-[3px] -left-[3px] h-[5px] w-[5px]" />
-            <span className="bg-editorial-text absolute -top-[3px] -right-[3px] h-[5px] w-[5px]" />
-            <span className="bg-editorial-text absolute -bottom-[3px] -left-[3px] h-[5px] w-[5px]" />
-            <span className="bg-editorial-text absolute -right-[3px] -bottom-[3px] h-[5px] w-[5px]" />
-            <span className="text-editorial-text-700 leading-none font-medium">
+            <span className="bg-editorial-accent dark:bg-editorial-text absolute -top-[3px] -left-[3px] h-[5px] w-[5px]" />
+            <span className="bg-editorial-accent dark:bg-editorial-text absolute -top-[3px] -right-[3px] h-[5px] w-[5px]" />
+            <span className="bg-editorial-accent dark:bg-editorial-text absolute -bottom-[3px] -left-[3px] h-[5px] w-[5px]" />
+            <span className="bg-editorial-accent dark:bg-editorial-text absolute -right-[3px] -bottom-[3px] h-[5px] w-[5px]" />
+            <span className="text-editorial-text dark:text-editorial-text-700 leading-none font-medium">
               Flagship
             </span>
           </span>
@@ -144,12 +144,12 @@ export function EditorialCta() {
 
         <Link
           href="/contact"
-          className="editorial-cta-glow bg-editorial-accent text-editorial-accent-foreground hover:bg-editorial-accent-bright/90 focus-visible:outline-ring group relative inline-flex w-full items-center justify-center gap-3 rounded-2xl px-8 py-4 text-lg font-bold transition-all focus-visible:outline-2 sm:w-auto md:px-10 md:py-5"
+          className="editorial-cta-glow bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover focus-visible:outline-ring group relative inline-flex w-full items-center justify-center gap-3 rounded-full px-8 py-4 text-base font-semibold transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 sm:w-auto md:px-10 md:py-4.5 md:text-lg"
         >
           <span>Get Started Today</span>
           <ArrowRight
-            className="h-5 w-5 transition-transform group-hover:translate-x-1 md:h-6 md:w-6"
-            strokeWidth={2.5}
+            className="h-5 w-5 transition-transform group-hover:translate-x-1"
+            strokeWidth={2.25}
             aria-hidden="true"
           />
         </Link>

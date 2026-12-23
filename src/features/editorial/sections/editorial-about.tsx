@@ -27,13 +27,13 @@ export function EditorialAbout() {
         {/* Card 1 — Intro */}
         <div className="col-span-1 xl:row-span-3">
           <div className="editorial-grid-container">
-            <div className="relative h-[220px] w-full sm:h-[276px]">
+            <div className="bg-editorial-media-well relative h-[220px] w-full overflow-hidden rounded-xl ring-1 ring-black/10 sm:h-[276px] dark:ring-0">
               <Image
                 src="/editorial/assets/grid1.png"
                 alt="Developer avatar grid"
                 fill
                 sizes="(max-width: 768px) 100vw, 400px"
-                className="object-contain"
+                className="object-contain p-3 dark:p-0"
               />
             </div>
 
@@ -52,13 +52,13 @@ export function EditorialAbout() {
         {/* Card 2 — Tech Stack */}
         <div className="col-span-1 xl:row-span-3">
           <div className="editorial-grid-container">
-            <div className="relative h-[220px] w-full sm:h-[276px]">
+            <div className="bg-editorial-media-well relative h-[220px] w-full overflow-hidden rounded-xl ring-1 ring-black/10 sm:h-[276px] dark:ring-0">
               <Image
                 src="/editorial/assets/grid2.png"
                 alt="Tech stack illustration"
                 fill
                 sizes="(max-width: 768px) 100vw, 400px"
-                className="object-contain"
+                className="object-contain p-3 dark:p-0"
               />
             </div>
 
@@ -72,10 +72,10 @@ export function EditorialAbout() {
           </div>
         </div>
 
-        {/* Card 3 — Night-Earth 3D Globe */}
+        {/* Card 3 — Adaptive Daylight/Night 3D Globe */}
         <div className="col-span-1 xl:row-span-4">
           <div className="editorial-grid-container">
-            <div className="flex h-fit w-full items-center justify-center rounded-3xl sm:h-[326px]">
+            <div className="bg-editorial-stage/60 flex h-fit w-full items-center justify-center rounded-2xl sm:h-[326px] dark:bg-transparent">
               <NightEarthGlobe />
             </div>
 
@@ -92,7 +92,7 @@ export function EditorialAbout() {
                 <EditorialButton
                   name="Contact Me"
                   isBeam
-                  containerClass="mt-10 w-full"
+                  containerClass="mt-8 w-full"
                 />
               </Link>
             </div>
@@ -102,13 +102,13 @@ export function EditorialAbout() {
         {/* Card 4 — Passion for Coding */}
         <div className="xl:col-span-2 xl:row-span-3">
           <div className="editorial-grid-container">
-            <div className="bg-editorial-badge/65 relative h-[220px] w-full rounded-xl sm:h-[266px] dark:bg-transparent">
+            <div className="bg-editorial-media-well relative h-[220px] w-full overflow-hidden rounded-xl ring-1 ring-black/10 sm:h-[266px] dark:ring-0">
               <Image
                 src="/editorial/assets/grid3.png"
                 alt="Coding keyboard visualization"
                 fill
                 sizes="(max-width: 768px) 100vw, 800px"
-                className="object-contain"
+                className="object-contain p-3 dark:p-0"
               />
             </div>
 
@@ -126,7 +126,7 @@ export function EditorialAbout() {
         {/* Card 5 — Copy Email */}
         <div className="xl:col-span-1 xl:row-span-2">
           <div className="editorial-grid-container">
-            <div className="relative h-[160px] w-full sm:h-[220px] md:h-[126px]">
+            <div className="bg-editorial-media-well relative h-[160px] w-full overflow-hidden rounded-xl ring-1 ring-black/10 sm:h-[220px] md:h-[126px] dark:ring-0">
               <Image
                 src="/editorial/assets/grid4.png"
                 alt="Contact graphic"
@@ -140,7 +140,7 @@ export function EditorialAbout() {
               <p className="editorial-grid-subtext text-center">Contact me</p>
               <button
                 type="button"
-                className="mx-auto flex cursor-pointer items-center justify-center gap-2"
+                className="mx-auto flex cursor-pointer items-center justify-center gap-2 transition-opacity hover:opacity-80"
                 onClick={handleCopy}
               >
                 {hasCopied ? (
@@ -154,7 +154,7 @@ export function EditorialAbout() {
                     aria-hidden="true"
                   />
                 )}
-                <span className="editorial-gray-gradient truncate text-sm font-medium md:text-base lg:text-lg">
+                <span className="text-editorial-text truncate text-sm font-medium md:text-base lg:text-lg">
                   {hasCopied ? "Email Copied!" : SITE_CONFIG.email}
                 </span>
               </button>

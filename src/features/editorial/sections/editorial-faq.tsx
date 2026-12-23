@@ -96,7 +96,7 @@ export function EditorialFaq() {
                     <span
                       className={`text-base transition-colors duration-200 sm:text-lg ${
                         isOpen
-                          ? "text-editorial-accent-bright font-bold"
+                          ? "text-editorial-text dark:text-editorial-accent-bright font-bold"
                           : "text-editorial-text group-hover:text-editorial-accent-bright font-semibold"
                       }`}
                     >

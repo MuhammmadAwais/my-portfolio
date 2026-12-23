@@ -12,7 +12,10 @@ type GLTFNodesAndMaterials = {
   materials: Record<string, THREE.Material>;
 };
 
-export function HackerRoom(props: ThreeElements["group"]) {
+export function HackerRoom({
+  isLight = false,
+  ...props
+}: ThreeElements["group"] & { isLight?: boolean }) {
   const { nodes, materials } = useGLTF(
     "/editorial/models/hacker-room.glb",
     "/draco/"
@@ -77,10 +80,12 @@ export function HackerRoom(props: ThreeElements["group"]) {
         geometry={nodes.table_table_mat_0_10.geometry}
         material={materials.props_mat}
       />
-      <mesh
-        geometry={nodes.table_table_mat_0_11.geometry}
-        material={materials.ground_mat}
-      />
+      {!isLight && (
+        <mesh
+          geometry={nodes.table_table_mat_0_11.geometry}
+          material={materials.ground_mat}
+        />
+      )}
       <mesh
         geometry={nodes.table_table_mat_0_12.geometry}
         material={materials.key_mat}

@@ -333,3 +333,16 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Scrolled Navbar       | `bg-editorial-overlay border-editorial-elevated/80 py-3.5 backdrop-blur-xl` / `bg-showcase-bg/84 border-showcase-border py-3.5`        |
 | Nav Link & PrimaryCTA | `.unified-nav-link` (`scaleX(0 -> 1)` `2px` underline + accent hover) + `.unified-nav-cta` (`bg-editorial-accent rounded-full px-4.5`) |
 | Case Study Boxes Grid | `.case-study-grid-bg` (`::before` dimmed `64px` boxes + `::after` `400px` cursor-masked radial glow grid at `z-0 pointer-events-none`) |
+
+### Classic Monochrome Navbars, ScrollTiltVideoStage & Studio Editorial Light Mode
+
+- **Files:** `src/features/safari/components/scroll-tilt-video-stage.tsx`, `src/features/editorial/sections/editorial-navbar.tsx`, `src/features/safari/components/case-study-navbar.tsx`, `src/features/editorial/components/night-earth-globe.tsx`
+- **Last updated:** 2026-12-23
+- **Role:** Glow-free monochrome CTA tokens (`--cta-primary-bg`/`fg` + `.classic-arrow-swap` dual diagonal arrow hover), mathematically centered 3-zone sibling navbars with unobstructed `AWAIS°` branding, 3D scroll-scrubbed upward-tilted-to-flat Case Study video stage (`rotateX: 18deg -> 0deg`, `scale: 0.92 -> 1.0`, zero hero pill badges), and dedicated studio Light Mode across all 9 Editorial sections (`ContactShadows` replacing dark floor puddles, Daylight Ceramic 3D Globe, `--editorial-media-well` recessed frames, `overflow-x-clip` sticky FAQ fix, and `.editorial-dot-vignette` dark Approach reveal).
+
+| Property               | Classes                                                                                                                       |
+| :--------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
+| Classic Monochrome CTA | `group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover rounded-full` + `.classic-arrow-swap` |
+| 3D Tilt Video Stage    | `[perspective:1600px]` + `motion.div` (`useSpring(useScroll().scrollY)` `rotateX: 18 -> 0`, `scale: 0.92 -> 1.0`)             |
+| Light Mode 3D Stage    | `bg-editorial-stage border-editorial-elevated rounded-2xl border` + R3F `<ContactShadows />` + `<hemisphereLight />`          |
+| Bento Visual Well      | `bg-editorial-media-well relative overflow-hidden rounded-xl ring-1 ring-black/10 dark:ring-0`                                |

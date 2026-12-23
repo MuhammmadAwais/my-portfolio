@@ -17,6 +17,15 @@ export interface EditorialNavbarProps {
   scrollContainerRef?: React.RefObject<HTMLElement | null>;
 }
 
+function DualArrowUpRight() {
+  return (
+    <span className="classic-arrow-swap" aria-hidden="true">
+      <ArrowUpRight className="size-3.5" strokeWidth={2} />
+      <ArrowUpRight className="size-3.5" strokeWidth={2} />
+    </span>
+  );
+}
+
 function NavItems({
   onClick,
   sectionPrefix = "",
@@ -32,7 +41,7 @@ function NavItems({
         "relative z-20 flex",
         mobile
           ? "flex-col items-stretch gap-1"
-          : "flex-row items-center gap-6 lg:gap-8"
+          : "flex-row items-center gap-7 lg:gap-9"
       )}
     >
       {EDITORIAL_NAV_LINKS.map((item) => {
@@ -41,8 +50,8 @@ function NavItems({
           : item.href;
 
         const linkClass = mobile
-          ? "text-editorial-text-700 hover:text-editorial-accent-bright hover:bg-editorial-elevated/60 block rounded-xl px-4 py-2.5 text-base font-medium transition-colors"
-          : "unified-nav-link text-editorial-text-600 hover:text-editorial-accent-bright focus-visible:text-editorial-accent-bright focus-visible:outline-none";
+          ? "text-editorial-text-700 hover:text-editorial-text hover:bg-editorial-elevated/60 block rounded-xl px-4 py-2.5 text-base font-medium transition-colors"
+          : "unified-nav-link text-editorial-text-600 hover:text-editorial-text focus-visible:text-editorial-text focus-visible:outline-none";
 
         return (
           <li key={item.id}>
@@ -101,9 +110,9 @@ export function EditorialNavbar({
           : "border-transparent bg-transparent py-6"
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 sm:px-10">
-        {/* Left: Identical AWAIS° Wordmark with Generous Breathing Room */}
-        <div className="flex shrink-0 items-center pr-2">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 sm:px-10">
+        {/* Left: Unobstructed AWAIS° Wordmark */}
+        <div className="flex flex-1 items-center justify-start">
           {brandHref.startsWith("/") ? (
             <Link
               href={brandHref}
@@ -123,34 +132,36 @@ export function EditorialNavbar({
           )}
         </div>
 
-        {/* Center: Clear Navigation Links with Animated Accent Underline */}
-        <nav className="hidden md:flex" aria-label="Editorial navigation">
+        {/* Center: Mathematically Centered Classic Editorial Nav Links */}
+        <nav
+          className="hidden shrink-0 md:flex"
+          aria-label="Editorial navigation"
+        >
           <NavItems sectionPrefix={sectionPrefix} />
         </nav>
 
-        {/* Right: Theme Toggle + Secondary OS Switch + Prominent Primary CTA */}
-        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+        {/* Right: Minimal Theme Toggle + Ghost Secondary Action + Classic Monochrome CTA */}
+        <div className="flex flex-1 items-center justify-end gap-1.5 sm:gap-2.5">
           <ThemeToggle
             variant="bare"
-            className="text-editorial-text-600 hover:text-editorial-text hover:bg-editorial-elevated/65 h-9 w-9 rounded-full"
+            className="text-editorial-text-600 hover:text-editorial-text hover:bg-editorial-elevated/60 h-9 w-9 rounded-full"
           />
 
           <button
             type="button"
             onClick={onSwitchToOs}
-            className="border-editorial-elevated bg-editorial-surface/75 text-editorial-text hover:border-editorial-accent-bright/50 hover:text-editorial-accent-bright focus-visible:outline-ring inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold backdrop-blur-md transition-all focus-visible:outline-2"
+            className="text-editorial-text-600 hover:text-editorial-text hover:bg-editorial-elevated/60 focus-visible:outline-ring inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2"
           >
             <Monitor className="size-3.5" aria-hidden="true" />
-            <span className="hidden lg:inline">macOS Mode</span>
-            <span className="lg:hidden">OS</span>
+            <span className="hidden lg:inline">macOS</span>
           </button>
 
           <Link
             href="/contact"
-            className="unified-nav-cta bg-editorial-accent text-editorial-accent-foreground focus-visible:outline-ring hidden items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold hover:opacity-95 focus-visible:outline-2 sm:inline-flex"
+            className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover focus-visible:outline-ring hidden items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold tracking-[-0.01em] focus-visible:outline-2 sm:inline-flex"
           >
             <span>Let&apos;s Talk</span>
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            <DualArrowUpRight />
           </Link>
 
           <button
@@ -188,10 +199,10 @@ export function EditorialNavbar({
           <Link
             href="/contact"
             onClick={() => setIsOpen(false)}
-            className="unified-nav-cta bg-editorial-accent text-editorial-accent-foreground mt-1 inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold"
+            className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg mt-1 inline-flex items-center justify-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold"
           >
             <span>Let&apos;s Talk</span>
-            <ArrowUpRight className="size-4" aria-hidden="true" />
+            <DualArrowUpRight />
           </Link>
         </nav>
       </div>

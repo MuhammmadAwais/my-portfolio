@@ -135,7 +135,7 @@ export function DotMatrixReveal({
       {showGradient && (
         <div
           aria-hidden="true"
-          className="from-editorial-bg via-editorial-bg/45 pointer-events-none absolute inset-0 bg-gradient-to-t to-transparent"
+          className="editorial-dot-vignette pointer-events-none absolute inset-0"
         />
       )}
     </div>

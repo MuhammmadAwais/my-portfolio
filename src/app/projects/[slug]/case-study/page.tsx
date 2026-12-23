@@ -85,7 +85,7 @@ export default async function ProjectCaseStudyArticlePage({
         githubUrl={project.githubUrl}
       />
 
-      <main className="relative z-10 mx-auto max-w-6xl px-4 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16">
+      <main className="relative z-10 mx-auto max-w-6xl px-4 pt-24 pb-12 sm:px-8 sm:pt-28 sm:pb-16">
         <CaseStudyReader
           project={project}
           otherProjects={otherProjects}

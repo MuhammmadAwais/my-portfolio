@@ -4,12 +4,16 @@ import * as React from "react";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Expand } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import {
   FullscreenImageInspector,
   type InspectorSlide,
 } from "@/features/safari/components/fullscreen-image-inspector";
 import { ProjectMetricsBar } from "@/features/safari/components/project-metrics-bar";
+import {
+  ScrollTiltVideoStage,
+  type ReelScene,
+} from "@/features/safari/components/scroll-tilt-video-stage";
 import {
   getOptimizedVideoUrl,
   getVideoPosterUrl,
@@ -69,6 +73,24 @@ export function CaseStudyReader({
     project.walkthroughUrl,
     project.posterImage
   );
+
+  // Deduplicated showcase screens for the auto-playing hero reel when no MP4 is set yet
+  const reelScenes = useMemo<readonly ReelScene[]>(() => {
+    const seen = new Set<string>();
+    const list: ReelScene[] = [];
+    const pushScene = (id: string, image: string, title: string) => {
+      if (!image || seen.has(image)) return;
+      seen.add(image);
+      list.push({ id, image, title });
+    };
+
+    pushScene(`${project.slug}-poster`, heroPoster, project.name);
+    for (const slide of project.caseStudy.gallerySlides ?? []) {
+      pushScene(slide.id, slide.image, slide.title);
+      if (list.length >= 5) break;
+    }
+    return list;
+  }, [heroPoster, project.caseStudy.gallerySlides, project.name, project.slug]);
 
   // Ordered zoomable figures matching the inline visual cadence
   const inspectorSlides = useMemo<readonly InspectorSlide[]>(() => {
@@ -133,7 +155,6 @@ export function CaseStudyReader({
   const isPage = mode === "page";
 
   const stats = narrative?.stats ?? project.caseStudy.metrics;
-  const tags = narrative?.tags ?? project.stack.slice(0, 4);
   const challengeParagraphs = narrative?.challenge ?? [
     project.caseStudy.problem,
   ];
@@ -153,23 +174,36 @@ export function CaseStudyReader({
 
   const articleContent = (
     <div className={cn("pb-12", isPage ? "space-y-16" : "space-y-10")}>
-      {/* ── CENTERED EDITORIAL HERO (Nectar / Bloomberg Benchmark) ──────────── */}
-      <header className="mx-auto max-w-4xl text-center">
-        <div className="inline-flex items-center gap-2 text-xs font-medium">
-          <span className="text-showcase-accent font-semibold">
-            {project.shortName}
-          </span>
+      {/* ── MINIMALIST EDITORIAL HERO + 3D SCROLL-TILTED VIDEO STAGE ───────── */}
+      <header className="mx-auto max-w-5xl text-center">
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 text-xs font-medium">
+          {isPage ? (
+            <Link
+              href={`/projects/${project.slug}`}
+              className="group text-showcase-ink-secondary hover:text-showcase-ink inline-flex items-center gap-1 transition-colors"
+            >
+              <ArrowLeft
+                className="size-3.5 transition-transform group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
+              <span>{project.shortName}</span>
+            </Link>
+          ) : (
+            <span className="text-showcase-accent font-semibold">
+              {project.shortName}
+            </span>
+          )}
           <span className="text-showcase-ink-muted">·</span>
           <span className="text-showcase-ink-muted">{project.year}</span>
           <span className="text-showcase-ink-muted">·</span>
-          <span className="text-showcase-ink-secondary">{project.role}</span>
+          <span className="text-showcase-ink-muted">{project.role}</span>
         </div>
 
         <h1
           className={cn(
-            "text-showcase-ink mx-auto mt-4 font-semibold tracking-[-0.03em] text-balance",
+            "text-showcase-ink mx-auto mt-4 font-semibold tracking-[-0.035em] text-balance",
             isPage
-              ? "max-w-3xl text-3xl leading-[1.12] sm:text-5xl"
+              ? "max-w-3xl text-3xl leading-[1.1] sm:text-5xl"
               : "text-2xl leading-[1.15] sm:text-3xl"
           )}
         >
@@ -185,22 +219,27 @@ export function CaseStudyReader({
           )}
         </h1>
 
-        {/* Subtle Category Tags */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="border-showcase-border bg-showcase-surface text-showcase-ink-secondary rounded-full border px-3 py-1 text-xs"
-            >
-              {tag}
-            </span>
-          ))}
+        <p className="text-showcase-ink-secondary mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-balance sm:text-base">
+          {project.tagline}
+        </p>
+
+        {/* 3D Scroll-Tilted Video Stage (Upward Tilt -> Smooth Flat on Scroll) */}
+        <div className="text-left">
+          <ScrollTiltVideoStage
+            projectName={project.shortName}
+            walkthroughSrc={walkthroughSrc}
+            captionsUrl={project.walkthroughCaptionsUrl}
+            posterImage={heroPoster}
+            reelScenes={reelScenes}
+            enableScrollTilt={isPage}
+            onOpenFullscreen={openInspectorAt}
+          />
         </div>
 
-        {/* Unboxed Large Stat Numerals (Zero Card Boxes) */}
+        {/* Clean Unboxed Engineering Ledger Strip Beneath the Flattened Video */}
         <div
           className={cn(
-            "mx-auto mt-10 grid max-w-4xl gap-x-6 gap-y-6",
+            "border-showcase-border mx-auto mt-12 grid max-w-4xl gap-x-6 gap-y-6 border-y py-8",
             stats.length >= 5
               ? "grid-cols-2 sm:grid-cols-5"
               : "grid-cols-2 sm:grid-cols-3"
@@ -208,7 +247,7 @@ export function CaseStudyReader({
         >
           {stats.map((stat) => (
             <div key={stat.label} className="space-y-1">
-              <p className="text-showcase-ink text-3xl font-semibold tracking-[-0.03em] tabular-nums sm:text-4xl">
+              <p className="text-showcase-ink text-2xl font-semibold tracking-[-0.03em] tabular-nums sm:text-3xl">
                 {stat.value}
               </p>
               <p className="text-showcase-ink-muted text-xs leading-snug">
@@ -216,52 +255,6 @@ export function CaseStudyReader({
               </p>
             </div>
           ))}
-        </div>
-
-        {/* Full-Width Hero Visual / Walkthrough Video Slot */}
-        <div className="mt-10 text-left">
-          <div className="showcase-print-mat rounded-2xl">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[10px]">
-              {walkthroughSrc ? (
-                <video
-                  src={walkthroughSrc}
-                  poster={heroPoster}
-                  controls
-                  playsInline
-                  className="h-full w-full object-cover"
-                >
-                  {project.walkthroughCaptionsUrl ? (
-                    <track
-                      kind="captions"
-                      src={project.walkthroughCaptionsUrl}
-                      srcLang="en"
-                      label="English"
-                    />
-                  ) : null}
-                </video>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => openInspectorAt(0)}
-                  aria-label={`Inspect ${project.shortName} hero screen fullscreen`}
-                  className="group relative block h-full w-full cursor-pointer text-left"
-                >
-                  <Image
-                    src={heroPoster}
-                    alt={project.name}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 94vw, 920px"
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
-                  />
-                  <span className="border-showcase-border bg-showcase-surface/90 text-showcase-ink absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium opacity-0 backdrop-blur-md transition-opacity group-hover:opacity-100">
-                    <Expand className="size-3.5" aria-hidden="true" />
-                    <span>Inspect Fullscreen</span>
-                  </span>
-                </button>
-              )}
-            </div>
-          </div>
         </div>
       </header>
 
@@ -755,14 +748,17 @@ export function CaseStudyReader({
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/contact"
-              className="bg-showcase-accent text-editorial-accent-foreground inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-opacity hover:opacity-90"
+              className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
             >
               <span>Start a Conversation</span>
-              <ArrowUpRight className="size-4" aria-hidden="true" />
+              <span className="classic-arrow-swap" aria-hidden="true">
+                <ArrowUpRight className="size-3.5" strokeWidth={2} />
+                <ArrowUpRight className="size-3.5" strokeWidth={2} />
+              </span>
             </Link>
             <Link
               href={`/projects/${project.slug}`}
-              className="border-showcase-border bg-showcase-surface text-showcase-ink hover:border-showcase-accent inline-flex items-center gap-1.5 rounded-full border px-5 py-3 text-sm font-medium transition-colors"
+              className="border-showcase-border bg-showcase-surface text-showcase-ink hover:border-showcase-ink/40 inline-flex items-center gap-1.5 rounded-full border px-5 py-3 text-sm font-medium transition-colors"
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
               <span>Interactive Stage</span>

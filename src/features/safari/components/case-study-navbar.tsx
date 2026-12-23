@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/utils";
@@ -29,12 +29,21 @@ const CASE_STUDY_NAV_ITEMS: readonly CaseStudyNavItem[] = [
   { id: "results", label: "Results", href: "#results" },
 ];
 
+function DualArrowUpRight() {
+  return (
+    <span className="classic-arrow-swap" aria-hidden="true">
+      <ArrowUpRight className="size-3.5" strokeWidth={2} />
+      <ArrowUpRight className="size-3.5" strokeWidth={2} />
+    </span>
+  );
+}
+
 /**
- * Sibling navbar to `EditorialNavbar` for `/projects/[slug]/case-study`.
- * - 100% transparent with generous breathing room at scroll top (`scrollY <= 18`)
- * - Transitions to frosted glass on scroll
- * - Shares identical `AWAIS°` BrandWordmark geometry, `.unified-nav-link`
- *   animated accent underline hover, and `.unified-nav-cta` prominent primary CTA
+ * Sibling classic navbar to `EditorialNavbar` for `/projects/[slug]/case-study`.
+ * - 100% transparent at top with generous breathing room → frosted glass on scroll
+ * - Exact 3-zone symmetrical balance: unobstructed `AWAIS°` wordmark left,
+ *   centered section links with left-in/right-out underline hover, and
+ *   glow-free monochrome primary CTA right
  */
 export function CaseStudyNavbar({
   projectSlug,
@@ -50,7 +59,7 @@ export function CaseStudyNavbar({
     const handleScroll = () => {
       const y = window.scrollY;
       setIsScrolled(y > 18);
-      if (y < 220) {
+      if (y < 240) {
         setActiveId("");
       }
     };
@@ -88,13 +97,13 @@ export function CaseStudyNavbar({
       className={cn(
         "fixed top-0 right-0 left-0 z-50 border-b transition-all duration-300",
         elevated
-          ? "bg-showcase-bg/84 border-showcase-border py-3.5 backdrop-blur-xl"
+          ? "bg-showcase-bg/86 border-showcase-border py-3.5 backdrop-blur-xl"
           : "border-transparent bg-transparent py-6"
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 sm:px-10">
-        {/* Left: Identical AWAIS° Wordmark + Project Showcase Back Pill */}
-        <div className="flex min-w-0 shrink-0 items-center gap-3.5">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 sm:px-10">
+        {/* Left: Unobstructed AWAIS° Wordmark (1:1 Match with EditorialNavbar) */}
+        <div className="flex flex-1 items-center justify-start">
           <Link
             href="/editorial"
             aria-label="Awais — Editorial Portfolio"
@@ -102,29 +111,14 @@ export function CaseStudyNavbar({
           >
             <BrandWordmark size="md" priority />
           </Link>
-
-          <span
-            aria-hidden="true"
-            className="bg-showcase-border hidden h-4 w-px sm:block"
-          />
-
-          <Link
-            href={`/projects/${projectSlug}`}
-            className="group text-showcase-ink-secondary hover:text-showcase-accent focus-visible:outline-ring inline-flex min-w-0 items-center gap-1.5 text-xs font-medium transition-colors focus-visible:outline-2 sm:text-sm"
-          >
-            <ArrowLeft
-              className="size-3.5 shrink-0 transition-transform group-hover:-translate-x-0.5"
-              aria-hidden="true"
-            />
-            <span className="max-w-28 truncate sm:max-w-44">
-              {projectShortName}
-            </span>
-          </Link>
         </div>
 
-        {/* Center: Case Study Section Links with Identical Animated Accent Underline */}
-        <nav className="hidden lg:flex" aria-label="Case study sections">
-          <ul className="flex items-center gap-7">
+        {/* Center: Mathematically Centered Section Links */}
+        <nav
+          className="hidden shrink-0 lg:flex"
+          aria-label="Case study sections"
+        >
+          <ul className="flex items-center gap-7 xl:gap-9">
             {CASE_STUDY_NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -135,8 +129,8 @@ export function CaseStudyNavbar({
                     className={cn(
                       "unified-nav-link focus-visible:outline-none",
                       isActive
-                        ? "text-showcase-accent"
-                        : "text-showcase-ink-secondary hover:text-showcase-accent focus-visible:text-showcase-accent"
+                        ? "text-showcase-ink"
+                        : "text-showcase-ink-muted hover:text-showcase-ink focus-visible:text-showcase-ink"
                     )}
                   >
                     {item.label}
@@ -147,8 +141,8 @@ export function CaseStudyNavbar({
           </ul>
         </nav>
 
-        {/* Right: Theme Toggle + Secondary GitHub Pill + Prominent Primary CTA */}
-        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+        {/* Right: Minimal Theme Toggle + Ghost GitHub Link + Classic Monochrome Primary CTA */}
+        <div className="flex flex-1 items-center justify-end gap-1.5 sm:gap-2.5">
           <ThemeToggle
             variant="bare"
             className="text-showcase-ink-muted hover:text-showcase-ink hover:bg-showcase-surface-muted/80 h-9 w-9 rounded-full"
@@ -159,10 +153,13 @@ export function CaseStudyNavbar({
               href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-showcase-border bg-showcase-surface/75 text-showcase-ink hover:border-showcase-accent/50 hover:text-showcase-accent focus-visible:outline-ring hidden items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold backdrop-blur-md transition-all focus-visible:outline-2 sm:inline-flex"
+              className="text-showcase-ink-secondary hover:text-showcase-ink hover:bg-showcase-surface-muted/70 focus-visible:outline-ring hidden items-center gap-1 rounded-full px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2 sm:inline-flex"
             >
               <span>GitHub</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              <ArrowUpRight
+                className="size-3.5 opacity-75"
+                aria-hidden="true"
+              />
             </a>
           ) : null}
 
@@ -171,18 +168,18 @@ export function CaseStudyNavbar({
               href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="unified-nav-cta bg-showcase-accent text-editorial-accent-foreground focus-visible:outline-ring hidden items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold hover:opacity-95 focus-visible:outline-2 sm:inline-flex"
+              className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover focus-visible:outline-ring hidden items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold tracking-[-0.01em] focus-visible:outline-2 sm:inline-flex"
             >
               <span>Live Site</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              <DualArrowUpRight />
             </a>
           ) : (
             <Link
               href="/contact"
-              className="unified-nav-cta bg-showcase-accent text-editorial-accent-foreground focus-visible:outline-ring hidden items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold hover:opacity-95 focus-visible:outline-2 sm:inline-flex"
+              className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover focus-visible:outline-ring hidden items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold tracking-[-0.01em] focus-visible:outline-2 sm:inline-flex"
             >
               <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              <DualArrowUpRight />
             </Link>
           )}
 
@@ -213,12 +210,20 @@ export function CaseStudyNavbar({
           className="flex flex-col gap-1 px-6 py-5"
           aria-label="Mobile case study navigation"
         >
+          <Link
+            href={`/projects/${projectSlug}`}
+            onClick={() => setIsOpen(false)}
+            className="text-showcase-ink hover:bg-showcase-surface-muted/70 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors"
+          >
+            ← {projectShortName} Interactive Stage
+          </Link>
+
           {CASE_STUDY_NAV_ITEMS.map((item) => (
             <a
               key={item.id}
               href={item.href}
               onClick={() => setIsOpen(false)}
-              className="text-showcase-ink-secondary hover:text-showcase-accent hover:bg-showcase-surface-muted/70 rounded-xl px-4 py-2.5 text-base font-medium transition-colors"
+              className="text-showcase-ink-secondary hover:text-showcase-ink hover:bg-showcase-surface-muted/70 rounded-xl px-4 py-2.5 text-base font-medium transition-colors"
             >
               {item.label}
             </a>
@@ -244,19 +249,19 @@ export function CaseStudyNavbar({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}
-                className="unified-nav-cta bg-showcase-accent text-editorial-accent-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold"
+                className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold"
               >
                 <span>Live Site</span>
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                <DualArrowUpRight />
               </a>
             ) : (
               <Link
                 href="/contact"
                 onClick={() => setIsOpen(false)}
-                className="unified-nav-cta bg-showcase-accent text-editorial-accent-foreground inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold"
+                className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold"
               >
                 <span>Let&apos;s Talk</span>
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                <DualArrowUpRight />
               </Link>
             )}
           </div>

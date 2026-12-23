@@ -1,11 +1,18 @@
 "use client";
 
 import * as React from "react";
-import { Suspense, useEffect, useRef, useState } from "react";
+import {
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Center, OrbitControls } from "@react-three/drei";
+import { Center, ContactShadows, OrbitControls } from "@react-three/drei";
+import { useTheme } from "next-themes";
 import { EDITORIAL_PROJECTS } from "@/features/editorial/data/editorial-data";
 import {
   EditorialCanvasLoader,
@@ -14,8 +21,17 @@ import {
 import { DemoComputer } from "@/features/editorial/components/demo-computer";
 
 const PROJECT_COUNT = EDITORIAL_PROJECTS.length;
+const emptySubscribe = () => () => {};
 
 export function EditorialProjects() {
+  const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const isLight = mounted && resolvedTheme === "light";
+
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
   const textContainerRef = useRef<HTMLDivElement>(null);
 
@@ -114,27 +130,27 @@ export function EditorialProjects() {
 
             {currentProject.href.startsWith("/") ? (
               <Link
-                className="border-editorial-accent/35 bg-editorial-accent/10 text-editorial-accent-bright hover:bg-editorial-accent hover:text-editorial-accent-foreground group inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all"
+                className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold"
                 href={currentProject.href}
               >
                 <span>View Project in Detail</span>
-                <ArrowUpRight
-                  className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
+                <span className="classic-arrow-swap" aria-hidden="true">
+                  <ArrowUpRight className="size-3.5" strokeWidth={2} />
+                  <ArrowUpRight className="size-3.5" strokeWidth={2} />
+                </span>
               </Link>
             ) : (
               <a
-                className="border-editorial-accent/35 bg-editorial-accent/10 text-editorial-accent-bright hover:bg-editorial-accent hover:text-editorial-accent-foreground group inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all"
+                className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold"
                 href={currentProject.href}
                 target="_blank"
                 rel="noreferrer"
               >
                 <span>Check Live Site</span>
-                <ArrowUpRight
-                  className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
+                <span className="classic-arrow-swap" aria-hidden="true">
+                  <ArrowUpRight className="size-3.5" strokeWidth={2} />
+                  <ArrowUpRight className="size-3.5" strokeWidth={2} />
+                </span>
               </a>
             )}
           </div>
@@ -161,10 +177,21 @@ export function EditorialProjects() {
         </div>
 
         {/* Right 3D Studio Computer Canvas */}
-        <div className="border-editorial-elevated bg-editorial-surface h-96 rounded-lg border md:h-full md:min-h-[460px]">
+        <div className="border-editorial-elevated bg-editorial-stage h-96 rounded-2xl border md:h-full md:min-h-[460px]">
           <ViewportCanvas label="3D Project Demo Monitor">
-            <ambientLight intensity={Math.PI} />
-            <directionalLight position={[10, 10, 5]} />
+            {isLight ? (
+              <>
+                <ambientLight intensity={1.55} />
+                <hemisphereLight args={["#ffffff", "#d8cfc2", 1.1]} />
+                <directionalLight position={[8, 12, 8]} intensity={1.35} />
+                <directionalLight position={[-6, 4, 6]} intensity={0.45} />
+              </>
+            ) : (
+              <>
+                <ambientLight intensity={Math.PI} />
+                <directionalLight position={[10, 10, 5]} />
+              </>
+            )}
             <Center>
               <Suspense fallback={<EditorialCanvasLoader />}>
                 <group scale={2} position={[0, -3, 0]} rotation={[0, -0.1, 0]}>
@@ -172,6 +199,16 @@ export function EditorialProjects() {
                 </group>
               </Suspense>
             </Center>
+            {isLight && (
+              <ContactShadows
+                position={[0, -2.55, 0]}
+                opacity={0.32}
+                scale={12}
+                blur={2.2}
+                far={6}
+                color="#2c241d"
+              />
+            )}
             <OrbitControls maxPolarAngle={Math.PI / 2} enableZoom={false} />
           </ViewportCanvas>
         </div>

@@ -38,25 +38,25 @@ export function EditorialClients() {
       <DiagonalRibbons />
 
       <div className="relative mx-auto min-h-[720px] w-full max-w-[1600px]">
-        {/* Elevated Deep-Obsidian Basalt Left Flap (z-20) */}
+        {/* Elevated Architectural Left Flap (Bright Ivory in Light Mode / Deep Obsidian in Dark Mode) */}
         <div className="editorial-envelope-shadow relative z-20 lg:pointer-events-none lg:absolute lg:inset-0">
-          <div className="editorial-envelope-flap bg-editorial-bg relative flex h-full w-full flex-col justify-center overflow-hidden px-6 pt-16 pb-20 sm:px-10 lg:px-16 lg:pt-16 lg:pb-32">
-            {/* Opaque obsidian base so the flap stays dark even before CSS HMR */}
+          <div className="editorial-envelope-flap relative flex h-full w-full flex-col justify-center overflow-hidden px-6 pt-16 pb-20 sm:px-10 lg:px-16 lg:pt-16 lg:pb-32">
+            {/* Solid base matching crisp ivory flap (light) or obsidian flap (dark) */}
             <div
               aria-hidden="true"
-              className="bg-editorial-bg pointer-events-none absolute inset-0"
+              className="bg-editorial-surface dark:bg-editorial-bg pointer-events-none absolute inset-0"
             />
             {/* Stone grain tuned softly for Light Mode and richly for Dark Mode */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.04] mix-blend-luminosity contrast-125 dark:opacity-[0.16]"
+              className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.035] mix-blend-luminosity contrast-125 dark:opacity-[0.16]"
               style={{
                 backgroundImage: 'url("/assets/textures/download.webp")',
               }}
             />
             <div
               aria-hidden="true"
-              className="from-editorial-elevated/35 via-editorial-bg/50 to-editorial-bg/80 pointer-events-none absolute inset-0 bg-gradient-to-br"
+              className="dark:from-editorial-elevated/35 dark:via-editorial-bg/50 dark:to-editorial-bg/80 pointer-events-none absolute inset-0 bg-gradient-to-br from-transparent via-transparent to-black/[0.02]"
             />
 
             <div className="pointer-events-auto relative z-10 max-w-sm space-y-5 lg:max-w-[33%]">

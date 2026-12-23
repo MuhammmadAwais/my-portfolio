@@ -32,7 +32,7 @@ function PhasePill({ order }: { order: string }) {
         aria-hidden="true"
         className="editorial-phase-conic absolute inset-[-1000%] animate-[spin_2.6s_linear_infinite]"
       />
-      <span className="bg-editorial-bg text-editorial-text-700 inline-flex h-full w-full items-center justify-center rounded-full px-5 py-2 text-2xl font-bold backdrop-blur-3xl">
+      <span className="bg-editorial-surface dark:bg-editorial-bg text-editorial-text dark:text-editorial-text-700 inline-flex h-full w-full items-center justify-center rounded-full px-6 py-2.5 text-xl font-semibold tracking-tight backdrop-blur-3xl sm:text-2xl">
         {order}
       </span>
     </span>
@@ -51,12 +51,30 @@ function ApproachCard({ phase }: { phase: EditorialApproachPhase }) {
       onMouseLeave={() => setHovered(false)}
       onClick={() => setPinned((prev) => !prev)}
       aria-expanded={active}
-      className="editorial-card-surface border-editorial-elevated focus-visible:outline-ring group/canvas-card relative mx-auto flex h-[26rem] w-full max-w-sm cursor-pointer items-center justify-center rounded-3xl border p-4 text-center focus-visible:outline-2 lg:h-[34rem]"
+      className="editorial-card-surface editorial-approach-paper border-editorial-elevated focus-visible:outline-ring group/canvas-card relative mx-auto flex h-[26rem] w-full max-w-sm cursor-pointer items-center justify-center rounded-3xl border p-4 text-center transition-colors focus-visible:outline-2 lg:h-[34rem]"
     >
-      <CrosshairIcon className="text-editorial-text-600/35 pointer-events-none absolute -top-3 -left-3 h-10 w-10" />
-      <CrosshairIcon className="text-editorial-text-600/35 pointer-events-none absolute -bottom-3 -left-3 h-10 w-10" />
-      <CrosshairIcon className="text-editorial-text-600/35 pointer-events-none absolute -top-3 -right-3 h-10 w-10" />
-      <CrosshairIcon className="text-editorial-text-600/35 pointer-events-none absolute -right-3 -bottom-3 h-10 w-10" />
+      <CrosshairIcon className="text-editorial-text-500/45 dark:text-editorial-text-600/35 pointer-events-none absolute -top-3 -left-3 h-10 w-10" />
+      <CrosshairIcon className="text-editorial-text-500/45 dark:text-editorial-text-600/35 pointer-events-none absolute -bottom-3 -left-3 h-10 w-10" />
+      <CrosshairIcon className="text-editorial-text-500/45 dark:text-editorial-text-600/35 pointer-events-none absolute -top-3 -right-3 h-10 w-10" />
+      <CrosshairIcon className="text-editorial-text-500/45 dark:text-editorial-text-600/35 pointer-events-none absolute -right-3 -bottom-3 h-10 w-10" />
+
+      {/* Quiet Architectural Phase Index + Micro-Cue When Unhovered */}
+      <span
+        aria-hidden="true"
+        className={`text-editorial-text-500 pointer-events-none absolute top-6 left-6 z-20 font-mono text-xs tracking-widest transition-opacity duration-200 ${
+          active ? "opacity-0" : "opacity-80"
+        }`}
+      >
+        0{phase.id}
+      </span>
+      <span
+        aria-hidden="true"
+        className={`text-editorial-text-500 pointer-events-none absolute bottom-6 left-1/2 z-20 -translate-x-1/2 font-mono text-[11px] tracking-wider uppercase transition-opacity duration-200 ${
+          active ? "opacity-0" : "opacity-70"
+        }`}
+      >
+        Hover to explore
+      </span>
 
       <AnimatePresence>
         {active && (

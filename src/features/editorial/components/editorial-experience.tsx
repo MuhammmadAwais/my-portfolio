@@ -41,8 +41,8 @@ export function EditorialExperience({
 
   const wrapperClass =
     mode === "overlay"
-      ? "bg-editorial-bg text-editorial-text fixed inset-0 z-[960] overflow-x-hidden overflow-y-auto scroll-smooth font-sans transition-colors duration-300"
-      : "bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-hidden scroll-smooth font-sans transition-colors duration-300";
+      ? "bg-editorial-bg text-editorial-text fixed inset-0 z-[960] overflow-x-clip overflow-y-auto scroll-smooth font-sans transition-colors duration-300"
+      : "bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-clip scroll-smooth font-sans transition-colors duration-300";
 
   return (
     <div
