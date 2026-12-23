@@ -59,13 +59,13 @@ export function ScrollTiltVideoStage({
     mass: 0.42,
   });
 
-  const rotateX = useTransform(smoothScroll, [0, 420], [17, 0], {
+  const rotateX = useTransform(smoothScroll, [0, 360], [16, 0], {
     clamp: true,
   });
-  const scale = useTransform(smoothScroll, [0, 420], [0.94, 1], {
+  const scale = useTransform(smoothScroll, [0, 360], [0.94, 1], {
     clamp: true,
   });
-  const shadowOpacity = useTransform(smoothScroll, [0, 420], [0.42, 0.16], {
+  const shadowOpacity = useTransform(smoothScroll, [0, 360], [0.4, 0.16], {
     clamp: true,
   });
 
@@ -112,11 +112,12 @@ export function ScrollTiltVideoStage({
   const activeScene = scenes[sceneIndex] ?? scenes[0];
 
   return (
-    <div className={cn("relative mt-6 sm:mt-8", shouldTilt && "md:pb-[360px]")}>
+    <div className="relative mt-6 sm:mt-8">
       <div
         className={cn(
-          "[perspective:1600px]",
-          shouldTilt && "md:sticky md:top-24"
+          "mx-auto [perspective:1600px]",
+          shouldTilt &&
+            "md:sticky md:top-24 md:max-w-[min(100%,calc((100dvh-140px)*16/9))]"
         )}
       >
         <motion.div
@@ -311,6 +312,11 @@ export function ScrollTiltVideoStage({
           />
         ) : null}
       </div>
+
+      {/* Real Content-Box Runway Spacer so `md:sticky` travels smoothly & pauses flat */}
+      {shouldTilt ? (
+        <div aria-hidden="true" className="hidden md:block md:h-[280px]" />
+      ) : null}
     </div>
   );
 }
