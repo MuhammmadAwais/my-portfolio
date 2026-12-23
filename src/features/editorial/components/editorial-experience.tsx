@@ -57,7 +57,9 @@ export function EditorialExperience({
       />
       <main className="relative mx-auto max-w-7xl">
         <EditorialHero />
-        <EditorialAbout />
+        <EditorialAbout
+          scrollContainerRef={mode === "overlay" ? containerRef : undefined}
+        />
         <EditorialProjects />
         <EditorialClients />
         <EditorialExperienceSection />
