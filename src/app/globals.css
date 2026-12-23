@@ -1365,29 +1365,3 @@ body {
   background-size: cover;
   background-position: center;
 }
-
-.spec-row-texture {
-  background-color: rgba(23, 23, 28, 0.025);
-  background-image:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--tier-color) 8%, transparent) 0%,
-      transparent 48%
-    ),
-    url("/assets/textures/custom-graphics-grey.png");
-  background-size:
-    cover,
-    180px 180px;
-  background-blend-mode: normal, soft-light;
-}
-
-.dark .spec-row-texture {
-  background-color: rgba(255, 255, 255, 0.022);
-  background-image:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--tier-color) 11%, transparent) 0%,
-      transparent 52%
-    ),
-    url("/assets/textures/custom-graphics-grey.png");
-}

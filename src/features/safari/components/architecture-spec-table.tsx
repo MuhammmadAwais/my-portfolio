@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useState } from "react";
 import { EditorialRichText } from "@/features/safari/components/editorial-rich-text";
 import { cn } from "@/lib/utils";
 import type { CaseStudySpecRow } from "@/types";
@@ -18,23 +17,19 @@ const TIER_CLASSES = [
 ] as const;
 
 /**
- * Luxury Textured Focus-Lens Architecture Specification Table:
+ * Luxury Textured Architecture Specification Table:
  * - Dark basalt (`download.webp`) / Light marble (`marble-texture-3-1.jpg`) textured header band
  * - 4 curated architectural tier tones (Matte Petrol, Slate Steel, Brushed Bronze, Mineral Sage)
  *   rendered as refined 2px left spines & subtle index tints
- * - Micro-textured active row hover wash (`custom-graphics-grey.png`) + gentle sibling focus dimming
- * - Semantic ARIA grid table for zero Safari `<tr>` positioning quirks & clean mobile stacking
+ * - Classic, calm row hover wash (`hover:bg-showcase-ink/[0.03]`) with smooth spine illumination
  */
 export function ArchitectureSpecTable({ rows }: ArchitectureSpecTableProps) {
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-
   if (rows.length === 0) return null;
 
   return (
     <div
       role="table"
       aria-label="Architecture layers and engineering scope"
-      onPointerLeave={() => setHoveredIdx(null)}
       className="border-showcase-border w-full overflow-hidden border-y"
     >
       {/* Textured Architectural Header Band */}
@@ -67,13 +62,10 @@ export function ArchitectureSpecTable({ rows }: ArchitectureSpecTableProps) {
         </div>
       </div>
 
-      {/* Focus-Lens Specification Rows */}
+      {/* Classic Calm Specification Rows */}
       <div role="rowgroup" className="divide-showcase-border divide-y">
         {rows.map((row, idx) => {
           const tierClass = TIER_CLASSES[idx % TIER_CLASSES.length];
-          const isHovered = hoveredIdx === idx;
-          const isDimmed = hoveredIdx !== null && hoveredIdx !== idx;
-
           const techItems = row.technology
             .split("·")
             .map((item) => item.trim())
@@ -83,29 +75,15 @@ export function ArchitectureSpecTable({ rows }: ArchitectureSpecTableProps) {
             <div
               key={row.layer}
               role="row"
-              onPointerEnter={() => setHoveredIdx(idx)}
               className={cn(
-                "relative grid grid-cols-1 gap-4 px-5 py-5 transition-opacity duration-300 md:grid-cols-[26%_29%_45%] md:gap-0 md:py-6",
-                tierClass,
-                isDimmed ? "md:opacity-45" : "opacity-100"
+                "group hover:bg-showcase-ink/[0.03] relative grid grid-cols-1 gap-4 px-5 py-5 transition-colors duration-200 md:grid-cols-[26%_29%_45%] md:gap-0 md:py-6",
+                tierClass
               )}
             >
               {/* Restrained 2px Left Architectural Tier Spine */}
               <span
                 aria-hidden="true"
-                className={cn(
-                  "spec-tier-spine pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] transition-opacity duration-300",
-                  isHovered ? "opacity-100" : "opacity-45"
-                )}
-              />
-
-              {/* Micro-Textured Surface Wash Revealed Smoothly on Row Hover */}
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "spec-row-texture pointer-events-none absolute inset-0 transition-opacity duration-300",
-                  isHovered ? "opacity-100" : "opacity-0"
-                )}
+                className="spec-tier-spine pointer-events-none absolute top-0 bottom-0 left-0 w-[2px] opacity-45 transition-opacity duration-200 group-hover:opacity-100"
               />
 
               {/* Column 1: Tier Index + Crisp Layer Display Name */}
@@ -149,7 +127,7 @@ export function ArchitectureSpecTable({ rows }: ArchitectureSpecTableProps) {
                 </ul>
               </div>
 
-              {/* Column 3: Alive Rich-Text Engineering Scope */}
+              {/* Column 3: Clean Rich-Text Engineering Scope */}
               <div
                 role="cell"
                 className="text-showcase-ink-secondary relative z-10 text-sm leading-[1.74] md:pl-4"

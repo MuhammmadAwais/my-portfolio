@@ -223,10 +223,10 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
         </div>
       </header>
 
-      {/* Clean Unboxed Engineering Ledger Strip (Pure Canvas Below Hero Fade) */}
+      {/* Clean Unboxed Engineering Ledger Strip (Subtle Petrol Color Accent) */}
       <div
         className={cn(
-          "border-showcase-border mx-auto grid max-w-5xl gap-x-6 gap-y-6 border-y py-8 text-center",
+          "border-showcase-accent/25 mx-auto grid max-w-5xl gap-x-6 gap-y-6 border-y py-8 text-center",
           stats.length >= 5
             ? "grid-cols-2 sm:grid-cols-5"
             : "grid-cols-2 sm:grid-cols-3"
@@ -234,7 +234,7 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
       >
         {stats.map((stat) => (
           <div key={stat.label} className="space-y-1">
-            <p className="text-showcase-ink text-2xl font-semibold tracking-[-0.03em] tabular-nums sm:text-3xl">
+            <p className="text-showcase-accent text-2xl font-semibold tracking-[-0.03em] tabular-nums sm:text-3xl">
               {stat.value}
             </p>
             <p className="text-showcase-ink-muted text-xs leading-snug">
