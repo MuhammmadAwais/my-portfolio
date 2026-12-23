@@ -358,3 +358,15 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Manifesto Split   | `grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10` (`lg:col-span-3` quiet `About` + `lg:col-span-9` oversized display paragraph) |
 | Highlight Phrase  | `font-display text-editorial-accent-bright text-[1.12em] font-normal tracking-[-0.01em] italic` + `scale-x-0 -> scale-x-100` underline       |
 | CTA Highlight Box | `border-editorial-accent/40 bg-editorial-accent/10 dark:border-editorial-accent-bright/35` + `font-display text-editorial-accent-bright`     |
+
+### Luxury FullscreenImageInspector
+
+- **File:** `src/features/safari/components/fullscreen-image-inspector.tsx`
+- **Last updated:** 2026-12-23
+- **Role:** Museum-grade minimalist fullscreen image preview modal shared by `/projects/[slug]` and `/projects/[slug]/case-study`—zero header/footer divider bars, zero double letterboxing (`max-h-[78vh] max-w-[88vw]` frameless `.inspector-plate`), bare floating corner controls, directional slide transitions + swipe drag, `1x <-> 1.65x` click-to-zoom with cursor pan, and whisper-quiet single-line title + hairline progress dashes.
+
+| Property       | Classes                                                                                                                           |
+| :------------- | :-------------------------------------------------------------------------------------------------------------------------------- |
+| Backdrop       | `.inspector-backdrop` (`rgba(247,244,239,0.96)` light / `rgba(9,10,14,0.95)` dark + `blur(28px)`)                                 |
+| Floating Plate | `.inspector-plate relative overflow-hidden rounded-xl` + `h-auto max-h-[78vh] w-auto max-w-[88vw] object-contain`                 |
+| Bottom Float   | Single-line `text-showcase-ink-secondary text-xs sm:text-sm` + hairline progress dashes (`w-5` -> `w-10 bg-showcase-ink h-[2px]`) |
