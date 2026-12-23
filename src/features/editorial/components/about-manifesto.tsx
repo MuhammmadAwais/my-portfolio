@@ -79,6 +79,21 @@ const WORD_TOKENS: readonly WordToken[] = (() => {
 
 const TOTAL_WORDS = WORD_TOKENS.length;
 
+const ABOUT_META_ITEMS: readonly { label: string; value: string }[] = [
+  {
+    label: "Currently",
+    value: "Lead Frontend Engineer, Nexar Solutions",
+  },
+  {
+    label: "Previously",
+    value: "Independent Full-Stack & UI Engineer",
+  },
+  {
+    label: "Based in",
+    value: "Islamabad, working worldwide",
+  },
+];
+
 function ManifestoWord({
   token,
   progress,
@@ -176,14 +191,14 @@ function ManifestoWord({
  *   illumination and italic `Instrument Serif` highlight phrase hover sweeps.
  */
 export function AboutManifesto({ scrollContainerRef }: AboutManifestoProps) {
-  const sectionRef = useRef<HTMLDivElement>(null);
+  const manifestoRef = useRef<HTMLParagraphElement>(null);
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [hoveredPhrase, setHoveredPhrase] = useState<string | null>(null);
 
   const { scrollYProgress } = useScroll({
-    target: sectionRef,
+    target: manifestoRef,
     ...(scrollContainerRef ? { container: scrollContainerRef } : {}),
     offset: ["start 85%", "end 52%"],
   });
@@ -200,10 +215,7 @@ export function AboutManifesto({ scrollContainerRef }: AboutManifestoProps) {
   };
 
   return (
-    <div
-      ref={sectionRef}
-      className="pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-36"
-    >
+    <div className="pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-36">
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
         {/* Left: Quiet, Restrained Editorial Heading (Zero Box / Zero Badge) */}
         <div className="lg:col-span-3 lg:pt-3.5">
@@ -212,9 +224,10 @@ export function AboutManifesto({ scrollContainerRef }: AboutManifestoProps) {
           </h2>
         </div>
 
-        {/* Right: Oversized Luxury Manifesto with Combined Scroll + Cursor Hover Ink */}
+        {/* Right: Oversized Luxury Manifesto + Segmented 3-Column Hairline Meta Strip */}
         <div className="lg:col-span-9">
           <p
+            ref={manifestoRef}
             onPointerLeave={() => handleHoverWord(null, undefined)}
             className="text-editorial-text max-w-[34ch] font-sans text-2xl leading-[1.36] font-normal tracking-[-0.025em] sm:text-3xl sm:leading-[1.32] md:text-4xl lg:text-[2.6rem] lg:leading-[1.28]"
           >
@@ -232,6 +245,39 @@ export function AboutManifesto({ scrollContainerRef }: AboutManifestoProps) {
               </React.Fragment>
             ))}
           </p>
+
+          {/* Segmented Horizontal Rules + 3-Column Metadata Strip */}
+          <dl className="mt-14 grid grid-cols-1 gap-8 sm:mt-16 sm:grid-cols-3 sm:gap-10">
+            {ABOUT_META_ITEMS.map((item) => (
+              <div
+                key={item.label}
+                className="border-editorial-elevated border-t pt-4 sm:pt-5"
+              >
+                <dt className="text-editorial-text-500 text-xs font-normal tracking-wide">
+                  {item.label}
+                </dt>
+                <dd className="text-editorial-text mt-2 text-sm leading-relaxed sm:text-[15px]">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* Quiet Editorial Anchor Link */}
+          <div className="mt-10 sm:mt-12">
+            <a
+              href="#work"
+              className="group text-editorial-text hover:text-editorial-accent-bright inline-flex items-center gap-2 text-sm font-medium transition-colors"
+            >
+              <span>More about me</span>
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+              >
+                &rarr;
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

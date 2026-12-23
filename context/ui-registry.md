@@ -265,11 +265,11 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 - **Last updated:** 2026-12-09
 - **Role:** Full-bleed blurred floating-card CTA section (`nexar-dispatch` pattern) with Figma-style corner-handled highlight box and glowing System Blue button routing to dedicated `/contact`, paired with the massive hollow `AWAIS` cursor-tracking radial-glow footer and 12-column link grid.
 
-| Property        | Classes                                                                                                                                   |
-| :-------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
-| CTA Full-Bleed  | `bg-editorial-bg border-editorial-elevated relative left-1/2 flex min-h-[540px] w-screen -translate-x-1/2 overflow-hidden border-t`       |
-| CTA Button      | `editorial-cta-glow bg-os-accent text-os-accent-foreground inline-flex items-center justify-center gap-3 rounded-2xl font-bold`           |
-| Massive Heading | `editorial-wordmark-hollow` + `editorial-wordmark-glow` (`font-sans text-[24vw] leading-none font-black tracking-tighter md:text-[22vw]`) |
+| Property        | Classes                                                                                                                                                          |
+| :-------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CTA Full-Bleed  | `bg-editorial-bg border-editorial-elevated relative left-1/2 flex min-h-[540px] w-screen -translate-x-1/2 overflow-hidden border-t`                              |
+| CTA Button      | `editorial-cta-glow bg-os-accent text-os-accent-foreground inline-flex items-center justify-center gap-3 rounded-2xl font-bold`                                  |
+| Massive Heading | Inline vector SVG (`viewBox="24 52 844 186"`) with exact `AWAIS°` brand logo paths, `.editorial-wordmark-hollow` wireframe + `<radialGradient>` cursor spotlight |
 
 ### EditorialFaq
 
@@ -357,6 +357,7 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
 | Manifesto Split   | `grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10` (`lg:col-span-3` quiet `About` + `lg:col-span-9` oversized display paragraph) |
 | Highlight Phrase  | `font-display text-editorial-accent-bright text-[1.12em] font-normal tracking-[-0.01em] italic` + `scale-x-0 -> scale-x-100` underline       |
+| Meta Rule Strip   | `mt-14 grid grid-cols-1 gap-8 sm:mt-16 sm:grid-cols-3 sm:gap-10` + `border-editorial-elevated border-t pt-4 sm:pt-5` + `"More about me →"`   |
 | CTA Highlight Box | `border-editorial-accent/40 bg-editorial-accent/10 dark:border-editorial-accent-bright/35` + `font-display text-editorial-accent-bright`     |
 
 ### Luxury FullscreenImageInspector

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { DEMO_PROJECTS, getProjectBySlug } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
+import { EditorialFooter } from "@/features/editorial";
 import { CaseStudyNavbar, CaseStudyReader } from "@/features/safari";
 
 export function generateStaticParams() {
@@ -86,7 +87,10 @@ export default async function ProjectCaseStudyArticlePage({
         />
 
         {nextProject ? (
-          <footer className="border-showcase-border mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-8">
+          <nav
+            aria-label="Case study pagination"
+            className="border-showcase-border mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-8"
+          >
             <Link
               href="/editorial"
               className="text-showcase-ink-muted hover:text-showcase-ink inline-flex items-center gap-1.5 text-xs font-medium transition-colors"
@@ -102,9 +106,11 @@ export default async function ProjectCaseStudyArticlePage({
               <span>Next: {nextProject.shortName}</span>
               <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
-          </footer>
+          </nav>
         ) : null}
       </main>
+
+      <EditorialFooter sectionPrefix="/editorial" />
     </div>
   );
 }
