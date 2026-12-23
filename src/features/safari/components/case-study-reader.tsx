@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { ArchitectureSpecTable } from "@/features/safari/components/architecture-spec-table";
+import { CaseStudyCarousel3D } from "@/features/safari/components/case-study-carousel-3d";
 import { EditorialRichText } from "@/features/safari/components/editorial-rich-text";
 import {
   FullscreenImageInspector,
@@ -26,6 +27,7 @@ import type { ArchitectureNode, PortfolioProject } from "@/types";
 
 export interface CaseStudyReaderProps {
   project: PortfolioProject;
+  otherProjects?: readonly PortfolioProject[];
   mode: "window" | "page";
 }
 
@@ -45,7 +47,11 @@ function nodeCoordinates(node: ArchitectureNode): { x: number; y: number } {
  *   open-canvas architecture diagram + hairline table, frameless floating inline figures,
  *   borderless sticky Summary margin rail, and open-air closing CTA
  */
-export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
+export function CaseStudyReader({
+  project,
+  otherProjects = [],
+  mode,
+}: CaseStudyReaderProps) {
   const [inspectorState, setInspectorState] = useState<{
     open: boolean;
     initialIndex: number;
@@ -675,6 +681,14 @@ export function CaseStudyReader({ project, mode }: CaseStudyReaderProps) {
           </aside>
         ) : null}
       </div>
+
+      {/* ── 3D CONCAVE CURVED CASE STUDY CAROUSEL (Directly Above Closing CTA) ─ */}
+      {isPage && otherProjects.length > 0 ? (
+        <CaseStudyCarousel3D
+          currentSlug={project.slug}
+          projects={otherProjects}
+        />
+      ) : null}
 
       {/* ── OPEN-AIR HAIRLINE CLOSING CTA (Zero Outer Card Box) ─────────────── */}
       {isPage ? (

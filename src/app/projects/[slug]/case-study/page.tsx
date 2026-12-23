@@ -45,6 +45,7 @@ export default async function ProjectCaseStudyArticlePage({
   const currentIndex = DEMO_PROJECTS.findIndex((p) => p.slug === project.slug);
   const nextProject =
     DEMO_PROJECTS[(currentIndex + 1) % DEMO_PROJECTS.length] ?? null;
+  const otherProjects = DEMO_PROJECTS.filter((p) => p.slug !== project.slug);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -78,7 +79,11 @@ export default async function ProjectCaseStudyArticlePage({
       />
 
       <main className="relative z-10 mx-auto max-w-6xl px-4 pb-12 sm:px-8 sm:pb-16">
-        <CaseStudyReader project={project} mode="page" />
+        <CaseStudyReader
+          project={project}
+          otherProjects={otherProjects}
+          mode="page"
+        />
 
         {nextProject ? (
           <footer className="border-showcase-border mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-8">

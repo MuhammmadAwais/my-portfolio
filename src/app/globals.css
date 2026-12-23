@@ -1365,3 +1365,48 @@ body {
   background-size: cover;
   background-position: center;
 }
+
+/* ── 3D Concave Case Study Carousel Horizon Mask & Petrol Hover Reveal ─────── */
+.carousel-3d-horizon-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+.carousel-hover-blur {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(
+    to top,
+    #000 0%,
+    rgba(0, 0, 0, 0.88) 42%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to top,
+    #000 0%,
+    rgba(0, 0, 0, 0.88) 42%,
+    transparent 100%
+  );
+}
+
+.carousel-hover-petrol {
+  background: linear-gradient(
+    to top,
+    rgba(10, 32, 43, 0.95) 0%,
+    rgba(25, 69, 88, 0.78) 42%,
+    rgba(36, 97, 121, 0.24) 74%,
+    transparent 100%
+  );
+}

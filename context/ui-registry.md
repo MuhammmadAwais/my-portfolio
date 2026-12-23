@@ -389,8 +389,20 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 - **Last updated:** 2026-12-23
 - **Role:** Inline editorial emphasis parser (`**bold**`, `*italic Instrument Serif*`, `==scroll-sweeping highlight==`, `__hover underline__`) applied across all 5 Case Studies, paired with a luxury textured focus-lens ARIA grid specification table (`.spec-table-header` basalt/marble header, 4 curated tier color spines `--spec-tone-1..4`, `.spec-row-texture` micro-grain hover wash, sibling focus dimming) and sculpted untruncated `Core Stack` inline Petrol-slash typography.
 
-| Property      | Classes                                                                                                                              |
-| :------------ | :----------------------------------------------------------------------------------------------------------------------------------- |
-| Textured Head | `.spec-table-header` (`download.webp` basalt dark / `marble-texture-3-1.jpg` light + hairline border)                                |
-| Tier & Focus  | `.spec-tier-{1..4}` + `.spec-tier-spine` (`w-[2px]`) + `.spec-row-texture` (`custom-graphics-grey.png`) + `md:opacity-45` focus lens |
-| Core Stack    | `flex flex-wrap items-baseline gap-x-2.5 gap-y-2` + `unified-nav-link` untruncated names separated by `text-showcase-accent/45` `/`  |
+| Property      | Classes                                                                                                                             |
+| :------------ | :---------------------------------------------------------------------------------------------------------------------------------- |
+| Textured Head | `.spec-table-header` (`download.webp` basalt dark / `marble-texture-3-1.jpg` light + hairline border)                               |
+| Tier & Focus  | `.spec-tier-{1..4}` + `.spec-tier-spine` (`w-[2px]`) + `hover:bg-showcase-ink/[0.03]` classic hover wash                            |
+| Core Stack    | `flex flex-wrap items-baseline gap-x-2.5 gap-y-2` + `unified-nav-link` untruncated names separated by `text-showcase-accent/45` `/` |
+
+### CaseStudyCarousel3D
+
+- **File:** `src/features/safari/components/case-study-carousel-3d.tsx`
+- **Last updated:** 2026-12-23
+- **Role:** Pure GPU CSS 3D concave cylindrical infinite case study gallery (zero WebGL `<Canvas>`) placed full-bleed directly above the closing CTA on `/projects/[slug]/case-study`: single centered `"More case studies"` heading, 8 interleaved distinct screens across the 4 other projects, continuous auto-rotation with smooth hover-pause deceleration + drag-to-spin inertia, pure images at rest, and bottom-to-top Matte Petrol gradient + feathered `blur(12px)` hover reveal linking directly to `/projects/[slug]/case-study`.
+
+| Property         | Classes                                                                                                                              |
+| :--------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
+| Stage Horizon    | `.carousel-3d-horizon-mask relative mt-10 h-[270px] w-full overflow-hidden select-none sm:mt-14 sm:h-[340px] lg:h-[400px]`           |
+| Concave 3D Plate | `group inspector-plate absolute inset-0 m-auto block overflow-hidden rounded-xl [backface-visibility:hidden] will-change-transform`  |
+| Petrol Blur Veil | `.carousel-hover-blur` (`backdrop-filter: blur(12px)` feathered upward mask) + `.carousel-hover-petrol` (bottom-to-top Matte Petrol) |
