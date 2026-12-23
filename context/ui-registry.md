@@ -347,14 +347,14 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Light Mode 3D Stage    | `bg-editorial-stage border-editorial-elevated rounded-2xl border` + R3F `<ContactShadows />` + `<hemisphereLight />`          |
 | Bento Visual Well      | `bg-editorial-media-well relative overflow-hidden rounded-xl ring-1 ring-black/10 dark:ring-0`                                |
 
-### AboutManifesto, Expanded Tech Stack Bento & Harmonized EditorialCta
+### AboutManifesto & Cohesive EditorialCta
 
 - **Files:** `src/features/editorial/components/about-manifesto.tsx`, `src/features/editorial/sections/editorial-about.tsx`, `src/features/editorial/sections/editorial-cta.tsx`
 - **Last updated:** 2026-12-23
-- **Role:** Pure typography-first luxury minimalist "About Me" section (`AboutManifesto`) above the Bento Grid with 12-column Swiss metadata rail, `motion/react` scroll-scrubbed word-by-word illumination, `Instrument Serif` italic petrol-blue highlights, and hover micro-rules; expanded 2-column interactive Tech Stack card (`xl:col-span-2 xl:row-span-3`, zero JSM PNG watermark) balancing the `3×6` Bento Grid; and repaired `EditorialCta` with 6 verified `.webp` screenshots, `blur-[2px]` optical clarity, center-protected scrim (`.editorial-cta-center-scrim`), petrol horizon aura, `Instrument Serif` italic `Flagship` selection frame, and monochrome primary CTA.
+- **Role:** Box-free, badge-free asymmetric 12-column luxury `About` manifesto above the refactored 4-card bento grid (`Tech Stack` expanded `xl:col-span-2`), combining continuous `motion/react` word-by-word scroll ink scrubbing with a GPU cursor-proximity spotlight overlay and italic `Instrument Serif` highlight phrase underline sweeps; paired with `EditorialCta` using verified `.webp` heavily blurred texture hints and silver-ink + Petrol italic `Flagship` typography.
 
-| Property          | Classes                                                                                                                               |
-| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
-| Manifesto Type    | `font-sans text-[1.65rem] leading-[1.34] font-medium tracking-[-0.028em] sm:text-[2.2rem] lg:text-[2.75rem]` + scroll `opacity` words |
-| Tech Stack Chip   | `border-editorial-elevated bg-editorial-bg/70 text-editorial-text-700 hover:border-editorial-accent-bright/50 rounded-full border`    |
-| CTA Floating Card | `animate-editorial-float-slow border-editorial-text/12 absolute overflow-hidden rounded-2xl border shadow-2xl blur-[2px]`             |
+| Property          | Classes                                                                                                                                      |
+| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| Manifesto Split   | `grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10` (`lg:col-span-3` quiet `About` + `lg:col-span-9` oversized display paragraph) |
+| Highlight Phrase  | `font-display text-editorial-accent-bright text-[1.12em] font-normal tracking-[-0.01em] italic` + `scale-x-0 -> scale-x-100` underline       |
+| CTA Highlight Box | `border-editorial-accent/40 bg-editorial-accent/10 dark:border-editorial-accent-bright/35` + `font-display text-editorial-accent-bright`     |

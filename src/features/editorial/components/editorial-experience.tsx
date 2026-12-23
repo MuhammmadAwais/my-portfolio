@@ -53,7 +53,7 @@ export function EditorialExperience({
     >
       <EditorialNavbar
         onSwitchToOs={handleSwitchToOs}
-        scrollContainerRef={containerRef}
+        scrollContainerRef={mode === "overlay" ? containerRef : undefined}
       />
       <main className="relative mx-auto max-w-7xl">
         <EditorialHero />

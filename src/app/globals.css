@@ -579,17 +579,9 @@ body {
 
   .editorial-cta-vignette {
     background: radial-gradient(
-      ellipse 78% 72% at 50% 50%,
-      transparent 35%,
+      circle at center,
+      transparent 0%,
       var(--editorial-bg) 100%
-    );
-  }
-
-  .editorial-cta-center-scrim {
-    background: radial-gradient(
-      ellipse 44% 40% at 50% 50%,
-      var(--editorial-bg) 0%,
-      transparent 100%
     );
   }
 

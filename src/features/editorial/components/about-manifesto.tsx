@@ -1,286 +1,237 @@
 "use client";
 
 import * as React from "react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
   motion,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
   type MotionValue,
 } from "motion/react";
 import { cn } from "@/lib/utils";
 
-interface ManifestoToken {
-  text: string;
-  highlight?: boolean;
-  note?: string;
+export interface AboutManifestoProps {
+  /** Optional scroll container ref when Editorial is mounted inside the `/` fixed overlay. */
+  scrollContainerRef?: React.RefObject<HTMLElement | null>;
 }
 
-const MANIFESTO_SEGMENTS: readonly ManifestoToken[] = [
-  { text: "I’m Awais — a" },
-  {
-    text: "Lead Frontend Engineer",
-    highlight: true,
-    note: "Frontend architecture & team mentorship",
-  },
-  { text: "crafting" },
-  {
-    text: "interfaces that convert",
-    highlight: true,
-    note: "Conversion-focused UX & 60fps polish",
-  },
+interface ManifestoSegment {
+  text: string;
+  phraseId?: string;
+}
+
+interface WordToken {
+  word: string;
+  index: number;
+  phraseId?: string;
+  isPhraseStart?: boolean;
+  isPhraseEnd?: boolean;
+}
+
+const MANIFESTO_SEGMENTS: readonly ManifestoSegment[] = [
+  { text: "I\u2019m Awais \u2014 a Lead Frontend Engineer crafting" },
+  { text: "flagship web interfaces", phraseId: "interfaces" },
   { text: "and" },
+  { text: "scalable systems", phraseId: "systems" },
   {
-    text: "scalable web systems.",
-    highlight: true,
-    note: "Multi-app ecosystems & strict boundaries",
+    text: "for ambitious teams worldwide. Across 15+ shipped products, I blend",
   },
-  { text: "Across nearly three years and" },
+  { text: "editorial precision", phraseId: "precision" },
   {
-    text: "15+ shipped products,",
-    highlight: true,
-    note: "SaaS, marketplaces & client flagships",
+    text: ", fluid 60fps motion, and full-stack architecture into experiences built to",
   },
-  { text: "I bridge" },
-  {
-    text: "design psychology",
-    highlight: true,
-    note: "Typography, hierarchy & fluid motion",
-  },
-  { text: "with" },
-  {
-    text: "system architecture",
-    highlight: true,
-    note: "Realtime state, WebSockets & Workers",
-  },
-  { text: "— pairing React, Next.js, and GSAP with growing" },
-  {
-    text: "full-stack depth",
-    highlight: true,
-    note: "Supabase, Firebase, Node.js & APIs",
-  },
-  { text: "for ambitious teams worldwide." },
+  { text: "convert and endure", phraseId: "endure" },
+  { text: "." },
 ];
 
-interface FlattenedWord {
-  id: string;
-  word: string;
-  highlight: boolean;
-  note?: string;
-}
+const WORD_TOKENS: readonly WordToken[] = (() => {
+  const tokens: WordToken[] = [];
+  let cursor = 0;
 
-const FLATTENED_WORDS: readonly FlattenedWord[] = MANIFESTO_SEGMENTS.flatMap(
-  (segment, segIdx) =>
-    segment.text.split(" ").map((word, wordIdx) => ({
-      id: `${segIdx}-${wordIdx}-${word}`,
-      word,
-      highlight: Boolean(segment.highlight),
-      note: segment.note,
-    }))
-);
+  for (const segment of MANIFESTO_SEGMENTS) {
+    const parts = segment.text.trim().split(/\s+/);
+    parts.forEach((word, partIdx) => {
+      // Attach standalone leading punctuation (e.g. "," or ".") to previous word cleanly
+      if ((word === "," || word === ".") && tokens.length > 0) {
+        const prev = tokens[tokens.length - 1];
+        tokens[tokens.length - 1] = {
+          ...prev,
+          word: `${prev.word}${word}`,
+        };
+        return;
+      }
 
-const EDITORIAL_META = [
-  { label: "Role", value: "Lead Frontend & Full-Stack" },
-  { label: "Base", value: "Islamabad · UTC+5" },
-  { label: "Track Record", value: "15+ Shipped Builds" },
-  { label: "Availability", value: "Remote Worldwide", live: true },
-] as const;
+      tokens.push({
+        word,
+        index: cursor,
+        phraseId: segment.phraseId,
+        isPhraseStart: Boolean(segment.phraseId && partIdx === 0),
+        isPhraseEnd: Boolean(segment.phraseId && partIdx === parts.length - 1),
+      });
+      cursor += 1;
+    });
+  }
 
-const EDITORIAL_PILLARS = [
-  {
-    index: "01",
-    title: "Frontend Craft",
-    detail: "Next.js, React 19, TypeScript & token-strict design systems",
-  },
-  {
-    index: "02",
-    title: "Motion & Spatial 3D",
-    detail: "GSAP ScrollTrigger, Three.js / R3F & interruptible 60fps flows",
-  },
-  {
-    index: "03",
-    title: "System Design",
-    detail: "Realtime WebSockets, Web Workers, Supabase & 95+ Core Web Vitals",
-  },
-] as const;
+  return tokens;
+})();
 
-function ScrollWord({
-  item,
+const TOTAL_WORDS = WORD_TOKENS.length;
+
+function ManifestoWord({
+  token,
   progress,
-  range,
   reducedMotion,
+  hoveredIndex,
+  hoveredPhrase,
+  onHoverWord,
 }: {
-  item: FlattenedWord;
+  token: WordToken;
   progress: MotionValue<number>;
-  range: [number, number];
   reducedMotion: boolean;
+  hoveredIndex: number | null;
+  hoveredPhrase: string | null;
+  onHoverWord: (index: number | null, phraseId?: string) => void;
 }) {
-  const opacity = useTransform(progress, range, [0, 1], { clamp: true });
+  const start = (token.index / TOTAL_WORDS) * 0.78;
+  const end = Math.min(1, start + 0.22);
+
+  const scrollOpacity = useTransform(progress, [start, end], [0.18, 1], {
+    clamp: true,
+  });
+
+  const isHighlight = Boolean(token.phraseId);
+  const isPhraseHovered =
+    Boolean(token.phraseId) && hoveredPhrase === token.phraseId;
+
+  const distance =
+    hoveredIndex !== null ? Math.abs(token.index - hoveredIndex) : null;
+
+  // Pure CSS GPU proximity overlay opacity so MotionValue scroll scrub never flickers
+  const hoverOverlayClass =
+    isPhraseHovered || distance === 0
+      ? "opacity-100"
+      : distance === 1
+        ? "opacity-75"
+        : distance === 2
+          ? "opacity-40"
+          : "opacity-0";
 
   return (
     <span
-      title={item.note}
+      onPointerEnter={() => onHoverWord(token.index, token.phraseId)}
+      onPointerLeave={() => onHoverWord(null, undefined)}
       className={cn(
-        "group/word relative mr-[0.26em] inline-block cursor-default align-baseline transition-transform duration-200 hover:-translate-y-[1.5px]",
-        item.highlight
-          ? "font-display text-[1.11em] font-normal tracking-[-0.01em] italic"
-          : ""
+        "relative inline-block cursor-default",
+        isHighlight &&
+          "font-display text-editorial-accent-bright text-[1.12em] font-normal tracking-[-0.01em] italic"
       )}
     >
-      {/* Subtle Architectural Base Silhouette (before scroll reaches word) */}
-      <span
-        aria-hidden="true"
-        className={cn(
-          "select-none",
-          item.highlight
-            ? "text-editorial-accent-bright opacity-20 dark:opacity-25"
-            : "text-editorial-text opacity-[0.16] dark:opacity-[0.18]"
-        )}
-      >
-        {item.word}
-      </span>
-
-      {/* Scroll-Illuminated Foreground Word + Interactive Hover Shift */}
+      {/* Layer 1: Continuous scroll-scrubbed word-by-word ink reveal */}
       <motion.span
-        style={reducedMotion ? undefined : { opacity }}
-        className={cn(
-          "absolute inset-0 transition-colors duration-200",
-          item.highlight
-            ? "text-editorial-accent-bright group-hover/word:text-editorial-text"
-            : "text-editorial-text group-hover/word:text-editorial-accent-bright"
-        )}
+        style={{ opacity: reducedMotion ? 1 : scrollOpacity }}
+        className="inline-block"
       >
-        {item.word}
+        {token.word}
       </motion.span>
 
-      {/* Hairline Luxury Accent Rule on Hover */}
+      {/* Layer 2: Smooth cursor proximity spotlight + highlight ink shift */}
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute right-0 -bottom-0.5 left-0 h-[1.5px] origin-left scale-x-0 rounded-full transition-transform duration-300 ease-out group-hover/word:scale-x-100",
-          item.highlight
-            ? "bg-editorial-accent-bright"
-            : "bg-editorial-accent-bright/65"
+          "pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out select-none",
+          isHighlight
+            ? isPhraseHovered
+              ? "text-editorial-text"
+              : "text-editorial-accent-bright"
+            : distance === 0
+              ? "text-editorial-accent-bright"
+              : "text-editorial-text",
+          hoverOverlayClass
         )}
-      />
+      >
+        {token.word}
+      </span>
+
+      {/* Tactile Hairline Underline Sweep on Highlight Phrase Hover */}
+      {isHighlight && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            "bg-editorial-accent-bright pointer-events-none absolute right-0 -bottom-0.5 left-0 h-[1.5px] origin-left rounded-full transition-transform duration-300 ease-out",
+            isPhraseHovered ? "scale-x-100" : "scale-x-0"
+          )}
+        />
+      )}
     </span>
   );
 }
 
-export interface AboutManifestoProps {
-  /** Optional scroll container ref when Editorial runs inside the `/` fixed overlay. */
-  scrollContainerRef?: React.RefObject<HTMLElement | null>;
-}
-
 /**
- * Pure typography-first, luxury minimalist "About Me" section rendered above
- * the Editorial Bento Grid. Features scroll-scrubbed word-by-word illumination,
- * Instrument Serif italic highlight phrases, and hover micro-interactions.
+ * Extreme minimalist luxury `About` manifesto section:
+ * - Zero boxes, zero badges, zero borders — purely asymmetric Swiss placement
+ *   and typography (`lg:col-span-3` quiet heading + `lg:col-span-9` oversized statement)
+ * - Combines scroll-scrubbed word-by-word ink reveal with cursor proximity spotlight
+ *   illumination and italic `Instrument Serif` highlight phrase hover sweeps.
  */
 export function AboutManifesto({ scrollContainerRef }: AboutManifestoProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion() ?? false;
+  const prefersReducedMotion = Boolean(useReducedMotion());
 
-  const { scrollYProgress } = useScroll(
-    scrollContainerRef
-      ? {
-          target: sectionRef,
-          container: scrollContainerRef,
-          offset: ["start 88%", "end 58%"],
-        }
-      : {
-          target: sectionRef,
-          offset: ["start 88%", "end 58%"],
-        }
-  );
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [hoveredPhrase, setHoveredPhrase] = useState<string | null>(null);
 
-  const total = FLATTENED_WORDS.length;
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    ...(scrollContainerRef ? { container: scrollContainerRef } : {}),
+    offset: ["start 85%", "end 52%"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  const handleHoverWord = (index: number | null, phraseId?: string) => {
+    setHoveredIndex(index);
+    setHoveredPhrase(phraseId ?? null);
+  };
 
   return (
     <div
       ref={sectionRef}
-      className="border-editorial-elevated mb-16 border-t pt-14 sm:mb-20 sm:pt-20 lg:mb-24 lg:pt-24"
+      className="pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-36"
     >
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Left Swiss Metadata Rail */}
-        <aside className="flex flex-col justify-between gap-8 lg:col-span-3">
-          <div className="space-y-3">
-            <p className="text-editorial-text-500 font-mono text-[11px] tracking-[0.22em] uppercase">
-              01 / About Me
-            </p>
-            <p className="text-editorial-text-600 max-w-xs text-sm leading-relaxed">
-              Intentional craft where engineering rigor meets understated
-              editorial restraint.
-            </p>
-          </div>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
+        {/* Left: Quiet, Restrained Editorial Heading (Zero Box / Zero Badge) */}
+        <div className="lg:col-span-3 lg:pt-3.5">
+          <h2 className="text-editorial-text-500 text-xs font-medium tracking-[0.22em] uppercase">
+            About
+          </h2>
+        </div>
 
-          <dl className="border-editorial-elevated divide-editorial-elevated divide-y border-y">
-            {EDITORIAL_META.map((entry) => (
-              <div
-                key={entry.label}
-                className="flex items-center justify-between gap-4 py-3 text-xs"
-              >
-                <dt className="text-editorial-text-500 font-mono uppercase">
-                  {entry.label}
-                </dt>
-                <dd className="text-editorial-text inline-flex items-center gap-2 font-medium">
-                  {"live" in entry && entry.live ? (
-                    <span
-                      className="relative flex h-2 w-2 shrink-0"
-                      aria-hidden="true"
-                    >
-                      <span className="bg-terminal-green absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
-                      <span className="bg-terminal-green relative inline-flex h-2 w-2 rounded-full" />
-                    </span>
-                  ) : null}
-                  <span>{entry.value}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </aside>
-
-        {/* Right Primary Scroll-Scrubbed Typography Manifesto */}
-        <div className="lg:col-span-9 lg:pl-4">
-          <h2 className="sr-only">About Awais Latif</h2>
-          <p className="font-sans text-[1.65rem] leading-[1.34] font-medium tracking-[-0.028em] sm:text-[2.2rem] sm:leading-[1.28] lg:text-[2.75rem] lg:leading-[1.24]">
-            {FLATTENED_WORDS.map((item, idx) => {
-              const start = (idx / total) * 0.82;
-              const end = Math.min(1, start + 0.16);
-              return (
-                <ScrollWord
-                  key={item.id}
-                  item={item}
-                  progress={scrollYProgress}
-                  range={[start, end]}
+        {/* Right: Oversized Luxury Manifesto with Combined Scroll + Cursor Hover Ink */}
+        <div className="lg:col-span-9">
+          <p
+            onPointerLeave={() => handleHoverWord(null, undefined)}
+            className="text-editorial-text max-w-[34ch] font-sans text-2xl leading-[1.36] font-normal tracking-[-0.025em] sm:text-3xl sm:leading-[1.32] md:text-4xl lg:text-[2.6rem] lg:leading-[1.28]"
+          >
+            {WORD_TOKENS.map((token, idx) => (
+              <React.Fragment key={`${token.word}-${token.index}`}>
+                <ManifestoWord
+                  token={token}
+                  progress={smoothProgress}
                   reducedMotion={prefersReducedMotion}
+                  hoveredIndex={hoveredIndex}
+                  hoveredPhrase={hoveredPhrase}
+                  onHoverWord={handleHoverWord}
                 />
-              );
-            })}
-          </p>
-
-          {/* 3 Minimalist Typographic Pillars (Zero Illustrations) */}
-          <div className="border-editorial-elevated mt-12 grid grid-cols-1 gap-6 border-t pt-8 sm:grid-cols-3 sm:gap-8">
-            {EDITORIAL_PILLARS.map((pillar) => (
-              <div
-                key={pillar.index}
-                className="group space-y-2 transition-colors"
-              >
-                <div className="flex items-baseline gap-2.5">
-                  <span className="text-editorial-accent-bright font-mono text-[11px] font-medium">
-                    {pillar.index}
-                  </span>
-                  <h3 className="text-editorial-text group-hover:text-editorial-accent-bright text-sm font-semibold tracking-tight transition-colors">
-                    {pillar.title}
-                  </h3>
-                </div>
-                <p className="text-editorial-text-600 text-xs leading-relaxed sm:text-[13px]">
-                  {pillar.detail}
-                </p>
-              </div>
+                {idx < WORD_TOKENS.length - 1 ? " " : null}
+              </React.Fragment>
             ))}
-          </div>
+          </p>
         </div>
       </div>
     </div>
