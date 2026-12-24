@@ -76,13 +76,10 @@ export function EditorialHero() {
         <div className="editorial-hero-grid absolute inset-0" />
       </div>
 
-      <div className="editorial-c-space relative z-10 mx-auto mt-24 flex w-full flex-col items-center gap-3.5 sm:mt-36">
-        <p className="text-editorial-text-600 inline-flex items-center justify-center gap-2.5 font-mono text-xs font-medium tracking-[0.18em] uppercase sm:text-sm">
-          <span
-            aria-hidden="true"
-            className="bg-editorial-accent-bright inline-block size-1.5 rounded-full"
-          />
-          <span>Hi, I&apos;m Awais</span>
+      <div className="editorial-c-space relative z-10 mx-auto mt-24 flex w-full flex-col items-center gap-3 sm:mt-36">
+        <p className="text-editorial-text-700 text-center text-xl font-medium tracking-[-0.02em] sm:text-3xl">
+          Hi, I&apos;m{" "}
+          <span className="text-editorial-text font-semibold">Awais</span>
         </p>
         <h1 className="editorial-hero-tag text-balance">
           Building Interfaces{" "}
