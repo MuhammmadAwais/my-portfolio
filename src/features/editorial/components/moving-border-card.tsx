@@ -1,14 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
-  motion,
+  m,
   useAnimationFrame,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
-  useTransform,
 } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -25,33 +24,71 @@ function MovingBorderPath({
   ry,
   children,
 }: MovingBorderPathProps) {
+  const svgRef = useRef<SVGSVGElement>(null);
   const pathRef = useRef<SVGRectElement>(null);
-  const progress = useMotionValue<number>(0);
+  const inViewRef = useRef(false);
+  const totalLengthRef = useRef(0);
+  const x = useMotionValue<number>(0);
+  const y = useMotionValue<number>(0);
   const prefersReducedMotion = useReducedMotion();
 
+  useEffect(() => {
+    const svg = svgRef.current;
+    const rect = pathRef.current;
+    if (!svg || !rect) return;
+
+    const measure = () => {
+      try {
+        totalLengthRef.current = rect.getTotalLength();
+      } catch {
+        totalLengthRef.current = 0;
+      }
+    };
+
+    const io =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = entries.some((entry) => entry.isIntersecting);
+              inViewRef.current = visible;
+              if (visible && totalLengthRef.current === 0) {
+                measure();
+              }
+            },
+            { rootMargin: "120px 0px" }
+          )
+        : null;
+
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            if (inViewRef.current) {
+              measure();
+            } else {
+              totalLengthRef.current = 0;
+            }
+          })
+        : null;
+
+    io?.observe(svg);
+    ro?.observe(svg);
+
+    return () => {
+      io?.disconnect();
+      ro?.disconnect();
+    };
+  }, []);
+
   useAnimationFrame((time) => {
-    if (prefersReducedMotion) return;
-    const length = pathRef.current?.getTotalLength();
-    if (length && length > 0) {
-      const pxPerMillisecond = length / duration;
-      progress.set((time * pxPerMillisecond) % length);
-    }
-  });
+    if (prefersReducedMotion || !inViewRef.current || document.hidden) return;
+    const rect = pathRef.current;
+    const length = totalLengthRef.current;
+    if (!rect || length <= 0) return;
 
-  const x = useTransform(progress, (val) => {
-    const el = pathRef.current;
-    if (!el) return 0;
-    const total = el.getTotalLength();
-    if (!total) return 0;
-    return el.getPointAtLength(val % total).x;
-  });
-
-  const y = useTransform(progress, (val) => {
-    const el = pathRef.current;
-    if (!el) return 0;
-    const total = el.getTotalLength();
-    if (!total) return 0;
-    return el.getPointAtLength(val % total).y;
+    const distance = ((time * length) / duration) % length;
+    const point = rect.getPointAtLength(distance);
+    x.set(point.x);
+    y.set(point.y);
   });
 
   const transform = useMotionTemplate`translateX(${x}px) translateY(${y}px) translateX(-50%) translateY(-50%)`;
@@ -59,6 +96,7 @@ function MovingBorderPath({
   return (
     <>
       <svg
+        ref={svgRef}
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
         className="pointer-events-none absolute h-full w-full"
@@ -76,7 +114,7 @@ function MovingBorderPath({
         />
       </svg>
       {!prefersReducedMotion && (
-        <motion.div
+        <m.div
           aria-hidden="true"
           style={{
             position: "absolute",
@@ -87,7 +125,7 @@ function MovingBorderPath({
           }}
         >
           {children}
-        </motion.div>
+        </m.div>
       )}
     </>
   );
@@ -102,8 +140,8 @@ export interface MovingBorderCardProps extends React.ButtonHTMLAttributes<HTMLBu
 }
 
 /**
- * Obsidian Dark port of `portfolio-main/MovingBorders.tsx` powered by
- * `motion/react` with deterministic animation duration and reduced-motion guard.
+ * Viewport-aware MovingBorderCard powered by `motion/react` `LazyMotion` (`m.div`)
+ * with cached SVG path length and `IntersectionObserver` offscreen pause (0% idle CPU).
  */
 export function MovingBorderCard({
   duration = 14000,

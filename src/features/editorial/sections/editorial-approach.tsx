@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useTheme } from "next-themes";
 import {
   EDITORIAL_APPROACH_PHASES,
@@ -88,7 +88,7 @@ function ApproachCard({
 
       <AnimatePresence>
         {active && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -101,7 +101,7 @@ function ApproachCard({
               dotSize={phase.dotSize}
               containerClassName={phase.backdropClassName}
             />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

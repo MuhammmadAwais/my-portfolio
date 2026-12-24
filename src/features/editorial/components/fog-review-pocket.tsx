@@ -77,12 +77,21 @@ function VerticalMarqueeColumn({
   className?: string;
   prefix: string;
 }) {
+  const containerRef = React.useRef<HTMLDivElement | null>(null);
   const trackRef = React.useRef<HTMLDivElement | null>(null);
   const animationRef = React.useRef<Animation | null>(null);
+  const hoveredRef = React.useRef(false);
+  const inViewRef = React.useRef(false);
 
   React.useEffect(() => {
+    const container = containerRef.current;
     const el = trackRef.current;
-    if (!el || typeof el.animate !== "function") return;
+    if (!container || !el || typeof el.animate !== "function") return;
+
+    const reducedMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) return;
 
     const keyframes =
       direction === "up"
@@ -100,9 +109,40 @@ function VerticalMarqueeColumn({
       iterations: Infinity,
       easing: "linear",
     });
+    animation.pause();
     animationRef.current = animation;
 
+    const syncPlayState = () => {
+      if (inViewRef.current && !hoveredRef.current && !document.hidden) {
+        animation.play();
+      } else {
+        animation.pause();
+      }
+    };
+
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              inViewRef.current = entries.some((entry) => entry.isIntersecting);
+              syncPlayState();
+            },
+            { rootMargin: "160px 0px" }
+          )
+        : null;
+
+    if (observer) {
+      observer.observe(container);
+    } else {
+      inViewRef.current = true;
+      syncPlayState();
+    }
+
+    document.addEventListener("visibilitychange", syncPlayState);
+
     return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayState);
       animation.cancel();
       animationRef.current = null;
     };
@@ -110,9 +150,18 @@ function VerticalMarqueeColumn({
 
   return (
     <div
+      ref={containerRef}
       className={`relative h-full overflow-hidden ${className ?? ""}`}
-      onMouseEnter={() => animationRef.current?.pause()}
-      onMouseLeave={() => animationRef.current?.play()}
+      onMouseEnter={() => {
+        hoveredRef.current = true;
+        animationRef.current?.pause();
+      }}
+      onMouseLeave={() => {
+        hoveredRef.current = false;
+        if (inViewRef.current && !document.hidden) {
+          animationRef.current?.play();
+        }
+      }}
     >
       <div
         ref={trackRef}

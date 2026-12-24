@@ -33,8 +33,10 @@ export function EditorialProjects() {
 
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
   const textContainerRef = useRef<HTMLDivElement>(null);
+  const hasNavigatedRef = useRef(false);
 
   const handleNavigation = (direction: "previous" | "next") => {
+    hasNavigatedRef.current = true;
     setSelectedProjectIndex((prevIndex) => {
       if (direction === "previous") {
         return prevIndex === 0 ? PROJECT_COUNT - 1 : prevIndex - 1;
@@ -44,6 +46,7 @@ export function EditorialProjects() {
   };
 
   useEffect(() => {
+    if (!hasNavigatedRef.current) return;
     let cancelled = false;
     let ctx: { revert: () => void } | null = null;
 
