@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -39,6 +39,23 @@ interface AlertState {
 type FieldErrors = Partial<Record<ContactFieldName, string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const DESKTOP_MEDIA_QUERY = "(min-width: 1024px)";
+
+function subscribeDesktopViewport(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const mql = window.matchMedia(DESKTOP_MEDIA_QUERY);
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getIsDesktopViewport() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia(DESKTOP_MEDIA_QUERY).matches;
+}
+
+function getServerDesktopViewport() {
+  return false;
+}
 
 function validateSingleField(
   field: ContactFieldName,
@@ -72,6 +89,12 @@ export function EditorialContact() {
   const nameInputRef = useRef<HTMLInputElement>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);
   const messageInputRef = useRef<HTMLTextAreaElement>(null);
+
+  const isDesktop = useSyncExternalStore(
+    subscribeDesktopViewport,
+    getIsDesktopViewport,
+    getServerDesktopViewport
+  );
 
   const [loading, setLoading] = useState(false);
   const [focusedField, setFocusedField] = useState<ContactFieldName | null>(
@@ -337,8 +360,8 @@ export function EditorialContact() {
       {alert.show && <EditorialAlert type={alert.type} text={alert.text} />}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
-        {/* Left Column — Interactive 3D Developer Character Stage */}
-        <div className="border-editorial-elevated bg-editorial-surface relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl border shadow-2xl sm:min-h-[450px] lg:col-span-5 lg:min-h-[650px]">
+        {/* Left Column — Interactive 3D Developer Character Stage (Desktop Only) */}
+        <div className="border-editorial-elevated bg-editorial-surface relative hidden flex-col justify-between overflow-hidden rounded-2xl border shadow-2xl lg:col-span-5 lg:flex lg:min-h-[650px]">
           {/* Subtle mood-reactive ambient studio backdrop */}
           <div
             aria-hidden="true"
@@ -412,13 +435,15 @@ export function EditorialContact() {
             </span>
           </div>
 
-          {/* 3D R3F Character Canvas */}
-          <div className="relative z-10 h-[310px] w-full flex-1 sm:h-[380px] lg:h-auto">
-            <DynamicContactAvatarStage
-              animationName={animationName}
-              mood={mood}
-              impulseKey={impulseKey}
-            />
+          {/* 3D R3F Character Canvas (mounted only on desktop >= 1024px) */}
+          <div className="relative z-10 h-auto w-full flex-1">
+            {isDesktop ? (
+              <DynamicContactAvatarStage
+                animationName={animationName}
+                mood={mood}
+                impulseKey={impulseKey}
+              />
+            ) : null}
           </div>
 
           {/* Stage Bottom Metadata Footer */}
