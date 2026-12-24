@@ -21,6 +21,9 @@ export interface HeroCanvasStageProps {
   isLight: boolean;
   isMobile: boolean;
   sizes: ReturnType<typeof calculateEditorialHeroSizes>;
+  onReady?: () => void;
+  dpr?: [number, number] | number;
+  enableShadows?: boolean;
 }
 
 /**
@@ -32,9 +35,17 @@ export function HeroCanvasStage({
   isLight,
   isMobile,
   sizes,
+  onReady,
+  dpr = isMobile ? 1 : [1, 1.5],
+  enableShadows = !isMobile,
 }: HeroCanvasStageProps) {
   return (
-    <ViewportCanvas label="3D Workstation Hero">
+    <ViewportCanvas
+      label="3D Workstation Hero"
+      dpr={dpr}
+      onReady={onReady}
+      eagerMount
+    >
       <Suspense fallback={<EditorialCanvasLoader />}>
         <PerspectiveCamera makeDefault position={[0, 0, 30]} />
 
@@ -45,7 +56,7 @@ export function HeroCanvasStage({
             position={sizes.deskPosition}
             rotation={[0.1, -Math.PI, 0]}
           />
-          {isLight && (
+          {isLight && enableShadows && (
             <ContactShadows
               position={[
                 sizes.deskPosition[0],

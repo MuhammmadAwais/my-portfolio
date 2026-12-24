@@ -84,7 +84,7 @@ export function EditorialCta() {
   return (
     <section
       id="cta"
-      className="bg-editorial-bg border-editorial-elevated relative left-1/2 flex min-h-[560px] w-screen -translate-x-1/2 items-center justify-center overflow-hidden border-t py-24 md:h-screen"
+      className="bg-editorial-bg editorial-defer-section border-editorial-elevated relative left-1/2 flex min-h-[560px] w-screen -translate-x-1/2 items-center justify-center overflow-hidden border-t py-24 md:h-screen"
     >
       {/* Ultra-Subtle Blurred Texture Hint Cards (Zero Legible Distraction) */}
       <div

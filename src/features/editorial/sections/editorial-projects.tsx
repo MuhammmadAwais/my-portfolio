@@ -69,7 +69,10 @@ export function EditorialProjects() {
   const currentProject = EDITORIAL_PROJECTS[selectedProjectIndex];
 
   return (
-    <section className="editorial-c-space my-20" id="projects">
+    <section
+      className="editorial-c-space editorial-defer-section my-20"
+      id="projects"
+    >
       <EditorialHeading lead="Selected" accent="Work" />
 
       <div className="mt-12 grid w-full grid-cols-1 gap-5 lg:grid-cols-2">
@@ -96,7 +99,7 @@ export function EditorialProjects() {
             className={`relative z-10 w-fit rounded-lg p-3 backdrop-blur-3xl ${currentProject.logoClassName}`}
           >
             <Image
-              className="h-10 w-10 shadow-sm"
+              className="h-10 w-10 object-contain shadow-sm"
               src={currentProject.logo}
               alt={currentProject.title}
               width={40}

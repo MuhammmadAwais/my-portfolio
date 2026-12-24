@@ -36,7 +36,10 @@ export function EditorialExperienceSection() {
     useState<DeveloperAnimationName>("idle");
 
   return (
-    <section className="editorial-c-space my-20" id="work">
+    <section
+      className="editorial-c-space editorial-defer-section my-20"
+      id="work"
+    >
       <div className="text-editorial-text-600 w-full">
         <EditorialHeading lead="Work" accent="Experience" />
 

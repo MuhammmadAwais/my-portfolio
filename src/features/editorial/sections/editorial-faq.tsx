@@ -23,7 +23,7 @@ export function EditorialFaq() {
   return (
     <section
       id="faq"
-      className="editorial-c-space border-editorial-elevated relative my-20 w-full border-t py-20 sm:py-24"
+      className="editorial-c-space editorial-defer-section border-editorial-elevated relative my-20 w-full border-t py-20 sm:py-24"
     >
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20">
         {/* Left Column: Sticky Editorial Header & Direct Contact Card */}

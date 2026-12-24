@@ -61,7 +61,7 @@
   --editorial-text-800: #25262e;
   --editorial-text-700: #373844;
   --editorial-text-600: #555663;
-  --editorial-text-500: #7a7b88;
+  --editorial-text-500: #61636f;
   --editorial-ink: #141519;
   --editorial-ink-muted: #4b4e57;
   --editorial-accent: #246179;
@@ -154,7 +154,7 @@
   --editorial-text-800: #e4e4e6;
   --editorial-text-700: #d6d9e9;
   --editorial-text-600: #afb0b6;
-  --editorial-text-500: #62646c;
+  --editorial-text-500: #80838f;
   --editorial-ink: #141519;
   --editorial-ink-muted: #4b4e57;
   --editorial-accent: #246179;
@@ -293,6 +293,12 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Defer layout & paint for strictly below-the-fold editorial sections (Baseline content-visibility) */
+.editorial-defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 780px;
 }
 
 @media (prefers-reduced-motion: reduce) {

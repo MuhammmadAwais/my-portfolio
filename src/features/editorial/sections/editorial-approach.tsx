@@ -148,7 +148,10 @@ export function EditorialApproach() {
   const isLight = mounted && resolvedTheme === "light";
 
   return (
-    <section className="editorial-c-space my-20 w-full" id="approach">
+    <section
+      className="editorial-c-space editorial-defer-section my-20 w-full"
+      id="approach"
+    >
       <EditorialHeading align="center" lead="My" accent="approach" />
 
       <div className="my-14 flex w-full flex-col items-center justify-center gap-6 lg:flex-row">
