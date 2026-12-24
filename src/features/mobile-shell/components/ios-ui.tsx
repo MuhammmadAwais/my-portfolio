@@ -52,14 +52,19 @@ function BatteryIcon() {
 export interface IosStatusBarProps {
   time: string;
   className?: string;
+  onOpenControlCenter?: () => void;
 }
 
-/** 54px iOS status bar with a 125×37 Dynamic Island, matching Figma. */
-export function IosStatusBar({ time, className }: IosStatusBarProps) {
+/** 54px iOS status bar with 125×37 Dynamic Island and interactive top-right Control Center trigger. */
+export function IosStatusBar({
+  time,
+  className,
+  onOpenControlCenter,
+}: IosStatusBarProps) {
   return (
     <header
       className={cn(
-        "relative flex h-[54px] shrink-0 items-start justify-between px-8 pt-[18px]",
+        "relative flex h-[54px] shrink-0 items-start justify-between px-7 pt-[18px]",
         className
       )}
     >
@@ -74,14 +79,27 @@ export function IosStatusBar({ time, className }: IosStatusBarProps) {
         <span className="bg-os-accent/30 absolute top-1/2 right-[14px] size-[11px] -translate-y-1/2 rounded-full" />
       </div>
 
-      <div
-        className="flex w-[66px] items-center justify-end gap-[5px] pt-[5px]"
-        aria-hidden="true"
-      >
-        <CellularIcon />
-        <WifiIcon />
-        <BatteryIcon />
-      </div>
+      {onOpenControlCenter ? (
+        <button
+          type="button"
+          onClick={onOpenControlCenter}
+          aria-label="Open Control Center"
+          className="focus-visible:outline-ring -mr-1.5 flex w-[76px] items-center justify-end gap-[5px] rounded-full px-1.5 py-1 pt-[5px] transition-opacity focus-visible:outline-2 active:opacity-60"
+        >
+          <CellularIcon />
+          <WifiIcon />
+          <BatteryIcon />
+        </button>
+      ) : (
+        <div
+          className="flex w-[66px] items-center justify-end gap-[5px] pt-[5px]"
+          aria-hidden="true"
+        >
+          <CellularIcon />
+          <WifiIcon />
+          <BatteryIcon />
+        </div>
+      )}
     </header>
   );
 }

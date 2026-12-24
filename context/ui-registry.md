@@ -248,6 +248,18 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Input Field | `border-divider bg-surface/65 text-text-primary placeholder:text-text-muted focus:border-os-accent/60 rounded-lg border px-3 text-xs` |
 | Globe Stage | Borderless `relative min-h-56 w-full flex-1` + single bottom `font-mono text-[11px] tabular-nums` `Available · Islamabad, PKT` line   |
 
+### MobileIosShell, IosSafariView, IosPhotosView, IosResumeView & QuickLook
+
+- **Files:** `src/features/mobile-shell/components/mobile-ios-shell.tsx`, `ios-control-center.tsx`, `ios-spotlight.tsx`, `ios-quick-look.tsx`, `ios-safari-view.tsx`, `ios-photos-view.tsx`, `ios-resume-view.tsx`, `mobile-app-views.tsx`
+- **Last updated:** 2026-12-24
+- **Role:** Complete `<768px` functional iOS replica matching macOS desktop parity: Dynamic Light/Dark Sequoia wallpapers, top-right Status Bar Control Center, mobile Spotlight + `"Ask Awais AI"`, full interactive iOS Safari Case Studies browser (live URL/Search, Back/Forward, Share, Bookmarks, Multi-Tabs, lazy `CaseStudyReader`), 36-screen iOS Photos + synced Favorites, full-screen swipeable dark `IosPhotoViewer`, `IosTextViewer`, lazy PDF.js `IosResumeView`, Files with per-project `UI & Mockups` & Grid/List toggle, interactive `@awais %` Skills Terminal, cleaned `About Me`, and working `/api/contact` Message + PKT Schedule view.
+
+| Property          | Classes                                                                                                                             |
+| :---------------- | :---------------------------------------------------------------------------------------------------------------------------------- |
+| Control Center    | `macos-popover-vibrancy border-glass-border bg-surface/92 dark:bg-window/90 rounded-[28px] border p-4 backdrop-blur-3xl`            |
+| Safari Bottom Bar | `border-divider bg-window-solid/95 flex h-[108px] shrink-0 flex-col gap-2.5 border-t px-3 pt-2 pb-5 backdrop-blur-xl`               |
+| Dark Photo Viewer | `quicktime-stage-fullscreen bg-foreground dark:bg-canvas text-os-accent-foreground fixed inset-0 z-[970] flex flex-col select-none` |
+
 ### SpotlightPalette
 
 - **File:** `src/features/desktop/components/spotlight-palette.tsx`

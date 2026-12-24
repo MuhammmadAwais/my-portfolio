@@ -20,19 +20,24 @@ export interface IosSpringSheetProps {
   title: string;
   time: string;
   onClose: () => void;
+  onOpenControlCenter?: () => void;
+  disableDragDismiss?: boolean;
   children: React.ReactNode;
 }
 
 /**
- * Full-screen iOS push page (Figma app screens): status bar + app content
- * slide in from the right with an interruptible spring, swipe-right to go
- * back, home indicator, and a reduced-motion fade fallback.
+ * Full-screen iOS push page: status bar (with Control Center trigger) +
+ * app content slide in from the right with an interruptible spring,
+ * swipe-right to go back (disabled when a full-screen viewer is active),
+ * home indicator, and reduced-motion fallback.
  */
 export function IosSpringSheet({
   open,
   title,
   time,
   onClose,
+  onOpenControlCenter,
+  disableDragDismiss = false,
   children,
 }: IosSpringSheetProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -59,16 +64,17 @@ export function IosSpringSheet({
           transition={
             prefersReducedMotion ? { duration: 0.16 } : IOS_PUSH_SPRING
           }
-          drag={prefersReducedMotion ? false : "x"}
+          drag={prefersReducedMotion || disableDragDismiss ? false : "x"}
           dragDirectionLock
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={{ left: 0, right: 0.5 }}
           onDragEnd={(_e, info) => {
+            if (disableDragDismiss) return;
             if (info.offset.x > 110 || info.velocity.x > 520) onClose();
           }}
           className="bg-window-solid text-text-primary fixed inset-0 z-[945] flex flex-col overflow-hidden"
         >
-          <IosStatusBar time={time} />
+          <IosStatusBar time={time} onOpenControlCenter={onOpenControlCenter} />
           <div className="relative flex min-h-0 flex-1 flex-col">
             {children}
           </div>
