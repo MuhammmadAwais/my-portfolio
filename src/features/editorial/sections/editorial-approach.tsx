@@ -72,7 +72,7 @@ function ApproachCard({
       <span
         aria-hidden="true"
         className={`text-editorial-text-500 pointer-events-none absolute top-6 left-6 z-20 font-mono text-xs tracking-widest transition-opacity duration-200 ${
-          active ? "opacity-0" : "opacity-80"
+          active ? "opacity-0" : "opacity-100"
         }`}
       >
         0{phase.id}
@@ -80,7 +80,7 @@ function ApproachCard({
       <span
         aria-hidden="true"
         className={`text-editorial-text-500 pointer-events-none absolute bottom-6 left-1/2 z-20 -translate-x-1/2 font-mono text-[11px] tracking-wider uppercase transition-opacity duration-200 ${
-          active ? "opacity-0" : "opacity-70"
+          active ? "opacity-0" : "opacity-100"
         }`}
       >
         Hover to explore

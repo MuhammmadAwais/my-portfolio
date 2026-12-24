@@ -1,10 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Canvas, type CanvasProps, type RootState } from "@react-three/fiber";
+import { useEffect, useId, useRef, useSyncExternalStore } from "react";
+import {
+  Canvas,
+  useThree,
+  type CanvasProps,
+  type RootState,
+} from "@react-three/fiber";
 import { Box, RotateCcw } from "lucide-react";
-import type * as THREE from "three";
 import { cn } from "@/lib/utils";
 
 /**
@@ -35,34 +39,75 @@ function getWebGLSnapshot(): boolean {
   return cachedEditorialWebGL;
 }
 
-function disposeThreeScene(scene: THREE.Scene) {
-  scene.traverse((object) => {
-    const mesh = object as THREE.Mesh;
-    if (mesh.geometry && typeof mesh.geometry.dispose === "function") {
-      mesh.geometry.dispose();
+/**
+ * Global single-active-WebGL coordinator enforcing strictly `<= 1` active
+ * `<Canvas>` context across the entire page at any moment.
+ */
+const visibleCanvasScores = new Map<string, number>();
+let activeCanvasId: string | null = null;
+const activeCanvasListeners = new Set<() => void>();
+
+function recomputeActiveCanvas() {
+  let bestId: string | null = null;
+  let bestScore = -1;
+  for (const [id, score] of visibleCanvasScores.entries()) {
+    if (score > bestScore) {
+      bestScore = score;
+      bestId = id;
     }
-    const materials = Array.isArray(mesh.material)
-      ? mesh.material
-      : mesh.material
-        ? [mesh.material]
-        : [];
-    for (const mat of materials) {
-      if (!mat) continue;
-      for (const value of Object.values(mat)) {
-        if (
-          value &&
-          typeof value === "object" &&
-          "isTexture" in value &&
-          typeof (value as THREE.Texture).dispose === "function"
-        ) {
-          (value as THREE.Texture).dispose();
+  }
+  if (bestId !== activeCanvasId) {
+    activeCanvasId = bestId;
+    for (const listener of activeCanvasListeners) {
+      listener();
+    }
+  }
+}
+
+function setCanvasVisibility(id: string, visible: boolean, ratio: number) {
+  if (visible) {
+    visibleCanvasScores.set(id, ratio + 0.01);
+  } else {
+    visibleCanvasScores.delete(id);
+  }
+  recomputeActiveCanvas();
+}
+
+function subscribeActiveCanvas(listener: () => void) {
+  activeCanvasListeners.add(listener);
+  return () => {
+    activeCanvasListeners.delete(listener);
+  };
+}
+
+function getActiveCanvasSnapshot(): string | null {
+  return activeCanvasId;
+}
+
+/**
+ * Releases renderer VRAM, render lists, and WebGL context cleanly when a
+ * `<Canvas>` yields the active slot or unmounts on route navigation without
+ * corrupting cached `useGLTF`/`useTexture` CPU objects for instant re-entry.
+ */
+function RendererDisposalGuard() {
+  const { gl } = useThree();
+
+  useEffect(() => {
+    return () => {
+      try {
+        gl.renderLists?.dispose();
+        gl.dispose();
+        const ctx = gl.getContext?.();
+        if (ctx && !ctx.isContextLost()) {
+          gl.forceContextLoss?.();
         }
+      } catch {
+        // Ignore cleanup races if context was already lost
       }
-      if (typeof mat.dispose === "function") {
-        mat.dispose();
-      }
-    }
-  });
+    };
+  }, [gl]);
+
+  return null;
 }
 
 interface CanvasErrorBoundaryProps {
@@ -109,19 +154,22 @@ class CanvasErrorBoundary extends React.Component<
 export interface ViewportCanvasProps extends Omit<CanvasProps, "frameloop"> {
   label: string;
   containerClassName?: string;
-  /** Optional callback fired once the WebGL renderer renders its first created state. */
+  /** Optional callback fired once the WebGL renderer renders its first frame. */
   onReady?: () => void;
-  /** Keep mounted without waiting for internal IntersectionObserver when parent already gated visibility. */
+  /** Optional callback notified whenever this canvas activates or yields the single WebGL slot. */
+  onActiveChange?: (active: boolean) => void;
+  /** Register visible immediately on mount when parent already gated visibility. */
   eagerMount?: boolean;
 }
 
 /**
- * Isolated R3F `<Canvas>` wrapper (kept strictly separate from `editorial-ui.tsx`
- * so importing `EditorialButton`/`EditorialAlert` never pulls `three` or
- * `@react-three/fiber` into initial client chunks).
+ * Isolated R3F `<Canvas>` wrapper enforcing strictly `<= 1` active WebGL
+ * context across the page at all times.
  *
- * Pauses RAF (`frameloop="demand"`) whenever scrolled off-screen and explicitly
- * disposes Three.js geometries, materials, textures, and WebGL renderer state on unmount.
+ * - Kept strictly separate from `editorial-ui.tsx` so importing `EditorialButton`
+ *   never pulls `three` or `@react-three/fiber` into initial client chunks.
+ * - Unmounts & disposes renderer/WebGL context cleanly whenever another 3D
+ *   section takes focus or the route unmounts.
  */
 export function ViewportCanvas({
   label,
@@ -132,13 +180,12 @@ export function ViewportCanvas({
   gl,
   onCreated,
   onReady,
+  onActiveChange,
   eagerMount = false,
   ...canvasProps
 }: ViewportCanvasProps) {
+  const canvasId = useId();
   const hostRef = useRef<HTMLDivElement>(null);
-  const r3fStateRef = useRef<RootState | null>(null);
-  const [inView, setInView] = useState(eagerMount);
-  const [everVisible, setEverVisible] = useState(eagerMount);
 
   const webglSupported = useSyncExternalStore(
     subscribeNoop,
@@ -146,44 +193,56 @@ export function ViewportCanvas({
     () => false
   );
 
+  const currentActiveId = useSyncExternalStore(
+    subscribeActiveCanvas,
+    getActiveCanvasSnapshot,
+    () => null
+  );
+
+  const isActive = currentActiveId === canvasId;
+
   useEffect(() => {
     const el = hostRef.current;
+    if (eagerMount) {
+      setCanvasVisibility(canvasId, true, 1);
+    }
+
     if (!el || typeof IntersectionObserver === "undefined") {
-      return;
+      setCanvasVisibility(canvasId, true, 1);
+      return () => {
+        setCanvasVisibility(canvasId, false, 0);
+      };
     }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.some((entry) => entry.isIntersecting);
-        setInView(visible);
-        if (visible) {
-          setEverVisible(true);
+        let maxRatio = 0;
+        let visible = false;
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            visible = true;
+            if (entry.intersectionRatio > maxRatio) {
+              maxRatio = entry.intersectionRatio;
+            }
+          }
         }
+        setCanvasVisibility(canvasId, visible, maxRatio);
       },
-      { rootMargin: "250px 0px" }
+      { rootMargin: "160px 0px", threshold: [0, 0.15, 0.4, 0.75] }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
+    return () => {
+      observer.disconnect();
+      setCanvasVisibility(canvasId, false, 0);
+    };
+  }, [canvasId, eagerMount]);
 
   useEffect(() => {
-    return () => {
-      const state = r3fStateRef.current;
-      if (!state) return;
-      try {
-        disposeThreeScene(state.scene);
-        state.gl.renderLists?.dispose();
-        state.gl.dispose();
-      } catch {
-        // Ignore cleanup races when context is already lost
-      }
-      r3fStateRef.current = null;
-    };
-  }, []);
+    onActiveChange?.(isActive);
+  }, [isActive, onActiveChange]);
 
   const handleCreated = (state: RootState) => {
-    r3fStateRef.current = state;
     onCreated?.(state);
     if (onReady) {
       window.requestAnimationFrame(() => {
@@ -204,12 +263,12 @@ export function ViewportCanvas({
           <Box className="size-6 opacity-60" aria-hidden="true" />
           <p className="text-xs">3D {label} requires WebGL support.</p>
         </div>
-      ) : everVisible ? (
+      ) : isActive ? (
         <CanvasErrorBoundary label={label}>
           <Canvas
             className={cn("h-full w-full", className)}
             dpr={dpr}
-            frameloop={inView ? "always" : "demand"}
+            frameloop="always"
             gl={{
               antialias: true,
               alpha: true,
@@ -219,6 +278,7 @@ export function ViewportCanvas({
             onCreated={handleCreated}
             {...canvasProps}
           >
+            <RendererDisposalGuard />
             {children}
           </Canvas>
         </CanvasErrorBoundary>

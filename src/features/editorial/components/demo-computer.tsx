@@ -113,7 +113,7 @@ export function DemoComputer({
   ...props
 }: DemoComputerProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const { scene } = useGLTF("/editorial/models/computer.glb", "/draco/");
+  const { scene } = useGLTF("/editorial/models/computer.glb", false, true);
   const deskTextureUrl = isLight
     ? "/assets/textures/marble-texture-3-1.webp"
     : "/assets/textures/download.webp";

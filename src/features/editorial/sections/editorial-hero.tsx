@@ -249,6 +249,9 @@ export function EditorialHero() {
             dpr={isMobile ? 1 : [1, 1.5]}
             enableShadows={!isMobile}
             onReady={() => setCanvasReady(true)}
+            onActiveChange={(active) => {
+              if (!active) setCanvasReady(false);
+            }}
           />
         </div>
       ) : null}

@@ -22,6 +22,7 @@ export interface HeroCanvasStageProps {
   isMobile: boolean;
   sizes: ReturnType<typeof calculateEditorialHeroSizes>;
   onReady?: () => void;
+  onActiveChange?: (active: boolean) => void;
   dpr?: [number, number] | number;
   enableShadows?: boolean;
 }
@@ -36,6 +37,7 @@ export function HeroCanvasStage({
   isMobile,
   sizes,
   onReady,
+  onActiveChange,
   dpr = isMobile ? 1 : [1, 1.5],
   enableShadows = !isMobile,
 }: HeroCanvasStageProps) {
@@ -44,6 +46,7 @@ export function HeroCanvasStage({
       label="3D Workstation Hero"
       dpr={dpr}
       onReady={onReady}
+      onActiveChange={onActiveChange}
       eagerMount
     >
       <Suspense fallback={<EditorialCanvasLoader />}>
