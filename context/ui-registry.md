@@ -93,9 +93,9 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 
 ### ResumeWindow (macOS Preview.app PDF Viewer)
 
-- **File:** `src/features/resume/components/resume-window.tsx`
+- **Files:** `src/features/resume/components/resume-window.tsx`, `src/features/resume/components/pdf-document-canvas.tsx`
 - **Last updated:** 2026-12-24
-- **Role:** Exact macOS Sequoia Preview.app PDF viewer with unified title/toolbar (`PanelLeft` thumbnail toggle, `Page 1 of 1`, `75%–130%` zoom, live keyword highlight search, Print, Download), collapsible left thumbnail rail, and authentic crisp white A4 print paper sheet (`.macos-pdf-paper`) over `.macos-preview-canvas`.
+- **Role:** Exact macOS Sequoia Preview.app PDF viewer rendering the real `/assets/resume.pdf` pixel-for-pixel via lazy-loaded `pdfjs-dist` + local `/pdf.worker.min.mjs` (0 KB on initial `/` bundle) with live Retina `<canvas>` pages, clickable PDF link annotations, real text search highlights, collapsible miniature thumbnail sidebar, Print, Download, and Open in New Tab.
 
 | Property       | Classes                                                                                                                                              |
 | :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
