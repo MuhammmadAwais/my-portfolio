@@ -333,6 +333,12 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
               Case Studies
             </Link>
             <Link
+              href="/skills"
+              className="text-editorial-text-600 hover:text-editorial-text text-sm transition-colors"
+            >
+              Skills &amp; Stack
+            </Link>
+            <Link
               href="/privacy"
               className="text-editorial-text-600 hover:text-editorial-text text-sm transition-colors"
             >

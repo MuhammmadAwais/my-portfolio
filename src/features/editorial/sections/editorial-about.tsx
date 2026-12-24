@@ -54,6 +54,20 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
                 with resilient Supabase, Firebase, and Node.js architectures
                 built to scale smoothly from prototype to production.
               </p>
+              <div className="mt-5">
+                <Link
+                  href="/skills"
+                  className="group text-editorial-text hover:text-editorial-accent-bright inline-flex items-center gap-2 text-sm font-medium transition-colors"
+                >
+                  <span>Explore full stack &amp; skills</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                  >
+                    &rarr;
+                  </span>
+                </Link>
+              </div>
             </div>
           </div>
         </div>

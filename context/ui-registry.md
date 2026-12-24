@@ -409,3 +409,15 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Stage Horizon    | `.carousel-3d-horizon-mask relative mt-10 h-[270px] w-full overflow-hidden select-none sm:mt-14 sm:h-[340px] lg:h-[400px]`                      |
 | Concave 3D Plate | `group border-showcase-border bg-showcase-surface absolute inset-0 m-auto block overflow-hidden rounded-xl border [backface-visibility:hidden]` |
 | Petrol Blur Veil | `.carousel-hover-blur` (`backdrop-filter: blur(12px)` feathered upward mask) + `.carousel-hover-petrol` (bottom-to-top Matte Petrol)            |
+
+### EditorialSkillsPage, SkillsOrbField & SkillsStaircase
+
+- **Files:** `src/app/skills/page.tsx`, `src/features/editorial/components/editorial-skills-page.tsx`, `src/features/editorial/components/skills-manifesto.tsx`, `src/features/editorial/components/skills-orb-field.tsx`, `src/features/editorial/components/skills-staircase.tsx`, `src/features/editorial/data/skills-data.ts`
+- **Last updated:** 2026-12-24
+- **Role:** Dedicated `/skills` experience reached from the `EditorialAbout` Tech Stack card and `EditorialFooter`: pairs an `AboutManifesto`-style scroll-scrubbed luxury typographic intro (`SkillsManifesto`), a single-canvas 3D WebGL magnetic-repulsion & elastic-collision skill orb field (`SkillsOrbField`, 14 flagship technologies with a quiet 1-line hover caption and zero progress-bar box), and the 4-column staggered staircase skill domain cards (`SkillsStaircase`) with local photography and a minimalist borderless Swiss `3/9` hairline scope breakdown.
+
+| Property          | Classes                                                                                                                                     |
+| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| 3D Physics Arena  | `relative h-[470px] w-full overflow-hidden sm:h-[520px] lg:h-[560px]` (single R3F `<Canvas>`, Hooke's Law spring + cursor magnet repulsion) |
+| Staircase Cascade | `grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7` (`lg:mt-0 / 10 / 20 / 30` + `bg-editorial-surface rounded-xl`)  |
+| Minimal Breakdown | `border-editorial-elevated mt-16 border-t pt-12` + `lg:grid-cols-12` (`lg:col-span-3` domain marker + `lg:col-span-9` Petrol-slash toolkit) |

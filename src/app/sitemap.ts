@@ -17,6 +17,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${SITE_CONFIG.url}/skills`,
+      lastModified: new Date("2026-12-24T00:00:00.000Z"),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
       url: `${SITE_CONFIG.url}/contact`,
       lastModified: new Date("2026-12-22T00:00:00.000Z"),
       changeFrequency: "monthly",
