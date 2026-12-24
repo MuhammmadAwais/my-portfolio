@@ -145,6 +145,7 @@ function DraggableDesktopIcon({
           alt=""
           width={54}
           height={54}
+          loading="eager"
           draggable={false}
           className="macos-desktop-icon-glyph pointer-events-none h-auto max-h-[52px] w-auto max-w-[52px] object-contain transition-transform duration-150 group-hover:scale-[1.04]"
         />

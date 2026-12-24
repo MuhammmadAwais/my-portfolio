@@ -10,6 +10,13 @@ import {
 } from "@/features/window-manager";
 import { cn } from "@/lib/utils";
 
+const DEFAULT_AVIF_WALLPAPERS: Record<string, string> = {
+  "/assets/wallpapers/wallpaper-default.webp":
+    "/assets/wallpapers/wallpaper-default.avif",
+  "/assets/wallpapers/desktop-wallpaper-3.webp":
+    "/assets/wallpapers/desktop-wallpaper-3.avif",
+};
+
 const emptySubscribe = () => () => {};
 
 interface AuroraOrb {
@@ -200,6 +207,9 @@ export function DesktopWallpaper({ className }: { className?: string }) {
     "lightImage" in selectedWallpaper
       ? selectedWallpaper.lightImage
       : undefined;
+  const activeWebpSrc =
+    isLightMode && lightImage ? lightImage : selectedWallpaper.previewImage;
+  const activeAvifSrc = DEFAULT_AVIF_WALLPAPERS[activeWebpSrc];
 
   return (
     <div
@@ -209,28 +219,21 @@ export function DesktopWallpaper({ className }: { className?: string }) {
         className
       )}
     >
-      {/* Base / Dark-Appearance Wallpaper Layer */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-cover bg-center transition-opacity duration-500"
-        style={{
-          backgroundImage: `url("${selectedWallpaper.previewImage}")`,
-        }}
-      />
-
-      {/* Dynamic Daylight Wallpaper Crossfade Layer (Light Mode) */}
-      {lightImage ? (
-        <div
-          aria-hidden="true"
-          className={cn(
-            "absolute inset-0 bg-cover bg-center transition-opacity duration-500 ease-out",
-            isLightMode ? "opacity-100" : "opacity-0"
-          )}
-          style={{
-            backgroundImage: `url("${lightImage}")`,
-          }}
+      {/* Single-Fetch Active Theme Wallpaper Layer (Zero Dual Dark/Light Preload) */}
+      <picture className="block size-full">
+        {activeAvifSrc ? (
+          <source type="image/avif" srcSet={activeAvifSrc} />
+        ) : null}
+        <img
+          src={activeWebpSrc}
+          alt=""
+          width={1920}
+          height={1080}
+          decoding="sync"
+          fetchPriority="high"
+          className="absolute inset-0 size-full object-cover object-center"
         />
-      ) : null}
+      </picture>
 
       {isAuroraActive ? (
         <canvas

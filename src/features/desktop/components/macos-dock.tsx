@@ -99,6 +99,7 @@ function DockIconItem({ app, mouseX, isActive, onActivate }: DockIconProps) {
           alt={app.name}
           width={80}
           height={80}
+          loading="eager"
           className="h-full w-full object-contain drop-shadow-md"
         />
       </motion.button>

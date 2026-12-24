@@ -154,6 +154,7 @@ export function MenuBar() {
               alt=""
               width={13}
               height={16}
+              loading="eager"
               className="h-4 w-auto dark:invert"
             />
           </button>
@@ -208,6 +209,7 @@ export function MenuBar() {
               alt=""
               width={16}
               height={11}
+              loading="eager"
               className="h-3 w-auto dark:invert"
             />
           </span>
@@ -223,6 +225,7 @@ export function MenuBar() {
               alt=""
               width={14}
               height={13}
+              loading="eager"
               className="h-3.5 w-auto opacity-90 dark:invert"
             />
           </button>
@@ -248,6 +251,7 @@ export function MenuBar() {
               alt=""
               width={14}
               height={13}
+              loading="eager"
               className="h-3.5 w-auto opacity-90 dark:invert"
             />
           </button>

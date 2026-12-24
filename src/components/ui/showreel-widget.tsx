@@ -118,7 +118,7 @@ export function ShowreelWidget({
       layoutId={prefersReducedMotion ? undefined : layoutId}
       onClick={openShowreel}
       onContextMenu={handleContextMenu}
-      aria-label={`Watch ${SHOWREEL_CONFIG.title}`}
+      aria-label={`Showreel ${SHOWREEL_CONFIG.durationLabel} — ${SHOWREEL_CONFIG.title}`}
       className={cn(
         "macos-widget-card border-glass-highlight bg-foreground dark:bg-canvas shadow-window-focused focus-visible:outline-ring group relative cursor-pointer overflow-hidden border text-left transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.985]",
         variant === "desktop"
@@ -133,7 +133,10 @@ export function ShowreelWidget({
           <video
             src={loopUrl}
             poster={posterUrl}
-            autoPlay
+            width={280}
+            height={168}
+            preload="metadata"
+            autoPlay={!prefersReducedMotion}
             muted
             loop
             playsInline
@@ -144,6 +147,7 @@ export function ShowreelWidget({
             src={posterUrl}
             alt={SHOWREEL_CONFIG.title}
             fill
+            loading="eager"
             sizes={
               variant === "desktop" ? "284px" : "(max-width: 768px) 92vw, 284px"
             }
