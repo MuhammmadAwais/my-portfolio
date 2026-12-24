@@ -31,13 +31,15 @@ import { cn } from "@/lib/utils";
 import type {
   FinderLocationId,
   PortfolioProject,
+  PreviewImageItem,
   ProjectFileItem,
   WindowPayload,
 } from "@/types";
 
 type FinderRoute =
   | { type: "location"; id: FinderLocationId }
-  | { type: "project"; slug: string };
+  | { type: "project"; slug: string }
+  | { type: "project-media"; slug: string };
 
 interface SidebarLocationConfig {
   id: FinderLocationId;
@@ -51,6 +53,46 @@ const SIDEBAR_FAVORITES: readonly SidebarLocationConfig[] = [
   { id: "resume", label: "Resume", icon: "/assets/icons/file.svg" },
   { id: "archive", label: "Archive", icon: "/assets/icons/trash.svg" },
 ];
+
+const ARCHIVE_IMAGES: readonly PreviewImageItem[] = [
+  {
+    title: "Concept-01.png",
+    imageUrl: "/assets/placeholders/trash-1.png",
+    caption: "Archived early exploration",
+  },
+  {
+    title: "Concept-02.png",
+    imageUrl: "/assets/placeholders/trash-2.png",
+    caption: "Archived early exploration",
+  },
+];
+
+function getProjectPreviewImages(
+  project: PortfolioProject
+): readonly PreviewImageItem[] {
+  const seen = new Set<string>();
+  const items: PreviewImageItem[] = [];
+
+  for (const slide of project.caseStudy.gallerySlides ?? []) {
+    if (!slide.image || seen.has(slide.image)) continue;
+    seen.add(slide.image);
+    items.push({
+      title: slide.title,
+      imageUrl: slide.image,
+      caption: slide.caption,
+    });
+  }
+
+  if (items.length === 0 && project.posterImage) {
+    items.push({
+      title: project.name,
+      imageUrl: project.posterImage,
+      caption: project.tagline,
+    });
+  }
+
+  return items;
+}
 
 function routeFromPayload(data: WindowPayload): FinderRoute {
   if (data?.kind === "project") {
@@ -66,6 +108,9 @@ function getRouteLabel(
   route: FinderRoute,
   project: PortfolioProject | null
 ): string {
+  if (route.type === "project-media" && project) {
+    return `${project.shortName} — UI & Mockups`;
+  }
   if (route.type === "project" && project) {
     return project.shortName;
   }
@@ -81,6 +126,7 @@ interface FinderFileCard {
   label: string;
   subtitle?: string;
   icon: string;
+  thumbnailUrl?: string;
   href?: string;
   isSelected?: boolean;
   onInspect?: () => void;
@@ -93,9 +139,10 @@ interface FinderFileCard {
 }
 
 /**
- * macOS Finder Portfolio Explorer matching Figma screens 02–04:
- * frosted sidebar, navigation history, inline search filter, project folders,
- * and Quick-Look triggers for screenshots and TLDR notes.
+ * macOS Finder Portfolio Explorer:
+ * frosted sidebar, navigation history, inline search filter, project folders
+ * with dedicated `UI & Mockups` image galleries (multi-image Preview.app),
+ * unified Safari Case Study routing, genuine `About me` items, and right-click menus.
  */
 export function FinderWindow() {
   const win = useWindowStore((s) => s.windows.finder);
@@ -137,7 +184,7 @@ export function FinderWindow() {
   const canGoForward = effectiveNav.index < effectiveNav.history.length - 1;
 
   const activeProject =
-    currentRoute.type === "project"
+    currentRoute.type === "project" || currentRoute.type === "project-media"
       ? (DEMO_PROJECTS.find((p) => p.slug === currentRoute.slug) ??
         DEMO_PROJECTS[0] ??
         null)
@@ -151,11 +198,12 @@ export function FinderWindow() {
         null)
       : null);
 
-  const openCaseStudyPreview = (project: PortfolioProject) => {
+  // Unified Case Study opening: routes straight into Safari's Case Studies browser
+  const openCaseStudyInSafari = (project: PortfolioProject) => {
     openWindow(
-      "casestudy",
+      "safari",
       { kind: "project", slug: project.slug },
-      `${project.shortName} — Case Study`
+      "Safari — Case Studies"
     );
   };
 
@@ -170,6 +218,9 @@ export function FinderWindow() {
         current.id === nextRoute.id) ||
         (current.type === "project" &&
           nextRoute.type === "project" &&
+          current.slug === nextRoute.slug) ||
+        (current.type === "project-media" &&
+          nextRoute.type === "project-media" &&
           current.slug === nextRoute.slug))
     ) {
       return;
@@ -221,6 +272,8 @@ export function FinderWindow() {
     }
 
     if (file.fileType === "img") {
+      const items = getProjectPreviewImages(project);
+      const matchIdx = items.findIndex((i) => i.imageUrl === file.imageUrl);
       openWindow(
         "imgfile",
         {
@@ -228,6 +281,8 @@ export function FinderWindow() {
           title: `${project.shortName} — ${file.name}`,
           imageUrl: file.imageUrl ?? project.posterImage,
           caption: project.tagline,
+          items,
+          initialIndex: matchIdx >= 0 ? matchIdx : 0,
         },
         `${project.shortName} — ${file.name}`
       );
@@ -243,8 +298,7 @@ export function FinderWindow() {
       return;
     }
 
-    // "casestudy" / "fig" preview opens structured notes until 2.2 CaseStudyReader
-    openCaseStudyPreview(project);
+    openCaseStudyInSafari(project);
   };
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
@@ -252,20 +306,100 @@ export function FinderWindow() {
   const currentItems: FinderFileCard[] = (() => {
     let cards: FinderFileCard[] = [];
 
-    if (currentRoute.type === "project" && activeProject) {
-      cards = activeProject.files.map((file) => {
+    if (currentRoute.type === "project-media" && activeProject) {
+      const mediaItems = getProjectPreviewImages(activeProject);
+      const projectUrl = `${SITE_CONFIG.url}/projects/${activeProject.slug}`;
+
+      cards = mediaItems.map((img, idx) => ({
+        id: `${activeProject.slug}-media-${idx}`,
+        label: img.title,
+        subtitle: `Screen ${String(idx + 1).padStart(2, "0")}`,
+        icon: "/assets/apps/image.png",
+        thumbnailUrl: img.imageUrl,
+        onOpen: () =>
+          openWindow(
+            "imgfile",
+            {
+              kind: "img",
+              title: img.title,
+              imageUrl: img.imageUrl,
+              caption: img.caption ?? activeProject.tagline,
+              items: mediaItems,
+              initialIndex: idx,
+            },
+            `${activeProject.shortName} — Preview`
+          ),
+        onQuickLook: () =>
+          openWindow(
+            "imgfile",
+            {
+              kind: "img",
+              title: img.title,
+              imageUrl: img.imageUrl,
+              caption: img.caption ?? activeProject.tagline,
+              items: mediaItems,
+              initialIndex: idx,
+            },
+            `${activeProject.shortName} — Preview`
+          ),
+        onOpenCaseStudy: () => openCaseStudyInSafari(activeProject),
+        copyUrl: projectUrl,
+        info: {
+          title: img.title,
+          kind: "WebP Screen Capture",
+          icon: "/assets/apps/image.png",
+          subtitle: activeProject.name,
+          rows: [
+            { label: "Project", value: activeProject.shortName },
+            {
+              label: "Index",
+              value: `${idx + 1} of ${mediaItems.length}`,
+            },
+            {
+              label: "Location",
+              value: `Work / ${activeProject.shortName} / UI & Mockups`,
+            },
+          ],
+          summary: img.caption ?? activeProject.tagline,
+          primaryAction: {
+            label: "Open in Preview",
+            onClick: () =>
+              openWindow(
+                "imgfile",
+                {
+                  kind: "img",
+                  title: img.title,
+                  imageUrl: img.imageUrl,
+                  caption: img.caption ?? activeProject.tagline,
+                  items: mediaItems,
+                  initialIndex: idx,
+                },
+                `${activeProject.shortName} — Preview`
+              ),
+          },
+          copyUrl: projectUrl,
+        },
+      }));
+    } else if (currentRoute.type === "project" && activeProject) {
+      const mediaItems = getProjectPreviewImages(activeProject);
+      const projectUrl = `${SITE_CONFIG.url}/projects/${activeProject.slug}`;
+
+      // Filter out loose `.webp` files — all project screens live cleanly inside `UI & Mockups`
+      const nonImageFiles = activeProject.files.filter(
+        (file) => file.fileType !== "img"
+      );
+
+      const fileCards: FinderFileCard[] = nonImageFiles.map((file) => {
         const fileSubtitle =
           file.fileType === "url"
             ? "External Link"
-            : file.fileType === "img"
-              ? "Image"
-              : file.fileType === "txt"
-                ? "Notes"
-                : "Case Study";
+            : file.fileType === "txt"
+              ? "Notes"
+              : "Opens in Safari";
         const fileUrl =
           file.fileType === "url"
             ? (file.href ?? activeProject.liveUrl)
-            : `${SITE_CONFIG.url}/projects/${activeProject.slug}`;
+            : `${SITE_CONFIG.url}/projects/${activeProject.slug}/case-study`;
 
         return {
           id: file.id,
@@ -294,21 +428,85 @@ export function FinderWindow() {
                 ? file.paragraphs[0]
                 : activeProject.tagline,
             primaryAction: {
-              label: file.fileType === "url" ? "Open Link" : "Open File",
+              label:
+                file.fileType === "url"
+                  ? "Open Link"
+                  : file.fileType === "txt"
+                    ? "Open in TextEdit"
+                    : "Open in Safari",
               onClick: () => openProjectFile(activeProject, file),
             },
             copyUrl: fileUrl,
           },
         };
       });
+
+      const uiMockupsFolder: FinderFileCard = {
+        id: `${activeProject.slug}-ui-mockups`,
+        label: "UI & Mockups",
+        subtitle: `${mediaItems.length} ${mediaItems.length === 1 ? "image" : "images"}`,
+        icon: "/assets/apps/folder.png",
+        onOpen: () =>
+          navigate({ type: "project-media", slug: activeProject.slug }),
+        onDoubleClick: () =>
+          navigate({ type: "project-media", slug: activeProject.slug }),
+        onQuickLook: () => {
+          const first = mediaItems[0];
+          if (!first) return;
+          openWindow(
+            "imgfile",
+            {
+              kind: "img",
+              title: first.title,
+              imageUrl: first.imageUrl,
+              caption: first.caption ?? activeProject.tagline,
+              items: mediaItems,
+              initialIndex: 0,
+            },
+            `${activeProject.shortName} — Preview`
+          );
+        },
+        onOpenCaseStudy: () => openCaseStudyInSafari(activeProject),
+        copyUrl: projectUrl,
+        info: {
+          title: "UI & Mockups",
+          kind: "Image Gallery Folder",
+          icon: "/assets/apps/folder.png",
+          subtitle: activeProject.name,
+          rows: [
+            { label: "Project", value: activeProject.shortName },
+            { label: "Screens", value: `${mediaItems.length} images` },
+            { label: "Location", value: `Work / ${activeProject.shortName}` },
+          ],
+          summary: `All ${mediaItems.length} interface screens and mockups for ${activeProject.shortName}, browsable together inside macOS Preview.`,
+          primaryAction: {
+            label: "Open Folder",
+            onClick: () =>
+              navigate({ type: "project-media", slug: activeProject.slug }),
+          },
+          copyUrl: projectUrl,
+        },
+      };
+
+      // Place `UI & Mockups` cleanly right after `TLDR.txt`
+      const tldrIdx = fileCards.findIndex((c) =>
+        c.label.toLowerCase().includes("tldr")
+      );
+      if (tldrIdx >= 0) {
+        fileCards.splice(tldrIdx + 1, 0, uiMockupsFolder);
+      } else {
+        fileCards.unshift(uiMockupsFolder);
+      }
+      cards = fileCards;
     } else if (currentRoute.type === "location") {
       if (currentRoute.id === "work") {
         cards = DEMO_PROJECTS.map((project) => {
           const projectUrl = `${SITE_CONFIG.url}/projects/${project.slug}`;
+          const mediaItems = getProjectPreviewImages(project);
           return {
             id: project.id,
             label: project.shortName,
-            subtitle: `${project.year} · ${project.stack[0] ?? "Project"}`,
+            subtitle: `${project.year} · ${mediaItems.length} screens`,
             icon: project.icon,
             isSelected:
               viewStyle === "split" && inspectedProject?.id === project.id,
@@ -322,18 +520,23 @@ export function FinderWindow() {
                 navigate({ type: "project", slug: project.slug });
               }
             },
-            onQuickLook: () =>
+            onQuickLook: () => {
+              const first = mediaItems[0];
+              if (!first) return;
               openWindow(
                 "imgfile",
                 {
                   kind: "img",
-                  title: `${project.shortName} — Preview`,
-                  imageUrl: project.posterImage,
-                  caption: project.tagline,
+                  title: first.title,
+                  imageUrl: first.imageUrl,
+                  caption: first.caption ?? project.tagline,
+                  items: mediaItems,
+                  initialIndex: 0,
                 },
                 `${project.shortName} — Preview`
-              ),
-            onOpenCaseStudy: () => openCaseStudyPreview(project),
+              );
+            },
+            onOpenCaseStudy: () => openCaseStudyInSafari(project),
             copyUrl: projectUrl,
             info: {
               title: project.shortName,
@@ -343,7 +546,7 @@ export function FinderWindow() {
               rows: [
                 { label: "Year", value: project.year },
                 { label: "Role", value: project.role },
-                { label: "Items", value: `${project.files.length} files` },
+                { label: "Screens", value: `${mediaItems.length} images` },
                 {
                   label: "Stack",
                   value: project.stack.slice(0, 3).join(", "),
@@ -360,6 +563,7 @@ export function FinderWindow() {
           };
         });
       } else if (currentRoute.id === "about") {
+        // Genuine-only About me items (removed placeholder Identity.svg & Developer-Pass.glb)
         cards = [
           {
             id: "about-bio",
@@ -373,7 +577,6 @@ export function FinderWindow() {
                   kind: "txt",
                   title: ABOUT_PROFILE.name,
                   subtitle: ABOUT_PROFILE.headline,
-                  image: ABOUT_PROFILE.avatarImage,
                   paragraphs: ABOUT_PROFILE.bio,
                 },
                 "Bio.txt"
@@ -397,7 +600,6 @@ export function FinderWindow() {
                       kind: "txt",
                       title: ABOUT_PROFILE.name,
                       subtitle: ABOUT_PROFILE.headline,
-                      image: ABOUT_PROFILE.avatarImage,
                       paragraphs: ABOUT_PROFILE.bio,
                     },
                     "Bio.txt"
@@ -429,7 +631,7 @@ export function FinderWindow() {
               rows: [
                 {
                   label: "Items",
-                  value: `${ABOUT_PROFILE.highlights.length} notes`,
+                  value: `${ABOUT_PROFILE.highlights.length} highlights`,
                 },
                 { label: "Location", value: "Finder / About me" },
               ],
@@ -451,81 +653,27 @@ export function FinderWindow() {
             },
           },
           {
-            id: "about-avatar",
-            label: "Identity.svg",
-            subtitle: "Vector Emblem",
-            icon: "/assets/apps/image.png",
-            onOpen: () =>
-              openWindow(
-                "imgfile",
-                {
-                  kind: "img",
-                  title: "Identity Emblem",
-                  imageUrl: ABOUT_PROFILE.avatarImage,
-                  caption: ABOUT_PROFILE.role,
-                },
-                "Identity.svg"
-              ),
+            id: "about-resume",
+            label: "Resume.pdf",
+            subtitle: "Executive CV",
+            icon: "/assets/apps/pdf.png",
+            onOpen: () => openWindow("resume"),
+            copyUrl: SITE_CONFIG.url,
             info: {
-              title: "Identity.svg",
-              kind: "Scalable Vector Graphic",
-              icon: "/assets/apps/image.png",
+              title: "Resume.pdf",
+              kind: "Portable Document Format (PDF)",
+              icon: "/assets/apps/pdf.png",
               subtitle: ABOUT_PROFILE.role,
-              rows: [{ label: "Location", value: "Finder / About me" }],
+              rows: [
+                { label: "Author", value: ABOUT_PROFILE.name },
+                { label: "Location", value: "Finder / About me" },
+              ],
+              summary: ABOUT_PROFILE.headline,
               primaryAction: {
-                label: "Preview Image",
-                onClick: () =>
-                  openWindow(
-                    "imgfile",
-                    {
-                      kind: "img",
-                      title: "Identity Emblem",
-                      imageUrl: ABOUT_PROFILE.avatarImage,
-                      caption: ABOUT_PROFILE.role,
-                    },
-                    "Identity.svg"
-                  ),
+                label: "Open Resume",
+                onClick: () => openWindow("resume"),
               },
-            },
-          },
-          {
-            id: "about-glb",
-            label: "Developer-Pass.glb",
-            subtitle: "3D Quick Look",
-            icon: "/assets/icons/atom.svg",
-            onOpen: () =>
-              openWindow(
-                "imgfile",
-                {
-                  kind: "glb",
-                  title: "Developer-Pass.glb",
-                  modelUrl: null,
-                  caption:
-                    "Interactive 3D Liquid-Glass Developer Pass · Drag to orbit",
-                },
-                "Developer-Pass.glb"
-              ),
-            info: {
-              title: "Developer-Pass.glb",
-              kind: "3D GLB Scene",
-              icon: "/assets/icons/atom.svg",
-              subtitle: "Interactive WebGL Preview",
-              rows: [{ label: "Location", value: "Finder / About me" }],
-              primaryAction: {
-                label: "Open 3D Quick Look",
-                onClick: () =>
-                  openWindow(
-                    "imgfile",
-                    {
-                      kind: "glb",
-                      title: "Developer-Pass.glb",
-                      modelUrl: null,
-                      caption:
-                        "Interactive 3D Liquid-Glass Developer Pass · Drag to orbit",
-                    },
-                    "Developer-Pass.glb"
-                  ),
-              },
+              copyUrl: SITE_CONFIG.url,
             },
           },
         ];
@@ -558,82 +706,68 @@ export function FinderWindow() {
         ];
       } else if (currentRoute.id === "archive") {
         cards = [
-          {
-            id: "archive-1",
-            label: "Concept-01.png",
+          ...ARCHIVE_IMAGES.map((img, idx) => ({
+            id: `archive-${idx + 1}`,
+            label: img.title,
             subtitle: "Archived Study",
             icon: "/assets/apps/image.png",
+            thumbnailUrl: img.imageUrl,
             onOpen: () =>
               openWindow(
                 "imgfile",
                 {
                   kind: "img",
-                  title: "Concept-01.png",
-                  imageUrl: "/assets/placeholders/trash-1.png",
-                  caption: "Archived early exploration (Placeholder)",
+                  title: img.title,
+                  imageUrl: img.imageUrl,
+                  caption: img.caption,
+                  items: ARCHIVE_IMAGES,
+                  initialIndex: idx,
                 },
-                "Concept-01.png"
+                img.title
               ),
-            info: {
-              title: "Concept-01.png",
-              kind: "PNG Image",
-              icon: "/assets/apps/image.png",
-              subtitle: "Archived Study",
-              rows: [{ label: "Location", value: "Finder / Archive" }],
-              primaryAction: {
-                label: "Quick Look",
-                onClick: () =>
-                  openWindow(
-                    "imgfile",
-                    {
-                      kind: "img",
-                      title: "Concept-01.png",
-                      imageUrl: "/assets/placeholders/trash-1.png",
-                      caption: "Archived early exploration (Placeholder)",
-                    },
-                    "Concept-01.png"
-                  ),
-              },
-            },
-          },
-          {
-            id: "archive-2",
-            label: "Concept-02.png",
-            subtitle: "Archived Study",
-            icon: "/assets/apps/image.png",
-            onOpen: () =>
+            onQuickLook: () =>
               openWindow(
                 "imgfile",
                 {
                   kind: "img",
-                  title: "Concept-02.png",
-                  imageUrl: "/assets/placeholders/trash-2.png",
-                  caption: "Archived early exploration (Placeholder)",
+                  title: img.title,
+                  imageUrl: img.imageUrl,
+                  caption: img.caption,
+                  items: ARCHIVE_IMAGES,
+                  initialIndex: idx,
                 },
-                "Concept-02.png"
+                img.title
               ),
             info: {
-              title: "Concept-02.png",
+              title: img.title,
               kind: "PNG Image",
               icon: "/assets/apps/image.png",
               subtitle: "Archived Study",
-              rows: [{ label: "Location", value: "Finder / Archive" }],
+              rows: [
+                {
+                  label: "Item",
+                  value: `${idx + 1} of ${ARCHIVE_IMAGES.length}`,
+                },
+                { label: "Location", value: "Finder / Archive" },
+              ],
               primaryAction: {
-                label: "Quick Look",
+                label: "Open in Preview",
                 onClick: () =>
                   openWindow(
                     "imgfile",
                     {
                       kind: "img",
-                      title: "Concept-02.png",
-                      imageUrl: "/assets/placeholders/trash-2.png",
-                      caption: "Archived early exploration (Placeholder)",
+                      title: img.title,
+                      imageUrl: img.imageUrl,
+                      caption: img.caption,
+                      items: ARCHIVE_IMAGES,
+                      initialIndex: idx,
                     },
-                    "Concept-02.png"
+                    img.title
                   ),
               },
             },
-          },
+          })),
           {
             id: "archive-readme",
             label: "Archive-Notes.txt",
@@ -648,7 +782,6 @@ export function FinderWindow() {
                   subtitle: "Retired Explorations",
                   paragraphs: [
                     "This folder stores retired UI explorations, rejected visual studies, and early prototype snapshots.",
-                    "Placeholder media will be replaced with curated process snapshots in Phase 5.",
                   ],
                 },
                 "Archive-Notes.txt"
@@ -670,7 +803,6 @@ export function FinderWindow() {
                       subtitle: "Retired Explorations",
                       paragraphs: [
                         "This folder stores retired UI explorations, rejected visual studies, and early prototype snapshots.",
-                        "Placeholder media will be replaced with curated process snapshots in Phase 5.",
                       ],
                     },
                     "Archive-Notes.txt"
@@ -724,7 +856,7 @@ export function FinderWindow() {
       entries.push({
         kind: "item",
         id: "casestudy",
-        label: "Open Case Study",
+        label: "Open Case Study in Safari",
         icon: <BookOpen className="size-3.5" />,
         onSelect: item.onOpenCaseStudy,
       });
@@ -734,7 +866,7 @@ export function FinderWindow() {
       entries.push({
         kind: "item",
         id: "quicklook",
-        label: "Quick Look",
+        label: "Quick Look in Preview",
         shortcut: "Space",
         icon: <Eye className="size-3.5" />,
         onSelect: item.onQuickLook,
@@ -790,7 +922,15 @@ export function FinderWindow() {
       },
     ];
 
-    if (currentRoute.type === "project") {
+    if (currentRoute.type === "project-media" && activeProject) {
+      entries.push({
+        kind: "item",
+        id: "back-project",
+        label: `Back to ${activeProject.shortName}`,
+        icon: <ArrowLeft className="size-3.5" />,
+        onSelect: () => navigate({ type: "project", slug: activeProject.slug }),
+      });
+    } else if (currentRoute.type === "project") {
       entries.push({
         kind: "item",
         id: "all-work",
@@ -948,7 +1088,8 @@ export function FinderWindow() {
           <ul className="space-y-0.5">
             {DEMO_PROJECTS.map((project) => {
               const isSelected =
-                currentRoute.type === "project" &&
+                (currentRoute.type === "project" ||
+                  currentRoute.type === "project-media") &&
                 currentRoute.slug === project.slug;
               return (
                 <li key={project.id}>
@@ -1012,25 +1153,72 @@ export function FinderWindow() {
           </div>
         ) : null}
 
+        {currentRoute.type === "project-media" && activeProject ? (
+          <div className="border-divider bg-surface-muted/65 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border p-3.5">
+            <div className="min-w-0">
+              <h3 className="text-text-primary truncate text-sm font-semibold">
+                {activeProject.shortName} · UI &amp; Mockups
+              </h3>
+              <p className="text-text-secondary mt-0.5 text-xs">
+                Click any screen to open in macOS Preview with ← / → gallery
+                browsing.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                navigate({ type: "project", slug: activeProject.slug })
+              }
+              className="border-divider bg-surface text-text-primary hover:bg-surface-elevated focus-visible:outline-ring inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2"
+            >
+              <ArrowLeft className="size-3.5" aria-hidden="true" />
+              {activeProject.shortName}
+            </button>
+          </div>
+        ) : null}
+
         {currentItems.length > 0 ? (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+          <div
+            className={cn(
+              "grid gap-3",
+              currentRoute.type === "project-media"
+                ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
+                : "grid-cols-2 sm:grid-cols-3 md:grid-cols-4"
+            )}
+          >
             {currentItems.map((item) => {
               const cardContent = (
                 <>
-                  <div className="relative flex size-16 items-center justify-center">
-                    <Image
-                      src={item.icon}
-                      alt=""
-                      width={64}
-                      height={64}
-                      className="size-14 object-contain drop-shadow-sm transition-transform duration-150 group-hover:scale-105"
-                    />
-                    {item.href ? (
-                      <span className="border-divider bg-surface text-text-secondary absolute -right-1 -bottom-0.5 flex size-5 items-center justify-center rounded-full border shadow-xs">
-                        <ExternalLink className="size-2.5" aria-hidden="true" />
-                      </span>
-                    ) : null}
-                  </div>
+                  {item.thumbnailUrl ? (
+                    <div className="border-divider bg-surface-muted relative aspect-[16/10] w-full overflow-hidden rounded-lg border shadow-xs">
+                      <Image
+                        src={item.thumbnailUrl}
+                        alt={item.label}
+                        fill
+                        sizes="(max-width: 768px) 44vw, 220px"
+                        className="object-cover object-top transition-transform duration-200 group-hover:scale-[1.04]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="relative flex size-16 items-center justify-center">
+                      <Image
+                        src={item.icon}
+                        alt=""
+                        width={64}
+                        height={64}
+                        className="size-14 object-contain drop-shadow-sm transition-transform duration-150 group-hover:scale-105"
+                      />
+                      {item.href ? (
+                        <span className="border-divider bg-surface text-text-secondary absolute -right-1 -bottom-0.5 flex size-5 items-center justify-center rounded-full border shadow-xs">
+                          <ExternalLink
+                            className="size-2.5"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      ) : null}
+                    </div>
+                  )}
                   <span className="text-text-primary mt-2 line-clamp-2 text-center text-xs font-medium">
                     {item.label}
                   </span>
@@ -1103,7 +1291,7 @@ export function FinderWindow() {
               ? () => navigate({ type: "project", slug: inspectedProject.slug })
               : undefined
           }
-          onOpenCaseStudy={openCaseStudyPreview}
+          onOpenCaseStudy={openCaseStudyInSafari}
         />
       ) : null}
     </WindowFrame>

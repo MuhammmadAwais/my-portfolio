@@ -38,6 +38,12 @@ export interface WindowSize {
 
 export type FinderLocationId = "work" | "about" | "resume" | "archive";
 
+export interface PreviewImageItem {
+  title: string;
+  imageUrl: string;
+  caption?: string;
+}
+
 export type WindowPayload =
   | {
       kind: "txt";
@@ -51,6 +57,8 @@ export type WindowPayload =
       title: string;
       imageUrl: string;
       caption?: string;
+      items?: readonly PreviewImageItem[];
+      initialIndex?: number;
     }
   | {
       kind: "project";

@@ -1,17 +1,20 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import {
   Box,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   ExternalLink,
   Info,
   Maximize2,
   Minus,
+  PanelLeft,
   Plus,
   RotateCcw,
   RotateCw,
@@ -25,6 +28,7 @@ import {
 import { ABOUT_PROFILE } from "@/config/portfolio-data";
 import { WindowFrame, useWindowStore } from "@/features/window-manager";
 import { cn } from "@/lib/utils";
+import type { PreviewImageItem, WindowPayload } from "@/types";
 
 const DynamicModelQuickLookScene = dynamic(
   () =>
@@ -61,7 +65,6 @@ interface PreviewViewState {
   panY: number;
   naturalWidth: number;
   naturalHeight: number;
-  showInspector: boolean;
 }
 
 const DEFAULT_PREVIEW_VIEW: PreviewViewState = {
@@ -72,7 +75,6 @@ const DEFAULT_PREVIEW_VIEW: PreviewViewState = {
   panY: 0,
   naturalWidth: 0,
   naturalHeight: 0,
-  showInspector: false,
 };
 
 const MIN_ZOOM = 0.5;
@@ -89,8 +91,12 @@ interface PanSession {
 
 /**
  * Exact macOS Sequoia Preview.app image viewer (`imgfile`) + 3D `.glb` Quick Look:
- * native unified Preview toolbar (Zoom −/Fit/+, Rotate ↺/↻, Inspector ⓘ, Open in New Tab),
- * click-and-drag panning when zoomed, Ctrl/Cmd+Wheel zoom, and keyboard shortcuts.
+ * - Multi-image folder/album browsing (collapsible left thumbnail filmstrip,
+ *   toolbar Prev/Next ‹ ›, subtle edge chevrons, ArrowLeft/ArrowRight keys,
+ *   and live `2 / 7` counter)
+ * - Native unified Preview toolbar (Zoom −/Fit/+, Rotate ↺/↻, Inspector ⓘ,
+ *   Open in New Tab), click-and-drag panning, Ctrl/Cmd+Wheel zoom, and
+ *   keyboard shortcuts (`+`, `-`, `0`, `R`, `←`, `→`).
  */
 export function ImgFileWindow() {
   const win = useWindowStore((s) => s.windows.imgfile);
@@ -98,7 +104,46 @@ export function ImgFileWindow() {
   const imgPayload = win.data?.kind === "img" ? win.data : null;
   const glbPayload = win.data?.kind === "glb" ? win.data : null;
 
-  const activeSrc = imgPayload?.imageUrl ?? "";
+  const galleryItems = useMemo<readonly PreviewImageItem[]>(() => {
+    if (!imgPayload) return [];
+    if (imgPayload.items && imgPayload.items.length > 0) {
+      return imgPayload.items;
+    }
+    return [
+      {
+        title: imgPayload.title,
+        imageUrl: imgPayload.imageUrl,
+        caption: imgPayload.caption,
+      },
+    ];
+  }, [imgPayload]);
+
+  const initialIndex = imgPayload
+    ? Math.min(
+        Math.max(0, imgPayload.initialIndex ?? 0),
+        Math.max(0, galleryItems.length - 1)
+      )
+    : 0;
+
+  const [galleryNav, setGalleryNav] = useState<{
+    baseData: WindowPayload;
+    index: number;
+  }>({ baseData: null, index: 0 });
+
+  const activeIndex =
+    galleryNav.baseData === win.data
+      ? Math.min(
+          Math.max(0, galleryNav.index),
+          Math.max(0, galleryItems.length - 1)
+        )
+      : initialIndex;
+
+  const currentItem = galleryItems[activeIndex] ?? null;
+  const hasMultiple = galleryItems.length > 1;
+  const activeSrc = currentItem?.imageUrl ?? "";
+
+  const [showFilmstrip, setShowFilmstrip] = useState(true);
+  const [showInspector, setShowInspector] = useState(false);
   const [viewState, setViewState] =
     useState<PreviewViewState>(DEFAULT_PREVIEW_VIEW);
   const [isDraggingPan, setIsDraggingPan] = useState(false);
@@ -119,6 +164,14 @@ export function ImgFileWindow() {
           : { ...DEFAULT_PREVIEW_VIEW, src: activeSrc };
       return { ...base, ...updater(base) };
     });
+  };
+
+  const selectIndex = (nextIdx: number) => {
+    if (galleryItems.length === 0) return;
+    const wrapped =
+      ((nextIdx % galleryItems.length) + galleryItems.length) %
+      galleryItems.length;
+    setGalleryNav({ baseData: win.data, index: wrapped });
   };
 
   const applyZoom = (nextRaw: number) => {
@@ -142,13 +195,31 @@ export function ImgFileWindow() {
 
   // Native Preview.app keyboard shortcuts while window is focused
   useEffect(() => {
-    if (!win.isOpen || win.isMinimized || !isFocused || !imgPayload) return;
+    if (!win.isOpen || win.isMinimized || !isFocused || !currentItem) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
 
-      if (e.key === "+" || e.key === "=") {
+      if (e.key === "ArrowRight" && galleryItems.length > 1) {
+        e.preventDefault();
+        setGalleryNav((prev) => {
+          const cur = prev.baseData === win.data ? prev.index : initialIndex;
+          return {
+            baseData: win.data,
+            index: (cur + 1) % galleryItems.length,
+          };
+        });
+      } else if (e.key === "ArrowLeft" && galleryItems.length > 1) {
+        e.preventDefault();
+        setGalleryNav((prev) => {
+          const cur = prev.baseData === win.data ? prev.index : initialIndex;
+          return {
+            baseData: win.data,
+            index: (cur - 1 + galleryItems.length) % galleryItems.length,
+          };
+        });
+      } else if (e.key === "+" || e.key === "=") {
         e.preventDefault();
         setViewState((prev) => {
           const base =
@@ -195,7 +266,16 @@ export function ImgFileWindow() {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [win.isOpen, win.isMinimized, isFocused, imgPayload, activeSrc]);
+  }, [
+    win.isOpen,
+    win.isMinimized,
+    win.data,
+    isFocused,
+    currentItem,
+    galleryItems.length,
+    initialIndex,
+    activeSrc,
+  ]);
 
   const handleCanvasPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (view.zoom <= 1 || e.button !== 0) return;
@@ -231,28 +311,73 @@ export function ImgFileWindow() {
     setIsDraggingPan(false);
   };
 
-  const headerTitle = imgPayload?.title ?? glbPayload?.title ?? win.title;
+  const headerTitle = currentItem?.title ?? glbPayload?.title ?? win.title;
   const zoomPercent = Math.round(view.zoom * 100);
   const normalizedRotation = ((view.rotation % 360) + 360) % 360;
 
   const headerContent = (
     <div className="flex w-full items-center justify-between gap-2">
-      <div className="flex min-w-0 items-baseline gap-2">
-        <h2 className="text-text-primary truncate text-[13px] font-semibold tracking-[-0.005em]">
-          {headerTitle}
-        </h2>
-        {imgPayload ? (
-          <span className="text-text-muted hidden shrink-0 font-mono text-[11px] tabular-nums sm:inline">
-            {zoomPercent}%
-          </span>
+      <div className="flex min-w-0 items-center gap-1.5">
+        {hasMultiple ? (
+          <button
+            type="button"
+            data-no-drag
+            onClick={() => setShowFilmstrip((v) => !v)}
+            aria-label="Toggle thumbnails sidebar"
+            aria-pressed={showFilmstrip}
+            title="Show/Hide Thumbnails"
+            className={cn(
+              "focus-visible:outline-ring hidden rounded-md p-1.5 transition-colors focus-visible:outline-2 sm:inline-flex",
+              showFilmstrip
+                ? "bg-surface-elevated/80 text-text-primary"
+                : "text-text-secondary hover:bg-surface-elevated/60 hover:text-text-primary"
+            )}
+          >
+            <PanelLeft className="size-3.5" aria-hidden="true" />
+          </button>
         ) : null}
+
+        <div className="flex min-w-0 items-baseline gap-2">
+          <h2 className="text-text-primary truncate text-[13px] font-semibold tracking-[-0.005em]">
+            {headerTitle}
+          </h2>
+          {hasMultiple ? (
+            <span className="text-text-muted shrink-0 font-mono text-[11px] tabular-nums">
+              {activeIndex + 1} / {galleryItems.length}
+            </span>
+          ) : null}
+        </div>
       </div>
 
-      {imgPayload ? (
+      {currentItem ? (
         <div
           className="text-text-secondary flex shrink-0 items-center gap-0.5"
           data-no-drag
         >
+          {hasMultiple ? (
+            <>
+              <button
+                type="button"
+                onClick={() => selectIndex(activeIndex - 1)}
+                aria-label="Previous image"
+                title="Previous Image (←)"
+                className="hover:bg-surface-elevated/75 hover:text-text-primary focus-visible:outline-ring rounded-md p-1.5 transition-colors focus-visible:outline-2"
+              >
+                <ChevronLeft className="size-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => selectIndex(activeIndex + 1)}
+                aria-label="Next image"
+                title="Next Image (→)"
+                className="hover:bg-surface-elevated/75 hover:text-text-primary focus-visible:outline-ring rounded-md p-1.5 transition-colors focus-visible:outline-2"
+              >
+                <ChevronRight className="size-3.5" aria-hidden="true" />
+              </button>
+              <span className="bg-divider mx-1 h-4 w-px" aria-hidden="true" />
+            </>
+          ) : null}
+
           <button
             type="button"
             onClick={() => applyZoom(view.zoom - ZOOM_STEP)}
@@ -269,7 +394,7 @@ export function ImgFileWindow() {
             onClick={resetFit}
             aria-label="Zoom to fit"
             title="Zoom to Fit (0)"
-            className="hover:bg-surface-elevated/75 hover:text-text-primary focus-visible:outline-ring rounded-md px-1.5 py-1 font-mono text-[11px] font-medium tabular-nums transition-colors focus-visible:outline-2"
+            className="hover:bg-surface-elevated/75 hover:text-text-primary focus-visible:outline-ring hidden rounded-md px-1.5 py-1 font-mono text-[11px] font-medium tabular-nums transition-colors focus-visible:outline-2 sm:inline-block"
           >
             {view.zoom === 1 ? "Fit" : `${zoomPercent}%`}
           </button>
@@ -285,14 +410,17 @@ export function ImgFileWindow() {
             <ZoomIn className="size-3.5" aria-hidden="true" />
           </button>
 
-          <span className="bg-divider mx-1 h-4 w-px" aria-hidden="true" />
+          <span
+            className="bg-divider mx-1 hidden h-4 w-px md:inline-block"
+            aria-hidden="true"
+          />
 
           <button
             type="button"
             onClick={() => rotateBy(-90)}
             aria-label="Rotate left"
             title="Rotate Left"
-            className="hover:bg-surface-elevated/75 hover:text-text-primary focus-visible:outline-ring rounded-md p-1.5 transition-colors focus-visible:outline-2"
+            className="hover:bg-surface-elevated/75 hover:text-text-primary focus-visible:outline-ring hidden rounded-md p-1.5 transition-colors focus-visible:outline-2 md:inline-flex"
           >
             <RotateCcw className="size-3.5" aria-hidden="true" />
           </button>
@@ -302,7 +430,7 @@ export function ImgFileWindow() {
             onClick={() => rotateBy(90)}
             aria-label="Rotate right"
             title="Rotate Right (R)"
-            className="hover:bg-surface-elevated/75 hover:text-text-primary focus-visible:outline-ring rounded-md p-1.5 transition-colors focus-visible:outline-2"
+            className="hover:bg-surface-elevated/75 hover:text-text-primary focus-visible:outline-ring hidden rounded-md p-1.5 transition-colors focus-visible:outline-2 md:inline-flex"
           >
             <RotateCw className="size-3.5" aria-hidden="true" />
           </button>
@@ -311,15 +439,13 @@ export function ImgFileWindow() {
 
           <button
             type="button"
-            onClick={() =>
-              patchView((cur) => ({ showInspector: !cur.showInspector }))
-            }
+            onClick={() => setShowInspector((v) => !v)}
             aria-label="Toggle image inspector"
-            aria-pressed={view.showInspector}
+            aria-pressed={showInspector}
             title="Show Inspector"
             className={cn(
               "focus-visible:outline-ring rounded-md p-1.5 transition-colors focus-visible:outline-2",
-              view.showInspector
+              showInspector
                 ? "bg-os-accent-soft text-os-accent"
                 : "hover:bg-surface-elevated/75 hover:text-text-primary"
             )}
@@ -328,7 +454,7 @@ export function ImgFileWindow() {
           </button>
 
           <a
-            href={imgPayload.imageUrl}
+            href={currentItem.imageUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Open original image in new tab"
@@ -350,10 +476,10 @@ export function ImgFileWindow() {
     <WindowFrame
       id="imgfile"
       headerContent={headerContent}
-      bodyClassName="macos-preview-canvas relative flex flex-col overflow-hidden"
+      bodyClassName="flex overflow-hidden"
     >
       {glbPayload ? (
-        <div className="flex h-full w-full flex-col gap-2.5 p-4">
+        <div className="macos-preview-canvas flex h-full w-full flex-col gap-2.5 p-4">
           <div className="border-divider bg-surface relative min-h-0 w-full flex-1 overflow-hidden rounded-xl border">
             <Scene3DBoundary
               sceneId="quicklook-glb"
@@ -373,118 +499,215 @@ export function ImgFileWindow() {
             </p>
           ) : null}
         </div>
-      ) : imgPayload ? (
-        <div
-          onPointerDown={handleCanvasPointerDown}
-          onPointerMove={handleCanvasPointerMove}
-          onPointerUp={finishPan}
-          onPointerCancel={finishPan}
-          onDoubleClick={() => applyZoom(view.zoom > 1 ? 1 : 1.75)}
-          onWheel={(e) => {
-            if (!e.ctrlKey && !e.metaKey) return;
-            e.preventDefault();
-            applyZoom(view.zoom + (e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP));
-          }}
-          className={cn(
-            "relative flex h-full w-full flex-1 items-center justify-center overflow-hidden p-5 select-none",
-            view.zoom > 1
-              ? isDraggingPan
-                ? "cursor-grabbing"
-                : "cursor-grab"
-              : "cursor-zoom-in"
-          )}
-        >
+      ) : currentItem ? (
+        <>
+          {/* Authentic macOS Preview.app Collapsible Left Thumbnail Filmstrip */}
+          {hasMultiple && showFilmstrip ? (
+            <aside
+              aria-label="Folder image thumbnails"
+              className="border-divider bg-sidebar hidden w-28 shrink-0 flex-col gap-3 overflow-y-auto border-r px-3 py-3.5 select-none sm:flex"
+            >
+              {galleryItems.map((item, idx) => {
+                const isSelected = idx === activeIndex;
+                return (
+                  <button
+                    key={`${item.imageUrl}-${idx}`}
+                    type="button"
+                    onClick={() => selectIndex(idx)}
+                    aria-label={`View ${item.title}`}
+                    aria-current={isSelected ? "true" : undefined}
+                    className="group/thumb focus-visible:outline-ring flex flex-col items-center gap-1 focus-visible:outline-2"
+                  >
+                    <div
+                      className={cn(
+                        "bg-surface-muted relative aspect-[16/10] w-full overflow-hidden rounded-[4px] transition-all",
+                        isSelected
+                          ? "ring-os-accent ring-2 ring-offset-2 ring-offset-transparent"
+                          : "opacity-75 ring-1 ring-black/15 group-hover/thumb:opacity-100 dark:ring-white/10"
+                      )}
+                    >
+                      <Image
+                        src={item.imageUrl}
+                        alt={item.title}
+                        fill
+                        sizes="96px"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                    <span
+                      className={cn(
+                        "py-0.2 rounded px-1.5 font-mono text-[10px] tabular-nums transition-colors",
+                        isSelected
+                          ? "bg-os-accent text-os-accent-foreground font-medium"
+                          : "text-text-muted group-hover/thumb:text-text-primary"
+                      )}
+                    >
+                      {idx + 1}
+                    </span>
+                  </button>
+                );
+              })}
+            </aside>
+          ) : null}
+
+          {/* Interactive Preview Matte Canvas */}
           <div
-            style={{
-              transform: `translate3d(${view.panX}px, ${view.panY}px, 0) scale(${view.zoom}) rotate(${view.rotation}deg)`,
+            onPointerDown={handleCanvasPointerDown}
+            onPointerMove={handleCanvasPointerMove}
+            onPointerUp={finishPan}
+            onPointerCancel={finishPan}
+            onDoubleClick={() => applyZoom(view.zoom > 1 ? 1 : 1.75)}
+            onWheel={(e) => {
+              if (!e.ctrlKey && !e.metaKey) return;
+              e.preventDefault();
+              applyZoom(view.zoom + (e.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP));
             }}
             className={cn(
-              "flex h-full w-full items-center justify-center will-change-transform",
-              !isDraggingPan && "transition-transform duration-200 ease-out"
+              "macos-preview-canvas group/canvas relative flex h-full w-full flex-1 items-center justify-center overflow-hidden p-5 select-none",
+              view.zoom > 1
+                ? isDraggingPan
+                  ? "cursor-grabbing"
+                  : "cursor-grab"
+                : "cursor-zoom-in"
             )}
           >
-            <Image
-              src={imgPayload.imageUrl}
-              alt={imgPayload.title}
-              width={1440}
-              height={960}
-              draggable={false}
-              onLoad={(e) => {
-                const img = e.currentTarget;
-                if (
-                  img.naturalWidth > 0 &&
-                  (view.naturalWidth !== img.naturalWidth ||
-                    view.naturalHeight !== img.naturalHeight)
-                ) {
-                  patchView(() => ({
-                    naturalWidth: img.naturalWidth,
-                    naturalHeight: img.naturalHeight,
-                  }));
-                }
+            <div
+              style={{
+                transform: `translate3d(${view.panX}px, ${view.panY}px, 0) scale(${view.zoom}) rotate(${view.rotation}deg)`,
               }}
-              className="shadow-window pointer-events-none h-auto max-h-full w-auto max-w-full rounded-[4px] object-contain"
-            />
-          </div>
+              className={cn(
+                "flex h-full w-full items-center justify-center will-change-transform",
+                !isDraggingPan && "transition-transform duration-200 ease-out"
+              )}
+            >
+              <Image
+                key={currentItem.imageUrl}
+                src={currentItem.imageUrl}
+                alt={currentItem.title}
+                width={1440}
+                height={960}
+                draggable={false}
+                onLoad={(e) => {
+                  const img = e.currentTarget;
+                  if (
+                    img.naturalWidth > 0 &&
+                    (view.naturalWidth !== img.naturalWidth ||
+                      view.naturalHeight !== img.naturalHeight)
+                  ) {
+                    patchView(() => ({
+                      naturalWidth: img.naturalWidth,
+                      naturalHeight: img.naturalHeight,
+                    }));
+                  }
+                }}
+                className="shadow-window pointer-events-none h-auto max-h-full w-auto max-w-full rounded-[4px] object-contain"
+              />
+            </div>
 
-          {/* Floating macOS Preview.app Inspector Overlay (toggled via ⓘ) */}
-          {view.showInspector ? (
-            <div className="border-glass-highlight bg-window/92 text-text-primary shadow-window-focused absolute right-3.5 bottom-3.5 z-20 w-60 rounded-xl border p-3.5 text-xs backdrop-blur-2xl">
-              <div className="border-divider mb-2 flex items-center justify-between border-b pb-1.5">
-                <span className="font-semibold">General Info</span>
+            {/* Quiet Translucent Canvas Edge Step Chevrons */}
+            {hasMultiple && view.zoom <= 1 ? (
+              <>
                 <button
                   type="button"
-                  onClick={() => patchView(() => ({ showInspector: false }))}
-                  className="text-text-muted hover:text-text-primary text-[11px]"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    selectIndex(activeIndex - 1);
+                  }}
+                  aria-label="Previous image"
+                  className="border-glass-highlight bg-window/80 text-text-primary hover:bg-window shadow-window focus-visible:outline-ring absolute top-1/2 left-3 z-20 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border opacity-0 backdrop-blur-xl transition-opacity duration-150 group-hover/canvas:opacity-100 focus-visible:opacity-100 focus-visible:outline-2"
                 >
-                  Done
+                  <ChevronLeft className="size-4" aria-hidden="true" />
                 </button>
-              </div>
-              <dl className="space-y-1.5 text-[11px]">
-                <div className="flex justify-between gap-2">
-                  <dt className="text-text-muted">File</dt>
-                  <dd className="truncate font-medium">{imgPayload.title}</dd>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    selectIndex(activeIndex + 1);
+                  }}
+                  aria-label="Next image"
+                  className="border-glass-highlight bg-window/80 text-text-primary hover:bg-window shadow-window focus-visible:outline-ring absolute top-1/2 right-3 z-20 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border opacity-0 backdrop-blur-xl transition-opacity duration-150 group-hover/canvas:opacity-100 focus-visible:opacity-100 focus-visible:outline-2"
+                >
+                  <ChevronRight className="size-4" aria-hidden="true" />
+                </button>
+              </>
+            ) : null}
+
+            {/* Floating macOS Preview.app Inspector Overlay (toggled via ⓘ) */}
+            {showInspector ? (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="border-glass-highlight bg-window/92 text-text-primary shadow-window-focused absolute right-3.5 bottom-3.5 z-20 w-60 rounded-xl border p-3.5 text-xs backdrop-blur-2xl"
+              >
+                <div className="border-divider mb-2 flex items-center justify-between border-b pb-1.5">
+                  <span className="font-semibold">General Info</span>
+                  <button
+                    type="button"
+                    onClick={() => setShowInspector(false)}
+                    className="text-text-muted hover:text-text-primary text-[11px]"
+                  >
+                    Done
+                  </button>
                 </div>
-                {view.naturalWidth > 0 ? (
+                <dl className="space-y-1.5 text-[11px]">
                   <div className="flex justify-between gap-2">
-                    <dt className="text-text-muted">Dimensions</dt>
-                    <dd className="font-mono tabular-nums">
-                      {view.naturalWidth} × {view.naturalHeight} px
+                    <dt className="text-text-muted">File</dt>
+                    <dd className="truncate font-medium">
+                      {currentItem.title}
                     </dd>
                   </div>
+                  {hasMultiple ? (
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-text-muted">Item</dt>
+                      <dd className="font-mono tabular-nums">
+                        {activeIndex + 1} of {galleryItems.length}
+                      </dd>
+                    </div>
+                  ) : null}
+                  {view.naturalWidth > 0 ? (
+                    <div className="flex justify-between gap-2">
+                      <dt className="text-text-muted">Dimensions</dt>
+                      <dd className="font-mono tabular-nums">
+                        {view.naturalWidth} × {view.naturalHeight} px
+                      </dd>
+                    </div>
+                  ) : null}
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-text-muted">Scale</dt>
+                    <dd className="font-mono tabular-nums">{zoomPercent}%</dd>
+                  </div>
+                  <div className="flex justify-between gap-2">
+                    <dt className="text-text-muted">Orientation</dt>
+                    <dd className="font-mono tabular-nums">
+                      {normalizedRotation}°
+                    </dd>
+                  </div>
+                </dl>
+                {currentItem.caption ? (
+                  <p className="border-divider text-text-secondary mt-2.5 border-t pt-2 text-[11px] leading-relaxed">
+                    {currentItem.caption}
+                  </p>
                 ) : null}
-                <div className="flex justify-between gap-2">
-                  <dt className="text-text-muted">Scale</dt>
-                  <dd className="font-mono tabular-nums">{zoomPercent}%</dd>
-                </div>
-                <div className="flex justify-between gap-2">
-                  <dt className="text-text-muted">Orientation</dt>
-                  <dd className="font-mono tabular-nums">
-                    {normalizedRotation}°
-                  </dd>
-                </div>
-              </dl>
-              {imgPayload.caption ? (
-                <p className="border-divider text-text-secondary mt-2.5 border-t pt-2 text-[11px] leading-relaxed">
-                  {imgPayload.caption}
-                </p>
-              ) : null}
-            </div>
-          ) : null}
+              </div>
+            ) : null}
 
-          {/* Quiet Fit Hint Pill only while zoomed */}
-          {view.zoom !== 1 ? (
-            <button
-              type="button"
-              onClick={resetFit}
-              className="border-glass-highlight bg-window/85 text-text-primary hover:bg-window shadow-window absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] tabular-nums backdrop-blur-xl transition-colors"
-            >
-              <Maximize2 className="size-3" aria-hidden="true" />
-              <span>Reset ({zoomPercent}%)</span>
-            </button>
-          ) : null}
-        </div>
+            {/* Quiet Fit Hint Pill only while zoomed */}
+            {view.zoom !== 1 ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  resetFit();
+                }}
+                className="border-glass-highlight bg-window/85 text-text-primary hover:bg-window shadow-window absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] tabular-nums backdrop-blur-xl transition-colors"
+              >
+                <Maximize2 className="size-3" aria-hidden="true" />
+                <span>Reset ({zoomPercent}%)</span>
+              </button>
+            ) : null}
+          </div>
+        </>
       ) : (
-        <div className="flex h-full items-center justify-center">
+        <div className="macos-preview-canvas flex h-full w-full items-center justify-center">
           <p className="text-text-muted text-xs">No preview item selected.</p>
         </div>
       )}
@@ -588,7 +811,6 @@ export function TxtFileWindow() {
       <div className="border-divider bg-surface-muted/70 text-text-secondary flex shrink-0 flex-col border-b select-none">
         <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-1.5 text-[11px]">
           <div className="flex items-center gap-1.5">
-            {/* Font Family Segmented Picker */}
             <div
               role="group"
               aria-label="Document typeface"
@@ -620,7 +842,6 @@ export function TxtFileWindow() {
 
             <span className="bg-divider mx-0.5 h-3.5 w-px" aria-hidden="true" />
 
-            {/* Font Size Stepper */}
             <div
               role="group"
               aria-label="Font size"
@@ -659,7 +880,6 @@ export function TxtFileWindow() {
           </span>
         </div>
 
-        {/* Classic macOS TextEdit Horizontal Ruler Tick Strip */}
         <div
           aria-hidden="true"
           className="macos-textedit-ruler border-divider/70 h-3 w-full border-t"

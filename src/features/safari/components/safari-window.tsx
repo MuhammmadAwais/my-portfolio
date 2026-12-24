@@ -17,9 +17,9 @@ import {
   Shield,
 } from "lucide-react";
 import { DEMO_PROJECTS, getProjectBySlug } from "@/config/portfolio-data";
-import { WindowFrame } from "@/features/window-manager";
+import { WindowFrame, useWindowStore } from "@/features/window-manager";
 import { cn } from "@/lib/utils";
-import type { PortfolioProject } from "@/types";
+import type { PortfolioProject, WindowPayload } from "@/types";
 
 function CaseStudyLoadingFallback() {
   return (
@@ -39,42 +39,76 @@ const DynamicCaseStudyReader = dynamic(
   }
 );
 
+function initialNavFromPayload(data: WindowPayload): {
+  baseData: WindowPayload;
+  history: readonly (string | null)[];
+  index: number;
+} {
+  if (data?.kind === "project") {
+    return {
+      baseData: data,
+      history: [null, data.slug],
+      index: 1,
+    };
+  }
+  return {
+    baseData: data,
+    history: [null],
+    index: 0,
+  };
+}
+
 /**
  * macOS Safari Case Studies browser (`safari`):
  * authentic Safari address bar + working Back/Forward history, live Case Study
- * directory filtering across all flagship projects, and inline lazy-loaded
- * `CaseStudyReader` with direct links to full-page articles & showcases.
+ * directory filtering across all flagship projects, deep-link support from
+ * Finder/Desktop/Photos (`{ kind: "project", slug }`), and inline lazy-loaded
+ * `CaseStudyReader` with direct links to full-page articles.
  */
 export function SafariWindow() {
+  const winData = useWindowStore((s) => s.windows.safari.data);
   const [query, setQuery] = useState("");
   const [isAddressFocused, setIsAddressFocused] = useState(false);
-  const [history, setHistory] = useState<readonly (string | null)[]>([null]);
-  const [historyIndex, setHistoryIndex] = useState(0);
+  const [navState, setNavState] = useState(() =>
+    initialNavFromPayload(winData)
+  );
 
-  const activeSlug = history[historyIndex] ?? null;
+  const effectiveNav =
+    navState.baseData === winData ? navState : initialNavFromPayload(winData);
+
+  const activeSlug = effectiveNav.history[effectiveNav.index] ?? null;
   const selectedProject: PortfolioProject | null = activeSlug
     ? (getProjectBySlug(activeSlug) ?? null)
     : null;
 
-  const canGoBack = historyIndex > 0;
-  const canGoForward = historyIndex < history.length - 1;
+  const canGoBack = effectiveNav.index > 0;
+  const canGoForward = effectiveNav.index < effectiveNav.history.length - 1;
 
   const navigateToSlug = (slug: string | null) => {
     if (slug === activeSlug) return;
-    const truncated = history.slice(0, historyIndex + 1);
-    setHistory([...truncated, slug]);
-    setHistoryIndex(truncated.length);
+    const truncated = effectiveNav.history.slice(0, effectiveNav.index + 1);
+    setNavState({
+      baseData: winData,
+      history: [...truncated, slug],
+      index: truncated.length,
+    });
     setQuery("");
   };
 
   const goBack = () => {
     if (!canGoBack) return;
-    setHistoryIndex((i) => i - 1);
+    setNavState({
+      ...effectiveNav,
+      index: effectiveNav.index - 1,
+    });
   };
 
   const goForward = () => {
     if (!canGoForward) return;
-    setHistoryIndex((i) => i + 1);
+    setNavState({
+      ...effectiveNav,
+      index: effectiveNav.index + 1,
+    });
   };
 
   const normalizedQuery = query.trim().toLowerCase();

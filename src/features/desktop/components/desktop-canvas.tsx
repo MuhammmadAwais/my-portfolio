@@ -221,9 +221,9 @@ export function DesktopCanvas() {
   const openProjectCaseStudy = useCallback(
     (project: PortfolioProject) => {
       openWindow(
-        "casestudy",
+        "safari",
         { kind: "project", slug: project.slug },
-        `${project.shortName} — Case Study`
+        "Safari — Case Studies"
       );
     },
     [openWindow]
@@ -231,13 +231,31 @@ export function DesktopCanvas() {
 
   const openProjectQuickLook = useCallback(
     (project: PortfolioProject) => {
+      const slides = (project.caseStudy.gallerySlides ?? []).map((slide) => ({
+        title: slide.title,
+        imageUrl: slide.image,
+        caption: slide.caption,
+      }));
+      const items =
+        slides.length > 0
+          ? slides
+          : [
+              {
+                title: project.name,
+                imageUrl: project.posterImage,
+                caption: project.tagline,
+              },
+            ];
+      const first = items[0];
       openWindow(
         "imgfile",
         {
           kind: "img",
-          title: `${project.shortName} — Preview`,
-          imageUrl: project.posterImage,
-          caption: project.tagline,
+          title: first?.title ?? `${project.shortName} — Preview`,
+          imageUrl: first?.imageUrl ?? project.posterImage,
+          caption: first?.caption ?? project.tagline,
+          items,
+          initialIndex: 0,
         },
         `${project.shortName} — Preview`
       );

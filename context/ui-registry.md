@@ -82,8 +82,8 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 ### FinderWindow & Quick Look
 
 - **Files:** `src/features/finder/components/finder-window.tsx`, `src/features/finder/components/quick-look-windows.tsx`
-- **Last updated:** 2026-12-08
-- **Role:** Portfolio Finder workspace with frosted left sidebar (`Work`, `About me`, `Resume`, `Archive` + Projects list), back/forward history, live search filter, and Quick-Look child windows (`ImgFileWindow`, `TxtFileWindow`).
+- **Last updated:** 2026-12-24
+- **Role:** Portfolio Finder workspace with frosted left sidebar (`Work`, `About me`, `Resume`, `Archive` + Projects list), back/forward history, live search filter, per-project `UI & Mockups` subfolder holding all project screens as visual thumbnails, unified Safari Case Study routing, genuine-only `About me` (`Bio.txt`, `Highlights.txt`, `Resume.pdf`), and multi-image Preview.app + TextEdit Quick-Look windows.
 
 | Property         | Classes                                                                                                                                   |
 | :--------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -172,7 +172,18 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 
 - **File:** `src/features/finder/components/quick-look-windows.tsx`
 - **Last updated:** 2026-12-24
-- **Role:** Exact macOS Preview.app image viewer (`ImgFileWindow`: Zoom `−`/Fit/`+` `50%–300%`, drag-to-pan, Rotate `↺`/`↻`, Inspector `ⓘ`, keyboard shortcuts `+`/`-`/`0`/`R`, plus 3D `.glb` Quick Look) and exact macOS TextEdit.app `.txt` viewer (`TxtFileWindow`: `Copy Text`, `SF Sans`/`Serif`/`Mono` picker, `13–17pt` font stepper, word/paragraph counter, `.macos-textedit-ruler`).
+- **Role:** Exact macOS Preview.app multi-image viewer (`ImgFileWindow`: collapsible left thumbnail filmstrip, Prev/Next `‹`/`›` & `←`/`→` keyboard stepping, `2 / 7` counter, Zoom `−`/Fit/`+` `50%–300%`, drag-to-pan, Rotate `↺`/`↻`, Inspector `ⓘ`, keyboard shortcuts `+`/`-`/`0`/`R`, plus 3D `.glb` Quick Look) and exact macOS TextEdit.app `.txt` viewer (`TxtFileWindow`: `Copy Text`, `SF Sans`/`Serif`/`Mono` picker, `13–17pt` font stepper, word/paragraph counter, `.macos-textedit-ruler`).
+
+### PhotosWindow (macOS Sequoia Photos.app Replica)
+
+- **File:** `src/features/photos/components/photos-window.tsx`
+- **Last updated:** 2026-12-24
+- **Role:** Complete macOS Sequoia Photos app indexing all 36 real project screens across smart collections (`Library`, `Highlights`, `Systems`, and live `localStorage`-persisted `Favorites` with 1-click Heart toggles) and `ALBUMS` (`All Albums` visual cover grid + 5 per-project folders), native Grid Zoom density slider, Square/Aspect toggle, single-click selection + double-click/`Space` multi-image Preview launch, and native right-click context menus.
+
+| Property         | Classes                                                                                                                                  |
+| :--------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
+| Sidebar Sections | `PHOTOS` (`Library`, `Highlights`, `Systems`, `Favorites`) + `ALBUMS` (`All Albums` + 5 project folders) with live `tabular-nums` counts |
+| Photo Tile       | `border-divider bg-surface-muted group relative overflow-hidden rounded-xl border` + 1-click `Heart` badge + `ring-os-accent` selection  |
 
 | Property       | Classes                                                                                                                                |
 | :------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
