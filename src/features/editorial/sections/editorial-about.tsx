@@ -76,7 +76,7 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
         {/* Card 1 — Tech Stack (Expanded across both left columns) */}
         <div className="md:col-span-2 xl:col-span-2 xl:row-span-3">
           <div className="editorial-grid-container">
-            <div className="bg-editorial-media-well relative h-[230px] w-full overflow-hidden rounded-xl sm:h-[276px]">
+            <div className="relative h-[230px] w-full overflow-hidden sm:h-[276px]">
               <ThemeAwareIllustration
                 lightSrc="/editorial/assets/tech-stack-light.webp"
                 darkSrc="/editorial/assets/tech-stack-dark.webp"
@@ -142,7 +142,7 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
         {/* Card 4 — Passion for Coding */}
         <div className="xl:col-span-2 xl:row-span-3">
           <div className="editorial-grid-container">
-            <div className="bg-editorial-media-well relative h-[200px] w-full overflow-hidden rounded-xl sm:h-[266px]">
+            <div className="relative h-[200px] w-full overflow-hidden sm:h-[266px]">
               <ThemeAwareIllustration
                 lightSrc="/editorial/assets/passion-light.webp"
                 darkSrc="/editorial/assets/grid3.png"
@@ -166,7 +166,7 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
         {/* Card 5 — Copy Email */}
         <div className="xl:col-span-1 xl:row-span-2">
           <div className="editorial-grid-container">
-            <div className="bg-editorial-media-well relative h-[160px] w-full overflow-hidden rounded-xl sm:h-[190px] md:h-[144px]">
+            <div className="relative h-[160px] w-full overflow-hidden sm:h-[190px] md:h-[144px]">
               <ThemeAwareIllustration
                 lightSrc="/editorial/assets/contact-light.webp"
                 darkSrc="/editorial/assets/grid4.png"

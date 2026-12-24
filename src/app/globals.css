@@ -55,7 +55,6 @@
   --editorial-muted: #d4ccc0;
   --editorial-badge: #ebe6de;
   --editorial-stage: #e9e4dc;
-  --editorial-media-well: transparent;
   --editorial-glass: rgba(23, 23, 28, 0.06);
   --editorial-overlay: rgba(244, 241, 236, 0.86);
   --editorial-text: #141519;
@@ -149,7 +148,6 @@
   --editorial-muted: #3a3a49;
   --editorial-badge: #1a1a1a;
   --editorial-stage: #0e0e10;
-  --editorial-media-well: transparent;
   --editorial-glass: rgba(255, 255, 255, 0.1);
   --editorial-overlay: rgba(8, 9, 13, 0.84);
   --editorial-text: #ffffff;
@@ -237,7 +235,6 @@
   --color-editorial-muted: var(--editorial-muted);
   --color-editorial-badge: var(--editorial-badge);
   --color-editorial-stage: var(--editorial-stage);
-  --color-editorial-media-well: var(--editorial-media-well);
   --color-editorial-glass: var(--editorial-glass);
   --color-editorial-overlay: var(--editorial-overlay);
   --color-cta-primary-bg: var(--cta-primary-bg);
