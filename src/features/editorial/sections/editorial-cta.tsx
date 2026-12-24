@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface FloatingThumb {
   src: string;
@@ -81,10 +83,32 @@ const FLOATING_PORTFOLIO_CARDS: readonly FloatingThumb[] = [
  * typography and a glow-free monochrome CTA button routing to `/contact`.
  */
 export function EditorialCta() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { rootMargin: "160px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="cta"
-      className="bg-editorial-bg editorial-defer-section border-editorial-elevated relative left-1/2 flex min-h-[560px] w-screen -translate-x-1/2 items-center justify-center overflow-hidden border-t py-24 md:h-screen"
+      className={cn(
+        "bg-editorial-bg editorial-defer-section border-editorial-elevated relative left-1/2 flex min-h-[560px] w-screen -translate-x-1/2 items-center justify-center overflow-hidden border-t py-24 md:h-screen",
+        !inView && "[&_*]:[animation-play-state:paused]"
+      )}
     >
       {/* Ultra-Subtle Blurred Texture Hint Cards (Zero Legible Distraction) */}
       <div

@@ -1,9 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import { EDITORIAL_CLIENT_REVIEWS } from "@/features/editorial/data/editorial-data";
 import { DiagonalRibbons } from "@/features/editorial/components/diagonal-ribbons";
 import { FogReviewPocket } from "@/features/editorial/components/fog-review-pocket";
+import { cn } from "@/lib/utils";
 
 /**
  * Architectural 3D Open-Envelope Client Reviews stage:
@@ -12,13 +14,36 @@ import { FogReviewPocket } from "@/features/editorial/components/fog-review-pock
  * - Continuous infinite linear vertical marquee columns (`camp` pattern) on the right
  * - Diagonal Petrol-Blue animated ribbon forming the angled bottom boundary of
  *   the section so everything beneath it flows seamlessly into `#010103` Work Experience.
+ * - Pauses all infinite fog & ribbon compositor keyframes whenever scrolled offscreen.
  */
 export function EditorialClients() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { rootMargin: "160px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="reviews"
       aria-label="Client Reviews and Testimonials"
-      className="editorial-pocket-pit editorial-defer-section border-editorial-elevated relative left-1/2 mt-20 mb-6 w-screen -translate-x-1/2 overflow-hidden border-t"
+      className={cn(
+        "editorial-pocket-pit editorial-defer-section border-editorial-elevated relative left-1/2 mt-20 mb-6 w-screen -translate-x-1/2 overflow-hidden border-t",
+        !inView && "[&_*]:[animation-play-state:paused]"
+      )}
     >
       {/* Right-Side Studio Lighting & Subtle Atmospheric Mist (preserved) */}
       <div
