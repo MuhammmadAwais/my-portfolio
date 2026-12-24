@@ -7,7 +7,7 @@ import { Copy, Info, Play } from "lucide-react";
 import {
   useMacosMenuStore,
   type ContextMenuEntry,
-} from "@/components/ui/macos-context-menu";
+} from "@/components/ui/macos-menu-store";
 import { SHOWREEL_CONFIG } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
 import { useWindowStore } from "@/features/window-manager";

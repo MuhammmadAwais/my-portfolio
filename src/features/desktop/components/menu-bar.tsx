@@ -2,15 +2,23 @@
 
 import * as React from "react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { NAV_LINKS } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
 import { useWindowStore } from "@/features/window-manager";
-import { ControlCenter } from "@/features/desktop/components/control-center";
 import { cn } from "@/lib/utils";
 import type { AppWindowId } from "@/types";
+
+const DynamicControlCenter = dynamic(
+  () =>
+    import("@/features/desktop/components/control-center").then(
+      (m) => m.ControlCenter
+    ),
+  { ssr: false }
+);
 
 const APP_LABEL_MAP: Record<AppWindowId, string> = {
   finder: "Finder",
@@ -68,6 +76,7 @@ function getServerClockSnapshot(): string {
  */
 export function MenuBar() {
   const [controlCenterOpen, setControlCenterOpen] = useState(false);
+  const [controlCenterMounted, setControlCenterMounted] = useState(false);
   const [appleMenuOpen, setAppleMenuOpen] = useState(false);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -221,7 +230,10 @@ export function MenuBar() {
           <button
             ref={triggerRef}
             type="button"
-            onClick={() => setControlCenterOpen((prev) => !prev)}
+            onClick={() => {
+              setControlCenterMounted(true);
+              setControlCenterOpen((prev) => !prev);
+            }}
             aria-label="Toggle Control Center"
             aria-expanded={controlCenterOpen}
             className={cn(
@@ -249,11 +261,13 @@ export function MenuBar() {
         </div>
       </header>
 
-      <ControlCenter
-        open={controlCenterOpen}
-        onClose={() => setControlCenterOpen(false)}
-        triggerRef={triggerRef}
-      />
+      {controlCenterMounted ? (
+        <DynamicControlCenter
+          open={controlCenterOpen}
+          onClose={() => setControlCenterOpen(false)}
+          triggerRef={triggerRef}
+        />
+      ) : null}
 
       {/* Apple Menu Dropdown */}
       {appleMenuOpen ? (

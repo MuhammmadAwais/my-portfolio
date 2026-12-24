@@ -29,7 +29,7 @@ import {
   useMacosMenuStore,
   type ContextMenuEntry,
   type MacosInfoPayload,
-} from "@/components/ui/macos-context-menu";
+} from "@/components/ui/macos-menu-store";
 import { ShowreelWidget } from "@/components/ui/showreel-widget";
 import {
   ABOUT_PROFILE,

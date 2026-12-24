@@ -3,66 +3,29 @@
 import * as React from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  domAnimation,
+  LazyMotion,
+  m,
+  useReducedMotion,
+} from "motion/react";
 import { Check, Copy, ExternalLink } from "lucide-react";
-import { create } from "zustand";
+import {
+  useMacosMenuStore,
+  type ContextMenuEntry,
+  type MacosInfoPayload,
+  type MacosInfoRow,
+  type MacosMenuStoreState,
+} from "@/components/ui/macos-menu-store";
 import { cn } from "@/lib/utils";
 
-export type ContextMenuEntry =
-  | {
-      kind: "item";
-      id: string;
-      label: string;
-      shortcut?: string;
-      icon?: React.ReactNode;
-      disabled?: boolean;
-      onSelect: () => void;
-    }
-  | {
-      kind: "separator";
-      id: string;
-    };
-
-export interface MacosInfoRow {
-  label: string;
-  value: string;
-}
-
-export interface MacosInfoPayload {
-  title: string;
-  kind: string;
-  icon: string;
-  subtitle?: string;
-  rows: readonly MacosInfoRow[];
-  summary?: string;
-  primaryAction?: {
-    label: string;
-    onClick: () => void;
-  };
-  copyUrl?: string;
-}
-
-interface MacosMenuStoreState {
-  menu: {
-    x: number;
-    y: number;
-    items: readonly ContextMenuEntry[];
-  } | null;
-  info: MacosInfoPayload | null;
-  openMenu: (x: number, y: number, items: readonly ContextMenuEntry[]) => void;
-  closeMenu: () => void;
-  openInfo: (info: MacosInfoPayload) => void;
-  closeInfo: () => void;
-}
-
-export const useMacosMenuStore = create<MacosMenuStoreState>((set) => ({
-  menu: null,
-  info: null,
-  openMenu: (x, y, items) => set({ menu: { x, y, items } }),
-  closeMenu: () => set({ menu: null }),
-  openInfo: (info) => set({ menu: null, info }),
-  closeInfo: () => set({ info: null }),
-}));
+export {
+  useMacosMenuStore,
+  type ContextMenuEntry,
+  type MacosInfoPayload,
+  type MacosInfoRow,
+};
 
 const MENU_BAR_SAFE_TOP = 42;
 const VIEWPORT_EDGE_GAP = 10;
@@ -216,11 +179,11 @@ export function MacosContextMenuHost() {
     focusedIndex >= 0 ? (actionableItems[focusedIndex]?.id ?? null) : null;
 
   return (
-    <>
+    <LazyMotion features={domAnimation} strict>
       {/* Native-feeling macOS Sequoia Context Menu */}
       <AnimatePresence>
         {menu ? (
-          <motion.div
+          <m.div
             ref={menuRef}
             key={`${menu.x}-${menu.y}`}
             role="menu"
@@ -310,14 +273,14 @@ export function MacosContextMenuHost() {
                 </button>
               );
             })}
-          </motion.div>
+          </m.div>
         ) : null}
       </AnimatePresence>
 
       {/* Floating macOS Sequoia "Get Info" Inspector Panel */}
       <AnimatePresence>
         {info ? (
-          <motion.aside
+          <m.aside
             key={info.title}
             role="dialog"
             aria-label={`${info.title} Info`}
@@ -458,9 +421,9 @@ export function MacosContextMenuHost() {
                 </div>
               ) : null}
             </div>
-          </motion.aside>
+          </m.aside>
         ) : null}
       </AnimatePresence>
-    </>
+    </LazyMotion>
   );
 }
