@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
@@ -13,7 +13,12 @@ import {
   useTransform,
 } from "motion/react";
 import { DOCK_APPS } from "@/config/portfolio-data";
-import { MOMENTUM_SPRING, useWindowStore } from "@/features/window-manager";
+import {
+  APPLE_SPRING,
+  MOMENTUM_SPRING,
+  useHasMaximizedWindow,
+  useWindowStore,
+} from "@/features/window-manager";
 import { cn } from "@/lib/utils";
 import type { DockAppItem } from "@/types";
 
@@ -111,12 +116,46 @@ function DockIconItem({ app, mouseX, isActive, onActivate }: DockIconProps) {
 
 /**
  * Floating bottom macOS Dock with Gaussian cursor-distance spring magnification,
- * accessible tooltips, and active open-window indicator dots.
+ * accessible tooltips, active open-window dots, and authentic auto-hiding with
+ * bottom-edge hover reveal whenever any visible window is in windowed fullscreen.
  */
 export function MacosDock() {
   const mouseX = useMotionValue(Infinity);
+  const prefersReducedMotion = useReducedMotion();
   const windows = useWindowStore((s) => s.windows);
   const openWindow = useWindowStore((s) => s.openWindow);
+  const hasMaximizedWindow = useHasMaximizedWindow();
+
+  const [isHoverRevealed, setIsHoverRevealed] = useState(false);
+  const hideTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (hideTimerRef.current !== null) {
+        window.clearTimeout(hideTimerRef.current);
+      }
+    };
+  }, []);
+
+  const revealDock = () => {
+    if (hideTimerRef.current !== null) {
+      window.clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+    setIsHoverRevealed(true);
+  };
+
+  const scheduleHideDock = () => {
+    if (hideTimerRef.current !== null) {
+      window.clearTimeout(hideTimerRef.current);
+    }
+    hideTimerRef.current = window.setTimeout(() => {
+      setIsHoverRevealed(false);
+      hideTimerRef.current = null;
+    }, 280);
+  };
+
+  const dockHidden = hasMaximizedWindow && !isHoverRevealed;
 
   const handleActivate = (app: DockAppItem) => {
     if (app.id === "trash") {
@@ -131,38 +170,63 @@ export function MacosDock() {
   };
 
   return (
-    <nav
-      aria-label="Application Dock"
-      className="fixed bottom-3 left-1/2 z-[920] hidden -translate-x-1/2 select-none md:block"
-    >
-      <div
-        onPointerMove={(e) => mouseX.set(e.clientX)}
-        onPointerLeave={() => mouseX.set(Infinity)}
-        className="rounded-dock border-glass-highlight bg-dock shadow-dock flex h-[72px] items-end gap-2.5 border px-3 pt-2 pb-1.5 backdrop-blur-2xl"
+    <>
+      {/* Bottom-Edge Hot Zone: reveals auto-hidden Dock on hover during windowed fullscreen */}
+      {hasMaximizedWindow ? (
+        <div
+          aria-hidden="true"
+          onPointerEnter={revealDock}
+          className="fixed inset-x-0 bottom-0 z-[915] hidden h-3 md:block"
+        />
+      ) : null}
+
+      <motion.nav
+        aria-label="Application Dock"
+        initial={false}
+        animate={{
+          y: dockHidden ? 108 : 0,
+          opacity: dockHidden ? 0 : 1,
+        }}
+        transition={prefersReducedMotion ? { duration: 0.14 } : APPLE_SPRING}
+        onPointerEnter={revealDock}
+        onPointerLeave={() => {
+          mouseX.set(Infinity);
+          if (hasMaximizedWindow) scheduleHideDock();
+        }}
+        className={cn(
+          "fixed bottom-3 left-1/2 z-[920] hidden -translate-x-1/2 select-none md:block",
+          dockHidden && "pointer-events-none"
+        )}
       >
-        {DOCK_APPS.map((app) => {
-          const isArchiveActive =
-            app.id === "trash" &&
-            windows.finder.isOpen &&
-            windows.finder.data?.kind === "finder-location" &&
-            windows.finder.data.location === "archive";
+        <div
+          onPointerMove={(e) => mouseX.set(e.clientX)}
+          onPointerLeave={() => mouseX.set(Infinity)}
+          className="rounded-dock border-glass-highlight bg-dock shadow-dock flex h-[72px] items-end gap-2.5 border px-3 pt-2 pb-1.5 backdrop-blur-2xl"
+        >
+          {DOCK_APPS.map((app) => {
+            const isArchiveActive =
+              app.id === "trash" &&
+              windows.finder.isOpen &&
+              windows.finder.data?.kind === "finder-location" &&
+              windows.finder.data.location === "archive";
 
-          const isActive =
-            app.id === "trash"
-              ? isArchiveActive
-              : Boolean(windows[app.id]?.isOpen);
+            const isActive =
+              app.id === "trash"
+                ? isArchiveActive
+                : Boolean(windows[app.id]?.isOpen);
 
-          return (
-            <DockIconItem
-              key={app.id}
-              app={app}
-              mouseX={mouseX}
-              isActive={isActive}
-              onActivate={() => handleActivate(app)}
-            />
-          );
-        })}
-      </div>
-    </nav>
+            return (
+              <DockIconItem
+                key={app.id}
+                app={app}
+                mouseX={mouseX}
+                isActive={isActive}
+                onActivate={() => handleActivate(app)}
+              />
+            );
+          })}
+        </div>
+      </motion.nav>
+    </>
   );
 }

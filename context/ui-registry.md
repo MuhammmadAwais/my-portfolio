@@ -36,7 +36,7 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 
 - **File:** `src/features/window-manager/components/window-frame.tsx`
 - **Last updated:** 2026-12-24
-- **Role:** macOS Sequoia Liquid-Glass window chrome (`40px` draggable title bar, 60fps 8-direction edge/corner resizing with per-app minimum sizes and Menu Bar clamping, traffic lights, focus z-index promotion, maximize/minimize, `APPLE_SPRING` `bounce: 0`).
+- **Role:** macOS Sequoia Liquid-Glass window chrome (`40px` draggable title bar, 60fps 8-direction edge/corner resizing, smooth `APPLE_SPRING` windowed fullscreen with diagonal `⤢`/`⤡` green traffic-light glyphs, per-app `localStorage` geometry & fullscreen memory across close/reopen and reloads, `Ctrl+Cmd+F`/`Alt+Enter`, and `Escape`-exits-fullscreen-first priority).
 
 | Property            | Classes                                                                                                                            |
 | :------------------ | :--------------------------------------------------------------------------------------------------------------------------------- |
@@ -71,8 +71,8 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 ### MacosDock
 
 - **File:** `src/features/desktop/components/macos-dock.tsx`
-- **Last updated:** 2026-12-08
-- **Role:** Floating frosted bottom dock (`z-[920]`) with Gaussian pointer-distance spring magnification, hover tooltips, and open-window active dots.
+- **Last updated:** 2026-12-24
+- **Role:** Floating frosted bottom dock (`z-[920]`) with Gaussian pointer-distance spring magnification, hover tooltips, open-window active dots, and automatic macOS hide-on-fullscreen with `12px` bottom-edge hover reveal (`z-[915]`).
 
 | Property      | Classes                                                                                                                                                    |
 | :------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------- |

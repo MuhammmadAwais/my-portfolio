@@ -17,6 +17,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { SHOWREEL_CONFIG } from "@/config/portfolio-data";
+import { useWindowStore } from "@/features/window-manager";
 import {
   getOptimizedVideoUrl,
   getVideoPosterUrl,
@@ -46,11 +47,11 @@ export interface QuickTimePlayerProps {
 
 /**
  * Exact macOS Sequoia QuickTime X Player replica (`z-[980]`):
- * - Frameless 16:9 cinema canvas with zero center placeholder text
- * - Auto-hiding top-left native macOS traffic lights + centered filename (`Showreel.mov`)
- * - Compact centered floating dark-glass QuickTime HUD:
- *   Volume slider (left) · Monochrome « Play/Pause » (center) · CC & Fullscreen (right)
- *   + ultra-thin white scrubber rail with chapter ticks & elapsed / -remaining countdown
+ * - Windowed fullscreen inside the viewport below the 36px Menu Bar (never
+ *   triggers OS/browser fullscreen) and remembers the user's last choice
+ * - Auto-hiding top-left native macOS traffic lights (diagonal ⤢/⤡ green dot)
+ *   + centered filename (`Showreel.mov`)
+ * - Compact centered floating dark-glass QuickTime HUD
  */
 export function QuickTimePlayer({
   open,
@@ -59,15 +60,21 @@ export function QuickTimePlayer({
   config = SHOWREEL_CONFIG,
 }: QuickTimePlayerProps) {
   const prefersReducedMotion = useReducedMotion();
-  const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const hideTimerRef = useRef<number | null>(null);
+
+  const isFullscreen = useWindowStore((s) => s.quicktimeFullscreen);
+  const setQuicktimeFullscreen = useWindowStore(
+    (s) => s.setQuicktimeFullscreen
+  );
+  const toggleQuicktimeFullscreen = useWindowStore(
+    (s) => s.toggleQuicktimeFullscreen
+  );
 
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [volume, setVolume] = useState(0.85);
   const [captionsOn, setCaptionsOn] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
   const [controlsVisible, setControlsVisible] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(40);
@@ -86,12 +93,7 @@ export function QuickTimePlayer({
   }, []);
 
   useEffect(() => {
-    const onFsChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
-    };
-    document.addEventListener("fullscreenchange", onFsChange);
     return () => {
-      document.removeEventListener("fullscreenchange", onFsChange);
       if (hideTimerRef.current !== null) {
         window.clearTimeout(hideTimerRef.current);
       }
@@ -145,16 +147,10 @@ export function QuickTimePlayer({
     }
   };
 
-  const toggleFullscreen = useCallback(() => {
+  const toggleWindowedFullscreen = useCallback(() => {
     scheduleControlsHide();
-    const el = stageRef.current;
-    if (!el) return;
-    if (document.fullscreenElement) {
-      void document.exitFullscreen();
-    } else if (el.requestFullscreen) {
-      void el.requestFullscreen();
-    }
-  }, [scheduleControlsHide]);
+    toggleQuicktimeFullscreen();
+  }, [scheduleControlsHide, toggleQuicktimeFullscreen]);
 
   // Smooth progress ticker when playing poster preview before final MP4 upload
   useEffect(() => {
@@ -165,14 +161,18 @@ export function QuickTimePlayer({
     return () => window.clearInterval(interval);
   }, [open, videoSrc, isPlaying, duration]);
 
-  // Native QuickTime keyboard controls
+  // Native QuickTime keyboard controls (Escape exits windowed fullscreen first)
   useEffect(() => {
     if (!open) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        onClose();
+        if (isFullscreen) {
+          setQuicktimeFullscreen(false);
+        } else {
+          onClose();
+        }
         return;
       }
 
@@ -194,7 +194,7 @@ export function QuickTimePlayer({
         toggleMute();
       } else if (e.key.toLowerCase() === "f") {
         e.preventDefault();
-        toggleFullscreen();
+        toggleWindowedFullscreen();
       }
     };
 
@@ -202,12 +202,14 @@ export function QuickTimePlayer({
     return () => window.removeEventListener("keydown", handleKeyDown, true);
   }, [
     open,
+    isFullscreen,
+    setQuicktimeFullscreen,
     onClose,
     togglePlay,
     seekTo,
     currentTime,
     toggleMute,
-    toggleFullscreen,
+    toggleWindowedFullscreen,
   ]);
 
   const remainingSeconds = Math.max(0, duration - currentTime);
@@ -218,22 +220,34 @@ export function QuickTimePlayer({
     <AnimatePresence>
       {open ? (
         <div
-          className="bg-canvas/70 fixed inset-0 z-[980] flex items-center justify-center p-4 backdrop-blur-xl sm:p-8"
+          className={cn(
+            "fixed inset-0 z-[980] flex items-center justify-center transition-colors duration-200",
+            isFullscreen
+              ? "top-9 bg-transparent p-0"
+              : "bg-canvas/70 p-4 backdrop-blur-xl sm:p-8"
+          )}
           role="dialog"
           aria-modal="true"
           aria-label={config.title}
-          onClick={onClose}
+          onClick={isFullscreen ? undefined : onClose}
         >
           <motion.div
-            ref={stageRef}
-            layoutId={prefersReducedMotion ? undefined : layoutId}
+            layout
+            layoutId={
+              prefersReducedMotion || isFullscreen ? undefined : layoutId
+            }
             transition={
               prefersReducedMotion ? { duration: 0.16 } : QUICKTIME_SPRING
             }
             onClick={(e) => e.stopPropagation()}
             onMouseMove={scheduleControlsHide}
             onTouchStart={scheduleControlsHide}
-            className="rounded-window border-glass-highlight bg-canvas shadow-window-focused relative aspect-video w-full max-w-4xl overflow-hidden border select-none"
+            className={cn(
+              "border-glass-highlight bg-canvas shadow-window-focused relative overflow-hidden border select-none",
+              isFullscreen
+                ? "h-full w-full rounded-none border-x-0 border-b-0"
+                : "rounded-window aspect-video w-full max-w-4xl"
+            )}
           >
             {/* Clean Full-Bleed Cinema Frame (Zero Placeholder Overlay Copy) */}
             {videoSrc ? (
@@ -255,7 +269,11 @@ export function QuickTimePlayer({
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
                 onClick={togglePlay}
-                className="h-full w-full cursor-pointer object-cover"
+                onDoubleClick={toggleWindowedFullscreen}
+                className={cn(
+                  "h-full w-full cursor-pointer",
+                  isFullscreen ? "object-contain" : "object-cover"
+                )}
               >
                 {config.captionsUrl && captionsOn ? (
                   <track
@@ -270,6 +288,7 @@ export function QuickTimePlayer({
             ) : (
               <div
                 onClick={togglePlay}
+                onDoubleClick={toggleWindowedFullscreen}
                 className="relative h-full w-full cursor-pointer overflow-hidden"
               >
                 <motion.div
@@ -289,8 +308,12 @@ export function QuickTimePlayer({
                     src={posterUrl}
                     alt={config.title}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 896px"
-                    className="object-cover"
+                    sizes={
+                      isFullscreen
+                        ? "100vw"
+                        : "(max-width: 1024px) 100vw, 896px"
+                    }
+                    className={isFullscreen ? "object-contain" : "object-cover"}
                   />
                 </motion.div>
               </div>
@@ -350,24 +373,44 @@ export function QuickTimePlayer({
                 </button>
                 <button
                   type="button"
-                  onClick={toggleFullscreen}
+                  onClick={toggleWindowedFullscreen}
                   aria-label={
                     isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"
                   }
+                  title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
                   className="bg-traffic-maximize text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
                 >
-                  <svg
-                    viewBox="0 0 8 8"
-                    className="size-2 opacity-0 transition-opacity group-hover/lights:opacity-100"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M4 1.5V6.5M1.5 4H6.5"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  {isFullscreen ? (
+                    <svg
+                      viewBox="0 0 8 8"
+                      className="size-2 opacity-0 transition-opacity group-hover/lights:opacity-100"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M1.2 3.8H3.8V1.2M6.8 4.2H4.2V6.8"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.25"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ) : (
+                    <svg
+                      viewBox="0 0 8 8"
+                      className="size-2 opacity-0 transition-opacity group-hover/lights:opacity-100"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M1.6 4.4V1.6H4.4M6.4 3.6V6.4H3.6"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.25"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
                 </button>
               </div>
 
@@ -388,7 +431,7 @@ export function QuickTimePlayer({
               )}
             >
               <div className="quicktime-hud pointer-events-auto w-full max-w-[490px] space-y-2 rounded-[14px] px-4 py-2.5">
-                {/* Row 1: Volume (Left) · « Play/Pause » (Center) · CC / Fullscreen (Right) */}
+                {/* Row 1: Volume (Left) · « Play/Pause » (Center) · CC / Windowed Fullscreen (Right) */}
                 <div className="grid grid-cols-3 items-center gap-2">
                   {/* Volume Cluster */}
                   <div className="flex items-center gap-2">
@@ -488,9 +531,9 @@ export function QuickTimePlayer({
 
                     <button
                       type="button"
-                      onClick={toggleFullscreen}
+                      onClick={toggleWindowedFullscreen}
                       aria-label={
-                        isFullscreen ? "Exit Fullscreen" : "Fullscreen"
+                        isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"
                       }
                       className="rounded p-1 opacity-75 transition-opacity hover:opacity-100"
                     >
@@ -510,13 +553,11 @@ export function QuickTimePlayer({
                   </span>
 
                   <div className="relative flex flex-1 items-center">
-                    {/* Active progress fill underneath range thumb */}
                     <div
                       aria-hidden="true"
                       style={{ width: `${progressPercent}%` }}
                       className="pointer-events-none absolute left-0 h-[4px] rounded-full bg-white/85"
                     />
-                    {/* Subtle Chapter Notch Markers */}
                     {config.chapters.map((chapter) => {
                       if (chapter.timestampSeconds <= 0 || duration <= 0) {
                         return null;

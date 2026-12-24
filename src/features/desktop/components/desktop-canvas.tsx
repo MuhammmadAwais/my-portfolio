@@ -19,6 +19,7 @@ import {
   Info,
   LayoutGrid,
   Moon,
+  RotateCcw,
   Search,
   Sparkles,
   Sun,
@@ -174,6 +175,9 @@ export function DesktopCanvas() {
 
   const openWindow = useWindowStore((s) => s.openWindow);
   const closeTopWindow = useWindowStore((s) => s.closeTopWindow);
+  const toggleMaximize = useWindowStore((s) => s.toggleMaximize);
+  const hydrateWindowPrefs = useWindowStore((s) => s.hydrateWindowPrefs);
+  const resetWindowLayouts = useWindowStore((s) => s.resetWindowLayouts);
   const activeWindowId = useWindowStore((s) => s.activeWindowId);
   const spotlightOpen = useWindowStore((s) => s.spotlightOpen);
   const showreelOpen = useWindowStore((s) => s.showreelOpen);
@@ -181,6 +185,11 @@ export function DesktopCanvas() {
   const setWallpaper = useWindowStore((s) => s.setWallpaper);
   const setViewMode = useWindowStore((s) => s.setViewMode);
   const openSpotlight = useWindowStore((s) => s.openSpotlight);
+
+  // Hydrate per-app fullscreen, size, and position preferences after client mount
+  useEffect(() => {
+    hydrateWindowPrefs();
+  }, [hydrateWindowPrefs]);
 
   const openMenu = useMacosMenuStore((s) => s.openMenu);
   const openInfo = useMacosMenuStore((s) => s.openInfo);
@@ -260,6 +269,19 @@ export function DesktopCanvas() {
           setSelectedIconId(null);
           return;
         }
+        // Exit windowed fullscreen first before closing the window (exact macOS behavior)
+        const storeState = useWindowStore.getState();
+        if (storeState.activeWindowId) {
+          const activeWin = storeState.windows[storeState.activeWindowId];
+          if (
+            activeWin?.isOpen &&
+            !activeWin.isMinimized &&
+            activeWin.isMaximized
+          ) {
+            toggleMaximize(activeWin.id);
+            return;
+          }
+        }
         closeTopWindow();
         return;
       }
@@ -300,6 +322,7 @@ export function DesktopCanvas() {
     showreelOpen,
     featuredProjects,
     closeTopWindow,
+    toggleMaximize,
     openWindow,
     openProjectFolder,
     openProjectQuickLook,
@@ -365,6 +388,13 @@ export function DesktopCanvas() {
         label: "Clean Up Icons",
         icon: <LayoutGrid className="size-3.5" />,
         onSelect: triggerCleanUp,
+      },
+      {
+        kind: "item",
+        id: "reset-windows",
+        label: "Reset Window Layouts",
+        icon: <RotateCcw className="size-3.5" />,
+        onSelect: resetWindowLayouts,
       },
     ];
 
@@ -443,6 +473,13 @@ export function DesktopCanvas() {
         icon: <LayoutGrid className="size-3.5" />,
         onSelect: triggerCleanUp,
       },
+      {
+        kind: "item",
+        id: "reset-windows",
+        label: "Reset Window Layouts",
+        icon: <RotateCcw className="size-3.5" />,
+        onSelect: resetWindowLayouts,
+      },
     ];
 
     openMenu(e.clientX, e.clientY, items);
@@ -465,6 +502,13 @@ export function DesktopCanvas() {
         label: "Clean Up Icons",
         icon: <LayoutGrid className="size-3.5" />,
         onSelect: triggerCleanUp,
+      },
+      {
+        kind: "item",
+        id: "reset-windows",
+        label: "Reset Window Layouts",
+        icon: <RotateCcw className="size-3.5" />,
+        onSelect: resetWindowLayouts,
       },
       {
         kind: "item",

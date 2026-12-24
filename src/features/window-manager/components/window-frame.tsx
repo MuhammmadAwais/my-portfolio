@@ -4,6 +4,7 @@ import * as React from "react";
 import { useEffect, useRef } from "react";
 import {
   AnimatePresence,
+  animate,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -108,6 +109,23 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
+function getFullscreenBounds(): {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+} {
+  if (typeof window === "undefined") {
+    return { x: 0, y: MENU_BAR_HEIGHT, width: 1280, height: 760 };
+  }
+  return {
+    x: 0,
+    y: MENU_BAR_HEIGHT,
+    width: window.innerWidth,
+    height: Math.max(260, window.innerHeight - MENU_BAR_HEIGHT),
+  };
+}
+
 export interface WindowFrameProps {
   id: AppWindowId;
   children: React.ReactNode;
@@ -119,8 +137,10 @@ export interface WindowFrameProps {
 
 /**
  * Reusable macOS Sequoia Liquid-Glass window chrome with 1:1 pointer-captured
- * title-bar dragging, full 8-direction 60fps edge/corner resizing, focus
- * z-index promotion, traffic lights, and reduced-motion support.
+ * title-bar dragging, full 8-direction 60fps edge/corner resizing, smooth
+ * Apple-spring windowed fullscreen (preserving per-app preference across
+ * close/reopen & reloads), diagonal ⤢/⤡ green traffic-light glyphs, and
+ * reduced-motion support.
  */
 export function WindowFrame({
   id,
@@ -142,31 +162,104 @@ export function WindowFrame({
   const prefersReducedMotion = useReducedMotion();
   const dragRef = useRef<DragSession | null>(null);
   const resizeRef = useRef<ResizeSession | null>(null);
+  const prevVisibleRef = useRef<boolean>(false);
+  const prevMaximizedRef = useRef<boolean>(win.isMaximized);
+
+  const isVisible = win.isOpen && !win.isMinimized;
 
   const mvX = useMotionValue(win.position.x);
   const mvY = useMotionValue(Math.max(MENU_BAR_HEIGHT + 8, win.position.y));
   const mvW = useMotionValue(win.size.width);
   const mvH = useMotionValue(win.size.height);
 
+  // Sync window geometry cleanly: instant when opening directly into saved state,
+  // smooth Apple spring when toggling windowed <-> windowed fullscreen live.
   useEffect(() => {
     if (dragRef.current || resizeRef.current) return;
-    mvX.set(win.isMaximized ? 0 : win.position.x);
-    mvY.set(
-      win.isMaximized ? 0 : Math.max(MENU_BAR_HEIGHT + 8, win.position.y)
-    );
-    mvW.set(win.size.width);
-    mvH.set(win.size.height);
+
+    const wasVisible = prevVisibleRef.current;
+    const wasMaximized = prevMaximizedRef.current;
+    prevVisibleRef.current = isVisible;
+    prevMaximizedRef.current = win.isMaximized;
+
+    const target = win.isMaximized
+      ? getFullscreenBounds()
+      : {
+          x: win.position.x,
+          y: Math.max(MENU_BAR_HEIGHT + 8, win.position.y),
+          width: win.size.width,
+          height: win.size.height,
+        };
+
+    const shouldSpring =
+      wasVisible &&
+      isVisible &&
+      wasMaximized !== win.isMaximized &&
+      !prefersReducedMotion;
+
+    if (!shouldSpring) {
+      mvX.set(target.x);
+      mvY.set(target.y);
+      mvW.set(target.width);
+      mvH.set(target.height);
+      return;
+    }
+
+    const controls = [
+      animate(mvX, target.x, APPLE_SPRING),
+      animate(mvY, target.y, APPLE_SPRING),
+      animate(mvW, target.width, APPLE_SPRING),
+      animate(mvH, target.height, APPLE_SPRING),
+    ];
+
+    return () => {
+      controls.forEach((c) => c.stop());
+    };
   }, [
+    isVisible,
     win.isMaximized,
     win.position.x,
     win.position.y,
     win.size.width,
     win.size.height,
+    prefersReducedMotion,
     mvX,
     mvY,
     mvW,
     mvH,
   ]);
+
+  // Keep windowed fullscreen locked 1:1 to browser viewport when resized
+  useEffect(() => {
+    if (!isVisible || !win.isMaximized) return;
+
+    const handleResize = () => {
+      const bounds = getFullscreenBounds();
+      mvX.set(bounds.x);
+      mvY.set(bounds.y);
+      mvW.set(bounds.width);
+      mvH.set(bounds.height);
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [isVisible, win.isMaximized, mvX, mvY, mvW, mvH]);
+
+  // Native macOS Ctrl+Cmd+F / Alt+Enter shortcut to toggle windowed fullscreen on focused window
+  useEffect(() => {
+    if (!isVisible || !isFocused) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const isMacToggle = e.metaKey && e.ctrlKey && e.key.toLowerCase() === "f";
+      const isAltEnter = e.altKey && e.key === "Enter";
+      if (!isMacToggle && !isAltEnter) return;
+      e.preventDefault();
+      toggleMaximize(id);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isVisible, isFocused, id, toggleMaximize]);
 
   /* ── Title Bar 1:1 Dragging ───────────────────────────────────────────── */
   const handleTitlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
@@ -308,8 +401,6 @@ export function WindowFrame({
     );
   };
 
-  const isVisible = win.isOpen && !win.isMinimized;
-
   return (
     <AnimatePresence>
       {isVisible ? (
@@ -332,21 +423,21 @@ export function WindowFrame({
             x: mvX,
             y: mvY,
             zIndex: win.zIndex,
-            width: win.isMaximized ? undefined : mvW,
-            height: win.isMaximized ? undefined : mvH,
+            width: mvW,
+            height: mvH,
           }}
           className={cn(
-            "bg-window text-text-primary flex flex-col overflow-hidden border backdrop-blur-2xl will-change-transform",
+            "bg-window text-text-primary fixed top-0 left-0 flex flex-col overflow-hidden border backdrop-blur-2xl transition-[border-radius] duration-200 will-change-transform",
             win.isMaximized
-              ? "fixed inset-x-0 top-9 bottom-0 rounded-none border-x-0 border-b-0"
-              : "rounded-window fixed top-0 left-0 max-h-[calc(100dvh-2.75rem)] max-w-[calc(100vw-1rem)]",
+              ? "rounded-none border-x-0 border-b-0"
+              : "rounded-window",
             isFocused
               ? "border-glass-highlight shadow-window-focused"
               : "border-glass-border shadow-window",
             className
           )}
         >
-          {/* 8-Direction Invisible macOS Resize Handles (Edges + Corners) */}
+          {/* 8-Direction Invisible macOS Resize Handles (Windowed Mode Only) */}
           {!win.isMaximized
             ? RESIZE_HANDLES.map((handle) => (
                 <div
@@ -367,7 +458,17 @@ export function WindowFrame({
             onPointerMove={handleTitlePointerMove}
             onPointerUp={finishDrag}
             onPointerCancel={finishDrag}
-            onDoubleClick={() => toggleMaximize(id)}
+            onDoubleClick={(e) => {
+              const target = e.target as HTMLElement | null;
+              if (
+                target?.closest(
+                  "button, a, input, textarea, select, [data-no-drag]"
+                )
+              ) {
+                return;
+              }
+              toggleMaximize(id);
+            }}
             className={cn(
               "bg-window-header border-divider flex h-10 shrink-0 items-center justify-between border-b px-3.5 select-none",
               win.isMaximized
@@ -426,23 +527,45 @@ export function WindowFrame({
                 onClick={() => toggleMaximize(id)}
                 aria-label={
                   win.isMaximized
-                    ? `Restore ${win.title}`
-                    : `Maximize ${win.title}`
+                    ? `Exit Fullscreen ${win.title}`
+                    : `Enter Fullscreen ${win.title}`
                 }
+                title={win.isMaximized ? "Exit Fullscreen" : "Enter Fullscreen"}
                 className="bg-traffic-maximize text-canvas/85 focus-visible:outline-ring relative flex size-3 items-center justify-center rounded-full transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95"
               >
-                <svg
-                  viewBox="0 0 8 8"
-                  className="size-2 opacity-0 transition-opacity duration-100 group-hover/lights:opacity-100"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4 1.5V6.5M1.5 4H6.5"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                {win.isMaximized ? (
+                  /* Authentic macOS Exit Fullscreen Inward Diagonal Arrows */
+                  <svg
+                    viewBox="0 0 8 8"
+                    className="size-2 opacity-0 transition-opacity duration-100 group-hover/lights:opacity-100"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1.2 3.8H3.8V1.2M6.8 4.2H4.2V6.8"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.25"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ) : (
+                  /* Authentic macOS Enter Fullscreen Outward Diagonal Arrows */
+                  <svg
+                    viewBox="0 0 8 8"
+                    className="size-2 opacity-0 transition-opacity duration-100 group-hover/lights:opacity-100"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1.6 4.4V1.6H4.4M6.4 3.6V6.4H3.6"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.25"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
               </button>
             </div>
 
