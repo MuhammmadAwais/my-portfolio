@@ -166,9 +166,7 @@ function LazyShowreelHost() {
 }
 
 function LazyContextMenuHost() {
-  const isActive = useMacosMenuStore(
-    (s) => s.menu !== null || s.info !== null
-  );
+  const isActive = useMacosMenuStore((s) => s.menu !== null || s.info !== null);
   const [everOpened, setEverOpened] = useState(false);
 
   if (isActive && !everOpened) {

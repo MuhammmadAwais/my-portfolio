@@ -46,15 +46,40 @@ function formatPktNow(): string {
 }
 
 function subscribePktClock(onChange: () => void) {
-  cachedPktClock = formatPktNow();
-  const id = window.setInterval(() => {
+  let timerId: number | null = null;
+
+  const syncAndSchedule = () => {
     const next = formatPktNow();
     if (next !== cachedPktClock) {
       cachedPktClock = next;
       onChange();
     }
-  }, 15_000);
-  return () => window.clearInterval(id);
+    if (document.hidden) return;
+    const msUntilNextMinute = 60_000 - (Date.now() % 60_000) + 50;
+    timerId = window.setTimeout(syncAndSchedule, msUntilNextMinute);
+  };
+
+  const handleVisibilityChange = () => {
+    if (timerId !== null) {
+      window.clearTimeout(timerId);
+      timerId = null;
+    }
+    if (!document.hidden) {
+      syncAndSchedule();
+    }
+  };
+
+  cachedPktClock = formatPktNow();
+  if (!document.hidden) {
+    const msUntilNextMinute = 60_000 - (Date.now() % 60_000) + 50;
+    timerId = window.setTimeout(syncAndSchedule, msUntilNextMinute);
+  }
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  return () => {
+    if (timerId !== null) window.clearTimeout(timerId);
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+  };
 }
 
 function getPktClockSnapshot(): string {
@@ -116,16 +141,25 @@ export function ContactWindow() {
   } | null>(null);
   const [copied, setCopied] = useState(false);
   const mountedAtRef = useRef<number>(0);
+  const copiedTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     mountedAtRef.current = Date.now();
+    return () => {
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+    };
   }, []);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(RESUME_DATA.email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+      copiedTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
     }

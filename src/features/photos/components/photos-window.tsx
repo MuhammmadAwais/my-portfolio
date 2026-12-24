@@ -799,6 +799,7 @@ export function PhotosWindow() {
                       src={album.cover}
                       alt={album.name}
                       fill
+                      loading="lazy"
                       sizes="(max-width: 768px) 90vw, 280px"
                       className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
                     />
@@ -859,6 +860,7 @@ export function PhotosWindow() {
                     src={photo.img}
                     alt={photo.title}
                     fill
+                    loading="lazy"
                     sizes="(max-width: 768px) 48vw, 320px"
                     className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                   />

@@ -91,188 +91,194 @@ export function ControlCenter({
         {open ? (
           <m.div
             ref={panelRef}
-          data-control-center
-          role="dialog"
-          aria-label="Control Center"
-          initial={
-            prefersReducedMotion
-              ? { opacity: 0 }
-              : { opacity: 0, scale: 0.95, y: -6 }
-          }
-          animate={
-            prefersReducedMotion
-              ? { opacity: 1 }
-              : { opacity: 1, scale: 1, y: 0 }
-          }
-          exit={
-            prefersReducedMotion
-              ? { opacity: 0 }
-              : { opacity: 0, scale: 0.95, y: -4 }
-          }
-          transition={prefersReducedMotion ? { duration: 0.14 } : APPLE_SPRING}
-          className="rounded-widget macos-popover-vibrancy border-glass-border bg-surface/88 dark:bg-window/88 text-text-primary shadow-window-focused fixed top-11 right-3 z-[950] w-76 origin-top-right space-y-3.5 border p-3.5 backdrop-blur-3xl backdrop-saturate-200"
-        >
-          <div>
-            <p className="text-text-muted mb-2 px-0.5 text-[11px] font-semibold tracking-wider uppercase">
-              Appearance
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => setTheme("light")}
-                aria-pressed={currentTheme === "light"}
-                className={cn(
-                  "focus-visible:outline-ring flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2",
-                  currentTheme === "light"
-                    ? "border-os-accent bg-os-accent text-os-accent-foreground"
-                    : "border-divider bg-surface-muted/70 text-text-secondary hover:bg-surface-elevated hover:text-text-primary"
-                )}
-              >
-                <span className="flex items-center gap-2">
-                  <Sun className="size-3.5" aria-hidden="true" />
-                  Light
-                </span>
-                {currentTheme === "light" ? (
-                  <Check className="size-3.5" aria-hidden="true" />
-                ) : null}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setTheme("dark")}
-                aria-pressed={currentTheme === "dark"}
-                className={cn(
-                  "focus-visible:outline-ring flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2",
-                  currentTheme === "dark"
-                    ? "border-os-accent bg-os-accent text-os-accent-foreground"
-                    : "border-divider bg-surface-muted/70 text-text-secondary hover:bg-surface-elevated hover:text-text-primary"
-                )}
-              >
-                <span className="flex items-center gap-2">
-                  <Moon className="size-3.5" aria-hidden="true" />
-                  Dark
-                </span>
-                {currentTheme === "dark" ? (
-                  <Check className="size-3.5" aria-hidden="true" />
-                ) : null}
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <p className="text-text-muted mb-2 px-0.5 text-[11px] font-semibold tracking-wider uppercase">
-              Experience Mode
-            </p>
-            <div className="border-divider bg-surface-muted/65 grid grid-cols-2 gap-1 rounded-xl border p-1">
-              <button
-                type="button"
-                aria-pressed="true"
-                className="bg-surface-elevated text-text-primary shadow-window focus-visible:outline-ring flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
-              >
-                <Monitor className="size-3.5" aria-hidden="true" />
-                Awais OS
-              </button>
-
-              <Link
-                href="/"
-                onClick={onClose}
-                className="text-text-secondary hover:text-text-primary focus-visible:outline-ring flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
-              >
-                <ScrollText className="size-3.5" aria-hidden="true" />
-                Portfolio
-              </Link>
-            </div>
-          </div>
-
-          <div>
-            <p className="text-text-muted mb-2 px-0.5 text-[11px] font-semibold tracking-wider uppercase">
-              Wallpaper
-            </p>
-            <div className="macos-scroll-subtle max-h-60 [scrollbar-width:none] space-y-1.5 overflow-y-auto [&::-webkit-scrollbar]:hidden">
-              {WALLPAPERS.map((wp) => {
-                const isActive = wallpaperId === wp.id;
-                const isDynamic = "lightImage" in wp && Boolean(wp.lightImage);
-                const thumbSrc =
-                  currentTheme === "light" &&
-                  "lightImage" in wp &&
-                  wp.lightImage
-                    ? wp.lightImage
-                    : wp.previewImage;
-                return (
-                  <button
-                    key={wp.id}
-                    type="button"
-                    onClick={() => setWallpaper(wp.id)}
-                    aria-pressed={isActive}
-                    className={cn(
-                      "focus-visible:outline-ring flex w-full items-center gap-2.5 rounded-xl border p-1.5 text-left transition-colors focus-visible:outline-2",
-                      isActive
-                        ? "border-os-accent bg-os-accent-soft"
-                        : "border-divider bg-surface-muted/55 hover:bg-surface-elevated/70"
-                    )}
-                  >
-                    <Image
-                      src={thumbSrc}
-                      alt=""
-                      width={36}
-                      height={24}
-                      className="border-divider h-6 w-9 shrink-0 rounded-md border object-cover"
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span className="text-text-primary block truncate text-xs font-medium">
-                        {wp.label}
-                      </span>
-                      {isDynamic ? (
-                        <span className="text-text-muted block text-[10px]">
-                          Dynamic
-                        </span>
-                      ) : null}
-                    </span>
-                    {isActive ? (
-                      <Check
-                        className="text-os-accent mr-1 size-3.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                    ) : null}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <button
-            type="button"
-            role="switch"
-            aria-checked={soundEnabled}
-            onClick={toggleSound}
-            className="border-divider bg-surface-muted/65 hover:bg-surface-elevated/75 focus-visible:outline-ring flex w-full items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2"
+            data-control-center
+            role="dialog"
+            aria-label="Control Center"
+            initial={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.95, y: -6 }
+            }
+            animate={
+              prefersReducedMotion
+                ? { opacity: 1 }
+                : { opacity: 1, scale: 1, y: 0 }
+            }
+            exit={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.95, y: -4 }
+            }
+            transition={
+              prefersReducedMotion ? { duration: 0.14 } : APPLE_SPRING
+            }
+            className="rounded-widget macos-popover-vibrancy border-glass-border bg-surface/88 dark:bg-window/88 text-text-primary shadow-window-focused fixed top-11 right-3 z-[950] w-76 origin-top-right space-y-3.5 border p-3.5 backdrop-blur-3xl backdrop-saturate-200"
           >
-            <span className="flex items-center gap-2">
-              {soundEnabled ? (
-                <Volume2 className="text-os-accent size-4" aria-hidden="true" />
-              ) : (
-                <VolumeX
-                  className="text-text-muted size-4"
-                  aria-hidden="true"
-                />
-              )}
-              UI Sound FX
-            </span>
-            <span
-              aria-hidden="true"
-              className={cn(
-                "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors",
-                soundEnabled ? "bg-os-accent" : "bg-text-muted/30"
-              )}
+            <div>
+              <p className="text-text-muted mb-2 px-0.5 text-[11px] font-semibold tracking-wider uppercase">
+                Appearance
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setTheme("light")}
+                  aria-pressed={currentTheme === "light"}
+                  className={cn(
+                    "focus-visible:outline-ring flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2",
+                    currentTheme === "light"
+                      ? "border-os-accent bg-os-accent text-os-accent-foreground"
+                      : "border-divider bg-surface-muted/70 text-text-secondary hover:bg-surface-elevated hover:text-text-primary"
+                  )}
+                >
+                  <span className="flex items-center gap-2">
+                    <Sun className="size-3.5" aria-hidden="true" />
+                    Light
+                  </span>
+                  {currentTheme === "light" ? (
+                    <Check className="size-3.5" aria-hidden="true" />
+                  ) : null}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setTheme("dark")}
+                  aria-pressed={currentTheme === "dark"}
+                  className={cn(
+                    "focus-visible:outline-ring flex items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2",
+                    currentTheme === "dark"
+                      ? "border-os-accent bg-os-accent text-os-accent-foreground"
+                      : "border-divider bg-surface-muted/70 text-text-secondary hover:bg-surface-elevated hover:text-text-primary"
+                  )}
+                >
+                  <span className="flex items-center gap-2">
+                    <Moon className="size-3.5" aria-hidden="true" />
+                    Dark
+                  </span>
+                  {currentTheme === "dark" ? (
+                    <Check className="size-3.5" aria-hidden="true" />
+                  ) : null}
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-text-muted mb-2 px-0.5 text-[11px] font-semibold tracking-wider uppercase">
+                Experience Mode
+              </p>
+              <div className="border-divider bg-surface-muted/65 grid grid-cols-2 gap-1 rounded-xl border p-1">
+                <button
+                  type="button"
+                  aria-pressed="true"
+                  className="bg-surface-elevated text-text-primary shadow-window focus-visible:outline-ring flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
+                >
+                  <Monitor className="size-3.5" aria-hidden="true" />
+                  Awais OS
+                </button>
+
+                <Link
+                  href="/"
+                  onClick={onClose}
+                  className="text-text-secondary hover:text-text-primary focus-visible:outline-ring flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
+                >
+                  <ScrollText className="size-3.5" aria-hidden="true" />
+                  Portfolio
+                </Link>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-text-muted mb-2 px-0.5 text-[11px] font-semibold tracking-wider uppercase">
+                Wallpaper
+              </p>
+              <div className="macos-scroll-subtle max-h-60 [scrollbar-width:none] space-y-1.5 overflow-y-auto [&::-webkit-scrollbar]:hidden">
+                {WALLPAPERS.map((wp) => {
+                  const isActive = wallpaperId === wp.id;
+                  const isDynamic =
+                    "lightImage" in wp && Boolean(wp.lightImage);
+                  const thumbSrc =
+                    currentTheme === "light" &&
+                    "lightImage" in wp &&
+                    wp.lightImage
+                      ? wp.lightImage
+                      : wp.previewImage;
+                  return (
+                    <button
+                      key={wp.id}
+                      type="button"
+                      onClick={() => setWallpaper(wp.id)}
+                      aria-pressed={isActive}
+                      className={cn(
+                        "focus-visible:outline-ring flex w-full items-center gap-2.5 rounded-xl border p-1.5 text-left transition-colors focus-visible:outline-2",
+                        isActive
+                          ? "border-os-accent bg-os-accent-soft"
+                          : "border-divider bg-surface-muted/55 hover:bg-surface-elevated/70"
+                      )}
+                    >
+                      <Image
+                        src={thumbSrc}
+                        alt=""
+                        width={36}
+                        height={24}
+                        className="border-divider h-6 w-9 shrink-0 rounded-md border object-cover"
+                      />
+                      <span className="min-w-0 flex-1">
+                        <span className="text-text-primary block truncate text-xs font-medium">
+                          {wp.label}
+                        </span>
+                        {isDynamic ? (
+                          <span className="text-text-muted block text-[10px]">
+                            Dynamic
+                          </span>
+                        ) : null}
+                      </span>
+                      {isActive ? (
+                        <Check
+                          className="text-os-accent mr-1 size-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={soundEnabled}
+              onClick={toggleSound}
+              className="border-divider bg-surface-muted/65 hover:bg-surface-elevated/75 focus-visible:outline-ring flex w-full items-center justify-between rounded-xl border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2"
             >
-              <span
-                className={cn(
-                  "bg-os-accent-foreground shadow-window inline-block size-3.5 rounded-full transition-transform",
-                  soundEnabled ? "translate-x-4.5" : "translate-x-1"
+              <span className="flex items-center gap-2">
+                {soundEnabled ? (
+                  <Volume2
+                    className="text-os-accent size-4"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <VolumeX
+                    className="text-text-muted size-4"
+                    aria-hidden="true"
+                  />
                 )}
-              />
-            </span>
-          </button>
+                UI Sound FX
+              </span>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors",
+                  soundEnabled ? "bg-os-accent" : "bg-text-muted/30"
+                )}
+              >
+                <span
+                  className={cn(
+                    "bg-os-accent-foreground shadow-window inline-block size-3.5 rounded-full transition-transform",
+                    soundEnabled ? "translate-x-4.5" : "translate-x-1"
+                  )}
+                />
+              </span>
+            </button>
           </m.div>
         ) : null}
       </AnimatePresence>
