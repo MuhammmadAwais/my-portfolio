@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import type { DeveloperAnimationName } from "@/features/editorial/data/editorial-data";
 import type { AvatarReactionMood } from "@/features/editorial/components/developer-avatar";
 import { EditorialAlert } from "@/features/editorial/components/editorial-ui";
+import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
 
 const DynamicContactAvatarStage = dynamic(
   () =>
@@ -444,8 +445,13 @@ export function EditorialContact() {
 
           {/* Form Content */}
           <div className="flex flex-1 flex-col justify-center p-6 sm:p-10">
-            <h1 className="editorial-head-text">Let&apos;s talk</h1>
-            <p className="text-editorial-text-600 mt-3 text-base sm:text-lg">
+            <EditorialHeading
+              as="h1"
+              lead="Let's"
+              accent="talk"
+              className="sm:text-4xl"
+            />
+            <p className="text-editorial-text-600 mt-3.5 text-[15px] leading-[1.76] sm:text-base">
               Whether you&apos;re looking to build a new website, improve your
               existing platform, or bring a unique project to life, I&apos;m
               here to help.

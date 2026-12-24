@@ -333,24 +333,33 @@ body {
   }
 
   .editorial-head-text {
-    @apply text-3xl font-semibold tracking-tight sm:text-4xl;
-    background-image: linear-gradient(180deg, #141519 0%, #2d2f39 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    @apply text-editorial-text text-3xl font-semibold tracking-[-0.03em] sm:text-5xl;
   }
 
-  .dark .editorial-head-text {
-    background-image: linear-gradient(
-      to right,
-      #bec1cf 60%,
-      #d5d8ea 60%,
-      #d5d8ea 100%
-    );
+  .editorial-serif-accent {
+    @apply font-display text-editorial-accent-bright relative inline-block text-[1.12em] font-normal tracking-[-0.01em] italic;
+  }
+
+  .editorial-serif-accent::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    left: 0;
+    height: 1.5px;
+    border-radius: 9999px;
+    background-color: var(--editorial-accent-bright);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .editorial-serif-accent:hover::after {
+    transform: scaleX(1);
   }
 
   .editorial-hero-tag {
-    @apply text-center text-3xl leading-normal font-black tracking-tight sm:text-4xl md:text-5xl xl:text-6xl;
+    @apply text-editorial-text text-center text-3xl leading-[1.08] font-semibold tracking-[-0.035em] sm:text-5xl xl:text-[3.75rem];
   }
 
   .editorial-grid-container {
@@ -365,11 +374,11 @@ body {
   }
 
   .editorial-grid-headtext {
-    @apply text-editorial-text mb-2 text-xl font-semibold tracking-tight;
+    @apply text-editorial-text mb-2 text-xl font-semibold tracking-[-0.025em];
   }
 
   .editorial-grid-subtext {
-    @apply text-editorial-text-600 text-base leading-relaxed;
+    @apply text-editorial-text-600 text-[15px] leading-[1.76];
   }
 
   .editorial-btn {
@@ -394,7 +403,7 @@ body {
   }
 
   .editorial-field-label {
-    @apply text-editorial-text-700 text-sm font-medium sm:text-base;
+    @apply text-editorial-text-500 font-mono text-[11px] font-medium tracking-[0.18em] uppercase;
   }
 
   .editorial-field-input {

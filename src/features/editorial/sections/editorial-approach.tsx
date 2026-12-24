@@ -8,6 +8,7 @@ import {
   type EditorialApproachPhase,
 } from "@/features/editorial/data/editorial-data";
 import { DotMatrixReveal } from "@/features/editorial/components/dot-matrix-reveal";
+import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
 
 function CrosshairIcon({ className }: { className?: string }) {
   return (
@@ -32,7 +33,7 @@ function PhasePill({ order }: { order: string }) {
         aria-hidden="true"
         className="editorial-phase-conic absolute inset-[-1000%] animate-[spin_2.6s_linear_infinite]"
       />
-      <span className="bg-editorial-surface dark:bg-editorial-bg text-editorial-text dark:text-editorial-text-700 inline-flex h-full w-full items-center justify-center rounded-full px-6 py-2.5 text-xl font-semibold tracking-tight backdrop-blur-3xl sm:text-2xl">
+      <span className="bg-editorial-surface dark:bg-editorial-bg text-editorial-text dark:text-editorial-text-700 inline-flex h-full w-full items-center justify-center rounded-full px-6 py-2.5 font-mono text-sm font-medium tracking-[0.18em] uppercase backdrop-blur-3xl sm:text-base">
         {order}
       </span>
     </span>
@@ -105,7 +106,7 @@ function ApproachCard({ phase }: { phase: EditorialApproachPhase }) {
         </div>
 
         <h3
-          className={`text-editorial-accent-foreground relative z-10 mt-4 text-center text-2xl font-bold transition duration-200 sm:text-3xl ${
+          className={`text-editorial-accent-foreground relative z-10 mt-4 text-center text-2xl font-semibold tracking-[-0.025em] transition duration-200 sm:text-3xl ${
             active ? "-translate-y-2 opacity-100" : "translate-y-1 opacity-0"
           }`}
         >
@@ -113,7 +114,7 @@ function ApproachCard({ phase }: { phase: EditorialApproachPhase }) {
         </h3>
 
         <p
-          className={`text-editorial-accent-foreground/85 relative z-10 mt-4 text-center text-sm leading-relaxed transition duration-200 ${
+          className={`text-editorial-accent-foreground/85 relative z-10 mt-4 text-center text-[15px] leading-[1.75] transition duration-200 ${
             active ? "-translate-y-2 opacity-100" : "translate-y-1 opacity-0"
           }`}
         >
@@ -131,9 +132,7 @@ function ApproachCard({ phase }: { phase: EditorialApproachPhase }) {
 export function EditorialApproach() {
   return (
     <section className="editorial-c-space my-20 w-full" id="approach">
-      <h2 className="text-editorial-text text-center text-3xl font-semibold sm:text-4xl">
-        My <span className="text-editorial-accent-bright">approach</span>
-      </h2>
+      <EditorialHeading align="center" lead="My" accent="approach" />
 
       <div className="my-14 flex w-full flex-col items-center justify-center gap-6 lg:flex-row">
         {EDITORIAL_APPROACH_PHASES.map((phase) => (

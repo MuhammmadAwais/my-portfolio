@@ -18,6 +18,7 @@ import {
   EditorialCanvasLoader,
   ViewportCanvas,
 } from "@/features/editorial/components/editorial-ui";
+import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
 import { DemoComputer } from "@/features/editorial/components/demo-computer";
 
 const PROJECT_COUNT = EDITORIAL_PROJECTS.length;
@@ -71,7 +72,7 @@ export function EditorialProjects() {
 
   return (
     <section className="editorial-c-space my-20" id="projects">
-      <p className="editorial-head-text">My Selected Work</p>
+      <EditorialHeading lead="Selected" accent="Work" />
 
       <div className="mt-12 grid w-full grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Left Project Card */}
@@ -105,12 +106,16 @@ export function EditorialProjects() {
             />
           </div>
 
-          <div className="text-editorial-text-600 relative z-10 my-5 flex flex-col gap-5">
-            <p className="animatedText text-editorial-text text-2xl font-semibold">
+          <div className="text-editorial-text-600 relative z-10 my-5 flex flex-col gap-4">
+            <h3 className="animatedText text-editorial-text text-2xl font-semibold tracking-[-0.025em] sm:text-[26px]">
               {currentProject.title}
+            </h3>
+            <p className="animatedText text-[15px] leading-[1.78]">
+              {currentProject.desc}
             </p>
-            <p className="animatedText">{currentProject.desc}</p>
-            <p className="animatedText">{currentProject.subdesc}</p>
+            <p className="animatedText text-[15px] leading-[1.78]">
+              {currentProject.subdesc}
+            </p>
           </div>
 
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-5">
@@ -164,6 +169,11 @@ export function EditorialProjects() {
             >
               <ArrowLeft className="size-4" aria-hidden="true" />
             </button>
+
+            <span className="text-editorial-text-500 font-mono text-xs tracking-[0.18em] tabular-nums">
+              {String(selectedProjectIndex + 1).padStart(2, "0")} /{" "}
+              {String(PROJECT_COUNT).padStart(2, "0")}
+            </span>
 
             <button
               type="button"

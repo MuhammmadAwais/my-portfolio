@@ -76,13 +76,20 @@ export function EditorialHero() {
         <div className="editorial-hero-grid absolute inset-0" />
       </div>
 
-      <div className="editorial-c-space relative z-10 mx-auto mt-24 flex w-full flex-col gap-3 sm:mt-36">
-        <p className="text-editorial-text text-center text-xl font-medium sm:text-3xl">
-          Hi, I am Awais <span className="waving-hand">👋</span>
+      <div className="editorial-c-space relative z-10 mx-auto mt-24 flex w-full flex-col items-center gap-3.5 sm:mt-36">
+        <p className="text-editorial-text-600 inline-flex items-center justify-center gap-2.5 font-mono text-xs font-medium tracking-[0.18em] uppercase sm:text-sm">
+          <span
+            aria-hidden="true"
+            className="bg-editorial-accent-bright inline-block size-1.5 rounded-full"
+          />
+          <span>Hi, I&apos;m Awais</span>
         </p>
-        <p className="editorial-hero-tag editorial-gray-gradient">
-          Building Interfaces That Convert
-        </p>
+        <h1 className="editorial-hero-tag text-balance">
+          Building Interfaces{" "}
+          <em className="editorial-serif-accent cursor-default">
+            That Convert
+          </em>
+        </h1>
       </div>
 
       <div className="absolute inset-0 z-[1] h-full w-full">

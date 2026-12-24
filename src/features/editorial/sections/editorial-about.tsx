@@ -136,8 +136,10 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
               />
             </div>
 
-            <div className="space-y-2">
-              <p className="editorial-grid-subtext text-center">Contact me</p>
+            <div className="space-y-2.5">
+              <p className="text-editorial-text-500 text-center font-mono text-[11px] font-medium tracking-[0.2em] uppercase">
+                Contact me
+              </p>
               <button
                 type="button"
                 className="mx-auto flex cursor-pointer items-center justify-center gap-2 transition-opacity hover:opacity-80"

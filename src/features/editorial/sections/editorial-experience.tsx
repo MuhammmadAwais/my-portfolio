@@ -13,6 +13,7 @@ import {
   EditorialCanvasLoader,
   ViewportCanvas,
 } from "@/features/editorial/components/editorial-ui";
+import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
 import { DeveloperAvatar } from "@/features/editorial/components/developer-avatar";
 import { MovingBorderCard } from "@/features/editorial/components/moving-border-card";
 
@@ -33,7 +34,7 @@ export function EditorialExperienceSection() {
   return (
     <section className="editorial-c-space my-20" id="work">
       <div className="text-editorial-text-600 w-full">
-        <p className="editorial-head-text">My Work Experience</p>
+        <EditorialHeading lead="Work" accent="Experience" />
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {/* Left Block — 3D Animated Developer Avatar with Adaptive Studio Lighting */}
@@ -105,17 +106,17 @@ export function EditorialExperienceSection() {
 
                   <div className="sm:ms-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-editorial-text text-start text-xl font-bold md:text-2xl">
+                      <h3 className="text-editorial-text text-start text-xl font-semibold tracking-[-0.02em] md:text-2xl">
                         {card.name}
                       </h3>
-                      <span className="text-editorial-text-500 font-mono text-xs">
+                      <span className="text-editorial-text-500 font-mono text-xs tracking-wide tabular-nums">
                         {card.duration}
                       </span>
                     </div>
-                    <p className="text-editorial-accent-bright mt-1 text-start text-xs font-medium tracking-wide uppercase">
+                    <p className="text-editorial-accent-bright mt-1.5 text-start font-mono text-[11px] font-medium tracking-[0.16em] uppercase">
                       {card.pos}
                     </p>
-                    <p className="text-editorial-text-600 mt-3 text-start text-sm leading-relaxed font-medium md:text-base">
+                    <p className="text-editorial-text-600 mt-3 text-start text-[15px] leading-[1.76] font-normal">
                       {card.title}
                     </p>
                   </div>

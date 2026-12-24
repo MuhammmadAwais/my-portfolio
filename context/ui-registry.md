@@ -421,3 +421,15 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | 3D Physics Arena  | `relative h-[470px] w-full overflow-hidden sm:h-[520px] lg:h-[560px]` (single R3F `<Canvas>`, Hooke's Law spring + cursor magnet repulsion) |
 | Staircase Cascade | `grid grid-cols-1 items-start gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7` (`lg:mt-0 / 10 / 20 / 30` + `bg-editorial-surface rounded-xl`)  |
 | Minimal Breakdown | `border-editorial-elevated mt-16 border-t pt-12` + `lg:grid-cols-12` (`lg:col-span-3` domain marker + `lg:col-span-9` Petrol-slash toolkit) |
+
+### EditorialHeading & Unified Luxury Typography
+
+- **Files:** `src/features/editorial/components/editorial-heading.tsx`, `src/app/globals.css`, `src/features/editorial/sections/editorial-{hero,about,projects,experience,approach,faq,contact}.tsx`
+- **Last updated:** 2026-12-24
+- **Role:** Shared luxury display heading pairing tight geometric sans (`tracking-[-0.03em]`) with italic `Instrument Serif` Matte Petrol accents (`.editorial-serif-accent` hover hairline sweep) and gentle `motion/react` `whileInView` reveal across all `/editorial` sections and `/contact`, preserving every section's original layout.
+
+| Property          | Classes                                                                                                                |
+| :---------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| Display Heading   | `text-editorial-text text-3xl leading-[1.12] font-semibold tracking-[-0.03em] sm:text-5xl` + `.editorial-serif-accent` |
+| Bento / Card Copy | `.editorial-grid-headtext` (`tracking-[-0.025em]`) + `.editorial-grid-subtext` (`text-[15px] leading-[1.76]`)          |
+| Form Meta Labels  | `.editorial-field-label` (`text-editorial-text-500 font-mono text-[11px] font-medium tracking-[0.18em] uppercase`)     |

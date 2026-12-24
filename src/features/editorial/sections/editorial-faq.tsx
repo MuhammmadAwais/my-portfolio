@@ -4,6 +4,7 @@ import * as React from "react";
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, MessageCircleMore } from "lucide-react";
+import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
 import { EDITORIAL_FAQS } from "@/features/editorial/data/editorial-data";
 
 /**
@@ -27,12 +28,13 @@ export function EditorialFaq() {
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-20">
         {/* Left Column: Sticky Editorial Header & Direct Contact Card */}
         <div className="lg:sticky lg:top-28 lg:col-span-5">
-          <h2 className="text-editorial-text font-sans text-3xl leading-[1.12] font-bold tracking-tight sm:text-4xl md:text-5xl">
-            Frequently Asked <br />
-            <span className="text-editorial-accent-bright">Questions.</span>
-          </h2>
+          <EditorialHeading
+            lead="Frequently Asked"
+            accent="Questions."
+            breakBeforeAccent
+          />
 
-          <p className="text-editorial-text-600 mt-5 max-w-md text-base leading-relaxed sm:text-lg">
+          <p className="text-editorial-text-600 mt-5 max-w-md text-[15px] leading-[1.78] sm:text-base">
             Everything you need to know about my engineering workflow,
             collaboration cadence, and how we take products from concept to
             production.
@@ -51,16 +53,16 @@ export function EditorialFaq() {
               </div>
 
               <div>
-                <h3 className="text-editorial-text text-base font-bold">
+                <h3 className="text-editorial-text text-base font-semibold tracking-[-0.015em]">
                   Have a specific question?
                 </h3>
-                <p className="text-editorial-text-600 mt-1 text-xs leading-relaxed sm:text-sm">
+                <p className="text-editorial-text-600 mt-1.5 text-xs leading-[1.72] sm:text-sm">
                   Available for senior frontend roles, design-system builds, and
                   full-stack product collaborations worldwide.
                 </p>
                 <Link
                   href="/contact"
-                  className="text-editorial-accent-bright hover:text-editorial-text group mt-3 inline-flex items-center gap-1.5 text-xs font-bold transition-colors"
+                  className="text-editorial-accent-bright hover:text-editorial-text group mt-3.5 inline-flex items-center gap-1.5 text-xs font-medium tracking-wide transition-colors"
                 >
                   <span>Start a conversation</span>
                   <ArrowRight
@@ -94,10 +96,10 @@ export function EditorialFaq() {
                     aria-expanded={isOpen}
                   >
                     <span
-                      className={`text-base transition-colors duration-200 sm:text-lg ${
+                      className={`text-base tracking-[-0.015em] transition-colors duration-200 sm:text-lg ${
                         isOpen
-                          ? "text-editorial-text dark:text-editorial-accent-bright font-bold"
-                          : "text-editorial-text group-hover:text-editorial-accent-bright font-semibold"
+                          ? "text-editorial-text dark:text-editorial-accent-bright font-semibold"
+                          : "text-editorial-text group-hover:text-editorial-accent-bright font-medium"
                       }`}
                     >
                       {item.question}
@@ -122,7 +124,7 @@ export function EditorialFaq() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="text-editorial-text-600 pr-4 text-sm leading-relaxed font-normal sm:pr-8 sm:text-base">
+                      <p className="text-editorial-text-600 pr-4 text-[15px] leading-[1.8] font-normal sm:pr-8">
                         {item.answer}
                       </p>
                     </div>
