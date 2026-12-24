@@ -3,8 +3,13 @@
 import * as React from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { Play } from "lucide-react";
+import { Copy, Info, Play } from "lucide-react";
+import {
+  useMacosMenuStore,
+  type ContextMenuEntry,
+} from "@/components/ui/macos-context-menu";
 import { SHOWREEL_CONFIG } from "@/config/portfolio-data";
+import { SITE_CONFIG } from "@/config/site";
 import { useWindowStore } from "@/features/window-manager";
 import {
   getOptimizedVideoUrl,
@@ -18,8 +23,10 @@ export interface ShowreelWidgetProps {
 }
 
 /**
- * Sonoma Liquid-Glass Desktop Showreel Widget (`280x176`) and compact iOS
- * Home Screen Showreel Card, expanding globally via `useWindowStore.openShowreel`.
+ * Luxury Minimalist Sonoma Liquid-Glass Desktop Showreel Widget (`284×174`)
+ * with frosted outer glass bezel, concentric inner media canvas, centered
+ * translucent Play orb, whisper-quiet bottom metadata line, and native
+ * right-click menu. Expands smoothly via `layoutId` into `QuickTimePlayer`.
  */
 export function ShowreelWidget({
   variant = "desktop",
@@ -27,6 +34,8 @@ export function ShowreelWidget({
 }: ShowreelWidgetProps) {
   const showreelOpen = useWindowStore((s) => s.showreelOpen);
   const openShowreel = useWindowStore((s) => s.openShowreel);
+  const openMenu = useMacosMenuStore((s) => s.openMenu);
+  const openInfo = useMacosMenuStore((s) => s.openInfo);
   const prefersReducedMotion = useReducedMotion();
 
   const loopUrl = getOptimizedVideoUrl(SHOWREEL_CONFIG.previewLoopUrl);
@@ -38,79 +47,136 @@ export function ShowreelWidget({
   const layoutId =
     variant === "desktop" ? "showreel-player-desktop" : undefined;
 
+  const handleContextMenu = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (variant !== "desktop") return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    const items: ContextMenuEntry[] = [
+      {
+        kind: "item",
+        id: "play-showreel",
+        label: "Watch Showreel",
+        shortcut: "Space",
+        icon: <Play className="size-3.5" />,
+        onSelect: openShowreel,
+      },
+      { kind: "separator", id: "sep-1" },
+      {
+        kind: "item",
+        id: "showreel-info",
+        label: "Get Info",
+        shortcut: "⌘I",
+        icon: <Info className="size-3.5" />,
+        onSelect: () =>
+          openInfo({
+            title: "Showreel.mov",
+            kind: "QuickTime Movie Widget",
+            icon: "/assets/apps/photos.png",
+            subtitle: SHOWREEL_CONFIG.title,
+            rows: [
+              { label: "Duration", value: SHOWREEL_CONFIG.durationLabel },
+              { label: "Format", value: "16:9 HD · 60fps" },
+              { label: "Location", value: "Desktop Widget" },
+            ],
+            summary:
+              "Curated engineering & motion showreel highlighting flagship frontend systems, 3D scenes, and full-stack interfaces.",
+            primaryAction: {
+              label: "Watch Showreel",
+              onClick: openShowreel,
+            },
+            copyUrl: SITE_CONFIG.url,
+          }),
+      },
+      {
+        kind: "item",
+        id: "copy-portfolio-url",
+        label: "Copy Portfolio Link",
+        icon: <Copy className="size-3.5" />,
+        onSelect: () => void navigator.clipboard.writeText(SITE_CONFIG.url),
+      },
+    ];
+
+    openMenu(e.clientX, e.clientY, items);
+  };
+
+  if (showreelOpen && variant === "desktop") {
+    return (
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none h-[174px] w-[284px] opacity-0",
+          className
+        )}
+      />
+    );
+  }
+
   return (
-    <>
-      {showreelOpen && variant === "desktop" ? (
+    <motion.button
+      type="button"
+      layoutId={prefersReducedMotion ? undefined : layoutId}
+      onClick={openShowreel}
+      onContextMenu={handleContextMenu}
+      aria-label={`Watch ${SHOWREEL_CONFIG.title}`}
+      className={cn(
+        "macos-widget-bezel focus-visible:outline-ring group relative cursor-pointer overflow-hidden text-left backdrop-blur-2xl transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.985]",
+        variant === "desktop"
+          ? "h-[174px] w-[284px] rounded-[22px] p-1.5"
+          : "h-36 w-full rounded-[22px] p-1.5",
+        className
+      )}
+    >
+      {/* Concentric Inner Media Frame */}
+      <div className="relative h-full w-full overflow-hidden rounded-[16px]">
+        {loopUrl ? (
+          <video
+            src={loopUrl}
+            poster={posterUrl}
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+        ) : (
+          <Image
+            src={posterUrl}
+            alt={SHOWREEL_CONFIG.title}
+            fill
+            sizes={
+              variant === "desktop" ? "284px" : "(max-width: 768px) 92vw, 284px"
+            }
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+        )}
+
+        {/* Calm Editorial Legibility Scrim */}
         <div
           aria-hidden="true"
-          className={cn(
-            "pointer-events-none h-[176px] w-[280px] opacity-0",
-            className
-          )}
+          className="macos-widget-scrim pointer-events-none absolute inset-0"
         />
-      ) : (
-        <motion.button
-          type="button"
-          layoutId={prefersReducedMotion ? undefined : layoutId}
-          onClick={openShowreel}
-          aria-label={`Watch ${SHOWREEL_CONFIG.title}`}
-          className={cn(
-            "border-glass-highlight bg-window/65 shadow-window focus-visible:outline-ring group hover:shadow-window-focused relative overflow-hidden border text-left backdrop-blur-2xl transition-shadow focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.985]",
-            variant === "desktop"
-              ? "rounded-widget h-[176px] w-[280px]"
-              : "h-36 w-full rounded-[22px]",
-            className
-          )}
-        >
-          {loopUrl ? (
-            <video
-              src={loopUrl}
-              poster={posterUrl}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <Image
-              src={posterUrl}
-              alt={SHOWREEL_CONFIG.title}
-              fill
-              sizes={
-                variant === "desktop"
-                  ? "280px"
-                  : "(max-width: 768px) 92vw, 280px"
-              }
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-          )}
 
-          <div
-            aria-hidden="true"
-            className="from-canvas/85 via-canvas/25 pointer-events-none absolute inset-0 bg-gradient-to-t to-transparent"
-          />
+        {/* Centered Translucent Liquid-Glass Play Orb */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center pb-3">
+          <span className="macos-widget-play-orb flex size-11 items-center justify-center rounded-full transition-transform duration-300 ease-out group-hover:scale-110">
+            <Play
+              className="ml-0.5 size-4 fill-white text-white"
+              aria-hidden="true"
+            />
+          </span>
+        </div>
 
-          <span className="border-glass-border bg-window/75 text-text-primary absolute top-2.5 right-2.5 rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium backdrop-blur-md">
+        {/* Whisper-Quiet Bottom Caption */}
+        <div className="pointer-events-none absolute inset-x-3.5 bottom-2.5 flex items-baseline justify-between gap-2">
+          <span className="macos-desktop-label text-[12px] font-medium tracking-[-0.01em]">
             Showreel
           </span>
-
-          <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
-            <span className="border-glass-highlight bg-window/85 text-text-primary inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-xl">
-              <Play
-                className="text-os-accent fill-os-accent size-3"
-                aria-hidden="true"
-              />
-              <span>
-                {variant === "desktop" ? "Watch Showreel" : "Watch"} ·{" "}
-                <span className="font-mono tabular-nums">
-                  {SHOWREEL_CONFIG.durationLabel}
-                </span>
-              </span>
-            </span>
-          </div>
-        </motion.button>
-      )}
-    </>
+          <span className="macos-desktop-label font-mono text-[11px] font-normal tabular-nums opacity-80">
+            {SHOWREEL_CONFIG.durationLabel}
+          </span>
+        </div>
+      </div>
+    </motion.button>
   );
 }

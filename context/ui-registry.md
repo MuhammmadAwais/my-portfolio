@@ -35,8 +35,8 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 ### WindowFrame
 
 - **File:** `src/features/window-manager/components/window-frame.tsx`
-- **Last updated:** 2026-12-08
-- **Role:** macOS Sequoia Liquid-Glass window chrome (`40px` draggable title bar, traffic lights, focus z-index promotion, maximize/minimize, `APPLE_SPRING` `bounce: 0`).
+- **Last updated:** 2026-12-24
+- **Role:** macOS Sequoia Liquid-Glass window chrome (`40px` draggable title bar, 60fps 8-direction edge/corner resizing with per-app minimum sizes and Menu Bar clamping, traffic lights, focus z-index promotion, maximize/minimize, `APPLE_SPRING` `bounce: 0`).
 
 | Property            | Classes                                                                                                                            |
 | :------------------ | :--------------------------------------------------------------------------------------------------------------------------------- |
@@ -137,13 +137,25 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 ### ShowreelWidget
 
 - **File:** `src/components/ui/showreel-widget.tsx`
-- **Last updated:** 2026-12-08
-- **Role:** Sonoma Liquid-Glass Desktop Showreel card (`280x176`) & Mobile iOS Home Screen card expanding via shared `layoutId` into `QuickTimePlayer`.
+- **Last updated:** 2026-12-24
+- **Role:** Luxury minimalist Sonoma Liquid-Glass Desktop Showreel widget (`284×174`, `.macos-widget-bezel` frosted outer bezel + concentric inner media frame + centered `.macos-widget-play-orb` + quiet bottom caption + right-click menu) & Mobile iOS Home Screen card expanding via shared `layoutId` into `QuickTimePlayer`.
 
-| Property   | Classes                                                                                                                |
-| :--------- | :--------------------------------------------------------------------------------------------------------------------- |
-| Card Shell | `rounded-widget border-glass-highlight bg-window/65 shadow-window border backdrop-blur-2xl`                            |
-| Watch Pill | `border-glass-highlight bg-window/85 text-text-primary inline-flex items-center gap-1.5 rounded-full border px-3 py-1` |
+| Property | Classes                                                                                                                               |
+| :------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| Bezel    | `macos-widget-bezel h-[174px] w-[284px] rounded-[22px] p-1.5 backdrop-blur-2xl` + inner `rounded-[16px]`                              |
+| Play Orb | `macos-widget-play-orb flex size-11 items-center justify-center rounded-full` + whisper-quiet `macos-desktop-label` bottom meta strip |
+
+### MacosContextMenuHost
+
+- **File:** `src/components/ui/macos-context-menu.tsx` (mounted in `src/app/page.tsx`, shared by `DesktopCanvas`, `ShowreelWidget`, and `FinderWindow`)
+- **Last updated:** 2026-12-24
+- **Role:** Global single-instance macOS Sequoia frosted glass right-click context menu (`z-[975]`, viewport-clamped below Menu Bar, keyboard arrow/Enter/Escape navigation) and floating macOS `Get Info` inspector panel (`z-[970]`, `312px` Liquid-Glass sheet).
+
+| Property       | Classes                                                                                                                                                 |
+| :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Context Menu   | `border-glass-highlight bg-window/92 text-text-primary shadow-window-focused fixed z-[975] min-w-[216px] rounded-[10px] border p-1.5 backdrop-blur-2xl` |
+| Hover Item     | `rounded-[6px] px-2.5 py-1.5 text-[12.5px] font-medium hover:bg-os-accent hover:text-os-accent-foreground`                                              |
+| Get Info Panel | `rounded-window border-glass-highlight bg-window/92 shadow-window-focused fixed top-14 right-6 z-[970] w-[312px] border backdrop-blur-2xl`              |
 
 ### QuickTimePlayer
 

@@ -10,7 +10,7 @@ import {
 } from "motion/react";
 import { cn } from "@/lib/utils";
 import { useWindowStore } from "@/features/window-manager/store/use-window-store";
-import type { AppWindowId } from "@/types";
+import type { AppWindowId, WindowSize } from "@/types";
 
 /** Critically damped Apple UI spring (no overshoot). */
 export const APPLE_SPRING = {
@@ -28,6 +28,22 @@ export const MOMENTUM_SPRING = {
 
 const MENU_BAR_HEIGHT = 36;
 const MIN_VISIBLE_HANDLE = 120;
+const EDGE_MARGIN = 8;
+
+const WINDOW_MIN_SIZES: Record<AppWindowId, WindowSize> = {
+  finder: { width: 560, height: 380 },
+  safari: { width: 520, height: 380 },
+  casestudy: { width: 560, height: 420 },
+  contact: { width: 520, height: 420 },
+  photos: { width: 520, height: 380 },
+  resume: { width: 420, height: 420 },
+  terminal: { width: 440, height: 300 },
+  about: { width: 420, height: 340 },
+  imgfile: { width: 360, height: 280 },
+  txtfile: { width: 360, height: 260 },
+};
+
+type ResizeDirection = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
 
 interface DragSession {
   pointerId: number;
@@ -35,6 +51,61 @@ interface DragSession {
   startClientY: number;
   originX: number;
   originY: number;
+}
+
+interface ResizeSession {
+  pointerId: number;
+  direction: ResizeDirection;
+  startClientX: number;
+  startClientY: number;
+  originX: number;
+  originY: number;
+  originW: number;
+  originH: number;
+}
+
+interface ResizeHandleDef {
+  dir: ResizeDirection;
+  className: string;
+}
+
+const RESIZE_HANDLES: readonly ResizeHandleDef[] = [
+  {
+    dir: "n",
+    className: "top-0 left-3 right-3 h-1.5 cursor-ns-resize z-30",
+  },
+  {
+    dir: "s",
+    className: "bottom-0 left-3 right-3 h-1.5 cursor-ns-resize z-30",
+  },
+  {
+    dir: "e",
+    className: "right-0 top-3 bottom-3 w-1.5 cursor-ew-resize z-30",
+  },
+  {
+    dir: "w",
+    className: "left-0 top-3 bottom-3 w-1.5 cursor-ew-resize z-30",
+  },
+  {
+    dir: "nw",
+    className: "top-0 left-0 size-3.5 cursor-nwse-resize z-40",
+  },
+  {
+    dir: "ne",
+    className: "top-0 right-0 size-3.5 cursor-nesw-resize z-40",
+  },
+  {
+    dir: "sw",
+    className: "bottom-0 left-0 size-3.5 cursor-nesw-resize z-40",
+  },
+  {
+    dir: "se",
+    className: "bottom-0 right-0 size-3.5 cursor-nwse-resize z-40",
+  },
+];
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
 }
 
 export interface WindowFrameProps {
@@ -48,7 +119,8 @@ export interface WindowFrameProps {
 
 /**
  * Reusable macOS Sequoia Liquid-Glass window chrome with 1:1 pointer-captured
- * dragging, focus z-index promotion, traffic lights, and reduced-motion support.
+ * title-bar dragging, full 8-direction 60fps edge/corner resizing, focus
+ * z-index promotion, traffic lights, and reduced-motion support.
  */
 export function WindowFrame({
   id,
@@ -65,21 +137,38 @@ export function WindowFrame({
   const toggleMaximize = useWindowStore((s) => s.toggleMaximize);
   const focusWindow = useWindowStore((s) => s.focusWindow);
   const updatePosition = useWindowStore((s) => s.updatePosition);
+  const updateBounds = useWindowStore((s) => s.updateBounds);
 
   const prefersReducedMotion = useReducedMotion();
   const dragRef = useRef<DragSession | null>(null);
+  const resizeRef = useRef<ResizeSession | null>(null);
 
   const mvX = useMotionValue(win.position.x);
   const mvY = useMotionValue(Math.max(MENU_BAR_HEIGHT + 8, win.position.y));
+  const mvW = useMotionValue(win.size.width);
+  const mvH = useMotionValue(win.size.height);
 
   useEffect(() => {
-    if (dragRef.current) return;
+    if (dragRef.current || resizeRef.current) return;
     mvX.set(win.isMaximized ? 0 : win.position.x);
     mvY.set(
       win.isMaximized ? 0 : Math.max(MENU_BAR_HEIGHT + 8, win.position.y)
     );
-  }, [win.isMaximized, win.position.x, win.position.y, mvX, mvY]);
+    mvW.set(win.size.width);
+    mvH.set(win.size.height);
+  }, [
+    win.isMaximized,
+    win.position.x,
+    win.position.y,
+    win.size.width,
+    win.size.height,
+    mvX,
+    mvY,
+    mvW,
+    mvH,
+  ]);
 
+  /* ── Title Bar 1:1 Dragging ───────────────────────────────────────────── */
   const handleTitlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
     if (win.isMaximized || e.button !== 0) return;
 
@@ -106,13 +195,13 @@ export function WindowFrame({
     const rawX = session.originX + (e.clientX - session.startClientX);
     const rawY = session.originY + (e.clientY - session.startClientY);
 
-    const minX = -(win.size.width - MIN_VISIBLE_HANDLE);
+    const minX = -(mvW.get() - MIN_VISIBLE_HANDLE);
     const maxX = Math.max(0, window.innerWidth - MIN_VISIBLE_HANDLE);
     const minY = MENU_BAR_HEIGHT;
     const maxY = Math.max(MENU_BAR_HEIGHT, window.innerHeight - 48);
 
-    mvX.set(Math.min(maxX, Math.max(minX, rawX)));
-    mvY.set(Math.min(maxY, Math.max(minY, rawY)));
+    mvX.set(clamp(rawX, minX, maxX));
+    mvY.set(clamp(rawY, minY, maxY));
   };
 
   const finishDrag = (e: React.PointerEvent<HTMLElement>) => {
@@ -124,6 +213,99 @@ export function WindowFrame({
     }
     dragRef.current = null;
     updatePosition(id, { x: mvX.get(), y: mvY.get() });
+  };
+
+  /* ── 8-Direction 60fps Edge & Corner Resizing ─────────────────────────── */
+  const handleResizePointerDown =
+    (direction: ResizeDirection) => (e: React.PointerEvent<HTMLDivElement>) => {
+      if (win.isMaximized || e.button !== 0) return;
+      e.stopPropagation();
+      e.preventDefault();
+
+      focusWindow(id);
+      e.currentTarget.setPointerCapture(e.pointerId);
+      resizeRef.current = {
+        pointerId: e.pointerId,
+        direction,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        originX: mvX.get(),
+        originY: mvY.get(),
+        originW: mvW.get(),
+        originH: mvH.get(),
+      };
+    };
+
+  const handleResizePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const session = resizeRef.current;
+    if (!session || session.pointerId !== e.pointerId) return;
+
+    const dx = e.clientX - session.startClientX;
+    const dy = e.clientY - session.startClientY;
+    const { width: minW, height: minH } = WINDOW_MIN_SIZES[id];
+
+    const maxViewportW = Math.max(minW, window.innerWidth - EDGE_MARGIN * 2);
+    const maxViewportH = Math.max(
+      minH,
+      window.innerHeight - MENU_BAR_HEIGHT - EDGE_MARGIN * 2
+    );
+
+    let nextX = session.originX;
+    let nextY = session.originY;
+    let nextW = session.originW;
+    let nextH = session.originH;
+
+    if (session.direction.includes("e")) {
+      const maxRightW = Math.min(
+        maxViewportW,
+        Math.max(minW, window.innerWidth - session.originX - EDGE_MARGIN)
+      );
+      nextW = clamp(session.originW + dx, minW, maxRightW);
+    } else if (session.direction.includes("w")) {
+      const rightEdge = session.originX + session.originW;
+      const maxLeftW = Math.min(
+        maxViewportW,
+        Math.max(minW, rightEdge - EDGE_MARGIN)
+      );
+      nextW = clamp(session.originW - dx, minW, maxLeftW);
+      nextX = rightEdge - nextW;
+    }
+
+    if (session.direction.includes("s")) {
+      const maxBottomH = Math.min(
+        maxViewportH,
+        Math.max(minH, window.innerHeight - session.originY - EDGE_MARGIN)
+      );
+      nextH = clamp(session.originH + dy, minH, maxBottomH);
+    } else if (session.direction.includes("n")) {
+      const bottomEdge = session.originY + session.originH;
+      const maxTopH = Math.min(
+        maxViewportH,
+        Math.max(minH, bottomEdge - MENU_BAR_HEIGHT)
+      );
+      nextH = clamp(session.originH - dy, minH, maxTopH);
+      nextY = bottomEdge - nextH;
+    }
+
+    mvX.set(nextX);
+    mvY.set(nextY);
+    mvW.set(nextW);
+    mvH.set(nextH);
+  };
+
+  const finishResize = (e: React.PointerEvent<HTMLDivElement>) => {
+    const session = resizeRef.current;
+    if (!session || session.pointerId !== e.pointerId) return;
+
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    resizeRef.current = null;
+    updateBounds(
+      id,
+      { x: mvX.get(), y: mvY.get() },
+      { width: mvW.get(), height: mvH.get() }
+    );
   };
 
   const isVisible = win.isOpen && !win.isMinimized;
@@ -150,20 +332,36 @@ export function WindowFrame({
             x: mvX,
             y: mvY,
             zIndex: win.zIndex,
-            width: win.isMaximized ? undefined : win.size.width,
-            height: win.isMaximized ? undefined : win.size.height,
+            width: win.isMaximized ? undefined : mvW,
+            height: win.isMaximized ? undefined : mvH,
           }}
           className={cn(
             "bg-window text-text-primary flex flex-col overflow-hidden border backdrop-blur-2xl will-change-transform",
             win.isMaximized
               ? "fixed inset-x-0 top-9 bottom-0 rounded-none border-x-0 border-b-0"
-              : "rounded-window fixed top-0 left-0 max-h-[calc(100dvh-3rem)] max-w-[calc(100vw-1rem)]",
+              : "rounded-window fixed top-0 left-0 max-h-[calc(100dvh-2.75rem)] max-w-[calc(100vw-1rem)]",
             isFocused
               ? "border-glass-highlight shadow-window-focused"
               : "border-glass-border shadow-window",
             className
           )}
         >
+          {/* 8-Direction Invisible macOS Resize Handles (Edges + Corners) */}
+          {!win.isMaximized
+            ? RESIZE_HANDLES.map((handle) => (
+                <div
+                  key={handle.dir}
+                  aria-hidden="true"
+                  data-no-drag
+                  onPointerDown={handleResizePointerDown(handle.dir)}
+                  onPointerMove={handleResizePointerMove}
+                  onPointerUp={finishResize}
+                  onPointerCancel={finishResize}
+                  className={cn("absolute touch-none", handle.className)}
+                />
+              ))
+            : null}
+
           <header
             onPointerDown={handleTitlePointerDown}
             onPointerMove={handleTitlePointerMove}

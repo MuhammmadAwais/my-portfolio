@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EditorialViewGate } from "@/components/layout/editorial-view-gate";
+import { MacosContextMenuHost } from "@/components/ui/macos-context-menu";
 import { ShowreelModalHost } from "@/components/ui/showreel-modal-host";
 import {
   ABOUT_PROFILE,
@@ -105,6 +106,7 @@ export default function HomePage() {
         <ImgFileWindow />
         <TxtFileWindow />
         <MacosDock />
+        <MacosContextMenuHost />
       </div>
 
       {/* Mobile iOS Shell (< 768px) */}

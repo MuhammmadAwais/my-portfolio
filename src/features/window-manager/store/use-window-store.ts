@@ -6,6 +6,7 @@ import type {
   WallpaperId,
   WindowPayload,
   WindowPosition,
+  WindowSize,
   WindowState,
 } from "@/types";
 
@@ -76,6 +77,11 @@ export interface WindowStoreState {
   toggleMaximize: (id: AppWindowId) => void;
   focusWindow: (id: AppWindowId) => void;
   updatePosition: (id: AppWindowId, position: WindowPosition) => void;
+  updateBounds: (
+    id: AppWindowId,
+    position: WindowPosition,
+    size: WindowSize
+  ) => void;
   closeTopWindow: () => void;
   setViewMode: (mode: ViewMode) => void;
   setWallpaper: (id: WallpaperId) => void;
@@ -257,6 +263,18 @@ export const useWindowStore = create<WindowStoreState>((set) => ({
         [id]: {
           ...state.windows[id],
           position,
+        },
+      },
+    })),
+
+  updateBounds: (id, position, size) =>
+    set((state) => ({
+      windows: {
+        ...state.windows,
+        [id]: {
+          ...state.windows[id],
+          position,
+          size,
         },
       },
     })),

@@ -109,7 +109,7 @@ export function ImgFileWindow() {
               alt={imgPayload.title}
               width={960}
               height={600}
-              className="border-divider shadow-window max-h-full w-auto rounded-lg border object-contain"
+              className="border-divider shadow-window h-auto max-h-full w-auto max-w-full rounded-lg border object-contain"
             />
           </div>
           {imgPayload.caption ? (
