@@ -7,7 +7,11 @@ import { Moon, ScrollText, Search, Sun } from "lucide-react";
 import { create } from "zustand";
 import { DEMO_PROJECTS, WALLPAPERS } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
-import { IosControlCenter } from "@/features/mobile-shell/components/ios-control-center";
+import { AndroidVideoPlayer } from "@/features/mobile-shell/components/android-video-player";
+import {
+  IosControlCenter,
+  type MobileWallpaperChoice,
+} from "@/features/mobile-shell/components/ios-control-center";
 import {
   IosPhotoViewer,
   IosTextViewer,
@@ -228,12 +232,15 @@ const IOS_DOCK_APPS: readonly DockApp[] = [
  */
 export function MobileIosShell() {
   const [activeApp, setActiveApp] = useState<MobileAppId | null>(null);
+  const [mobileWallpaper, setMobileWallpaper] =
+    useState<MobileWallpaperChoice>("ios");
   const [safariSlug, setSafariSlug] = useState<string | null>(null);
   const [safariKey, setSafariKey] = useState(0);
   const [contactTab, setContactTab] = useState<ContactTab>("message");
   const [contactKey, setContactKey] = useState(0);
   const [controlCenterOpen, setControlCenterOpen] = useState(false);
   const [spotlightOpen, setSpotlightOpen] = useState(false);
+  const [videoPlayerOpen, setVideoPlayerOpen] = useState(false);
   const [photoViewer, setPhotoViewer] = useState<IosPhotoViewerPayload | null>(
     null
   );
@@ -244,9 +251,7 @@ export function MobileIosShell() {
   const pullStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const { resolvedTheme, setTheme } = useTheme();
-  const wallpaperId = useWindowStore((s) => s.wallpaperId);
   const setViewMode = useWindowStore((s) => s.setViewMode);
-  const openShowreel = useWindowStore((s) => s.openShowreel);
 
   const favoriteIds = useMobileFavoritesStore((s) => s.favoriteIds);
   const hydrateFavorites = useMobileFavoritesStore((s) => s.hydrate);
@@ -274,11 +279,14 @@ export function MobileIosShell() {
   const [weekday, day] = calendarParts.split("|");
 
   const isDark = mounted ? (resolvedTheme ?? "dark") === "dark" : true;
-  const selectedWallpaper =
-    WALLPAPERS.find((w) => w.id === wallpaperId) ?? WALLPAPERS[1]!;
+  const isDefaultIosWallpaper = mobileWallpaper === "ios";
+  const selectedDesktopWallpaper =
+    mobileWallpaper === "ios"
+      ? null
+      : (WALLPAPERS.find((w) => w.id === mobileWallpaper) ?? WALLPAPERS[1]!);
   const lightWallpaper =
-    "lightImage" in selectedWallpaper
-      ? selectedWallpaper.lightImage
+    selectedDesktopWallpaper && "lightImage" in selectedDesktopWallpaper
+      ? selectedDesktopWallpaper.lightImage
       : undefined;
 
   const openSafari = (slug: string | null = null) => {
@@ -305,7 +313,7 @@ export function MobileIosShell() {
       return;
     }
     if (action.kind === "showreel") {
-      openShowreel();
+      setVideoPlayerOpen(true);
       return;
     }
     if (action.href.startsWith("mailto:")) {
@@ -316,6 +324,10 @@ export function MobileIosShell() {
   };
 
   const handleSpotlightTarget = (target: IosSpotlightTarget) => {
+    if (target.kind === "showreel") {
+      setVideoPlayerOpen(true);
+      return;
+    }
     if (target.kind === "safari") {
       openSafari(target.slug);
       return;
@@ -357,27 +369,38 @@ export function MobileIosShell() {
       onTouchEnd={handleTouchEnd}
       className="relative z-10 flex h-dvh w-dvw flex-col overflow-hidden select-none"
     >
-      {/* Dynamic High-Res Sequoia Light/Dark Mobile Wallpaper */}
+      {/* Default Seamless iOS Wallpaper (Switchable in iOS Control Center) */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
       >
-        <div
-          className="absolute inset-0 bg-cover bg-center transition-opacity duration-500"
-          style={{
-            backgroundImage: `url("${selectedWallpaper.previewImage}")`,
-          }}
-        />
-        {lightWallpaper ? (
+        {isDefaultIosWallpaper ? (
           <div
-            className={cn(
-              "absolute inset-0 bg-cover bg-center transition-opacity duration-500 ease-out",
-              !isDark ? "opacity-100" : "opacity-0"
-            )}
+            className="absolute inset-0 bg-cover bg-center"
             style={{
-              backgroundImage: `url("${lightWallpaper}")`,
+              backgroundImage: 'url("/assets/ios/home-wallpaper.svg")',
             }}
           />
+        ) : selectedDesktopWallpaper ? (
+          <>
+            <div
+              className="absolute inset-0 bg-cover bg-center transition-opacity duration-500"
+              style={{
+                backgroundImage: `url("${selectedDesktopWallpaper.previewImage}")`,
+              }}
+            />
+            {lightWallpaper ? (
+              <div
+                className={cn(
+                  "absolute inset-0 bg-cover bg-center transition-opacity duration-500 ease-out",
+                  !isDark ? "opacity-100" : "opacity-0"
+                )}
+                style={{
+                  backgroundImage: `url("${lightWallpaper}")`,
+                }}
+              />
+            ) : null}
+          </>
         ) : null}
       </div>
 
@@ -385,7 +408,11 @@ export function MobileIosShell() {
       <IosStatusBar
         time={timeLabel}
         onOpenControlCenter={() => setControlCenterOpen(true)}
-        className="macos-desktop-label text-os-accent-foreground"
+        className={
+          isDefaultIosWallpaper
+            ? "ios-status-ink"
+            : "macos-desktop-label text-os-accent-foreground"
+        }
       />
 
       {/* 4-column 60px Squircle App Grid + Centered Subtle Portfolio Signature */}
@@ -521,9 +548,12 @@ export function MobileIosShell() {
 
       <IosTextViewer payload={textViewer} onClose={() => setTextViewer(null)} />
 
-      {/* iOS Control Center & Mobile Spotlight Sheets */}
+      {/* iOS Control Center, Mobile Spotlight & Full-Screen Android Video Player */}
       <IosControlCenter
         open={controlCenterOpen}
+        mobileWallpaper={mobileWallpaper}
+        onSelectMobileWallpaper={setMobileWallpaper}
+        onOpenShowreel={() => setVideoPlayerOpen(true)}
         onClose={() => setControlCenterOpen(false)}
       />
 
@@ -531,6 +561,11 @@ export function MobileIosShell() {
         open={spotlightOpen}
         onClose={() => setSpotlightOpen(false)}
         onSelectTarget={handleSpotlightTarget}
+      />
+
+      <AndroidVideoPlayer
+        open={videoPlayerOpen}
+        onClose={() => setVideoPlayerOpen(false)}
       />
     </div>
   );

@@ -250,9 +250,9 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 
 ### MobileIosShell, IosSafariView, IosPhotosView, IosResumeView & QuickLook
 
-- **Files:** `src/features/mobile-shell/components/mobile-ios-shell.tsx`, `ios-control-center.tsx`, `ios-spotlight.tsx`, `ios-quick-look.tsx`, `ios-safari-view.tsx`, `ios-photos-view.tsx`, `ios-resume-view.tsx`, `mobile-app-views.tsx`
+- **Files:** `src/features/mobile-shell/components/mobile-ios-shell.tsx`, `android-video-player.tsx`, `ios-control-center.tsx`, `ios-spotlight.tsx`, `ios-quick-look.tsx`, `ios-safari-view.tsx`, `ios-photos-view.tsx`, `ios-resume-view.tsx`, `mobile-app-views.tsx`
 - **Last updated:** 2026-12-24
-- **Role:** Complete `<768px` functional iOS replica matching macOS desktop parity: Dynamic Light/Dark Sequoia wallpapers, top-right Status Bar Control Center, mobile Spotlight + `"Ask Awais AI"`, full interactive iOS Safari Case Studies browser (live URL/Search, Back/Forward, Share, Bookmarks, Multi-Tabs, lazy `CaseStudyReader`), 36-screen iOS Photos + synced Favorites, full-screen swipeable dark `IosPhotoViewer`, `IosTextViewer`, lazy PDF.js `IosResumeView`, Files with per-project `UI & Mockups` & Grid/List toggle, interactive `@awais %` Skills Terminal, cleaned `About Me`, and working `/api/contact` Message + PKT Schedule view.
+- **Role:** Complete `<768px` functional iOS replica defaulting to the seamless iOS Classic wallpaper (switchable in Control Center), featuring a full-screen Android/Material Showreel video player (`AndroidVideoPlayer` with double-tap ±10s skip, speed 0.75×–2×, touch lock, chapters, loop, captions, fit/zoom), top-right Status Bar Control Center, mobile Spotlight + `"Ask Awais AI"`, full interactive iOS Safari Case Studies browser, 36-screen Photos + swipeable Photo Viewer, Quick Look Text Viewer, lazy PDF.js Resume.pdf, Files with `UI & Mockups`, interactive Skills CLI, cleaned About Me, and working Contact/Schedule.
 
 | Property          | Classes                                                                                                                             |
 | :---------------- | :---------------------------------------------------------------------------------------------------------------------------------- |

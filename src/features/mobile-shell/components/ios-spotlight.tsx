@@ -73,7 +73,6 @@ export function IosSpotlight({
   const prefersReducedMotion = useReducedMotion();
   const { resolvedTheme, setTheme } = useTheme();
   const setViewMode = useWindowStore((s) => s.setViewMode);
-  const openShowreel = useWindowStore((s) => s.openShowreel);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -284,10 +283,6 @@ export function IosSpotlight({
     }
     if (target.kind === "editorial") {
       setViewMode("editorial");
-      return;
-    }
-    if (target.kind === "showreel") {
-      openShowreel();
       return;
     }
     onSelectTarget(target);

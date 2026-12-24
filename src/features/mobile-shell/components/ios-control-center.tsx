@@ -22,17 +22,28 @@ import { cn } from "@/lib/utils";
 
 const subscribeNoop = () => () => {};
 
+export type MobileWallpaperChoice = "ios" | (typeof WALLPAPERS)[number]["id"];
+
 export interface IosControlCenterProps {
   open: boolean;
+  mobileWallpaper: MobileWallpaperChoice;
+  onSelectMobileWallpaper: (id: MobileWallpaperChoice) => void;
+  onOpenShowreel: () => void;
   onClose: () => void;
 }
 
 /**
  * Authentic iOS pull-down Control Center sheet:
  * Light/Dark Appearance tiles, macOS/Editorial switcher, Quick Showreel,
- * UI Sound FX toggle, and live Dynamic Wallpaper picker.
+ * UI Sound FX toggle, and live Wallpaper picker (defaulting to iOS Classic).
  */
-export function IosControlCenter({ open, onClose }: IosControlCenterProps) {
+export function IosControlCenter({
+  open,
+  mobileWallpaper,
+  onSelectMobileWallpaper,
+  onOpenShowreel,
+  onClose,
+}: IosControlCenterProps) {
   const prefersReducedMotion = useReducedMotion();
   const mounted = useSyncExternalStore(
     subscribeNoop,
@@ -42,12 +53,9 @@ export function IosControlCenter({ open, onClose }: IosControlCenterProps) {
 
   const { resolvedTheme, setTheme } = useTheme();
   const viewMode = useWindowStore((s) => s.viewMode);
-  const wallpaperId = useWindowStore((s) => s.wallpaperId);
   const soundEnabled = useWindowStore((s) => s.soundEnabled);
   const setViewMode = useWindowStore((s) => s.setViewMode);
-  const setWallpaper = useWindowStore((s) => s.setWallpaper);
   const toggleSound = useWindowStore((s) => s.toggleSound);
-  const openShowreel = useWindowStore((s) => s.openShowreel);
 
   useEffect(() => {
     if (!open) return;
@@ -188,7 +196,7 @@ export function IosControlCenter({ open, onClose }: IosControlCenterProps) {
                 type="button"
                 onClick={() => {
                   onClose();
-                  openShowreel();
+                  onOpenShowreel();
                 }}
                 className="border-divider bg-surface-muted/80 text-text-primary focus-visible:outline-ring flex items-center gap-2.5 rounded-[18px] border px-3.5 py-3 text-left focus-visible:outline-2 active:scale-[0.98]"
               >
@@ -215,8 +223,33 @@ export function IosControlCenter({ open, onClose }: IosControlCenterProps) {
                 Wallpaper
               </p>
               <div className="grid grid-cols-2 gap-1.5">
-                {WALLPAPERS.slice(0, 6).map((wp) => {
-                  const isActive = wallpaperId === wp.id;
+                <button
+                  type="button"
+                  onClick={() => onSelectMobileWallpaper("ios")}
+                  aria-pressed={mobileWallpaper === "ios"}
+                  className={cn(
+                    "focus-visible:outline-ring flex items-center gap-2 rounded-[14px] border p-1.5 text-left transition-colors focus-visible:outline-2 active:scale-[0.98]",
+                    mobileWallpaper === "ios"
+                      ? "border-os-accent bg-os-accent-soft"
+                      : "border-divider bg-surface-muted/70"
+                  )}
+                >
+                  <Image
+                    src="/assets/ios/home-wallpaper.svg"
+                    alt=""
+                    width={36}
+                    height={24}
+                    className="border-divider h-7 w-9 shrink-0 rounded-[8px] border object-cover"
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="text-text-primary block truncate text-[11.5px] font-medium">
+                      iOS Classic
+                    </span>
+                  </span>
+                </button>
+
+                {WALLPAPERS.slice(0, 5).map((wp) => {
+                  const isActive = mobileWallpaper === wp.id;
                   const thumbSrc =
                     !isDark && "lightImage" in wp && wp.lightImage
                       ? wp.lightImage
@@ -225,7 +258,7 @@ export function IosControlCenter({ open, onClose }: IosControlCenterProps) {
                     <button
                       key={wp.id}
                       type="button"
-                      onClick={() => setWallpaper(wp.id)}
+                      onClick={() => onSelectMobileWallpaper(wp.id)}
                       aria-pressed={isActive}
                       className={cn(
                         "focus-visible:outline-ring flex items-center gap-2 rounded-[14px] border p-1.5 text-left transition-colors focus-visible:outline-2 active:scale-[0.98]",
