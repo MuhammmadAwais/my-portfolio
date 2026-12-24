@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import {
   Download,
@@ -61,8 +61,17 @@ export function IosResumeView({ onClose }: IosResumeViewProps) {
   const [toast, setToast] = useState<string | null>(null);
 
   const printFrameRef = useRef<HTMLIFrameElement>(null);
+  const toastTimerRef = useRef<number | null>(null);
   const pdfUrl = RESUME_DATA.pdfUrl ?? "/assets/resume.pdf";
   const zoomPercent = ZOOM_STEPS[zoomIndex] ?? 100;
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleMetaChange = useCallback(
     (meta: { pageCount: number; activePage: number; matchCount: number }) => {
@@ -103,7 +112,10 @@ export function IosResumeView({ onClose }: IosResumeViewProps) {
     try {
       await navigator.clipboard.writeText(fullUrl);
       setToast("Resume link copied");
-      window.setTimeout(() => setToast(null), 1800);
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      toastTimerRef.current = window.setTimeout(() => setToast(null), 1800);
     } catch {
       window.open(pdfUrl, "_blank", "noopener,noreferrer");
     }

@@ -241,7 +241,8 @@ export function IosPhotosView({ onOpenViewer, onClose }: IosPhotosViewProps) {
                   src={photo.imageUrl}
                   alt={photo.title}
                   fill
-                  sizes="34vw"
+                  loading="lazy"
+                  sizes="(max-width: 767px) 33vw, 240px"
                   className="object-cover"
                 />
               </button>
@@ -376,7 +377,8 @@ export function IosPhotosView({ onOpenViewer, onClose }: IosPhotosViewProps) {
                           src={cover.imageUrl}
                           alt={album.title}
                           fill
-                          sizes="48vw"
+                          loading="lazy"
+                          sizes="(max-width: 767px) 46vw, 320px"
                           className="object-cover"
                         />
                       ) : (
