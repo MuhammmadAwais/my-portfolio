@@ -10,6 +10,7 @@ import {
   type DeveloperAnimationName,
 } from "@/features/editorial/data/editorial-data";
 import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
+import { InViewMount } from "@/features/editorial/components/in-view-mount";
 import { MovingBorderCard } from "@/features/editorial/components/moving-border-card";
 
 const ExperienceAvatarStage = dynamic(
@@ -42,10 +43,12 @@ export function EditorialExperienceSection() {
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {/* Left Block — 3D Animated Developer Avatar with Adaptive Studio Lighting */}
           <div className="bg-editorial-stage border-editorial-elevated col-span-1 min-h-[420px] rounded-2xl border">
-            <ExperienceAvatarStage
-              isLight={isLight}
-              animationName={animationName}
-            />
+            <InViewMount>
+              <ExperienceAvatarStage
+                isLight={isLight}
+                animationName={animationName}
+              />
+            </InViewMount>
           </div>
 
           {/* Right Block — 2 Moving-Border Experience Cards (Freelance & Lead Developer) */}

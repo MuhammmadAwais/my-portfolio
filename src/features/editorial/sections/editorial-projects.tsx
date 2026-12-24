@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTheme } from "next-themes";
 import { EDITORIAL_PROJECTS } from "@/features/editorial/data/editorial-data";
 import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
+import { InViewMount } from "@/features/editorial/components/in-view-mount";
 
 const ProjectDemoStage = dynamic(
   () =>
@@ -185,10 +186,12 @@ export function EditorialProjects() {
 
         {/* Right 3D Studio Computer Canvas */}
         <div className="border-editorial-elevated bg-editorial-stage h-96 rounded-2xl border md:h-full md:min-h-[460px]">
-          <ProjectDemoStage
-            texture={currentProject.texture}
-            isLight={isLight}
-          />
+          <InViewMount>
+            <ProjectDemoStage
+              texture={currentProject.texture}
+              isLight={isLight}
+            />
+          </InViewMount>
         </div>
       </div>
     </section>

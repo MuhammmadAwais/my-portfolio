@@ -9,7 +9,7 @@ import type * as THREE from "three";
 import {
   EditorialCanvasLoader,
   ViewportCanvas,
-} from "@/features/editorial/components/editorial-ui";
+} from "@/features/editorial/components/viewport-canvas";
 
 const emptySubscribe = () => () => {};
 

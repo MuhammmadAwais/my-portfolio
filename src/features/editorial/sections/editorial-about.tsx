@@ -9,6 +9,7 @@ import { Check, Copy } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { AboutManifesto } from "@/features/editorial/components/about-manifesto";
 import { EditorialButton } from "@/features/editorial/components/editorial-ui";
+import { InViewMount } from "@/features/editorial/components/in-view-mount";
 import { cn } from "@/lib/utils";
 
 const NightEarthGlobe = dynamic(
@@ -123,8 +124,10 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
         {/* Card 3 — Adaptive Daylight/Night 3D Globe */}
         <div className="col-span-1 xl:row-span-4">
           <div className="editorial-grid-container">
-            <div className="bg-editorial-stage/60 flex h-fit w-full items-center justify-center rounded-2xl sm:h-[326px] dark:bg-transparent">
-              <NightEarthGlobe />
+            <div className="bg-editorial-stage/60 flex h-[326px] w-full items-center justify-center rounded-2xl dark:bg-transparent">
+              <InViewMount>
+                <NightEarthGlobe />
+              </InViewMount>
             </div>
 
             <div>

@@ -7,7 +7,7 @@ import type { calculateEditorialHeroSizes } from "@/features/editorial/data/edit
 import {
   EditorialCanvasLoader,
   ViewportCanvas,
-} from "@/features/editorial/components/editorial-ui";
+} from "@/features/editorial/components/viewport-canvas";
 import {
   FloatingCube,
   FloatingReactLogo,
