@@ -30,7 +30,7 @@ export const DOCK_APPS = [
   },
   {
     id: "safari",
-    name: "Articles",
+    name: "Case Studies",
     icon: "/assets/apps/safari.png",
     canOpen: true,
   },
@@ -2827,7 +2827,7 @@ export const INITIAL_WINDOWS = {
   },
   safari: {
     id: "safari",
-    title: "Safari — Articles",
+    title: "Safari — Case Studies",
     isOpen: false,
     isMinimized: false,
     isMaximized: false,

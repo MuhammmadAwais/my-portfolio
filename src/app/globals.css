@@ -1563,3 +1563,139 @@ body {
     rgba(8, 10, 16, 0.04) 100%
   );
 }
+
+/* ── Exact macOS QuickTime X Player HUD & Scrim ──────────────────────────── */
+.quicktime-top-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.22) 55%,
+    transparent 100%
+  );
+}
+
+.quicktime-hud {
+  background: rgba(28, 28, 32, 0.76);
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.52),
+    0 0 0 0.5px rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.quicktime-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+
+.quicktime-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.quicktime-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -3.5px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 120ms ease;
+}
+
+.quicktime-range:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+.quicktime-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.quicktime-range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Exact macOS Preview.app Matte Canvas & Authentic White Print Paper ──── */
+.macos-preview-canvas {
+  background-color: #e6e7eb;
+}
+
+.dark .macos-preview-canvas {
+  background-color: #1e1f24;
+}
+
+.macos-pdf-paper {
+  background-color: #ffffff;
+  color: #141519;
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.2),
+    0 2px 6px rgba(0, 0, 0, 0.1),
+    0 0 0 0.5px rgba(0, 0, 0, 0.08);
+}
+
+.dark .macos-pdf-paper {
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08);
+}
+
+.macos-pdf-muted {
+  color: #555863;
+}
+
+.macos-pdf-subtle {
+  color: #7c808d;
+}
+
+.macos-pdf-border {
+  border-color: #e5e7ec;
+}
+
+.macos-pdf-accent {
+  color: #1f5c74;
+}
+
+.macos-pdf-bar {
+  background-color: #1f5c74;
+}
+
+.macos-pdf-chip {
+  background-color: #f3f5f8;
+  border-color: #e2e6ee;
+  color: #2b2e38;
+}
+
+.macos-pdf-highlight {
+  background-color: #fde68a;
+  color: #141519;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+/* ── Exact macOS TextEdit.app Ruler & Paper ──────────────────────────────── */
+.macos-textedit-ruler {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent 7px,
+    rgba(128, 132, 145, 0.24) 7px,
+    rgba(128, 132, 145, 0.24) 8px
+  );
+  background-size: 100% 6px;
+  background-position: bottom;
+  background-repeat: no-repeat;
+}

@@ -91,26 +91,26 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Active/Idle Item | Active: `bg-os-accent-soft text-os-accent font-medium` / Idle: `text-text-secondary hover:bg-surface-elevated/55 hover:text-text-primary` |
 | Workspace Grid   | `bg-window-solid/55 flex-1 overflow-y-auto p-5` with `grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4`                               |
 
-### ResumeWindow
+### ResumeWindow (macOS Preview.app PDF Viewer)
 
 - **File:** `src/features/resume/components/resume-window.tsx`
-- **Last updated:** 2026-12-08
-- **Role:** Executive Preview-style Resume window with page indicator, `85%–115%` zoom toolbar, PDF download/placeholder notice, and 2-column token-styled sheet.
+- **Last updated:** 2026-12-24
+- **Role:** Exact macOS Sequoia Preview.app PDF viewer with unified title/toolbar (`PanelLeft` thumbnail toggle, `Page 1 of 1`, `75%–130%` zoom, live keyword highlight search, Print, Download), collapsible left thumbnail rail, and authentic crisp white A4 print paper sheet (`.macos-pdf-paper`) over `.macos-preview-canvas`.
 
-| Property       | Classes                                                                                                                          |
-| :------------- | :------------------------------------------------------------------------------------------------------------------------------- |
-| Viewer Toolbar | `border-divider bg-surface-muted/75 text-text-secondary flex h-10 shrink-0 items-center justify-between border-b px-3.5 text-xs` |
-| Document Sheet | `border-divider bg-surface text-text-primary shadow-window mx-auto max-w-[520px] origin-top rounded-xl border p-6`               |
+| Property       | Classes                                                                                                                                              |
+| :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Thumbnail Rail | `border-divider bg-sidebar hidden w-28 shrink-0 flex-col items-center border-r px-3 py-4 sm:flex` + miniature `macos-pdf-paper ring-os-accent`       |
+| Print Sheet    | `macos-pdf-paper mx-auto w-full max-w-[560px] origin-top rounded-[2px] p-7 sm:p-9` over `macos-preview-canvas` (authentic white sheet in Dark/Light) |
 
-### SafariToolbar
+### SafariToolbar (Case Studies Browser)
 
 - **File:** `src/features/safari/components/safari-window.tsx`
-- **Last updated:** 2026-12-08
-- **Role:** macOS Safari address bar toolbar (`headerContent`) inside `WindowFrame` with navigation chevrons, shield icon, centered search input, and share/tab icons.
+- **Last updated:** 2026-12-24
+- **Role:** Native macOS Safari Case Studies browser with Back/Forward history, live address/search bar (`awais-latif.dev/case-studies`), all 5 `DEMO_PROJECTS` studies, and lazy inline `CaseStudyReader` (`mode="window"`) + `Full Page ↗` toolbar link.
 
-| Property     | Classes                                                                                                                                                |
-| :----------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Search Field | `border-divider bg-surface/65 text-text-primary placeholder:text-text-muted focus-visible:outline-ring h-7 w-full rounded-lg border pr-3 pl-8 text-xs` |
+| Property    | Classes                                                                                                                              |
+| :---------- | :----------------------------------------------------------------------------------------------------------------------------------- |
+| Address Bar | `border-divider bg-surface/65 placeholder:text-text-muted focus-visible:outline-ring h-7 w-full rounded-lg border pr-3 pl-8 text-xs` |
 
 ### TerminalMatrix
 
@@ -160,13 +160,24 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 ### QuickTimePlayer
 
 - **File:** `src/components/ui/quicktime-player.tsx`
-- **Last updated:** 2026-12-08
-- **Role:** Frameless `16:9` QuickTime X modal (`z-[980]`) with auto-hiding floating glass scrubber, chapter jump pills, captions toggle, and Ken-Burns poster stage fallback.
+- **Last updated:** 2026-12-24
+- **Role:** Exact macOS Sequoia QuickTime X Player replica (`z-[980]`) with clean full-bleed cinema frame (zero placeholder center copy), auto-hiding top-left native traffic lights + `Showreel.mov`, and centered floating dark-glass HUD (`.quicktime-hud` — Volume + slider, monochrome `« Play/Pause »`, `CC`, Fullscreen, thin scrubber rail with chapter ticks & elapsed / `-remaining` timestamps).
 
-| Property      | Classes                                                                                                          |
-| :------------ | :--------------------------------------------------------------------------------------------------------------- |
-| Backdrop      | `bg-canvas/75 fixed inset-0 z-[980] flex items-center justify-center p-4 backdrop-blur-xl sm:p-8`                |
-| Scrubber Dock | `border-glass-highlight bg-window/85 shadow-window space-y-2.5 rounded-2xl border px-4 py-2.5 backdrop-blur-2xl` |
+| Property     | Classes                                                                                           |
+| :----------- | :------------------------------------------------------------------------------------------------ |
+| Backdrop     | `bg-canvas/70 fixed inset-0 z-[980] flex items-center justify-center p-4 backdrop-blur-xl sm:p-8` |
+| Floating HUD | `quicktime-hud w-full max-w-[490px] space-y-2 rounded-[14px] px-4 py-2.5` + `.quicktime-range`    |
+
+### PreviewImageViewer & TextEditViewer
+
+- **File:** `src/features/finder/components/quick-look-windows.tsx`
+- **Last updated:** 2026-12-24
+- **Role:** Exact macOS Preview.app image viewer (`ImgFileWindow`: Zoom `−`/Fit/`+` `50%–300%`, drag-to-pan, Rotate `↺`/`↻`, Inspector `ⓘ`, keyboard shortcuts `+`/`-`/`0`/`R`, plus 3D `.glb` Quick Look) and exact macOS TextEdit.app `.txt` viewer (`TxtFileWindow`: `Copy Text`, `SF Sans`/`Serif`/`Mono` picker, `13–17pt` font stepper, word/paragraph counter, `.macos-textedit-ruler`).
+
+| Property       | Classes                                                                                                                                |
+| :------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| Preview Canvas | `macos-preview-canvas relative flex flex-col overflow-hidden` + floating `bg-window/92` Inspector panel                                |
+| TextEdit Ruler | `border-divider bg-surface-muted/70` formatting strip + `macos-textedit-ruler h-3 w-full border-t` above clean `max-w-[62ch]` document |
 
 ### FinderPreviewPane
 
@@ -217,14 +228,14 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 ### ContactComposer
 
 - **File:** `src/features/contact/components/contact-window.tsx`
-- **Last updated:** 2026-12-09
-- **Role:** 2-column macOS Mail/Card contact window pairing validated composer inputs + quick channel pills with a lazy 3D Location/Timezone Globe (`ContactGlobeScene`) and live `PKT (UTC+5)` badge.
+- **Last updated:** 2026-12-24
+- **Role:** Minimalist luxury 2-column macOS Contact window pairing a calm 3-field composer (`Name`, `Email`, `Message`) + quiet single-line `contact@awais-latif.dev` copy & social links on the left with a borderless floating 3D Earth Globe + single live `PKT` status line on the right.
 
 | Property    | Classes                                                                                                                               |
 | :---------- | :------------------------------------------------------------------------------------------------------------------------------------ |
-| Split Grid  | `grid h-full grid-cols-1 gap-5 md:grid-cols-[1.2fr_1fr]`                                                                              |
-| Input Field | `border-divider bg-surface text-text-primary placeholder:text-text-muted focus-visible:outline-ring rounded-lg border px-2.5 text-xs` |
-| Globe Frame | `border-divider bg-surface-muted/60 relative min-h-56 flex-1 overflow-hidden rounded-2xl border`                                      |
+| Split Grid  | `grid h-full min-h-full grid-cols-1 md:grid-cols-[1.15fr_1fr]` with hairline `md:border-l border-divider`                             |
+| Input Field | `border-divider bg-surface/65 text-text-primary placeholder:text-text-muted focus:border-os-accent/60 rounded-lg border px-3 text-xs` |
+| Globe Stage | Borderless `relative min-h-56 w-full flex-1` + single bottom `font-mono text-[11px] tabular-nums` `Available · Islamabad, PKT` line   |
 
 ### SpotlightPalette
 
