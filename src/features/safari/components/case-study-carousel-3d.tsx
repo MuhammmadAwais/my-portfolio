@@ -232,6 +232,7 @@ export function CaseStudyCarousel3D({
     const stepDeg = 360 / count;
     let rafId = 0;
     let prevTime = performance.now();
+    let isVisible = false;
 
     const syncViewportRect = () => {
       const rect = viewportRef.current?.getBoundingClientRect();
@@ -282,6 +283,11 @@ export function CaseStudyCarousel3D({
     };
 
     const tick = (now: number) => {
+      if (!isVisible || document.hidden) {
+        rafId = 0;
+        return;
+      }
+
       const dt = Math.min(0.05, Math.max(0.001, (now - prevTime) / 1000));
       prevTime = now;
 
@@ -326,11 +332,42 @@ export function CaseStudyCarousel3D({
       rafId = window.requestAnimationFrame(tick);
     };
 
+    const syncPlayback = () => {
+      if (isVisible && !document.hidden) {
+        if (!rafId) {
+          prevTime = performance.now();
+          rafId = window.requestAnimationFrame(tick);
+        }
+      } else if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     layoutCards();
-    rafId = window.requestAnimationFrame(tick);
+
+    let observer: IntersectionObserver | null = null;
+    if (viewportRef.current && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries.some((entry) => entry.isIntersecting);
+          if (isVisible) syncViewportRect();
+          syncPlayback();
+        },
+        { rootMargin: "200px 0px" }
+      );
+      observer.observe(viewportRef.current);
+    } else {
+      isVisible = true;
+      syncPlayback();
+    }
+
+    document.addEventListener("visibilitychange", syncPlayback);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", syncPlayback);
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", syncViewportRect);
       window.removeEventListener("scroll", syncViewportRect);
     };
@@ -496,6 +533,7 @@ export function CaseStudyCarousel3D({
                 src={item.image}
                 alt={`${item.shortName} — ${item.viewLabel}`}
                 fill
+                loading="lazy"
                 sizes="(max-width: 640px) 262px, (max-width: 1024px) 336px, 400px"
                 draggable={false}
                 className="object-cover object-top transition-transform duration-500 ease-out group-focus-visible:scale-[1.045] group-data-[hovered=true]:scale-[1.045]"

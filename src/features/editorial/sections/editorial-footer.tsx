@@ -377,9 +377,9 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-8 lg:col-span-9">
           {/* EXPLORE */}
           <div className="flex flex-col gap-4">
-            <h3 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
+            <h2 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
               Explore
-            </h3>
+            </h2>
             <Link
               href={anchor("#home")}
               className="text-editorial-text-600 hover:text-editorial-text text-sm transition-colors"
@@ -414,9 +414,9 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
 
           {/* RESOURCES */}
           <div className="flex flex-col gap-4">
-            <h3 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
+            <h2 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
               Resources
-            </h3>
+            </h2>
             <Link
               href="/contact"
               className="text-editorial-text-600 hover:text-editorial-text text-sm transition-colors"
@@ -457,9 +457,9 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
 
           {/* CONTACT */}
           <div className="border-editorial-elevated col-span-2 flex flex-col gap-4 border-t pt-8 sm:col-span-1 sm:border-t-0 sm:pt-0">
-            <h3 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
+            <h2 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
               Contact
-            </h3>
+            </h2>
             <p className="text-editorial-text-600 text-sm">
               Availability: Remote Worldwide &amp; Pakistan
               <br />

@@ -5,7 +5,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import {
   SKILL_DOMAIN_CARDS,
   type SkillDomainId,
@@ -95,6 +95,7 @@ export function SkillsStaircase({
                     src={card.imageUrl}
                     alt={card.imageAlt}
                     fill
+                    loading="lazy"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
@@ -102,7 +103,7 @@ export function SkillsStaircase({
                     aria-hidden="true"
                     className="from-editorial-surface/55 pointer-events-none absolute inset-0 bg-gradient-to-t via-transparent to-transparent"
                   />
-                  <span className="bg-cta-primary-bg/85 text-cta-primary-fg absolute top-3.5 left-3.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.16em] tabular-nums backdrop-blur-md">
+                  <span className="bg-cta-primary-bg text-cta-primary-fg absolute top-3.5 left-3.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.16em] tabular-nums">
                     {card.index}
                   </span>
                 </div>
@@ -141,7 +142,7 @@ export function SkillsStaircase({
       <div ref={detailRef} className="scroll-mt-28">
         <AnimatePresence mode="wait">
           {selectedCard ? (
-            <motion.div
+            <m.div
               key={selectedCard.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -229,7 +230,7 @@ export function SkillsStaircase({
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
           ) : null}
         </AnimatePresence>
       </div>

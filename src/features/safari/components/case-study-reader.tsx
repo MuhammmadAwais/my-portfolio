@@ -2,16 +2,13 @@
 
 import * as React from "react";
 import { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { ArchitectureSpecTable } from "@/features/safari/components/architecture-spec-table";
-import { CaseStudyCarousel3D } from "@/features/safari/components/case-study-carousel-3d";
 import { EditorialRichText } from "@/features/safari/components/editorial-rich-text";
-import {
-  FullscreenImageInspector,
-  type InspectorSlide,
-} from "@/features/safari/components/fullscreen-image-inspector";
+import type { InspectorSlide } from "@/features/safari/components/fullscreen-image-inspector";
 import { InteractiveGridBackdrop } from "@/features/safari/components/interactive-grid-backdrop";
 import { ProjectMetricsBar } from "@/features/safari/components/project-metrics-bar";
 import {
@@ -24,6 +21,22 @@ import {
 } from "@/lib/media/cloudinary";
 import { cn } from "@/lib/utils";
 import type { ArchitectureNode, PortfolioProject } from "@/types";
+
+const DynamicCaseStudyCarousel3D = dynamic(
+  () =>
+    import("@/features/safari/components/case-study-carousel-3d").then(
+      (mod) => mod.CaseStudyCarousel3D
+    ),
+  { ssr: false }
+);
+
+const DynamicFullscreenImageInspector = dynamic(
+  () =>
+    import("@/features/safari/components/fullscreen-image-inspector").then(
+      (mod) => mod.FullscreenImageInspector
+    ),
+  { ssr: false }
+);
 
 export interface CaseStudyReaderProps {
   project: PortfolioProject;
@@ -342,13 +355,13 @@ export function CaseStudyReader({
                   Timeline
                 </dt>
                 <dd className="text-showcase-ink mt-2 font-mono text-sm font-medium tabular-nums sm:text-[15px]">
-                  {project.year}
+                  <span>{project.year}</span>
+                  {isPage ? (
+                    <div className="mt-3">
+                      <ProjectMetricsBar slug={project.slug} />
+                    </div>
+                  ) : null}
                 </dd>
-                {isPage ? (
-                  <div className="mt-3">
-                    <ProjectMetricsBar slug={project.slug} />
-                  </div>
-                ) : null}
               </div>
 
               {isPage ? (
@@ -552,6 +565,7 @@ export function CaseStudyReader({
                   src={narrative.approachFigure.image}
                   alt={narrative.approachFigure.title}
                   fill
+                  loading="lazy"
                   sizes="(max-width: 1024px) 94vw, 1152px"
                   className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                 />
@@ -783,6 +797,7 @@ export function CaseStudyReader({
                     src={narrative.decisionsFigure.image}
                     alt={narrative.decisionsFigure.title}
                     fill
+                    loading="lazy"
                     sizes="(max-width: 1024px) 94vw, 1152px"
                     className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                   />
@@ -847,9 +862,9 @@ export function CaseStudyReader({
         </div>
       </section>
 
-      {/* ── ACT 9: 3D CONCAVE CURVED CASE STUDY CAROUSEL ───────────────────── */}
+      {/* ── ACT 9: 3D CONCAVE CURVED CASE STUDY CAROUSEL (Lazy Chunk) ──────── */}
       {isPage && otherProjects.length > 0 ? (
-        <CaseStudyCarousel3D
+        <DynamicCaseStudyCarousel3D
           currentSlug={project.slug}
           projects={otherProjects}
         />
@@ -908,14 +923,18 @@ export function CaseStudyReader({
         <div className="relative">{articleContent}</div>
       )}
 
-      <FullscreenImageInspector
-        key={inspectorState.key}
-        isOpen={inspectorState.open}
-        projectName={project.shortName}
-        slides={inspectorSlides}
-        initialIndex={inspectorState.initialIndex}
-        onClose={() => setInspectorState((prev) => ({ ...prev, open: false }))}
-      />
+      {inspectorState.open ? (
+        <DynamicFullscreenImageInspector
+          key={inspectorState.key}
+          isOpen={inspectorState.open}
+          projectName={project.shortName}
+          slides={inspectorSlides}
+          initialIndex={inspectorState.initialIndex}
+          onClose={() =>
+            setInspectorState((prev) => ({ ...prev, open: false }))
+          }
+        />
+      ) : null}
     </>
   );
 }
