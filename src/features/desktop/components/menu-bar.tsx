@@ -48,15 +48,40 @@ function formatNow(): string {
 }
 
 function subscribeClock(onStoreChange: () => void) {
-  cachedClockString = formatNow();
-  const interval = window.setInterval(() => {
+  let timerId: number | null = null;
+
+  const syncAndSchedule = () => {
     const next = formatNow();
     if (next !== cachedClockString) {
       cachedClockString = next;
       onStoreChange();
     }
-  }, 15_000);
-  return () => window.clearInterval(interval);
+    if (document.hidden) return;
+    const msUntilNextMinute = 60_000 - (Date.now() % 60_000) + 50;
+    timerId = window.setTimeout(syncAndSchedule, msUntilNextMinute);
+  };
+
+  const handleVisibilityChange = () => {
+    if (timerId !== null) {
+      window.clearTimeout(timerId);
+      timerId = null;
+    }
+    if (!document.hidden) {
+      syncAndSchedule();
+    }
+  };
+
+  cachedClockString = formatNow();
+  if (!document.hidden) {
+    const msUntilNextMinute = 60_000 - (Date.now() % 60_000) + 50;
+    timerId = window.setTimeout(syncAndSchedule, msUntilNextMinute);
+  }
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  return () => {
+    if (timerId !== null) window.clearTimeout(timerId);
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+  };
 }
 
 function getClockSnapshot(): string {

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "motion/react";
+import { domMax, LazyMotion, m, useReducedMotion } from "motion/react";
 import { Copy, Info, Play } from "lucide-react";
 import {
   useMacosMenuStore,
@@ -113,9 +113,10 @@ export function ShowreelWidget({
   }
 
   return (
-    <motion.button
-      type="button"
-      layoutId={prefersReducedMotion ? undefined : layoutId}
+    <LazyMotion features={domMax} strict>
+      <m.button
+        type="button"
+        layoutId={prefersReducedMotion ? undefined : layoutId}
       onClick={openShowreel}
       onContextMenu={handleContextMenu}
       aria-label={`Showreel ${SHOWREEL_CONFIG.durationLabel} — ${SHOWREEL_CONFIG.title}`}
@@ -181,6 +182,7 @@ export function ShowreelWidget({
           </span>
         </div>
       </div>
-    </motion.button>
+      </m.button>
+    </LazyMotion>
   );
 }

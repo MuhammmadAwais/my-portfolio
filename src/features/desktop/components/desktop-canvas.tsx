@@ -7,7 +7,9 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   animate,
-  motion,
+  domMax,
+  LazyMotion,
+  m,
   useMotionValue,
   useReducedMotion,
 } from "motion/react";
@@ -94,7 +96,7 @@ function DraggableDesktopIcon({
   }, [cleanUpTick, mvX, mvY, prefersReducedMotion]);
 
   return (
-    <motion.button
+    <m.button
       type="button"
       data-desktop-icon={id}
       drag
@@ -161,7 +163,7 @@ function DraggableDesktopIcon({
       >
         {label}
       </span>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -579,12 +581,13 @@ export function DesktopCanvas() {
   };
 
   return (
-    <div
-      ref={canvasRef}
-      onClick={() => setSelectedIconId(null)}
-      onContextMenu={handleDesktopContextMenu}
-      className="relative z-10 h-dvh w-dvw overflow-hidden pt-9 pb-20 select-none"
-    >
+    <LazyMotion features={domMax} strict>
+      <div
+        ref={canvasRef}
+        onClick={() => setSelectedIconId(null)}
+        onContextMenu={handleDesktopContextMenu}
+        className="relative z-10 h-dvh w-dvw overflow-hidden pt-9 pb-20 select-none"
+      >
       {/* Centered Desktop Hero Greeting (softly recedes while Spotlight is open) */}
       <div
         className={cn(
@@ -646,6 +649,7 @@ export function DesktopCanvas() {
       >
         <ShowreelWidget variant="desktop" />
       </div>
-    </div>
+      </div>
+    </LazyMotion>
   );
 }

@@ -1,12 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
+  domAnimation,
+  LazyMotion,
+  m,
   type MotionValue,
-  motion,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -22,37 +24,74 @@ import {
 import { cn } from "@/lib/utils";
 import type { DockAppItem } from "@/types";
 
-const BASE_ICON_SIZE = 48;
-const MAX_ICON_SIZE = 70;
+const MAX_ICON_SCALE = 1.42;
+const MAX_ICON_LIFT = -10;
 const DISTANCE_RANGE = 135;
 
 interface DockIconProps {
   app: DockAppItem;
   mouseX: MotionValue<number>;
-  isActive: boolean;
+  measureTick: number;
   onActivate: () => void;
 }
 
-function DockIconItem({ app, mouseX, isActive, onActivate }: DockIconProps) {
+const DockIconItem = React.memo(function DockIconItem({
+  app,
+  mouseX,
+  measureTick,
+  onActivate,
+}: DockIconProps) {
   const ref = useRef<HTMLButtonElement>(null);
+  const centerXRef = useRef<number | null>(null);
   const [hovered, setHovered] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
-  const distance = useTransform(mouseX, (val) => {
-    const rect = ref.current?.getBoundingClientRect();
-    if (!rect || !Number.isFinite(val)) return DISTANCE_RANGE + 1;
-    return val - (rect.left + rect.width / 2);
-  });
-
-  const targetSize = useTransform(
-    distance,
-    [-DISTANCE_RANGE, 0, DISTANCE_RANGE],
-    prefersReducedMotion
-      ? [BASE_ICON_SIZE, BASE_ICON_SIZE, BASE_ICON_SIZE]
-      : [BASE_ICON_SIZE, MAX_ICON_SIZE, BASE_ICON_SIZE]
+  // Atomic primitive boolean selector: dragging/resizing windows never re-renders the Dock
+  const isActive = useWindowStore((s) =>
+    app.id === "trash"
+      ? s.windows.finder.isOpen &&
+        s.windows.finder.data?.kind === "finder-location" &&
+        s.windows.finder.data.location === "archive"
+      : Boolean(s.windows[app.id]?.isOpen)
   );
 
-  const size = useSpring(targetSize, {
+  // Cache icon center X once on mount, resize, or Dock pointer-enter (zero pointermove reflows)
+  useEffect(() => {
+    const rect = ref.current?.getBoundingClientRect();
+    if (rect) {
+      centerXRef.current = rect.left + rect.width / 2;
+    }
+  }, [measureTick]);
+
+  const distance = useTransform(mouseX, (val) => {
+    if (!Number.isFinite(val)) return DISTANCE_RANGE + 1;
+    if (centerXRef.current === null) {
+      const rect = ref.current?.getBoundingClientRect();
+      if (!rect) return DISTANCE_RANGE + 1;
+      centerXRef.current = rect.left + rect.width / 2;
+    }
+    return val - centerXRef.current;
+  });
+
+  const targetScale = useTransform(
+    distance,
+    [-DISTANCE_RANGE, 0, DISTANCE_RANGE],
+    prefersReducedMotion ? [1, 1, 1] : [1, MAX_ICON_SCALE, 1]
+  );
+
+  const targetY = useTransform(
+    distance,
+    [-DISTANCE_RANGE, 0, DISTANCE_RANGE],
+    prefersReducedMotion ? [0, 0, 0] : [0, MAX_ICON_LIFT, 0]
+  );
+
+  const scale = useSpring(targetScale, {
+    mass: 0.12,
+    stiffness: 220,
+    damping: 16,
+  });
+
+  const y = useSpring(targetY, {
     mass: 0.12,
     stiffness: 220,
     damping: 16,
@@ -62,7 +101,7 @@ function DockIconItem({ app, mouseX, isActive, onActivate }: DockIconProps) {
     <div className="relative flex flex-col items-center">
       <AnimatePresence>
         {hovered ? (
-          <motion.span
+          <m.span
             role="tooltip"
             initial={
               prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }
@@ -74,17 +113,17 @@ function DockIconItem({ app, mouseX, isActive, onActivate }: DockIconProps) {
             transition={
               prefersReducedMotion ? { duration: 0.12 } : MOMENTUM_SPRING
             }
-            className="border-glass-border bg-window text-text-primary shadow-window pointer-events-none absolute -top-9 rounded-lg border px-2.5 py-1 text-xs font-medium whitespace-nowrap backdrop-blur-xl"
+            className="border-glass-border bg-window text-text-primary shadow-window pointer-events-none absolute -top-11 rounded-lg border px-2.5 py-1 text-xs font-medium whitespace-nowrap backdrop-blur-xl"
           >
             {app.name}
-          </motion.span>
+          </m.span>
         ) : null}
       </AnimatePresence>
 
-      <motion.button
+      <m.button
         ref={ref}
         type="button"
-        style={{ width: size, height: size }}
+        style={{ scale, y, transformOrigin: "bottom center" }}
         onClick={onActivate}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
@@ -92,7 +131,7 @@ function DockIconItem({ app, mouseX, isActive, onActivate }: DockIconProps) {
         onBlur={() => setHovered(false)}
         aria-label={`Open ${app.name}`}
         whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
-        className="focus-visible:outline-ring relative flex items-center justify-center rounded-2xl transition-shadow focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="focus-visible:outline-ring relative flex size-12 items-center justify-center rounded-2xl transition-shadow will-change-transform focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         <Image
           src={app.icon}
@@ -102,7 +141,7 @@ function DockIconItem({ app, mouseX, isActive, onActivate }: DockIconProps) {
           loading="eager"
           className="h-full w-full object-contain drop-shadow-md"
         />
-      </motion.button>
+      </m.button>
 
       <span
         aria-hidden="true"
@@ -113,25 +152,28 @@ function DockIconItem({ app, mouseX, isActive, onActivate }: DockIconProps) {
       />
     </div>
   );
-}
+});
 
 /**
- * Floating bottom macOS Dock with Gaussian cursor-distance spring magnification,
- * accessible tooltips, active open-window dots, and authentic auto-hiding with
- * bottom-edge hover reveal whenever any visible window is in windowed fullscreen.
+ * Floating bottom macOS Dock with compositor-only Gaussian cursor-distance
+ * spring magnification (cached icon rects, zero pointermove reflows), atomic
+ * active-dot selectors, and auto-hiding during windowed fullscreen.
  */
 export function MacosDock() {
   const mouseX = useMotionValue(Infinity);
   const prefersReducedMotion = useReducedMotion();
-  const windows = useWindowStore((s) => s.windows);
   const openWindow = useWindowStore((s) => s.openWindow);
   const hasMaximizedWindow = useHasMaximizedWindow();
 
   const [isHoverRevealed, setIsHoverRevealed] = useState(false);
+  const [measureTick, setMeasureTick] = useState(0);
   const hideTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
+    const handleResize = () => setMeasureTick((t) => t + 1);
+    window.addEventListener("resize", handleResize, { passive: true });
     return () => {
+      window.removeEventListener("resize", handleResize);
       if (hideTimerRef.current !== null) {
         window.clearTimeout(hideTimerRef.current);
       }
@@ -144,6 +186,7 @@ export function MacosDock() {
       hideTimerRef.current = null;
     }
     setIsHoverRevealed(true);
+    setMeasureTick((t) => t + 1);
   };
 
   const scheduleHideDock = () => {
@@ -158,20 +201,23 @@ export function MacosDock() {
 
   const dockHidden = hasMaximizedWindow && !isHoverRevealed;
 
-  const handleActivate = (app: DockAppItem) => {
-    if (app.id === "trash") {
-      openWindow(
-        "finder",
-        { kind: "finder-location", location: "archive" },
-        "Archive — Finder"
-      );
-      return;
-    }
-    openWindow(app.id);
-  };
+  const handleActivate = useCallback(
+    (app: DockAppItem) => {
+      if (app.id === "trash") {
+        openWindow(
+          "finder",
+          { kind: "finder-location", location: "archive" },
+          "Archive — Finder"
+        );
+        return;
+      }
+      openWindow(app.id);
+    },
+    [openWindow]
+  );
 
   return (
-    <>
+    <LazyMotion features={domAnimation} strict>
       {/* Bottom-Edge Hot Zone: reveals auto-hidden Dock on hover during windowed fullscreen */}
       {hasMaximizedWindow ? (
         <div
@@ -181,7 +227,7 @@ export function MacosDock() {
         />
       ) : null}
 
-      <motion.nav
+      <m.nav
         aria-label="Application Dock"
         initial={false}
         animate={{
@@ -200,34 +246,22 @@ export function MacosDock() {
         )}
       >
         <div
+          onPointerEnter={() => setMeasureTick((t) => t + 1)}
           onPointerMove={(e) => mouseX.set(e.clientX)}
           onPointerLeave={() => mouseX.set(Infinity)}
-          className="rounded-dock macos-dock-vibrancy border-glass-highlight bg-dock shadow-dock flex h-[72px] items-end gap-2.5 border px-3 pt-2 pb-1.5 backdrop-blur-2xl backdrop-saturate-200"
+          className="rounded-dock macos-dock-vibrancy border-glass-highlight bg-dock shadow-dock flex h-[72px] items-end gap-3 border px-3.5 pt-2 pb-1.5 backdrop-blur-2xl backdrop-saturate-200"
         >
-          {DOCK_APPS.map((app) => {
-            const isArchiveActive =
-              app.id === "trash" &&
-              windows.finder.isOpen &&
-              windows.finder.data?.kind === "finder-location" &&
-              windows.finder.data.location === "archive";
-
-            const isActive =
-              app.id === "trash"
-                ? isArchiveActive
-                : Boolean(windows[app.id]?.isOpen);
-
-            return (
-              <DockIconItem
-                key={app.id}
-                app={app}
-                mouseX={mouseX}
-                isActive={isActive}
-                onActivate={() => handleActivate(app)}
-              />
-            );
-          })}
+          {DOCK_APPS.map((app) => (
+            <DockIconItem
+              key={app.id}
+              app={app}
+              mouseX={mouseX}
+              measureTick={measureTick}
+              onActivate={() => handleActivate(app)}
+            />
+          ))}
         </div>
-      </motion.nav>
-    </>
+      </m.nav>
+    </LazyMotion>
   );
 }

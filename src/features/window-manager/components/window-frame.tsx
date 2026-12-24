@@ -5,7 +5,9 @@ import { useEffect, useRef } from "react";
 import {
   AnimatePresence,
   animate,
-  motion,
+  domAnimation,
+  LazyMotion,
+  m,
   useMotionValue,
   useReducedMotion,
 } from "motion/react";
@@ -402,10 +404,11 @@ export function WindowFrame({
   };
 
   return (
-    <AnimatePresence>
-      {isVisible ? (
-        <motion.section
-          key={id}
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence>
+        {isVisible ? (
+          <m.section
+            key={id}
           role="dialog"
           aria-label={win.title}
           initial={
@@ -589,14 +592,15 @@ export function WindowFrame({
 
           <div
             className={cn(
-              "min-h-0 flex-1 overflow-x-hidden overflow-y-auto",
+              "min-h-0 flex-1 overflow-x-hidden overflow-y-auto [contain:layout_style]",
               bodyClassName
             )}
           >
             {children}
           </div>
-        </motion.section>
-      ) : null}
-    </AnimatePresence>
+          </m.section>
+        ) : null}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }

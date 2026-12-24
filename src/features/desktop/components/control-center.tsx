@@ -4,7 +4,13 @@ import * as React from "react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  domAnimation,
+  LazyMotion,
+  m,
+  useReducedMotion,
+} from "motion/react";
 import { useTheme } from "next-themes";
 import {
   Check,
@@ -80,10 +86,11 @@ export function ControlCenter({
   const currentTheme = mounted ? (resolvedTheme ?? "dark") : "dark";
 
   return (
-    <AnimatePresence>
-      {open ? (
-        <motion.div
-          ref={panelRef}
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence>
+        {open ? (
+          <m.div
+            ref={panelRef}
           data-control-center
           role="dialog"
           aria-label="Control Center"
@@ -266,8 +273,9 @@ export function ControlCenter({
               />
             </span>
           </button>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+          </m.div>
+        ) : null}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }
