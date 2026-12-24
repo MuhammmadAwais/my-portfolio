@@ -170,18 +170,18 @@
   --cta-primary-fg: #111216;
   --cta-primary-hover: #ffffff;
 
-  /* Editorial Project Detail & Classic Case Study (Warm Charcoal Dark Mode) */
-  --showcase-bg: #111216;
-  --showcase-surface: #181a20;
-  --showcase-surface-muted: #1e2028;
-  --showcase-mat: #20232b;
+  /* Editorial Project Detail & Classic Case Study (Obsidian Black Dark Mode) */
+  --showcase-bg: #010103;
+  --showcase-surface: #0e0e10;
+  --showcase-surface-muted: #141519;
+  --showcase-mat: #17181f;
   --showcase-ink: #f0f1f5;
-  --showcase-ink-secondary: #abacb8;
+  --showcase-ink-secondary: #afb0b6;
   --showcase-ink-muted: #70727f;
   --showcase-watermark: #f0f1f5;
   --showcase-accent: #5cb4d1;
   --showcase-accent-soft: rgba(92, 180, 209, 0.14);
-  --showcase-border: rgba(240, 241, 245, 0.11);
+  --showcase-border: rgba(240, 241, 245, 0.1);
   --showcase-card-shadow:
     0 24px 54px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.09),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -1061,7 +1061,7 @@ body {
 }
 
 .dark .inspector-backdrop {
-  background-color: rgba(9, 10, 14, 0.95);
+  background-color: rgba(1, 1, 3, 0.96);
 }
 
 .inspector-plate {
@@ -1343,13 +1343,13 @@ body {
 }
 
 .dark .spec-table-header {
-  background-color: #15171e;
+  background-color: #0b0c10;
   background-image:
     linear-gradient(
       90deg,
-      rgba(21, 23, 30, 0.9) 0%,
-      rgba(25, 28, 36, 0.82) 55%,
-      rgba(19, 21, 27, 0.92) 100%
+      rgba(11, 12, 16, 0.92) 0%,
+      rgba(16, 18, 24, 0.84) 55%,
+      rgba(10, 11, 15, 0.94) 100%
     ),
     url("/assets/textures/download.webp");
   background-size: cover;
@@ -1399,4 +1399,47 @@ body {
     rgba(36, 97, 121, 0.24) 74%,
     transparent 100%
   );
+}
+
+/* ── Footer Kinetic Elastic Squash-and-Stretch Email Wave ──────────────────── */
+@keyframes kinetic-email-wave {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scaleX(1) scaleY(1);
+    color: var(--editorial-text);
+  }
+  6% {
+    transform: translate3d(0, 8%, 0) scaleX(1.14) scaleY(0.74);
+    color: var(--editorial-text);
+  }
+  15% {
+    transform: translate3d(0, -20%, 0) scaleX(0.74) scaleY(1.72);
+    color: var(--editorial-accent-bright);
+  }
+  24% {
+    transform: translate3d(0, 5%, 0) scaleX(1.08) scaleY(0.86);
+    color: var(--editorial-accent-bright);
+  }
+  34% {
+    transform: translate3d(0, 0, 0) scaleX(1) scaleY(1);
+    color: var(--editorial-accent-bright);
+  }
+  46% {
+    transform: translate3d(0, 0, 0) scaleX(1) scaleY(1);
+    color: var(--editorial-text);
+  }
+}
+
+.kinetic-email-char {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform, color;
+  animation: kinetic-email-wave 4.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: calc(var(--char-index, 0) * 55ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinetic-email-char {
+    animation: none;
+  }
 }

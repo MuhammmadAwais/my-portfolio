@@ -120,6 +120,26 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
         </svg>
       </div>
 
+      {/* Kinetic Elastic Wave Direct Email Band */}
+      <div className="border-editorial-elevated mx-auto mb-14 flex max-w-[1400px] flex-col items-center justify-center border-y pt-12 pb-8 sm:pt-16 sm:pb-10 md:mb-16">
+        <a
+          href={`mailto:${SITE_CONFIG.email}`}
+          aria-label={`Email ${SITE_CONFIG.email}`}
+          className="text-editorial-text focus-visible:outline-ring inline-flex items-baseline font-sans text-[clamp(1.2rem,4.6vw,3.5rem)] leading-none font-medium tracking-[-0.025em] whitespace-nowrap transition-opacity hover:opacity-95 focus-visible:outline-2"
+        >
+          {Array.from(SITE_CONFIG.email).map((char, idx) => (
+            <span
+              key={`${char}-${idx}`}
+              aria-hidden="true"
+              className="kinetic-email-char"
+              style={{ "--char-index": idx } as React.CSSProperties}
+            >
+              {char}
+            </span>
+          ))}
+        </a>
+      </div>
+
       {/* 12-Column Footer Content Grid */}
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 md:grid-cols-12 lg:gap-8">
         {/* Brand & Socials */}

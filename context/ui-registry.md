@@ -270,6 +270,8 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | CTA Full-Bleed  | `bg-editorial-bg border-editorial-elevated relative left-1/2 flex min-h-[540px] w-screen -translate-x-1/2 overflow-hidden border-t`                              |
 | CTA Button      | `editorial-cta-glow bg-os-accent text-os-accent-foreground inline-flex items-center justify-center gap-3 rounded-2xl font-bold`                                  |
 | Massive Heading | Inline vector SVG (`viewBox="24 52 844 186"`) with exact `AWAIS°` brand logo paths, `.editorial-wordmark-hollow` wireframe + `<radialGradient>` cursor spotlight |
+| Kinetic Email   | `border-editorial-elevated border-y pt-12 pb-8` + `.kinetic-email-char` (`4.8s` looping elastic squash-and-stretch Petrol wave per glyph)                        |
+| Kinetic Email   | `border-editorial-elevated border-y pt-12 pb-8` + `.kinetic-email-char` (`4.8s` looping elastic squash-and-stretch Petrol wave per glyph)                       |
 
 ### EditorialFaq
 
