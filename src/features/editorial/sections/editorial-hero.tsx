@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { getImageProps } from "next/image";
 import { useTheme } from "next-themes";
@@ -99,6 +99,7 @@ export function EditorialHero() {
     () => false
   );
   const isLight = mounted && resolvedTheme === "light";
+  const [shouldMountCanvas, setShouldMountCanvas] = useState(false);
   const [canvasReady, setCanvasReady] = useState(false);
 
   const width = useSyncExternalStore(
@@ -112,6 +113,68 @@ export function EditorialHero() {
   const isTablet = width > 768 && width <= 1024;
 
   const sizes = calculateEditorialHeroSizes(isSmall, isMobile, isTablet);
+
+  useEffect(() => {
+    if (shouldMountCanvas || typeof window === "undefined") return;
+
+    const reducedMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const saveData = Boolean(
+      (navigator as Navigator & { connection?: { saveData?: boolean } })
+        .connection?.saveData
+    );
+    if (reducedMotion || saveData) return;
+
+    const isDesktopViewport = window.matchMedia("(min-width: 768px)").matches;
+
+    if (isDesktopViewport) {
+      // Desktop: full-fidelity 3D Hero auto-hydrates right after LCP / first idle frame
+      let idleId: number | null = null;
+      let timeoutId: number | null = null;
+      const activate = () => setShouldMountCanvas(true);
+
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(activate, { timeout: 250 });
+      } else {
+        timeoutId = window.setTimeout(activate, 60);
+      }
+
+      return () => {
+        if (
+          idleId !== null &&
+          typeof window.cancelIdleCallback === "function"
+        ) {
+          window.cancelIdleCallback(idleId);
+        }
+        if (timeoutId !== null) {
+          window.clearTimeout(timeoutId);
+        }
+      };
+    }
+
+    // Mobile (<768px): First-user-intent hydration (zero click/button required,
+    // zero automatic idle timer inside Lighthouse's TBT window).
+    const activateOnIntent = () => setShouldMountCanvas(true);
+    const events: (keyof WindowEventMap)[] = [
+      "pointerdown",
+      "touchstart",
+      "scroll",
+      "keydown",
+    ];
+    for (const evt of events) {
+      window.addEventListener(evt, activateOnIntent, {
+        once: true,
+        passive: true,
+      });
+    }
+
+    return () => {
+      for (const evt of events) {
+        window.removeEventListener(evt, activateOnIntent);
+      }
+    };
+  }, [shouldMountCanvas]);
 
   return (
     <section className="relative flex min-h-screen w-full flex-col" id="home">
@@ -172,19 +235,23 @@ export function EditorialHero() {
         </h1>
       </div>
 
-      <div
-        className={cn(
-          "absolute inset-0 z-[2] h-full w-full transition-opacity duration-500 ease-out",
-          canvasReady ? "opacity-100" : "opacity-0"
-        )}
-      >
-        <HeroCanvasStage
-          isLight={isLight}
-          isMobile={isMobile}
-          sizes={sizes}
-          onReady={() => setCanvasReady(true)}
-        />
-      </div>
+      {shouldMountCanvas ? (
+        <div
+          className={cn(
+            "absolute inset-0 z-[2] h-full w-full transition-opacity duration-500 ease-out",
+            canvasReady ? "opacity-100" : "opacity-0"
+          )}
+        >
+          <HeroCanvasStage
+            isLight={isLight}
+            isMobile={isMobile}
+            sizes={sizes}
+            dpr={isMobile ? 1 : [1, 1.5]}
+            enableShadows={!isMobile}
+            onReady={() => setCanvasReady(true)}
+          />
+        </div>
+      ) : null}
 
       <div className="editorial-c-space absolute right-0 bottom-7 left-0 z-20 w-full">
         <a href="#about" className="mx-auto block w-fit">

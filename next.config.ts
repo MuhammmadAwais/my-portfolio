@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
+    inlineCss: true,
     optimizePackageImports: ["motion", "motion/react"],
   },
   images: {

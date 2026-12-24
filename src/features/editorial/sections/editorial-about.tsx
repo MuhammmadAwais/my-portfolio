@@ -111,7 +111,7 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
                 lightSrc="/editorial/assets/tech-stack-light.webp"
                 darkSrc="/editorial/assets/tech-stack-dark.webp"
                 alt="Awais tech stack orbs featuring Next.js, Tailwind CSS, Node.js, TypeScript, Supabase, and React"
-                sizes="(max-width: 640px) 92vw, (max-width: 1280px) 48vw, 560px"
+                sizes="(max-width: 640px) 260px, (max-width: 1280px) 48vw, 560px"
                 className="object-contain"
               />
             </div>

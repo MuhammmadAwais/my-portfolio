@@ -113,7 +113,7 @@ function ManifestoWord({
   const start = (token.index / TOTAL_WORDS) * 0.78;
   const end = Math.min(1, start + 0.22);
 
-  const scrollOpacity = useTransform(progress, [start, end], [0.18, 1], {
+  const scrollOpacity = useTransform(progress, [start, end], [0.62, 1], {
     clamp: true,
   });
 

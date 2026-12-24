@@ -8,7 +8,7 @@ import { easing } from "maath";
 import type * as THREE from "three";
 
 type GLTFNodesAndMaterials = {
-  nodes: Record<string, THREE.Mesh>;
+  nodes: Record<string, THREE.Object3D & { geometry: THREE.BufferGeometry }>;
   materials: Record<string, THREE.Material>;
 };
 
@@ -18,78 +18,95 @@ export function HackerRoom({
 }: ThreeElements["group"] & { isLight?: boolean }) {
   const { nodes, materials } = useGLTF(
     "/editorial/models/hacker-room.glb",
-    "/draco/"
+    false,
+    true
   ) as unknown as GLTFNodesAndMaterials;
 
-  const monitorTxt = useTexture("/editorial/textures/desk/monitor.png");
-  const screenTxt = useTexture("/editorial/textures/desk/screen.png");
+  const monitorTxt = useTexture("/editorial/textures/desk/monitor.webp");
+  const screenTxt = useTexture("/editorial/textures/desk/screen.webp");
+
+  const screenNode = nodes.screen_screens_0;
+  const glassNode = nodes.screen_glass_glass_0;
+  const tableGroup = nodes.table_table_mat_0;
 
   return (
     <group {...props} dispose={null}>
       <mesh
-        geometry={nodes.screen_screens_0.geometry}
+        geometry={screenNode.geometry}
         material={materials.screens}
+        position={screenNode.position}
+        quaternion={screenNode.quaternion}
+        scale={screenNode.scale}
       >
         <meshMatcapMaterial map={screenTxt} />
       </mesh>
       <mesh
-        geometry={nodes.screen_glass_glass_0.geometry}
+        geometry={glassNode.geometry}
         material={materials.glass}
+        position={glassNode.position}
+        quaternion={glassNode.quaternion}
+        scale={glassNode.scale}
       />
-      <mesh
-        geometry={nodes.table_table_mat_0_1.geometry}
-        material={materials.table_mat}
-      />
-      <mesh
-        geometry={nodes.table_table_mat_0_2.geometry}
-        material={materials.computer_mat}
+      <group
+        position={tableGroup?.position}
+        quaternion={tableGroup?.quaternion}
+        scale={tableGroup?.scale}
       >
-        <meshMatcapMaterial map={monitorTxt} />
-      </mesh>
-      <mesh
-        geometry={nodes.table_table_mat_0_3.geometry}
-        material={materials.server_mat}
-      />
-      <mesh
-        geometry={nodes.table_table_mat_0_4.geometry}
-        material={materials.vhsPlayer_mat}
-      />
-      <mesh
-        geometry={nodes.table_table_mat_0_5.geometry}
-        material={materials.stand_mat}
-      />
-      <mesh
-        geometry={nodes.table_table_mat_0_6.geometry}
-        material={materials.mat_mat}
-      />
-      <mesh
-        geometry={nodes.table_table_mat_0_7.geometry}
-        material={materials.arm_mat}
-      />
-      <mesh
-        geometry={nodes.table_table_mat_0_8.geometry}
-        material={materials.tv_mat}
-      >
-        <meshMatcapMaterial map={monitorTxt} />
-      </mesh>
-      <mesh
-        geometry={nodes.table_table_mat_0_9.geometry}
-        material={materials.cables_mat}
-      />
-      <mesh
-        geometry={nodes.table_table_mat_0_10.geometry}
-        material={materials.props_mat}
-      />
-      {!isLight && (
         <mesh
-          geometry={nodes.table_table_mat_0_11.geometry}
-          material={materials.ground_mat}
+          geometry={nodes.table_table_mat_0_1.geometry}
+          material={materials.table_mat}
         />
-      )}
-      <mesh
-        geometry={nodes.table_table_mat_0_12.geometry}
-        material={materials.key_mat}
-      />
+        <mesh
+          geometry={nodes.table_table_mat_0_2.geometry}
+          material={materials.computer_mat}
+        >
+          <meshMatcapMaterial map={monitorTxt} />
+        </mesh>
+        <mesh
+          geometry={nodes.table_table_mat_0_3.geometry}
+          material={materials.server_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_4.geometry}
+          material={materials.vhsPlayer_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_5.geometry}
+          material={materials.stand_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_6.geometry}
+          material={materials.mat_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_7.geometry}
+          material={materials.arm_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_8.geometry}
+          material={materials.tv_mat}
+        >
+          <meshMatcapMaterial map={monitorTxt} />
+        </mesh>
+        <mesh
+          geometry={nodes.table_table_mat_0_9.geometry}
+          material={materials.cables_mat}
+        />
+        <mesh
+          geometry={nodes.table_table_mat_0_10.geometry}
+          material={materials.props_mat}
+        />
+        {!isLight && (
+          <mesh
+            geometry={nodes.table_table_mat_0_11.geometry}
+            material={materials.ground_mat}
+          />
+        )}
+        <mesh
+          geometry={nodes.table_table_mat_0_12.geometry}
+          material={materials.key_mat}
+        />
+      </group>
     </group>
   );
 }
@@ -122,18 +139,21 @@ export function HeroCamera({
 export function FloatingReactLogo(props: ThreeElements["group"]) {
   const { nodes, materials } = useGLTF(
     "/editorial/models/react.glb",
-    "/draco/"
+    false,
+    true
   ) as unknown as GLTFNodesAndMaterials;
+
+  const reactNode = nodes["React-Logo_Material002_0"];
 
   return (
     <Float floatIntensity={1}>
       <group position={[8, 8, 0]} scale={0.3} {...props} dispose={null}>
         <mesh
-          geometry={nodes["React-Logo_Material002_0"].geometry}
+          geometry={reactNode.geometry}
           material={materials["Material.002"]}
-          position={[0, 0.079, 0.181]}
-          rotation={[0, 0, -Math.PI / 2]}
-          scale={[0.392, 0.392, 0.527]}
+          position={reactNode.position}
+          quaternion={reactNode.quaternion}
+          scale={reactNode.scale}
         />
       </group>
     </Float>
@@ -143,9 +163,11 @@ export function FloatingReactLogo(props: ThreeElements["group"]) {
 export function FloatingCube(props: ThreeElements["group"]) {
   const { nodes } = useGLTF(
     "/editorial/models/cube.glb",
-    "/draco/"
+    false,
+    true
   ) as unknown as GLTFNodesAndMaterials;
-  const texture = useTexture("/editorial/textures/cube.png");
+  const texture = useTexture("/editorial/textures/cube.webp");
+  const cubeNode = nodes.Cube;
 
   const cubeRef = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
@@ -189,7 +211,10 @@ export function FloatingCube(props: ThreeElements["group"]) {
           ref={cubeRef}
           castShadow
           receiveShadow
-          geometry={nodes.Cube.geometry}
+          geometry={cubeNode.geometry}
+          position={cubeNode.position}
+          quaternion={cubeNode.quaternion}
+          scale={cubeNode.scale}
           onPointerEnter={() => setHovered(true)}
           onPointerLeave={() => setHovered(false)}
         >
@@ -212,7 +237,7 @@ export function FloatingRings({
     }
   }, []);
 
-  const texture = useTexture("/editorial/textures/rings.png");
+  const texture = useTexture("/editorial/textures/rings.webp");
   const [px, py, pz] = position;
 
   useEffect(() => {
