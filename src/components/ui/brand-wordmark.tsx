@@ -18,11 +18,7 @@ const SIZE_CLASSES: Record<NonNullable<BrandWordmarkProps["size"]>, string> = {
  * - Light theme renders `white-theme-logo.svg` (black `#000000` ink).
  * - Dark theme renders `black-theme-logo.svg` (light `#E2E8F0` ink).
  */
-export function BrandWordmark({
-  className,
-  size = "md",
-  priority = false,
-}: BrandWordmarkProps) {
+export function BrandWordmark({ className, size = "md" }: BrandWordmarkProps) {
   const dimensionClass = cn("object-contain", SIZE_CLASSES[size], className);
 
   return (
@@ -32,7 +28,6 @@ export function BrandWordmark({
         alt="Awais"
         width={122}
         height={38}
-        priority={priority}
         className={cn(dimensionClass, "block dark:hidden")}
       />
       <Image
@@ -40,7 +35,6 @@ export function BrandWordmark({
         alt="Awais"
         width={122}
         height={38}
-        priority={priority}
         className={cn(dimensionClass, "hidden dark:block")}
       />
     </span>

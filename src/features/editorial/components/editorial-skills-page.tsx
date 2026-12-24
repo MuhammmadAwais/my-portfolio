@@ -4,7 +4,6 @@ import * as React from "react";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { useWindowStore } from "@/features/window-manager";
 import { EditorialNavbar } from "@/features/editorial/sections/editorial-navbar";
 import { EditorialFooter } from "@/features/editorial/sections/editorial-footer";
 import { SkillsManifesto } from "@/features/editorial/components/skills-manifesto";
@@ -40,20 +39,15 @@ const SkillsOrbField = dynamic(
  */
 export function EditorialSkillsPage() {
   const router = useRouter();
-  const setViewMode = useWindowStore((s) => s.setViewMode);
   const [activeDomain, setActiveDomain] = useState<SkillDomainId | null>(null);
 
   const handleSwitchToOs = () => {
-    setViewMode("os");
-    router.push("/");
+    router.push("/os");
   };
 
   return (
     <div className="bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-clip font-sans transition-colors duration-300">
-      <EditorialNavbar
-        onSwitchToOs={handleSwitchToOs}
-        sectionPrefix="/editorial"
-      />
+      <EditorialNavbar onSwitchToOs={handleSwitchToOs} sectionPrefix="/" />
       <main className="relative mx-auto max-w-7xl pt-20 sm:pt-24">
         <SkillsManifesto />
         <SkillsOrbField activeDomain={activeDomain} />
@@ -61,7 +55,7 @@ export function EditorialSkillsPage() {
           activeDomain={activeDomain}
           onSelectDomain={setActiveDomain}
         />
-        <EditorialFooter sectionPrefix="/editorial" />
+        <EditorialFooter sectionPrefix="/" />
       </main>
     </div>
   );

@@ -24,8 +24,6 @@ export type WallpaperId =
   | "desktop-4"
   | "desktop-5";
 
-export type ViewMode = "os" | "editorial";
-
 export interface WindowPosition {
   x: number;
   y: number;

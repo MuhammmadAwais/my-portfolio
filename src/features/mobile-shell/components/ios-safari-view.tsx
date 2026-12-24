@@ -5,6 +5,7 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowUpRight,
@@ -25,7 +26,7 @@ import {
 import { DEMO_PROJECTS, getProjectBySlug } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
 import { IosNavBar } from "@/features/mobile-shell/components/ios-ui";
-import { APPLE_SPRING, useWindowStore } from "@/features/window-manager";
+import { APPLE_SPRING } from "@/features/window-manager";
 import { cn } from "@/lib/utils";
 import type { PortfolioProject } from "@/types";
 
@@ -96,8 +97,8 @@ export function IosSafariView({
   onOpenResume,
   onClose,
 }: IosSafariViewProps) {
+  const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
-  const setViewMode = useWindowStore((s) => s.setViewMode);
 
   const [session, setSession] = useState(() => makeInitialTabs(initialSlug));
   const [tabCounter, setTabCounter] = useState(2);
@@ -194,7 +195,7 @@ export function IosSafariView({
 
   const fullShareUrl = selectedProject
     ? `${SITE_CONFIG.url}/projects/${selectedProject.slug}/case-study`
-    : `${SITE_CONFIG.url}/editorial#projects`;
+    : `${SITE_CONFIG.url}/#projects`;
 
   const handleShare = async () => {
     const shareTitle = selectedProject
@@ -488,7 +489,7 @@ export function IosSafariView({
                         type="button"
                         onClick={() => {
                           setDrawer(null);
-                          setViewMode("editorial");
+                          router.push("/");
                         }}
                         className="border-divider bg-surface-muted/60 flex items-center gap-2 rounded-xl border px-3 py-2.5 text-[12.5px] font-medium"
                       >
@@ -496,7 +497,7 @@ export function IosSafariView({
                           className="text-os-accent size-4"
                           aria-hidden="true"
                         />
-                        <span>Editorial Mode</span>
+                        <span>Portfolio View</span>
                       </button>
 
                       {onOpenResume ? (

@@ -1,21 +1,24 @@
 "use client";
 
 import * as React from "react";
-import { Suspense, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { useTheme } from "next-themes";
 import {
   EDITORIAL_WORK_EXPERIENCES,
   type DeveloperAnimationName,
 } from "@/features/editorial/data/editorial-data";
-import {
-  EditorialCanvasLoader,
-  ViewportCanvas,
-} from "@/features/editorial/components/editorial-ui";
 import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
-import { DeveloperAvatar } from "@/features/editorial/components/developer-avatar";
 import { MovingBorderCard } from "@/features/editorial/components/moving-border-card";
+
+const ExperienceAvatarStage = dynamic(
+  () =>
+    import("@/features/editorial/components/experience-avatar-stage").then(
+      (mod) => mod.ExperienceAvatarStage
+    ),
+  { ssr: false }
+);
 
 const emptySubscribe = () => () => {};
 
@@ -39,45 +42,10 @@ export function EditorialExperienceSection() {
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-3">
           {/* Left Block — 3D Animated Developer Avatar with Adaptive Studio Lighting */}
           <div className="bg-editorial-stage border-editorial-elevated col-span-1 min-h-[420px] rounded-2xl border">
-            <ViewportCanvas label="3D Developer Avatar">
-              {isLight ? (
-                <>
-                  <ambientLight intensity={1.75} />
-                  <hemisphereLight args={["#ffffff", "#dcd3c6", 1.05]} />
-                  <directionalLight position={[6, 10, 8]} intensity={1.45} />
-                  <directionalLight position={[-6, 4, -4]} intensity={0.5} />
-                </>
-              ) : (
-                <>
-                  <ambientLight intensity={7} />
-                  <spotLight
-                    position={[10, 10, 10]}
-                    angle={0.15}
-                    penumbra={1}
-                  />
-                  <directionalLight position={[10, 10, 10]} intensity={1} />
-                </>
-              )}
-              <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} />
-
-              <Suspense fallback={<EditorialCanvasLoader />}>
-                <DeveloperAvatar
-                  position-y={-3}
-                  scale={3}
-                  animationName={animationName}
-                />
-                {isLight && (
-                  <ContactShadows
-                    position={[0, -3.02, 0]}
-                    opacity={0.32}
-                    scale={8}
-                    blur={2.1}
-                    far={6}
-                    color="#2c241d"
-                  />
-                )}
-              </Suspense>
-            </ViewportCanvas>
+            <ExperienceAvatarStage
+              isLight={isLight}
+              animationName={animationName}
+            />
           </div>
 
           {/* Right Block — 2 Moving-Border Experience Cards (Freelance & Lead Developer) */}

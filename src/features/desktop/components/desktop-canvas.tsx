@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   animate,
@@ -181,9 +182,9 @@ export function DesktopCanvas() {
   const activeWindowId = useWindowStore((s) => s.activeWindowId);
   const spotlightOpen = useWindowStore((s) => s.spotlightOpen);
   const showreelOpen = useWindowStore((s) => s.showreelOpen);
+  const router = useRouter();
   const wallpaperId = useWindowStore((s) => s.wallpaperId);
   const setWallpaper = useWindowStore((s) => s.setWallpaper);
-  const setViewMode = useWindowStore((s) => s.setViewMode);
   const openSpotlight = useWindowStore((s) => s.openSpotlight);
 
   // Hydrate per-app fullscreen, size, and position preferences after client mount
@@ -566,10 +567,10 @@ export function DesktopCanvas() {
       { kind: "separator", id: "sep-2" },
       {
         kind: "item",
-        id: "editorial",
-        label: "Switch to Editorial View",
+        id: "portfolio",
+        label: "Switch to Portfolio",
         icon: <Sparkles className="size-3.5" />,
-        onSelect: () => setViewMode("editorial"),
+        onSelect: () => router.push("/"),
       },
     ];
 

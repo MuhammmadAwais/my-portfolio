@@ -16,9 +16,9 @@ import { cn } from "@/lib/utils";
 
 export interface EditorialNavbarProps {
   onSwitchToOs: () => void;
-  /** Prefix for hash links when navbar is mounted outside `/editorial` (e.g. `/contact`). */
+  /** Prefix for hash links when navbar is mounted outside `/` (e.g. `/contact`, `/skills`). */
   sectionPrefix?: string;
-  /** Optional scroll container ref when Editorial is mounted inside the `/` fixed overlay. */
+  /** Optional scroll container ref when mounted inside a custom scroll region. */
   scrollContainerRef?: React.RefObject<HTMLElement | null>;
 }
 
@@ -109,10 +109,10 @@ export function EditorialNavbar({
             )}
           </div>
 
-          {/* Center: Mathematically Centered Classic Editorial Nav Links */}
+          {/* Center: Mathematically Centered Portfolio Nav Links */}
           <nav
             className="hidden shrink-0 md:flex"
-            aria-label="Editorial navigation"
+            aria-label="Portfolio navigation"
           >
             <ul className="relative z-20 flex flex-row items-center gap-7 lg:gap-9">
               {resolvedNavItems.map((item) => {
@@ -145,6 +145,7 @@ export function EditorialNavbar({
 
             <button
               type="button"
+              aria-label="Switch to Awais OS"
               onClick={() => {
                 setIsOpen(false);
                 onSwitchToOs();
@@ -152,7 +153,7 @@ export function EditorialNavbar({
               className="text-editorial-text-600 hover:text-editorial-text hover:bg-editorial-elevated/60 focus-visible:outline-ring inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2"
             >
               <Monitor className="size-3.5" aria-hidden="true" />
-              <span className="hidden lg:inline">macOS</span>
+              <span className="hidden lg:inline">Awais OS</span>
             </button>
 
             <Link
@@ -214,7 +215,7 @@ export function EditorialNavbar({
               className="text-editorial-text-600 hover:text-editorial-accent-bright inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium transition-colors"
             >
               <Monitor className="size-3.5" aria-hidden="true" />
-              <span>Switch to macOS Desktop</span>
+              <span>Switch to Awais OS</span>
             </button>
           </div>
         }

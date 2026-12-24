@@ -324,7 +324,7 @@ export function ProjectDetailShowcase({
         <div className="space-y-8">
           <div className="flex items-center">
             <Link
-              href="/editorial"
+              href="/"
               className="group text-showcase-ink-muted hover:text-showcase-ink focus-visible:outline-ring inline-flex items-center gap-2 font-sans text-xs tracking-normal transition-colors focus-visible:outline-2"
             >
               <ArrowLeft

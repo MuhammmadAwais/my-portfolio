@@ -6,13 +6,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: SITE_CONFIG.url,
-      lastModified: new Date("2026-12-22T00:00:00.000Z"),
+      lastModified: new Date("2026-12-24T00:00:00.000Z"),
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: `${SITE_CONFIG.url}/editorial`,
-      lastModified: new Date("2026-12-22T00:00:00.000Z"),
+      url: `${SITE_CONFIG.url}/os`,
+      lastModified: new Date("2026-12-24T00:00:00.000Z"),
       changeFrequency: "weekly",
       priority: 0.9,
     },

@@ -129,9 +129,9 @@ export function CaseStudyNavbar({
           {/* Left: Unobstructed AWAIS° Wordmark */}
           <div className="flex flex-1 items-center justify-start">
             <Link
-              href="/editorial"
+              href="/"
               onClick={() => setIsOpen(false)}
-              aria-label="Awais — Editorial Portfolio"
+              aria-label="Awais — Portfolio"
               className="focus-visible:outline-ring inline-flex items-center opacity-95 transition-opacity hover:opacity-100 focus-visible:outline-2"
             >
               <BrandWordmark size="md" priority />

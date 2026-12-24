@@ -2,7 +2,6 @@ import { create } from "zustand";
 import { INITIAL_WINDOWS } from "@/config/portfolio-data";
 import type {
   AppWindowId,
-  ViewMode,
   WallpaperId,
   WindowPayload,
   WindowPosition,
@@ -138,7 +137,6 @@ export interface WindowStoreState {
   windows: Record<AppWindowId, WindowState>;
   topZIndex: number;
   activeWindowId: AppWindowId | null;
-  viewMode: ViewMode;
   wallpaperId: WallpaperId;
   soundEnabled: boolean;
   spotlightOpen: boolean;
@@ -164,7 +162,6 @@ export interface WindowStoreState {
   closeTopWindow: () => void;
   hydrateWindowPrefs: () => void;
   resetWindowLayouts: () => void;
-  setViewMode: (mode: ViewMode) => void;
   setWallpaper: (id: WallpaperId) => void;
   toggleSound: () => void;
   openSpotlight: () => void;
@@ -180,7 +177,6 @@ export const useWindowStore = create<WindowStoreState>((set) => ({
   windows: createInitialWindows(),
   topZIndex: BASE_Z_INDEX,
   activeWindowId: null,
-  viewMode: "os",
   wallpaperId: "sequoia",
   soundEnabled: false,
   spotlightOpen: false,
@@ -467,7 +463,6 @@ export const useWindowStore = create<WindowStoreState>((set) => ({
       };
     }),
 
-  setViewMode: (viewMode) => set({ viewMode }),
   setWallpaper: (wallpaperId) => set({ wallpaperId }),
   toggleSound: () => set((state) => ({ soundEnabled: !state.soundEnabled })),
   openSpotlight: () => set({ spotlightOpen: true }),
