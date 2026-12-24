@@ -1,24 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MacosContextMenuHost } from "@/components/ui/macos-context-menu";
-import { ShowreelModalHost } from "@/components/ui/showreel-modal-host";
 import { ABOUT_PROFILE, DEMO_PROJECTS } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
-import { AboutWindow } from "@/features/about";
-import { ContactWindow } from "@/features/contact";
-import {
-  DesktopCanvas,
-  DesktopWallpaper,
-  MacosDock,
-  MenuBar,
-  SpotlightPalette,
-} from "@/features/desktop";
-import { FinderWindow, ImgFileWindow, TxtFileWindow } from "@/features/finder";
-import { MobileIosShell } from "@/features/mobile-shell";
-import { PhotosWindow } from "@/features/photos";
-import { ResumeWindow } from "@/features/resume";
-import { CaseStudyWindow, SafariWindow } from "@/features/safari";
-import { TerminalWindow } from "@/features/terminal";
+import { OsViewportGate } from "./os-viewport-gate";
+
+/**
+ * 1×1 transparent GIF used on `(min-width: 768px)` so Desktop preload scanners
+ * never fetch the `<768px` iOS mobile wallpaper asset.
+ */
+const TRANSPARENT_1PX_GIF =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 export const metadata: Metadata = {
   title: `Awais OS — Interactive macOS & iOS Portfolio`,
@@ -30,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function AwaisOsPage() {
   return (
-    <main className="relative h-dvh w-dvw overflow-hidden">
+    <main className="bg-canvas relative h-dvh w-dvw overflow-hidden">
       {/* Semantic Crawlability & Accessibility Index for Search/AI Bots */}
       <section className="sr-only" aria-label="Awais OS Portfolio Overview">
         <h2>
@@ -66,34 +57,27 @@ export default function AwaisOsPage() {
         </nav>
       </section>
 
-      <DesktopWallpaper />
-
-      {/* Desktop macOS Shell (>= 768px) */}
-      <div className="hidden md:block">
-        <MenuBar />
-        <DesktopCanvas />
-        <FinderWindow />
-        <ResumeWindow />
-        <PhotosWindow />
-        <AboutWindow />
-        <ContactWindow />
-        <SafariWindow />
-        <CaseStudyWindow />
-        <TerminalWindow />
-        <ImgFileWindow />
-        <TxtFileWindow />
-        <MacosDock />
-        <MacosContextMenuHost />
+      {/* Static SSR LCP Wallpaper Shell (<768px only; Desktop skips via <source media>) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden md:hidden"
+      >
+        <picture className="block size-full">
+          <source media="(min-width: 768px)" srcSet={TRANSPARENT_1PX_GIF} />
+          <img
+            src="/assets/ios/home-wallpaper.svg"
+            alt=""
+            width={390}
+            height={844}
+            decoding="sync"
+            fetchPriority="high"
+            className="size-full object-cover object-center"
+          />
+        </picture>
       </div>
 
-      {/* Mobile iOS Shell (< 768px) */}
-      <div className="block md:hidden">
-        <MobileIosShell />
-      </div>
-
-      {/* Global OS Overlays: QuickTime Showreel & Cmd+K Spotlight */}
-      <ShowreelModalHost />
-      <SpotlightPalette />
+      {/* Viewport-Isolated Client Surface Gate (Mobile iOS vs Desktop macOS) */}
+      <OsViewportGate />
     </main>
   );
 }

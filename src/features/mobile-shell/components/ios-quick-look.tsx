@@ -18,6 +18,7 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import { useMobileFavoritesStore } from "@/features/mobile-shell/store/use-mobile-favorites-store";
 import { APPLE_SPRING } from "@/features/window-manager";
 import { cn } from "@/lib/utils";
 
@@ -39,8 +40,6 @@ export interface IosPhotoViewerPayload {
 
 export interface IosPhotoViewerProps {
   payload: IosPhotoViewerPayload | null;
-  favoriteIds: readonly string[];
-  onToggleFavorite: (id: string) => void;
   onOpenCaseStudy?: (slug: string) => void;
   onClose: () => void;
 }
@@ -53,12 +52,17 @@ export interface IosPhotoViewerProps {
  */
 export function IosPhotoViewer({
   payload,
-  favoriteIds,
-  onToggleFavorite,
   onOpenCaseStudy,
   onClose,
 }: IosPhotoViewerProps) {
   const prefersReducedMotion = useReducedMotion();
+  const favoriteIds = useMobileFavoritesStore((s) => s.favoriteIds);
+  const hydrateFavorites = useMobileFavoritesStore((s) => s.hydrate);
+  const onToggleFavorite = useMobileFavoritesStore((s) => s.toggle);
+
+  useEffect(() => {
+    hydrateFavorites();
+  }, [hydrateFavorites]);
   const [navState, setNavState] = useState<{
     source: IosPhotoViewerPayload | null;
     index: number;

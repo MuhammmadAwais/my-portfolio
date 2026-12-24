@@ -24,10 +24,18 @@ const subscribeNoop = () => () => {};
 
 export type MobileWallpaperChoice = "ios" | (typeof WALLPAPERS)[number]["id"];
 
+export type MobileWallpaperSelection =
+  | { id: "ios" }
+  | {
+      id: (typeof WALLPAPERS)[number]["id"];
+      previewImage: string;
+      lightImage?: string;
+    };
+
 export interface IosControlCenterProps {
   open: boolean;
   mobileWallpaper: MobileWallpaperChoice;
-  onSelectMobileWallpaper: (id: MobileWallpaperChoice) => void;
+  onSelectMobileWallpaper: (selection: MobileWallpaperSelection) => void;
   onOpenShowreel: () => void;
   onClose: () => void;
 }
@@ -220,7 +228,7 @@ export function IosControlCenter({
               <div className="grid grid-cols-2 gap-1.5">
                 <button
                   type="button"
-                  onClick={() => onSelectMobileWallpaper("ios")}
+                  onClick={() => onSelectMobileWallpaper({ id: "ios" })}
                   aria-pressed={mobileWallpaper === "ios"}
                   className={cn(
                     "focus-visible:outline-ring flex items-center gap-2 rounded-[14px] border p-1.5 text-left transition-colors focus-visible:outline-2 active:scale-[0.98]",
@@ -253,7 +261,14 @@ export function IosControlCenter({
                     <button
                       key={wp.id}
                       type="button"
-                      onClick={() => onSelectMobileWallpaper(wp.id)}
+                      onClick={() =>
+                        onSelectMobileWallpaper({
+                          id: wp.id,
+                          previewImage: wp.previewImage,
+                          lightImage:
+                            "lightImage" in wp ? wp.lightImage : undefined,
+                        })
+                      }
                       aria-pressed={isActive}
                       className={cn(
                         "focus-visible:outline-ring flex items-center gap-2 rounded-[14px] border p-1.5 text-left transition-colors focus-visible:outline-2 active:scale-[0.98]",
