@@ -261,16 +261,16 @@ export function IosSafariView({
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
       <IosNavBar
         title={selectedProject ? selectedProject.shortName : "Case Studies"}
-        backLabel={selectedProject ? "Case Studies" : "Home"}
+        backLabel={selectedProject ? "Back" : "Home"}
         onBack={selectedProject ? () => navigateToSlug(null) : onClose}
         right={
           selectedProject ? (
             <Link
               href={`/projects/${selectedProject.slug}/case-study`}
-              className="text-os-accent inline-flex items-center gap-0.5 text-[14px] font-medium active:opacity-60"
+              className="text-os-accent inline-flex shrink-0 items-center gap-0.5 rounded-lg px-1 py-1 text-[14px] font-medium active:opacity-60"
             >
               <span>Full</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
             </Link>
           ) : null
         }

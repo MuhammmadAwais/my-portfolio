@@ -145,23 +145,26 @@ export function IosPhotoViewer({
           transition={{ duration: 0.18 }}
           className="quicktime-stage-fullscreen bg-foreground dark:bg-canvas text-os-accent-foreground fixed inset-0 z-[970] flex flex-col select-none"
         >
-          {/* Top Frosted Dark iOS Photo Bar */}
-          <div className="quicktime-top-scrim flex h-[86px] shrink-0 items-end justify-between px-3 pb-2.5">
+          {/* Symmetric Collision-Proof Dark iOS Photo Top Bar */}
+          <div className="quicktime-top-scrim grid h-14 shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)_minmax(0,1fr)] items-center gap-2 px-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="text-os-accent-foreground focus-visible:outline-ring inline-flex items-center gap-0.5 rounded-lg px-1.5 py-1 text-[16px] font-medium focus-visible:outline-2 active:opacity-60"
+              className="text-os-accent-foreground focus-visible:outline-ring inline-flex max-w-full min-w-0 items-center justify-self-start rounded-lg px-1 py-1 text-[15px] font-medium focus-visible:outline-2 active:opacity-60"
             >
-              <ChevronLeft className="size-5" aria-hidden="true" />
-              <span>Done</span>
+              <ChevronLeft
+                className="-ml-1 size-5 shrink-0"
+                aria-hidden="true"
+              />
+              <span className="truncate">Done</span>
             </button>
 
-            <div className="min-w-0 flex-1 px-2 text-center">
-              <p className="truncate text-[14px] font-semibold">
+            <div className="min-w-0 text-center">
+              <p className="truncate text-[14px] leading-tight font-semibold">
                 {activeItem.title}
               </p>
               {items.length > 1 ? (
-                <p className="font-mono text-[11px] tabular-nums opacity-70">
+                <p className="mt-0.5 font-mono text-[10.5px] leading-none tabular-nums opacity-70">
                   {activeIndex + 1} of {items.length}
                 </p>
               ) : null}
@@ -171,7 +174,7 @@ export function IosPhotoViewer({
               href={activeItem.imageUrl}
               download
               aria-label="Download image"
-              className="text-os-accent-foreground/85 hover:text-os-accent-foreground focus-visible:outline-ring flex size-9 items-center justify-center rounded-full focus-visible:outline-2 active:scale-95"
+              className="text-os-accent-foreground/85 hover:text-os-accent-foreground focus-visible:outline-ring flex size-9 items-center justify-center justify-self-end rounded-full focus-visible:outline-2 active:scale-95"
             >
               <Download className="size-4.5" aria-hidden="true" />
             </a>
@@ -494,23 +497,26 @@ export function IosTextViewer({ payload, onClose }: IosTextViewerProps) {
           transition={prefersReducedMotion ? { duration: 0.16 } : APPLE_SPRING}
           className="bg-window-solid text-text-primary fixed inset-0 z-[970] flex flex-col overflow-hidden"
         >
-          {/* Top iOS Quick Look Nav Bar */}
-          <div className="border-divider bg-window-solid/95 flex h-[92px] shrink-0 items-end justify-between border-b px-3 pb-2.5 backdrop-blur-xl">
+          {/* Symmetric Collision-Proof iOS Quick Look Nav Bar */}
+          <div className="border-divider bg-window-solid/95 grid h-14 shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)_minmax(0,1fr)] items-center gap-2 border-b px-2.5 backdrop-blur-xl">
             <button
               type="button"
               onClick={onClose}
-              className="text-os-accent focus-visible:outline-ring inline-flex items-center gap-0.5 rounded-lg px-1.5 py-1 text-[16px] font-medium focus-visible:outline-2 active:opacity-60"
+              className="text-os-accent focus-visible:outline-ring inline-flex max-w-full min-w-0 items-center justify-self-start rounded-lg px-1 py-1 text-[15px] font-medium focus-visible:outline-2 active:opacity-60"
             >
-              <ChevronLeft className="size-5" aria-hidden="true" />
-              <span>Done</span>
+              <ChevronLeft
+                className="-ml-1 size-5 shrink-0"
+                aria-hidden="true"
+              />
+              <span className="truncate">Done</span>
             </button>
 
-            <div className="min-w-0 flex-1 px-2 text-center">
-              <p className="text-text-primary truncate text-[15px] font-semibold">
+            <div className="min-w-0 text-center">
+              <p className="text-text-primary truncate text-[14.5px] leading-tight font-semibold">
                 {payload.title}
               </p>
-              <p className="text-text-muted text-[11px] tabular-nums">
-                {wordCount} words · UTF-8 Plain Text
+              <p className="text-text-muted mt-0.5 truncate text-[10.5px] leading-none tabular-nums">
+                {wordCount} words · Plain Text
               </p>
             </div>
 
@@ -518,16 +524,16 @@ export function IosTextViewer({ payload, onClose }: IosTextViewerProps) {
               type="button"
               onClick={() => void handleCopy()}
               aria-label="Copy document text"
-              className="text-os-accent focus-visible:outline-ring inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[14px] font-medium focus-visible:outline-2 active:opacity-60"
+              className="text-os-accent focus-visible:outline-ring inline-flex items-center gap-1 justify-self-end rounded-lg px-1.5 py-1 text-[13.5px] font-medium focus-visible:outline-2 active:opacity-60"
             >
               {copied ? (
                 <>
-                  <Check className="size-4" aria-hidden="true" />
+                  <Check className="size-3.5 shrink-0" aria-hidden="true" />
                   <span>Copied</span>
                 </>
               ) : (
                 <>
-                  <Copy className="size-4" aria-hidden="true" />
+                  <Copy className="size-3.5 shrink-0" aria-hidden="true" />
                   <span>Copy</span>
                 </>
               )}

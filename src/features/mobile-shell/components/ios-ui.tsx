@@ -126,33 +126,33 @@ export interface IosNavBarProps {
   right?: React.ReactNode;
 }
 
-/** iOS large-title-less nav bar: blue `‹ Go back`, centered 17px semibold title. */
+/** Collision-proof symmetric 3-column iOS nav bar: never overlaps at any width. */
 export function IosNavBar({
   title,
   onBack,
-  backLabel = "Go back",
+  backLabel = "Back",
   right,
 }: IosNavBarProps) {
   return (
-    <div className="relative flex h-11 shrink-0 items-center justify-between px-3">
+    <div className="grid h-11 shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)_minmax(0,1fr)] items-center gap-1.5 px-2.5">
       <button
         type="button"
         onClick={onBack}
-        className="text-os-accent focus-visible:outline-ring z-10 inline-flex items-center rounded-lg px-1 py-1 text-[17px] leading-[22px] focus-visible:outline-2 active:opacity-60"
+        className="text-os-accent focus-visible:outline-ring inline-flex max-w-full min-w-0 items-center justify-self-start rounded-lg px-1 py-1 text-[15px] leading-tight font-normal focus-visible:outline-2 active:opacity-60"
       >
         <ChevronLeft
-          className="-ml-1 size-[22px]"
-          strokeWidth={2.4}
+          className="-ml-1 size-[20px] shrink-0"
+          strokeWidth={2.3}
           aria-hidden="true"
         />
-        <span>{backLabel}</span>
+        <span className="truncate">{backLabel}</span>
       </button>
 
-      <h2 className="text-text-primary pointer-events-none absolute inset-x-16 truncate text-center text-[17px] leading-[22px] font-semibold">
+      <h2 className="text-text-primary w-full min-w-0 truncate text-center text-[16px] leading-[20px] font-semibold tracking-[-0.01em]">
         {title}
       </h2>
 
-      <div className="text-os-accent z-10 flex min-w-14 items-center justify-end text-[17px]">
+      <div className="text-os-accent flex min-w-0 items-center justify-end justify-self-end text-[15px]">
         {right}
       </div>
     </div>

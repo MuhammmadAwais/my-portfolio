@@ -462,7 +462,7 @@ export function AndroidVideoPlayer({
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.16 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="quicktime-top-scrim absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-3 pt-10 pb-5"
+                  className="quicktime-top-scrim absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-2 px-3 pt-4 pb-4"
                 >
                   <div className="flex min-w-0 items-center gap-2">
                     <button

@@ -331,8 +331,7 @@ function MobileProjectsView({
           ? selected.shortName
           : "Work";
 
-  const backLabel =
-    inMockups && selected ? selected.shortName : selected ? "Work" : "Home";
+  const backLabel = inMockups ? "Back" : selected ? "Work" : "Home";
 
   const openProjectImage = (
     file: ProjectFileItem,
