@@ -48,6 +48,7 @@ function getWebGLSupportSnapshot(): boolean {
 export function Scene3DSkeleton({ className }: { className?: string }) {
   return (
     <div
+      role="status"
       aria-label="Loading 3D scene"
       className={cn(
         "border-divider bg-surface-muted/70 flex h-full w-full animate-pulse flex-col items-center justify-center gap-2 rounded-2xl border p-4",
@@ -192,7 +193,11 @@ export function Scene3DBoundary({
   }
 
   return (
-    <div className={cn("relative h-full w-full", className)} aria-label={title}>
+    <div
+      role="region"
+      className={cn("relative h-full w-full", className)}
+      aria-label={title}
+    >
       <SceneErrorBoundary fallback={fallback}>{children}</SceneErrorBoundary>
     </div>
   );

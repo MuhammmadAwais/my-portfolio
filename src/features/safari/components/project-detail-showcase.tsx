@@ -341,7 +341,7 @@ export function ProjectDetailShowcase({
                   aria-hidden="true"
                 />
                 <span className="text-showcase-ink font-medium">Awais</span>
-                <span className="text-showcase-ink-muted/70">/ Work</span>
+                <span className="text-showcase-ink-muted">/ Work</span>
               </Link>
             </div>
 
@@ -499,7 +499,7 @@ export function ProjectDetailShowcase({
             }
             className="pointer-events-none absolute inset-0 flex flex-col justify-center overflow-hidden px-4 select-none lg:px-8"
           >
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <m.div
                 key={bgKey}
                 initial={
@@ -525,7 +525,7 @@ export function ProjectDetailShowcase({
           </m.div>
 
           {/* STATE A: Overview Cover Composition (Hero Showreel Print + 2 Supporting Prints) */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             {activeTabId === "overview" ? (
               <m.section
                 key="stage-overview"
@@ -643,11 +643,7 @@ export function ProjectDetailShowcase({
 
                   {/* Single Responsive Primary Hero Showreel Print (Mobile & Desktop) */}
                   <m.div
-                    initial={
-                      prefersReducedMotion
-                        ? { opacity: 1 }
-                        : { opacity: 0, y: 14, scale: 0.97 }
-                    }
+                    initial={false}
                     animate={{
                       opacity:
                         hoveredCardId && hoveredCardId !== "ov-hero" ? 0.55 : 1,
@@ -683,7 +679,7 @@ export function ProjectDetailShowcase({
                           </video>
                         ) : activeReelSlide ? (
                           <div className="relative h-full w-full overflow-hidden">
-                            <AnimatePresence mode="wait">
+                            <AnimatePresence mode="wait" initial={false}>
                               <m.div
                                 key={activeReelSlide.id}
                                 initial={
@@ -706,7 +702,7 @@ export function ProjectDetailShowcase({
                                   fill
                                   priority
                                   fetchPriority="high"
-                                  sizes="(max-width: 1023px) 92vw, 48vw"
+                                  sizes="(max-width: 640px) 90vw, (max-width: 1023px) 576px, 46vw"
                                   className={cn(
                                     "object-cover object-top",
                                     !reelPaused && "animate-showcase-ken-burns"
@@ -749,22 +745,26 @@ export function ProjectDetailShowcase({
                       </div>
                     </div>
 
-                    {/* Hairline Reel Ticks Only (Zero Text Below Video) */}
+                    {/* Hairline Reel Ticks Only (24px min touch target wrapping 2px visual tick) */}
                     {activeReelSlide && !walkthroughSrc ? (
-                      <div className="mt-2.5 hidden items-center justify-end gap-1.5 px-0.5 lg:flex">
+                      <div className="mt-0.5 hidden items-center justify-end gap-0.5 px-0.5 lg:flex">
                         {overviewSlides.map((slide, idx) => (
                           <button
                             key={slide.id}
                             type="button"
                             onClick={() => setReelIndex(idx)}
                             aria-label={`Jump to ${slide.title}`}
-                            className={cn(
-                              "h-[2px] cursor-pointer transition-all",
-                              idx === safeReelIndex
-                                ? "bg-showcase-accent w-6"
-                                : "bg-showcase-border hover:bg-showcase-ink-muted w-2.5"
-                            )}
-                          />
+                            className="group/tick focus-visible:outline-ring flex min-h-6 min-w-6 cursor-pointer items-center justify-center focus-visible:outline-2"
+                          >
+                            <span
+                              className={cn(
+                                "block h-[2px] transition-all",
+                                idx === safeReelIndex
+                                  ? "bg-showcase-accent w-6"
+                                  : "bg-showcase-border group-hover/tick:bg-showcase-ink-muted w-2.5"
+                              )}
+                            />
+                          </button>
                         ))}
                       </div>
                     ) : null}

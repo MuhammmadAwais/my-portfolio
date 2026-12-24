@@ -355,13 +355,13 @@ export function CaseStudyReader({
                   Timeline
                 </dt>
                 <dd className="text-showcase-ink mt-2 font-mono text-sm font-medium tabular-nums sm:text-[15px]">
-                  {project.year}
+                  <span>{project.year}</span>
+                  {isPage ? (
+                    <div className="mt-3">
+                      <ProjectMetricsBar slug={project.slug} />
+                    </div>
+                  ) : null}
                 </dd>
-                {isPage ? (
-                  <div className="mt-3">
-                    <ProjectMetricsBar slug={project.slug} />
-                  </div>
-                ) : null}
               </div>
 
               {isPage ? (

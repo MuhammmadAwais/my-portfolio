@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { LazyMotion } from "motion/react";
@@ -10,6 +9,7 @@ import { EditorialNavbar } from "@/features/editorial/sections/editorial-navbar"
 import { EditorialFooter } from "@/features/editorial/sections/editorial-footer";
 import { SkillsManifesto } from "@/features/editorial/components/skills-manifesto";
 import { SkillsStaircase } from "@/features/editorial/components/skills-staircase";
+import type { SkillsOrbFieldProps } from "@/features/editorial/components/skills-orb-field";
 import {
   SKILL_ORBS,
   type SkillDomainId,
@@ -37,8 +37,8 @@ function SkillsOrbStaticPreview({
           Stack
         </em>
       </h2>
-      <div className="flex h-[470px] w-full items-center justify-center sm:h-[520px] lg:h-[560px]">
-        <div className="mx-auto grid max-w-4xl grid-cols-3 gap-5 px-4 sm:grid-cols-5 md:grid-cols-7">
+      <div className="relative flex h-[470px] w-full items-center justify-center overflow-hidden sm:h-[520px] lg:h-[560px]">
+        <div className="mx-auto grid max-w-4xl grid-cols-3 gap-5 px-4 py-10 sm:grid-cols-5 md:grid-cols-7">
           {SKILL_ORBS.map((orb) => {
             const isHighlighted =
               activeDomain !== null && orb.domainId === activeDomain;
@@ -66,29 +66,23 @@ function SkillsOrbStaticPreview({
           })}
         </div>
       </div>
-      <div className="mx-auto mt-2 min-h-[2.75rem] max-w-4xl pt-2" />
+      <div className="mx-auto mt-2 flex min-h-[2.75rem] max-w-4xl items-center justify-center pt-2 text-center" />
     </section>
   );
 }
 
-const SkillsOrbField = dynamic(
-  () =>
-    import("@/features/editorial/components/skills-orb-field").then(
-      (mod) => mod.SkillsOrbField
-    ),
-  { ssr: false }
-);
-
 /**
  * Dedicated `/skills` route shell pairing the luxury Swiss `SkillsManifesto`,
  * single-canvas 3D magnetic repulsion `SkillsOrbField` (deferred until first
- * user intent on `<768px` mobile to keep TBT at 0ms), and 4-column staggered
- * `SkillsStaircase` with unified `EditorialNavbar` and `EditorialFooter`.
+ * user intent on `<768px` mobile to keep TBT at 0ms, and held behind the
+ * geometry-matched static preview until loaded for 0.00 CLS), and 4-column
+ * staggered `SkillsStaircase` with unified `EditorialNavbar` and `EditorialFooter`.
  */
 export function EditorialSkillsPage() {
   const router = useRouter();
   const [activeDomain, setActiveDomain] = useState<SkillDomainId | null>(null);
-  const [mount3DOrbs, setMount3DOrbs] = useState(false);
+  const [OrbFieldComponent, setOrbFieldComponent] =
+    useState<React.ComponentType<SkillsOrbFieldProps> | null>(null);
 
   useEffect(() => {
     const reduced = window.matchMedia(
@@ -96,17 +90,30 @@ export function EditorialSkillsPage() {
     ).matches;
     if (reduced) return;
 
+    let cancelled = false;
+    const loadOrbField = () => {
+      import("@/features/editorial/components/skills-orb-field")
+        .then((mod) => {
+          if (!cancelled) {
+            setOrbFieldComponent(() => mod.SkillsOrbField);
+          }
+        })
+        .catch(() => {
+          // Keep static preview if chunk fails to load
+        });
+    };
+
     const isDesktop = window.matchMedia("(min-width: 768px)").matches;
     if (isDesktop) {
       let idleId: number | null = null;
       let timerId: number | null = null;
-      const activate = () => setMount3DOrbs(true);
       if (typeof window.requestIdleCallback === "function") {
-        idleId = window.requestIdleCallback(activate, { timeout: 600 });
+        idleId = window.requestIdleCallback(loadOrbField, { timeout: 600 });
       } else {
-        timerId = window.setTimeout(activate, 120);
+        timerId = window.setTimeout(loadOrbField, 120);
       }
       return () => {
+        cancelled = true;
         if (
           idleId !== null &&
           typeof window.cancelIdleCallback === "function"
@@ -118,17 +125,17 @@ export function EditorialSkillsPage() {
     }
 
     // Mobile (<768px): hydrate 3D physics arena on first user intent (0ms boot TBT)
-    const onIntent = () => setMount3DOrbs(true);
     const opts: AddEventListenerOptions = { once: true, passive: true };
-    window.addEventListener("pointerdown", onIntent, opts);
-    window.addEventListener("touchstart", onIntent, opts);
-    window.addEventListener("scroll", onIntent, opts);
-    window.addEventListener("keydown", onIntent, { once: true });
+    window.addEventListener("pointerdown", loadOrbField, opts);
+    window.addEventListener("touchstart", loadOrbField, opts);
+    window.addEventListener("scroll", loadOrbField, opts);
+    window.addEventListener("keydown", loadOrbField, { once: true });
     return () => {
-      window.removeEventListener("pointerdown", onIntent);
-      window.removeEventListener("touchstart", onIntent);
-      window.removeEventListener("scroll", onIntent);
-      window.removeEventListener("keydown", onIntent);
+      cancelled = true;
+      window.removeEventListener("pointerdown", loadOrbField);
+      window.removeEventListener("touchstart", loadOrbField);
+      window.removeEventListener("scroll", loadOrbField);
+      window.removeEventListener("keydown", loadOrbField);
     };
   }, []);
 
@@ -142,8 +149,8 @@ export function EditorialSkillsPage() {
         <EditorialNavbar onSwitchToOs={handleSwitchToOs} sectionPrefix="/" />
         <main className="relative mx-auto max-w-7xl pt-20 sm:pt-24">
           <SkillsManifesto />
-          {mount3DOrbs ? (
-            <SkillsOrbField activeDomain={activeDomain} />
+          {OrbFieldComponent ? (
+            <OrbFieldComponent activeDomain={activeDomain} />
           ) : (
             <SkillsOrbStaticPreview activeDomain={activeDomain} />
           )}

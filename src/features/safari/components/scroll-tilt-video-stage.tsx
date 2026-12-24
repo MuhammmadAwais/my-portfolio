@@ -52,7 +52,18 @@ export function ScrollTiltVideoStage({
   onOpenFullscreen,
 }: ScrollTiltVideoStageProps) {
   const prefersReducedMotion = useReducedMotion();
-  const shouldTilt = enableScrollTilt && !prefersReducedMotion;
+  const [isDesktopViewport, setIsDesktopViewport] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const sync = () => setIsDesktopViewport(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const shouldTilt =
+    enableScrollTilt && !prefersReducedMotion && isDesktopViewport;
 
   const { scrollY } = useScroll();
   const smoothScroll = useSpring(scrollY, {
@@ -245,7 +256,7 @@ export function ScrollTiltVideoStage({
                         fill
                         priority={sceneIndex === 0}
                         fetchPriority={sceneIndex === 0 ? "high" : undefined}
-                        sizes="(max-width: 1024px) 94vw, 1024px"
+                        sizes="(max-width: 640px) 90vw, (max-width: 1024px) 92vw, 1024px"
                         className={cn(
                           "object-cover object-top",
                           isReelPlaying && !prefersReducedMotion
@@ -265,7 +276,7 @@ export function ScrollTiltVideoStage({
                   />
 
                   {/* Minimal Cinema Scrub Bar & Transport Controls */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-4 bg-gradient-to-t from-black/55 via-black/15 to-transparent px-4 pt-12 pb-3.5">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-4 bg-gradient-to-t from-black/55 via-black/15 to-transparent px-4 pt-10 pb-1.5">
                     <div className="pointer-events-auto flex max-w-xs flex-1 items-center gap-1.5">
                       {scenes.map((scene, idx) => {
                         const isActive = idx === sceneIndex;
@@ -278,7 +289,7 @@ export function ScrollTiltVideoStage({
                               setSceneIndex(idx);
                             }}
                             aria-label={`Jump to scene ${idx + 1}: ${scene.title}`}
-                            className="group/seg flex h-3 flex-1 cursor-pointer items-center"
+                            className="group/seg flex min-h-7 flex-1 cursor-pointer items-center"
                           >
                             <span
                               className={cn(

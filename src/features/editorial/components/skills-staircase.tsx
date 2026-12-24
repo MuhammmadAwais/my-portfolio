@@ -103,7 +103,7 @@ export function SkillsStaircase({
                     aria-hidden="true"
                     className="from-editorial-surface/55 pointer-events-none absolute inset-0 bg-gradient-to-t via-transparent to-transparent"
                   />
-                  <span className="bg-cta-primary-bg/85 text-cta-primary-fg absolute top-3.5 left-3.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.16em] tabular-nums backdrop-blur-md">
+                  <span className="bg-cta-primary-bg text-cta-primary-fg absolute top-3.5 left-3.5 rounded-full px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.16em] tabular-nums">
                     {card.index}
                   </span>
                 </div>

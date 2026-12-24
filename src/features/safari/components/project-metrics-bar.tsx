@@ -90,11 +90,9 @@ export function ProjectMetricsBar({ slug }: ProjectMetricsBarProps) {
 
   return (
     <div className="flex items-center gap-2">
-      <span
-        aria-label="Case study views"
-        className="border-divider bg-surface-muted/80 text-text-secondary inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] tabular-nums"
-      >
+      <span className="border-divider bg-surface-muted/80 text-text-secondary inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] tabular-nums">
         <Eye className="size-3" aria-hidden="true" />
+        <span className="sr-only">Case study views: </span>
         <span>{viewsCount === null ? "—" : viewsCount}</span>
       </span>
 
@@ -102,10 +100,9 @@ export function ProjectMetricsBar({ slug }: ProjectMetricsBarProps) {
         type="button"
         onClick={() => void handleLike()}
         disabled={liking}
-        aria-label="Appreciate case study"
         aria-pressed={liked}
         className={cn(
-          "focus-visible:outline-ring inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums transition-colors focus-visible:outline-2",
+          "focus-visible:outline-ring inline-flex min-h-6 items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums transition-colors focus-visible:outline-2",
           liked
             ? "border-os-danger/40 bg-os-accent-soft text-os-danger"
             : "border-divider bg-surface-muted/80 text-text-secondary hover:bg-surface-elevated hover:text-text-primary"
@@ -115,7 +112,9 @@ export function ProjectMetricsBar({ slug }: ProjectMetricsBarProps) {
           className={cn("size-3", liked && "fill-os-danger")}
           aria-hidden="true"
         />
+        <span className="sr-only">Appreciate case study: </span>
         <span>{likesCount === null ? "—" : likesCount}</span>
+        <span className="sr-only"> appreciations</span>
       </button>
     </div>
   );

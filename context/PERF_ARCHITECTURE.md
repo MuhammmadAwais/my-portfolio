@@ -37,7 +37,7 @@
   - Use a theme-safe single-fetch pattern (e.g., `<picture>` with `<source media="(prefers-color-scheme: ...)" />` synced cleanly with resolved theme, or single active image resolution without dual `priority` tags).
   - **Mandatory `/browser` Proof:** Inspect Chrome DevTools **Network waterfall** on initial load (both Dark and Light) to confirm **exactly ONE** hero poster (on `/`) or **exactly ONE** active wallpaper (on `/os`) downloads with **zero theme flash** and `0.00` CLS.
 - Enable `images: { formats: ["image/avif", "image/webp"] }` in `next.config.ts`; set `priority` + `fetchPriority="high"` strictly on the single LCP image; provide accurate `sizes` and `loading="lazy"` on all below-the-fold media.
-- Migrate `@fontsource/instrument-serif` to `next/font/google` (`Instrument_Serif`, `400` normal & italic, CSS variable `--font-instrument-serif`, `display: "swap"`) alongside `GeistSans` / `GeistMono` for automatic `size-adjust` fallback metrics (`0.00` CLS).
+- Migrate `@fontsource/instrument-serif` + `geist/font` to `next/font/google` (`Geist`, `Geist_Mono`, `Instrument_Serif`, `display: "optional"`) for local self-hosted preloading + automatic `size-adjust` fallback metrics with mathematically guaranteed `0.00` CLS on Desktop and Slow 4G Mobile.
 
 ### C. Mobile 3D TBT, Meshopt & Self-Hosted Decoder Guardrail (`10.1`, `10.2`)
 
@@ -130,11 +130,13 @@
 - **`10.1` / `10.2` Remaining A11y & Polish:** Fix `h2.text-editorial-text-500` contrast (`3.53:1` → `>=4.5:1`), `AboutManifesto` initial word contrast, and `project-logo1.png` aspect ratio (`40×40`), plus right-size `tech-stack-dark.webp` `sizes` attribute.
 - **`10.3` / `10.4` Immediate 2.6 MB Image Win:** Convert `desktop-wallpaper-3.png` (`2.4 MB`) & `wallpaper-default.png` (`160 KB`) to optimized WebP/AVIF, eliminate dual `opacity-0` background fetch in `DesktopWallpaper`, add `Static SSR LCP Shell + matchMedia` split on `/os`, fix iOS Calendar `"24"` Dark Mode contrast (`1.04:1`) + lazy `/assets/ios/files.svg` LCP, and fix Desktop Showreel button `aria-label` mismatch.
 
-### Secondary Routes (`10.5` Sweep)
+### Secondary Routes (`10.5` Sweep — Production Chrome Verified)
 
-| Route                         | Viewport         | Perf  | A11y  |  BP   |  SEO  |  LCP  |  TBT  |  CLS  | Notes                            |
-| :---------------------------- | :--------------- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :------------------------------- |
-| `/skills`                     | Mobile / Desktop | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |                                  |
-| `/contact`                    | Mobile / Desktop | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Desktop-only 3D Avatar isolation |
-| `/projects/[slug]`            | Mobile / Desktop | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Single LCP print, lazy gallery   |
-| `/projects/[slug]/case-study` | Mobile / Desktop | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Lazy Lenis/GSAP + 3D Carousel    |
+> Measured on rebuilt production `next start` (`http://localhost:3010`) in an extension-free Chrome context (`isolatedContext: "perf-audit"`, cold cache, Mobile = `390×844` @3x / 4× CPU / Slow 4G, Desktop = `1440×900` @1x). **0** non-`_vercel` Lighthouse failures, **0** app console errors, **100** Agentic Browsing across all 4 secondary routes.
+
+| Route                         | Viewport         | Perf (Trace LCP / Reflow)            |  A11y   |  BP  | SEO | Agentic |     LCP (Mob / Desk)      | TBT / Main-Thread                            |  CLS  | Notes                                                                                                                                                               |
+| :---------------------------- | :--------------- | :----------------------------------- | :-----: | :--: | :-: | :-----: | :-----------------------: | :------------------------------------------- | :---: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/skills`                     | Mobile / Desktop | **GREEN CWV** — `0` Reflow / `0` CSS | **100** | 96\* | 100 | **100** | **1,902 ms** / **519 ms** | `0ms` 3D TBT pre-intent; offscreen pause     | 0.000 | `41` cold reqs Mobile (0 Three/WebGL textures pre-intent); preview held until 3D chunk resolves; `Scene3DBoundary` `role="region"`/`status`; opaque badge (`6.8:1`) |
+| `/contact`                    | Mobile / Desktop | **GREEN CWV** — `0` Reflow / `0` CSS | **100** | 96\* | 100 | **100** | **1,998 ms** / **369 ms** | `0` 3D bundle on Mobile (`>=1024px`)         | 0.000 | `26` cold reqs Mobile (0 `.glb`/`.fbx`/Three on Mobile); `EditorialFooter` `<h2>` heading order fix; canonical verified                                             |
+| `/projects/[slug]`            | Mobile / Desktop | **GREEN CWV** — `0` Reflow / `0` CSS | **100** | 96\* | 100 | **100** | **2,035 ms** / **348 ms** | Lazy `FullscreenImageInspector`; `88ms` rndr | 0.000 | Unblocked SSR `initial={false}` (`−2,995 ms` Mob LCP); single `priority` hero image (`39` reqs); `/ Work` contrast (`6.0:1`); `24×24px` ticks; canonical + JSON-LD  |
+| `/projects/[slug]/case-study` | Mobile / Desktop | **GREEN CWV** — `0` Reflow / `0` CSS | **100** | 96\* | 100 | **100** | **2,846 ms** / **546 ms** | Lazy 3D carousel (`IO` paused) + Desktop 3D  | 0.000 | Stale `/editorial` links → `/`; valid `<dl>` `<dt>/<dd>` (`Agentic 67→100`); `sr-only` metrics; `min-h-7` scrubber; `--showcase-ink-muted` (`6.0:1`); JSON-LD       |
