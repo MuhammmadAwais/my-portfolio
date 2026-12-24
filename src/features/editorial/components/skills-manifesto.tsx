@@ -202,7 +202,7 @@ export function SkillsManifesto() {
         {/* Left: Quiet Restrained Label */}
         <div className="lg:col-span-3 lg:pt-3.5">
           <h1 className="text-editorial-text-500 text-xs font-medium tracking-[0.22em] uppercase">
-            Capabilities &amp; Stack
+            Skills
           </h1>
         </div>
 
@@ -249,7 +249,7 @@ export function SkillsManifesto() {
               href="#skill-domains"
               className="group text-editorial-text hover:text-editorial-accent-bright inline-flex items-center gap-2 text-sm font-medium transition-colors"
             >
-              <span>Explore skill domains</span>
+              <span>Explore core skills</span>
               <span
                 aria-hidden="true"
                 className="inline-block transition-transform duration-200 group-hover:translate-y-0.5"

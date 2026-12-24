@@ -480,15 +480,13 @@ export function SkillsOrbField({ activeDomain = null }: SkillsOrbFieldProps) {
       aria-label="Interactive 3D technology stack"
       className="editorial-c-space border-editorial-elevated border-t py-14 sm:py-20"
     >
-      {/* Quiet Section Eyebrow */}
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-4">
-        <p className="text-editorial-text-500 font-mono text-[11px] font-medium tracking-[0.22em] uppercase">
-          Interactive Stack Field
-        </p>
-        <p className="text-editorial-text-500 text-xs">
-          14 Core Technologies · Magnetic Physics
-        </p>
-      </div>
+      {/* Simple, Clear Hierarchical Heading */}
+      <h2 className="text-editorial-text mb-4 text-center text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">
+        Tech{" "}
+        <em className="font-display text-editorial-accent-bright text-[1.12em] font-normal italic">
+          Stack
+        </em>
+      </h2>
 
       {/* Unified Single-Canvas 3D Magnetic Repulsion Stage */}
       <div
@@ -547,10 +545,10 @@ export function SkillsOrbField({ activeDomain = null }: SkillsOrbFieldProps) {
         </Scene3DBoundary>
       </div>
 
-      {/* Quiet Single-Line Luxury Hover Caption (Zero Rectangular Card) */}
+      {/* Quiet Single-Line Hover/Click Caption (Empty Negative Space at Rest) */}
       <div
         aria-live="polite"
-        className="border-editorial-elevated mx-auto mt-2 flex min-h-[3.5rem] max-w-4xl items-center justify-center border-t pt-5 text-center"
+        className="mx-auto mt-2 flex min-h-[2.75rem] max-w-4xl items-center justify-center pt-2 text-center"
       >
         <AnimatePresence mode="wait">
           {displayedOrb ? (
@@ -575,19 +573,7 @@ export function SkillsOrbField({ activeDomain = null }: SkillsOrbFieldProps) {
                 {displayedOrb.summary}
               </span>
             </motion.p>
-          ) : (
-            <motion.p
-              key="idle-hint"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="text-editorial-text-500 font-mono text-[11px] tracking-[0.18em] uppercase"
-            >
-              Move cursor across the orbs to repel &middot; Click any orb to
-              inspect
-            </motion.p>
-          )}
+          ) : null}
         </AnimatePresence>
       </div>
     </section>
