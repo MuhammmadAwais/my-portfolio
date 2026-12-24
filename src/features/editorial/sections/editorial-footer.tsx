@@ -101,7 +101,7 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
   const anchor = (hash: string) => `${sectionPrefix}${hash}`;
 
   return (
-    <footer className="bg-editorial-bg border-editorial-elevated relative left-1/2 z-20 w-screen -translate-x-1/2 border-t px-6 pt-12 pb-16 md:px-12 md:pt-16">
+    <footer className="bg-editorial-bg editorial-defer-section border-editorial-elevated relative left-1/2 z-20 w-screen -translate-x-1/2 border-t px-6 pt-12 pb-16 md:px-12 md:pt-16">
       {/* Massive Outlined Brand Logo Geometry + Cursor & Touch/Swipe Radial Glow */}
       <div
         onPointerMove={handlePointerMove}

@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useTheme } from "next-themes";
 import { EDITORIAL_PROJECTS } from "@/features/editorial/data/editorial-data";
 import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
+import { InViewMount } from "@/features/editorial/components/in-view-mount";
 
 const ProjectDemoStage = dynamic(
   () =>
@@ -32,8 +33,10 @@ export function EditorialProjects() {
 
   const [selectedProjectIndex, setSelectedProjectIndex] = useState(0);
   const textContainerRef = useRef<HTMLDivElement>(null);
+  const hasNavigatedRef = useRef(false);
 
   const handleNavigation = (direction: "previous" | "next") => {
+    hasNavigatedRef.current = true;
     setSelectedProjectIndex((prevIndex) => {
       if (direction === "previous") {
         return prevIndex === 0 ? PROJECT_COUNT - 1 : prevIndex - 1;
@@ -43,6 +46,7 @@ export function EditorialProjects() {
   };
 
   useEffect(() => {
+    if (!hasNavigatedRef.current) return;
     let cancelled = false;
     let ctx: { revert: () => void } | null = null;
 
@@ -68,7 +72,10 @@ export function EditorialProjects() {
   const currentProject = EDITORIAL_PROJECTS[selectedProjectIndex];
 
   return (
-    <section className="editorial-c-space my-20" id="projects">
+    <section
+      className="editorial-c-space editorial-defer-section my-20"
+      id="projects"
+    >
       <EditorialHeading lead="Selected" accent="Work" />
 
       <div className="mt-12 grid w-full grid-cols-1 gap-5 lg:grid-cols-2">
@@ -95,7 +102,7 @@ export function EditorialProjects() {
             className={`relative z-10 w-fit rounded-lg p-3 backdrop-blur-3xl ${currentProject.logoClassName}`}
           >
             <Image
-              className="h-10 w-10 shadow-sm"
+              className="h-10 w-10 object-contain shadow-sm"
               src={currentProject.logo}
               alt={currentProject.title}
               width={40}
@@ -185,10 +192,12 @@ export function EditorialProjects() {
 
         {/* Right 3D Studio Computer Canvas */}
         <div className="border-editorial-elevated bg-editorial-stage h-96 rounded-2xl border md:h-full md:min-h-[460px]">
-          <ProjectDemoStage
-            texture={currentProject.texture}
-            isLight={isLight}
-          />
+          <InViewMount>
+            <ProjectDemoStage
+              texture={currentProject.texture}
+              isLight={isLight}
+            />
+          </InViewMount>
         </div>
       </div>
     </section>

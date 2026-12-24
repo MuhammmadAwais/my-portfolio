@@ -6,7 +6,7 @@ import { Center, ContactShadows, OrbitControls } from "@react-three/drei";
 import {
   EditorialCanvasLoader,
   ViewportCanvas,
-} from "@/features/editorial/components/editorial-ui";
+} from "@/features/editorial/components/viewport-canvas";
 import { DemoComputer } from "@/features/editorial/components/demo-computer";
 
 export interface ProjectDemoStageProps {

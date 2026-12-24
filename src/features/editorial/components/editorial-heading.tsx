@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 export interface EditorialHeadingProps {
@@ -32,7 +32,7 @@ export function EditorialHeading({
   className,
 }: EditorialHeadingProps) {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const MotionTag = as === "h1" ? motion.h1 : motion.h2;
+  const MotionTag = as === "h1" ? m.h1 : m.h2;
 
   return (
     <MotionTag

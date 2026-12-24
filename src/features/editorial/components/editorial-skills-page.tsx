@@ -4,11 +4,17 @@ import * as React from "react";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
+import { LazyMotion } from "motion/react";
 import { EditorialNavbar } from "@/features/editorial/sections/editorial-navbar";
 import { EditorialFooter } from "@/features/editorial/sections/editorial-footer";
 import { SkillsManifesto } from "@/features/editorial/components/skills-manifesto";
 import { SkillsStaircase } from "@/features/editorial/components/skills-staircase";
 import type { SkillDomainId } from "@/features/editorial/data/skills-data";
+
+const loadMotionFeatures = () =>
+  import("@/features/editorial/components/motion-features").then(
+    (mod) => mod.default
+  );
 
 const SkillsOrbField = dynamic(
   () =>
@@ -46,17 +52,19 @@ export function EditorialSkillsPage() {
   };
 
   return (
-    <div className="bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-clip font-sans transition-colors duration-300">
-      <EditorialNavbar onSwitchToOs={handleSwitchToOs} sectionPrefix="/" />
-      <main className="relative mx-auto max-w-7xl pt-20 sm:pt-24">
-        <SkillsManifesto />
-        <SkillsOrbField activeDomain={activeDomain} />
-        <SkillsStaircase
-          activeDomain={activeDomain}
-          onSelectDomain={setActiveDomain}
-        />
-        <EditorialFooter sectionPrefix="/" />
-      </main>
-    </div>
+    <LazyMotion features={loadMotionFeatures}>
+      <div className="bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-clip font-sans transition-colors duration-300">
+        <EditorialNavbar onSwitchToOs={handleSwitchToOs} sectionPrefix="/" />
+        <main className="relative mx-auto max-w-7xl pt-20 sm:pt-24">
+          <SkillsManifesto />
+          <SkillsOrbField activeDomain={activeDomain} />
+          <SkillsStaircase
+            activeDomain={activeDomain}
+            onSelectDomain={setActiveDomain}
+          />
+          <EditorialFooter sectionPrefix="/" />
+        </main>
+      </div>
+    </LazyMotion>
   );
 }

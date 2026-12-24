@@ -1,14 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
+import { useTheme } from "next-themes";
 import { Check, Copy } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { AboutManifesto } from "@/features/editorial/components/about-manifesto";
 import { EditorialButton } from "@/features/editorial/components/editorial-ui";
+import { InViewMount } from "@/features/editorial/components/in-view-mount";
 import { cn } from "@/lib/utils";
 
 const NightEarthGlobe = dynamic(
@@ -24,6 +26,8 @@ export interface EditorialAboutProps {
   scrollContainerRef?: React.RefObject<HTMLElement | null>;
 }
 
+const emptySubscribe = () => () => {};
+
 interface ThemeAwareIllustrationProps {
   lightSrc: string;
   darkSrc: string;
@@ -33,8 +37,9 @@ interface ThemeAwareIllustrationProps {
 }
 
 /**
- * Pure-CSS Light/Dark illustration pair (`block dark:hidden` / `hidden dark:block`)
- * preventing hydration flicker while floating seamlessly on transparent card surfaces.
+ * Single-fetch Dark/Light illustration using `<picture>` + `getImageProps`
+ * with native lazy loading (`loading="lazy"`) so only the active theme asset
+ * downloads when scrolled near the viewport.
  */
 function ThemeAwareIllustration({
   lightSrc,
@@ -43,23 +48,40 @@ function ThemeAwareIllustration({
   sizes,
   className,
 }: ThemeAwareIllustrationProps) {
+  const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const isLight = mounted && resolvedTheme === "light";
+
+  const common = {
+    alt,
+    fill: true,
+    sizes,
+  };
+  const { props: darkImg } = getImageProps({ ...common, src: darkSrc });
+  const { props: lightImg } = getImageProps({ ...common, src: lightSrc });
+  const activeImg = mounted ? (isLight ? lightImg : darkImg) : darkImg;
+
   return (
-    <>
-      <Image
-        src={lightSrc}
+    <picture className="absolute inset-0 block h-full w-full">
+      {!mounted ? (
+        <source
+          media="(prefers-color-scheme: light)"
+          srcSet={lightImg.srcSet}
+          sizes={sizes}
+        />
+      ) : null}
+      <img
+        {...activeImg}
         alt={alt}
-        fill
-        sizes={sizes}
-        className={cn("block dark:hidden", className)}
+        loading="lazy"
+        decoding="async"
+        className={cn("h-full w-full", className)}
       />
-      <Image
-        src={darkSrc}
-        alt={alt}
-        fill
-        sizes={sizes}
-        className={cn("hidden dark:block", className)}
-      />
-    </>
+    </picture>
   );
 }
 
@@ -89,7 +111,7 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
                 lightSrc="/editorial/assets/tech-stack-light.webp"
                 darkSrc="/editorial/assets/tech-stack-dark.webp"
                 alt="Awais tech stack orbs featuring Next.js, Tailwind CSS, Node.js, TypeScript, Supabase, and React"
-                sizes="(max-width: 768px) 100vw, 800px"
+                sizes="(max-width: 640px) 260px, (max-width: 1280px) 48vw, 560px"
                 className="object-contain"
               />
             </div>
@@ -123,8 +145,10 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
         {/* Card 3 — Adaptive Daylight/Night 3D Globe */}
         <div className="col-span-1 xl:row-span-4">
           <div className="editorial-grid-container">
-            <div className="bg-editorial-stage/60 flex h-fit w-full items-center justify-center rounded-2xl sm:h-[326px] dark:bg-transparent">
-              <NightEarthGlobe />
+            <div className="bg-editorial-stage/60 flex h-[326px] w-full items-center justify-center rounded-2xl dark:bg-transparent">
+              <InViewMount>
+                <NightEarthGlobe />
+              </InViewMount>
             </div>
 
             <div>
@@ -155,7 +179,7 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
                 lightSrc="/editorial/assets/passion-light.webp"
                 darkSrc="/editorial/assets/grid3.png"
                 alt="Minimalist coding keyboard visualization"
-                sizes="(max-width: 768px) 100vw, 800px"
+                sizes="(max-width: 640px) 92vw, (max-width: 1280px) 48vw, 560px"
                 className="object-contain"
               />
             </div>
@@ -179,7 +203,7 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
                 lightSrc="/editorial/assets/contact-light.webp"
                 darkSrc="/editorial/assets/grid4.png"
                 alt="Minimalist radial dial contact graphic"
-                sizes="(max-width: 768px) 100vw, 400px"
+                sizes="(max-width: 640px) 92vw, 360px"
                 className="object-cover object-top"
               />
             </div>

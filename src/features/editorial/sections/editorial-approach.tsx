@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useTheme } from "next-themes";
 import {
   EDITORIAL_APPROACH_PHASES,
@@ -88,7 +88,7 @@ function ApproachCard({
 
       <AnimatePresence>
         {active && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -101,7 +101,7 @@ function ApproachCard({
               dotSize={phase.dotSize}
               containerClassName={phase.backdropClassName}
             />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 
@@ -148,7 +148,10 @@ export function EditorialApproach() {
   const isLight = mounted && resolvedTheme === "light";
 
   return (
-    <section className="editorial-c-space my-20 w-full" id="approach">
+    <section
+      className="editorial-c-space editorial-defer-section my-20 w-full"
+      id="approach"
+    >
       <EditorialHeading align="center" lead="My" accent="approach" />
 
       <div className="my-14 flex w-full flex-col items-center justify-center gap-6 lg:flex-row">

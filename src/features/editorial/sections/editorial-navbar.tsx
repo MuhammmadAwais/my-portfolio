@@ -2,17 +2,23 @@
 
 import * as React from "react";
 import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight, Menu, Monitor, X } from "lucide-react";
 import { BrandWordmark } from "@/components/ui/brand-wordmark";
-import {
-  FullscreenMobileMenu,
-  type MobileMenuNavItem,
-} from "@/components/ui/fullscreen-mobile-menu";
+import type { MobileMenuNavItem } from "@/components/ui/fullscreen-mobile-menu";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { SITE_CONFIG } from "@/config/site";
 import { EDITORIAL_NAV_LINKS } from "@/features/editorial/data/editorial-data";
 import { cn } from "@/lib/utils";
+
+const FullscreenMobileMenu = dynamic(
+  () =>
+    import("@/components/ui/fullscreen-mobile-menu").then(
+      (mod) => mod.FullscreenMobileMenu
+    ),
+  { ssr: false }
+);
 
 export interface EditorialNavbarProps {
   onSwitchToOs: () => void;
@@ -181,45 +187,47 @@ export function EditorialNavbar({
         </div>
       </header>
 
-      {/* Classic Fullscreen Architectural Mobile Menu */}
-      <FullscreenMobileMenu
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        items={resolvedNavItems}
-        hideAtClass="md:hidden"
-        surface="editorial"
-        primaryAction={
-          <Link
-            href="/contact"
-            onClick={() => setIsOpen(false)}
-            className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
-          >
-            <span>Let&apos;s Talk</span>
-            <DualArrowUpRight />
-          </Link>
-        }
-        footer={
-          <div className="flex flex-col items-center gap-2">
-            <a
-              href={`mailto:${SITE_CONFIG.email}`}
-              className="text-editorial-text-500 hover:text-editorial-text font-mono text-xs transition-colors"
+      {/* Classic Fullscreen Architectural Mobile Menu (loaded strictly when opened) */}
+      {isOpen ? (
+        <FullscreenMobileMenu
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          items={resolvedNavItems}
+          hideAtClass="md:hidden"
+          surface="editorial"
+          primaryAction={
+            <Link
+              href="/contact"
+              onClick={() => setIsOpen(false)}
+              className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
             >
-              {SITE_CONFIG.email}
-            </a>
-            <button
-              type="button"
-              onClick={() => {
-                setIsOpen(false);
-                onSwitchToOs();
-              }}
-              className="text-editorial-text-600 hover:text-editorial-accent-bright inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium transition-colors"
-            >
-              <Monitor className="size-3.5" aria-hidden="true" />
-              <span>Switch to Awais OS</span>
-            </button>
-          </div>
-        }
-      />
+              <span>Let&apos;s Talk</span>
+              <DualArrowUpRight />
+            </Link>
+          }
+          footer={
+            <div className="flex flex-col items-center gap-2">
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="text-editorial-text-500 hover:text-editorial-text font-mono text-xs transition-colors"
+              >
+                {SITE_CONFIG.email}
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  onSwitchToOs();
+                }}
+                className="text-editorial-text-600 hover:text-editorial-accent-bright inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium transition-colors"
+              >
+                <Monitor className="size-3.5" aria-hidden="true" />
+                <span>Switch to Awais OS</span>
+              </button>
+            </div>
+          }
+        />
+      ) : null}
     </>
   );
 }

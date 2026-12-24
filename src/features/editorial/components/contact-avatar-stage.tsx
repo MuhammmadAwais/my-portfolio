@@ -8,7 +8,7 @@ import type { DeveloperAnimationName } from "@/features/editorial/data/editorial
 import {
   EditorialCanvasLoader,
   ViewportCanvas,
-} from "@/features/editorial/components/editorial-ui";
+} from "@/features/editorial/components/viewport-canvas";
 import {
   DeveloperAvatar,
   type AvatarReactionMood,

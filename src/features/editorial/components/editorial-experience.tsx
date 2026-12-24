@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { LazyMotion } from "motion/react";
 import { EditorialNavbar } from "@/features/editorial/sections/editorial-navbar";
 import { EditorialHero } from "@/features/editorial/sections/editorial-hero";
 import { EditorialAbout } from "@/features/editorial/sections/editorial-about";
@@ -12,6 +13,11 @@ import { EditorialApproach } from "@/features/editorial/sections/editorial-appro
 import { EditorialFaq } from "@/features/editorial/sections/editorial-faq";
 import { EditorialCta } from "@/features/editorial/sections/editorial-cta";
 import { EditorialFooter } from "@/features/editorial/sections/editorial-footer";
+
+const loadMotionFeatures = () =>
+  import("@/features/editorial/components/motion-features").then(
+    (mod) => mod.default
+  );
 
 export interface EditorialExperienceProps {
   /** Retained for backwards compatibility; Portfolio now renders as the default `/` route. */
@@ -32,23 +38,25 @@ export function EditorialExperience() {
   };
 
   return (
-    <div
-      role="region"
-      aria-label="Awais Portfolio"
-      className="bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-clip scroll-smooth font-sans transition-colors duration-300"
-    >
-      <EditorialNavbar onSwitchToOs={handleSwitchToOs} />
-      <main className="relative mx-auto max-w-7xl">
-        <EditorialHero />
-        <EditorialAbout />
-        <EditorialProjects />
-        <EditorialClients />
-        <EditorialExperienceSection />
-        <EditorialApproach />
-        <EditorialFaq />
-        <EditorialCta />
-        <EditorialFooter />
-      </main>
-    </div>
+    <LazyMotion features={loadMotionFeatures}>
+      <div
+        role="region"
+        aria-label="Awais Portfolio"
+        className="bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-clip scroll-smooth font-sans transition-colors duration-300"
+      >
+        <EditorialNavbar onSwitchToOs={handleSwitchToOs} />
+        <main className="relative mx-auto max-w-7xl">
+          <EditorialHero />
+          <EditorialAbout />
+          <EditorialProjects />
+          <EditorialClients />
+          <EditorialExperienceSection />
+          <EditorialApproach />
+          <EditorialFaq />
+          <EditorialCta />
+          <EditorialFooter />
+        </main>
+      </div>
+    </LazyMotion>
   );
 }

@@ -18,7 +18,7 @@ export function EditorialClients() {
     <section
       id="reviews"
       aria-label="Client Reviews and Testimonials"
-      className="editorial-pocket-pit border-editorial-elevated relative left-1/2 mt-20 mb-6 w-screen -translate-x-1/2 overflow-hidden border-t"
+      className="editorial-pocket-pit editorial-defer-section border-editorial-elevated relative left-1/2 mt-20 mb-6 w-screen -translate-x-1/2 overflow-hidden border-t"
     >
       {/* Right-Side Studio Lighting & Subtle Atmospheric Mist (preserved) */}
       <div

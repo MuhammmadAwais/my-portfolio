@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRef, useState } from "react";
 import {
-  motion,
+  m,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -78,6 +78,7 @@ const WORD_TOKENS: readonly WordToken[] = (() => {
 })();
 
 const TOTAL_WORDS = WORD_TOKENS.length;
+const FULL_MANIFESTO_TEXT = WORD_TOKENS.map((t) => t.word).join(" ");
 
 const ABOUT_META_ITEMS: readonly { label: string; value: string }[] = [
   {
@@ -112,7 +113,7 @@ function ManifestoWord({
   const start = (token.index / TOTAL_WORDS) * 0.78;
   const end = Math.min(1, start + 0.22);
 
-  const scrollOpacity = useTransform(progress, [start, end], [0.18, 1], {
+  const scrollOpacity = useTransform(progress, [start, end], [0.62, 1], {
     clamp: true,
   });
 
@@ -144,12 +145,12 @@ function ManifestoWord({
       )}
     >
       {/* Layer 1: Continuous scroll-scrubbed word-by-word ink reveal */}
-      <motion.span
+      <m.span
         style={{ opacity: reducedMotion ? 1 : scrollOpacity }}
         className="inline-block"
       >
         {token.word}
-      </motion.span>
+      </m.span>
 
       {/* Layer 2: Smooth cursor proximity spotlight + highlight ink shift */}
       <span
@@ -231,19 +232,22 @@ export function AboutManifesto({ scrollContainerRef }: AboutManifestoProps) {
             onPointerLeave={() => handleHoverWord(null, undefined)}
             className="text-editorial-text max-w-[34ch] font-sans text-2xl leading-[1.36] font-normal tracking-[-0.025em] sm:text-3xl sm:leading-[1.32] md:text-4xl lg:text-[2.6rem] lg:leading-[1.28]"
           >
-            {WORD_TOKENS.map((token, idx) => (
-              <React.Fragment key={`${token.word}-${token.index}`}>
-                <ManifestoWord
-                  token={token}
-                  progress={smoothProgress}
-                  reducedMotion={prefersReducedMotion}
-                  hoveredIndex={hoveredIndex}
-                  hoveredPhrase={hoveredPhrase}
-                  onHoverWord={handleHoverWord}
-                />
-                {idx < WORD_TOKENS.length - 1 ? " " : null}
-              </React.Fragment>
-            ))}
+            <span className="sr-only">{FULL_MANIFESTO_TEXT}</span>
+            <span aria-hidden="true">
+              {WORD_TOKENS.map((token, idx) => (
+                <React.Fragment key={`${token.word}-${token.index}`}>
+                  <ManifestoWord
+                    token={token}
+                    progress={smoothProgress}
+                    reducedMotion={prefersReducedMotion}
+                    hoveredIndex={hoveredIndex}
+                    hoveredPhrase={hoveredPhrase}
+                    onHoverWord={handleHoverWord}
+                  />
+                  {idx < WORD_TOKENS.length - 1 ? " " : null}
+                </React.Fragment>
+              ))}
+            </span>
           </p>
 
           {/* Segmented Horizontal Rules + 3-Column Metadata Strip */}
