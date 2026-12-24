@@ -8,6 +8,9 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: [
           "/",
+          "/os",
+          "/skills",
+          "/contact",
           "/projects/",
           "/privacy",
           "/terms",
@@ -18,7 +21,15 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: ["GPTBot", "PerplexityBot", "ClaudeBot", "Google-Extended"],
-        allow: ["/", "/projects/", "/llms.txt", "/llms-full.txt"],
+        allow: [
+          "/",
+          "/os",
+          "/skills",
+          "/contact",
+          "/projects/",
+          "/llms.txt",
+          "/llms-full.txt",
+        ],
         disallow: ["/api/"],
       },
     ],

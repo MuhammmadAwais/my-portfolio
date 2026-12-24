@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import {
@@ -116,11 +117,11 @@ function SpotlightRowIcon({
 }
 
 function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
+  const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
   const { resolvedTheme, setTheme } = useTheme();
   const openWindow = useWindowStore((s) => s.openWindow);
   const openShowreel = useWindowStore((s) => s.openShowreel);
-  const setViewMode = useWindowStore((s) => s.setViewMode);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -305,10 +306,10 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
     },
     {
       id: "act-editorial",
-      label: "Editorial Portfolio View",
-      subtitle: "Full-Screen Scroll Experience",
+      label: "Portfolio View",
+      subtitle: "Default Web Portfolio Experience",
       category: "View",
-      keywords: "editorial scroll recruiter summary mode",
+      keywords: "portfolio editorial scroll recruiter summary mode",
       iconKind: "editorial",
       special: "editorial",
     },
@@ -370,8 +371,8 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
       return;
     }
     if (action.special === "editorial") {
-      setViewMode("editorial");
       onClose();
+      router.push("/");
       return;
     }
     if (action.projectSlug) {

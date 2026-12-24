@@ -1,9 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useRef } from "react";
 import { useRouter } from "next/navigation";
-import { useWindowStore } from "@/features/window-manager";
 import { EditorialNavbar } from "@/features/editorial/sections/editorial-navbar";
 import { EditorialHero } from "@/features/editorial/sections/editorial-hero";
 import { EditorialAbout } from "@/features/editorial/sections/editorial-about";
@@ -16,50 +14,33 @@ import { EditorialCta } from "@/features/editorial/sections/editorial-cta";
 import { EditorialFooter } from "@/features/editorial/sections/editorial-footer";
 
 export interface EditorialExperienceProps {
-  mode?: "overlay" | "page";
+  /** Retained for backwards compatibility; Portfolio now renders as the default `/` route. */
+  mode?: "page";
 }
 
 /**
- * Full 3D Interactive Editorial Portfolio experience ported 1:1 from
- * `threejs-portfolio-main` into Next.js 16 + React Three Fiber + @theme tokens.
- * Always rendered in its native Obsidian Dark palette and lazy-loaded strictly
- * on demand (`viewMode === "editorial"` or `/editorial`).
+ * Default SSR-first Portfolio experience served at `/`.
+ * All 3D WebGL stages are isolated behind `next/dynamic(..., { ssr: false })`
+ * boundaries so first paint renders full semantic SSR HTML with zero OS/Zustand
+ * or Three.js leakage in the critical boot path.
  */
-export function EditorialExperience({
-  mode = "overlay",
-}: EditorialExperienceProps) {
+export function EditorialExperience() {
   const router = useRouter();
-  const setViewMode = useWindowStore((s) => s.setViewMode);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   const handleSwitchToOs = () => {
-    setViewMode("os");
-    if (mode === "page") {
-      router.push("/");
-    }
+    router.push("/os");
   };
-
-  const wrapperClass =
-    mode === "overlay"
-      ? "bg-editorial-bg text-editorial-text fixed inset-0 z-[960] overflow-x-clip overflow-y-auto scroll-smooth font-sans transition-colors duration-300"
-      : "bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-clip scroll-smooth font-sans transition-colors duration-300";
 
   return (
     <div
-      ref={containerRef}
       role="region"
-      aria-label="3D Editorial Portfolio View"
-      className={wrapperClass}
+      aria-label="Awais Portfolio"
+      className="bg-editorial-bg text-editorial-text min-h-screen w-full overflow-x-clip scroll-smooth font-sans transition-colors duration-300"
     >
-      <EditorialNavbar
-        onSwitchToOs={handleSwitchToOs}
-        scrollContainerRef={mode === "overlay" ? containerRef : undefined}
-      />
+      <EditorialNavbar onSwitchToOs={handleSwitchToOs} />
       <main className="relative mx-auto max-w-7xl">
         <EditorialHero />
-        <EditorialAbout
-          scrollContainerRef={mode === "overlay" ? containerRef : undefined}
-        />
+        <EditorialAbout />
         <EditorialProjects />
         <EditorialClients />
         <EditorialExperienceSection />

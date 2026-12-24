@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import {
@@ -16,7 +17,7 @@ import {
   X,
 } from "lucide-react";
 import { DEMO_PROJECTS } from "@/config/portfolio-data";
-import { APPLE_SPRING, useWindowStore } from "@/features/window-manager";
+import { APPLE_SPRING } from "@/features/window-manager";
 import { cn } from "@/lib/utils";
 
 export type IosSpotlightTarget =
@@ -70,9 +71,9 @@ export function IosSpotlight({
   onClose,
   onSelectTarget,
 }: IosSpotlightProps) {
+  const router = useRouter();
   const prefersReducedMotion = useReducedMotion();
   const { resolvedTheme, setTheme } = useTheme();
-  const setViewMode = useWindowStore((s) => s.setViewMode);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -246,10 +247,10 @@ export function IosSpotlight({
     },
     {
       id: "ios-editorial",
-      label: "Editorial Portfolio",
-      subtitle: "Switch to Scroll Experience",
+      label: "Portfolio",
+      subtitle: "Switch to Default Portfolio",
       category: "View",
-      keywords: "editorial scroll website mode",
+      keywords: "portfolio editorial scroll website mode",
       glyph: "editorial",
       target: { kind: "editorial" },
     },
@@ -282,7 +283,7 @@ export function IosSpotlight({
       return;
     }
     if (target.kind === "editorial") {
-      setViewMode("editorial");
+      router.push("/");
       return;
     }
     onSelectTarget(target);

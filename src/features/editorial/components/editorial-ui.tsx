@@ -195,6 +195,7 @@ export function ViewportCanvas({
   return (
     <div
       ref={hostRef}
+      role="region"
       aria-label={label}
       className={cn("relative h-full w-full", containerClassName)}
     >

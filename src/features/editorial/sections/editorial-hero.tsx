@@ -1,24 +1,20 @@
 "use client";
 
 import * as React from "react";
-import { Suspense, useSyncExternalStore } from "react";
-import { ContactShadows, PerspectiveCamera } from "@react-three/drei";
+import { useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
 import { calculateEditorialHeroSizes } from "@/features/editorial/data/editorial-data";
-import {
-  EditorialButton,
-  EditorialCanvasLoader,
-  ViewportCanvas,
-} from "@/features/editorial/components/editorial-ui";
-import {
-  FloatingCube,
-  FloatingReactLogo,
-  FloatingRings,
-  HackerRoom,
-  HeroCamera,
-  LocalTargetStand,
-} from "@/features/editorial/components/hero-scene-models";
+import { EditorialButton } from "@/features/editorial/components/editorial-ui";
 import { EditorialSpotlight } from "@/features/editorial/components/editorial-spotlight";
+
+const HeroCanvasStage = dynamic(
+  () =>
+    import("@/features/editorial/components/hero-canvas-stage").then(
+      (mod) => mod.HeroCanvasStage
+    ),
+  { ssr: false }
+);
 
 function subscribeResize(onChange: () => void) {
   window.addEventListener("resize", onChange);
@@ -105,55 +101,7 @@ export function EditorialHero() {
       </div>
 
       <div className="absolute inset-0 z-[1] h-full w-full">
-        <ViewportCanvas label="3D Workstation Hero">
-          <Suspense fallback={<EditorialCanvasLoader />}>
-            <PerspectiveCamera makeDefault position={[0, 0, 30]} />
-
-            <HeroCamera isMobile={isMobile}>
-              <HackerRoom
-                isLight={isLight}
-                scale={sizes.deskScale}
-                position={sizes.deskPosition}
-                rotation={[0.1, -Math.PI, 0]}
-              />
-              {isLight && (
-                <ContactShadows
-                  position={[
-                    sizes.deskPosition[0],
-                    sizes.deskPosition[1] - 0.12,
-                    0,
-                  ]}
-                  opacity={0.32}
-                  scale={22}
-                  blur={2.4}
-                  far={12}
-                  color="#2c241d"
-                />
-              )}
-            </HeroCamera>
-
-            <group>
-              <LocalTargetStand position={sizes.targetPosition} />
-              <FloatingReactLogo position={sizes.reactLogoPosition} />
-              <FloatingRings position={sizes.ringPosition} />
-              <FloatingCube position={sizes.cubePosition} />
-            </group>
-
-            {isLight ? (
-              <>
-                <ambientLight intensity={1.75} />
-                <hemisphereLight args={["#ffffff", "#e5dcd1", 1.15]} />
-                <directionalLight position={[10, 14, 12]} intensity={1.25} />
-                <directionalLight position={[-8, 6, 8]} intensity={0.45} />
-              </>
-            ) : (
-              <>
-                <ambientLight intensity={1} />
-                <directionalLight position={[10, 10, 10]} intensity={0.5} />
-              </>
-            )}
-          </Suspense>
-        </ViewportCanvas>
+        <HeroCanvasStage isLight={isLight} isMobile={isMobile} sizes={sizes} />
       </div>
 
       <div className="editorial-c-space absolute right-0 bottom-7 left-0 z-20 w-full">

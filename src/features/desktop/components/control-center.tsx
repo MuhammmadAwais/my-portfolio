@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import {
@@ -44,10 +45,8 @@ export function ControlCenter({
   );
 
   const { resolvedTheme, setTheme } = useTheme();
-  const viewMode = useWindowStore((s) => s.viewMode);
   const wallpaperId = useWindowStore((s) => s.wallpaperId);
   const soundEnabled = useWindowStore((s) => s.soundEnabled);
-  const setViewMode = useWindowStore((s) => s.setViewMode);
   const setWallpaper = useWindowStore((s) => s.setWallpaper);
   const toggleSound = useWindowStore((s) => s.toggleSound);
 
@@ -160,33 +159,21 @@ export function ControlCenter({
             <div className="border-divider bg-surface-muted/65 grid grid-cols-2 gap-1 rounded-xl border p-1">
               <button
                 type="button"
-                onClick={() => setViewMode("os")}
-                aria-pressed={viewMode === "os"}
-                className={cn(
-                  "focus-visible:outline-ring flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2",
-                  viewMode === "os"
-                    ? "bg-surface-elevated text-text-primary shadow-window"
-                    : "text-text-secondary hover:text-text-primary"
-                )}
+                aria-pressed="true"
+                className="bg-surface-elevated text-text-primary shadow-window focus-visible:outline-ring flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
               >
                 <Monitor className="size-3.5" aria-hidden="true" />
-                macOS
+                Awais OS
               </button>
 
-              <button
-                type="button"
-                onClick={() => setViewMode("editorial")}
-                aria-pressed={viewMode === "editorial"}
-                className={cn(
-                  "focus-visible:outline-ring flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2",
-                  viewMode === "editorial"
-                    ? "bg-surface-elevated text-text-primary shadow-window"
-                    : "text-text-secondary hover:text-text-primary"
-                )}
+              <Link
+                href="/"
+                onClick={onClose}
+                className="text-text-secondary hover:text-text-primary focus-visible:outline-ring flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2"
               >
                 <ScrollText className="size-3.5" aria-hidden="true" />
-                Editorial
-              </button>
+                Portfolio
+              </Link>
             </div>
           </div>
 

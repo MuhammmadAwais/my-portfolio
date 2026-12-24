@@ -3,11 +3,11 @@
 import * as React from "react";
 import { useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import {
   Check,
-  Monitor,
   Moon,
   Play,
   ScrollText,
@@ -51,10 +51,9 @@ export function IosControlCenter({
     () => false
   );
 
+  const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
-  const viewMode = useWindowStore((s) => s.viewMode);
   const soundEnabled = useWindowStore((s) => s.soundEnabled);
-  const setViewMode = useWindowStore((s) => s.setViewMode);
   const toggleSound = useWindowStore((s) => s.toggleSound);
 
   useEffect(() => {
@@ -170,21 +169,17 @@ export function IosControlCenter({
               <button
                 type="button"
                 onClick={() => {
-                  setViewMode(viewMode === "os" ? "editorial" : "os");
                   onClose();
+                  router.push("/");
                 }}
                 className="border-divider bg-surface-muted/80 text-text-primary focus-visible:outline-ring flex items-center gap-2.5 rounded-[18px] border px-3.5 py-3 text-left focus-visible:outline-2 active:scale-[0.98]"
               >
                 <span className="bg-os-accent/15 text-os-accent flex size-8 shrink-0 items-center justify-center rounded-full">
-                  {viewMode === "os" ? (
-                    <ScrollText className="size-4" aria-hidden="true" />
-                  ) : (
-                    <Monitor className="size-4" aria-hidden="true" />
-                  )}
+                  <ScrollText className="size-4" aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
                   <span className="block truncate text-[12.5px] font-semibold">
-                    {viewMode === "os" ? "Editorial" : "iOS Mode"}
+                    Portfolio
                   </span>
                   <span className="text-text-muted block truncate text-[10.5px]">
                     Switch View

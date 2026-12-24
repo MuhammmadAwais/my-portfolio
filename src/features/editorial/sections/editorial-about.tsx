@@ -2,14 +2,22 @@
 
 import * as React from "react";
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { Check, Copy } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { AboutManifesto } from "@/features/editorial/components/about-manifesto";
 import { EditorialButton } from "@/features/editorial/components/editorial-ui";
-import { NightEarthGlobe } from "@/features/editorial/components/night-earth-globe";
 import { cn } from "@/lib/utils";
+
+const NightEarthGlobe = dynamic(
+  () =>
+    import("@/features/editorial/components/night-earth-globe").then(
+      (mod) => mod.NightEarthGlobe
+    ),
+  { ssr: false }
+);
 
 export interface EditorialAboutProps {
   /** Passed only when Editorial runs inside `/` overlay scroll container. */

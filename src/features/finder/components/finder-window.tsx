@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   BookOpen,
@@ -145,9 +146,9 @@ interface FinderFileCard {
  * unified Safari Case Study routing, genuine `About me` items, and right-click menus.
  */
 export function FinderWindow() {
+  const router = useRouter();
   const win = useWindowStore((s) => s.windows.finder);
   const openWindow = useWindowStore((s) => s.openWindow);
-  const setViewMode = useWindowStore((s) => s.setViewMode);
   const openMenu = useMacosMenuStore((s) => s.openMenu);
   const openInfo = useMacosMenuStore((s) => s.openInfo);
 
@@ -943,10 +944,10 @@ export function FinderWindow() {
     entries.push({ kind: "separator", id: "sep-ed" });
     entries.push({
       kind: "item",
-      id: "editorial",
-      label: "Switch to Editorial View",
+      id: "portfolio",
+      label: "Switch to Portfolio",
       icon: <Sparkles className="size-3.5" />,
-      onSelect: () => setViewMode("editorial"),
+      onSelect: () => router.push("/"),
     });
 
     openMenu(e.clientX, e.clientY, entries);

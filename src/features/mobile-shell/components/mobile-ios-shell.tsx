@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Moon, ScrollText, Search, Sun } from "lucide-react";
 import { create } from "zustand";
@@ -32,7 +33,6 @@ import {
   type ContactTab,
   type MobileAppId,
 } from "@/features/mobile-shell/components/mobile-app-views";
-import { useWindowStore } from "@/features/window-manager";
 import { cn } from "@/lib/utils";
 
 const subscribeNoop = () => () => {};
@@ -250,8 +250,8 @@ export function MobileIosShell() {
 
   const pullStartRef = useRef<{ x: number; y: number } | null>(null);
 
+  const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
-  const setViewMode = useWindowStore((s) => s.setViewMode);
 
   const favoriteIds = useMobileFavoritesStore((s) => s.favoriteIds);
   const hydrateFavorites = useMobileFavoritesStore((s) => s.hydrate);
@@ -474,8 +474,8 @@ export function MobileIosShell() {
 
           <button
             type="button"
-            onClick={() => setViewMode("editorial")}
-            aria-label="Open Editorial mode"
+            onClick={() => router.push("/")}
+            aria-label="Switch to Portfolio"
             className="ios-round-glass focus-visible:outline-ring flex size-[32px] items-center justify-center rounded-full focus-visible:outline-2 active:scale-95"
           >
             <ScrollText className="size-4" aria-hidden="true" />

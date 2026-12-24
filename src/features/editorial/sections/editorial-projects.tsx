@@ -1,25 +1,22 @@
 "use client";
 
 import * as React from "react";
-import {
-  Suspense,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { Center, ContactShadows, OrbitControls } from "@react-three/drei";
 import { useTheme } from "next-themes";
 import { EDITORIAL_PROJECTS } from "@/features/editorial/data/editorial-data";
-import {
-  EditorialCanvasLoader,
-  ViewportCanvas,
-} from "@/features/editorial/components/editorial-ui";
 import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
-import { DemoComputer } from "@/features/editorial/components/demo-computer";
+
+const ProjectDemoStage = dynamic(
+  () =>
+    import("@/features/editorial/components/project-demo-stage").then(
+      (mod) => mod.ProjectDemoStage
+    ),
+  { ssr: false }
+);
 
 const PROJECT_COUNT = EDITORIAL_PROJECTS.length;
 const emptySubscribe = () => () => {};
@@ -188,42 +185,10 @@ export function EditorialProjects() {
 
         {/* Right 3D Studio Computer Canvas */}
         <div className="border-editorial-elevated bg-editorial-stage h-96 rounded-2xl border md:h-full md:min-h-[460px]">
-          <ViewportCanvas label="3D Project Demo Monitor">
-            {isLight ? (
-              <>
-                <ambientLight intensity={1.55} />
-                <hemisphereLight args={["#ffffff", "#d8cfc2", 1.1]} />
-                <directionalLight position={[8, 12, 8]} intensity={1.35} />
-                <directionalLight position={[-6, 4, 6]} intensity={0.45} />
-              </>
-            ) : (
-              <>
-                <ambientLight intensity={Math.PI} />
-                <directionalLight position={[10, 10, 5]} />
-              </>
-            )}
-            <Center>
-              <Suspense fallback={<EditorialCanvasLoader />}>
-                <group scale={2} position={[0, -3, 0]} rotation={[0, -0.1, 0]}>
-                  <DemoComputer
-                    texture={currentProject.texture}
-                    isLight={isLight}
-                  />
-                </group>
-              </Suspense>
-            </Center>
-            {isLight && (
-              <ContactShadows
-                position={[0, -2.55, 0]}
-                opacity={0.32}
-                scale={12}
-                blur={2.2}
-                far={6}
-                color="#2c241d"
-              />
-            )}
-            <OrbitControls maxPolarAngle={Math.PI / 2} enableZoom={false} />
-          </ViewportCanvas>
+          <ProjectDemoStage
+            texture={currentProject.texture}
+            isLight={isLight}
+          />
         </div>
       </div>
     </section>

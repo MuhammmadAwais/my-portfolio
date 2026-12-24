@@ -5,10 +5,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import { SITE_CONFIG } from "@/config/site";
-import { useWindowStore } from "@/features/window-manager";
 
 export interface EditorialFooterProps {
-  /** Prefix for in-page anchor links (e.g. "/editorial" when rendered on /contact or case studies). */
+  /** Prefix for in-page anchor links (e.g. "/" when rendered on /contact or case studies). */
   sectionPrefix?: string;
 }
 
@@ -41,7 +40,6 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
   const gradientRef = useRef<SVGRadialGradientElement>(null);
   const fadeTimerRef = useRef<number | null>(null);
   const [isGlowActive, setIsGlowActive] = useState(false);
-  const setViewMode = useWindowStore((s) => s.setViewMode);
 
   useEffect(() => {
     return () => {
@@ -339,9 +337,9 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-8 lg:col-span-9">
           {/* EXPLORE */}
           <div className="flex flex-col gap-4">
-            <h4 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
+            <h3 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
               Explore
-            </h4>
+            </h3>
             <Link
               href={anchor("#home")}
               className="text-editorial-text-600 hover:text-editorial-text text-sm transition-colors"
@@ -367,19 +365,18 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
               My Approach
             </Link>
             <Link
-              href="/"
-              onClick={() => setViewMode("os")}
+              href="/os"
               className="text-editorial-text-600 hover:text-editorial-text text-sm transition-colors"
             >
-              macOS Mode
+              Awais OS
             </Link>
           </div>
 
           {/* RESOURCES */}
           <div className="flex flex-col gap-4">
-            <h4 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
+            <h3 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
               Resources
-            </h4>
+            </h3>
             <Link
               href="/contact"
               className="text-editorial-text-600 hover:text-editorial-text text-sm transition-colors"
@@ -420,9 +417,9 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
 
           {/* CONTACT */}
           <div className="border-editorial-elevated col-span-2 flex flex-col gap-4 border-t pt-8 sm:col-span-1 sm:border-t-0 sm:pt-0">
-            <h4 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
+            <h3 className="text-editorial-text mb-1 text-xs font-bold tracking-widest uppercase sm:text-sm">
               Contact
-            </h4>
+            </h3>
             <p className="text-editorial-text-600 text-sm">
               Availability: Remote Worldwide &amp; Pakistan
               <br />

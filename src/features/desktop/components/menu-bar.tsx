@@ -75,10 +75,8 @@ export function MenuBar() {
   const appleMenuRef = useRef<HTMLDivElement>(null);
 
   const activeWindowId = useWindowStore((s) => s.activeWindowId);
-  const viewMode = useWindowStore((s) => s.viewMode);
   const openWindow = useWindowStore((s) => s.openWindow);
   const openSpotlight = useWindowStore((s) => s.openSpotlight);
-  const setViewMode = useWindowStore((s) => s.setViewMode);
 
   useEffect(() => {
     if (!appleMenuOpen && !aboutModalOpen) return;
@@ -185,14 +183,12 @@ export function MenuBar() {
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-          <button
-            type="button"
-            onClick={() => setViewMode(viewMode === "os" ? "editorial" : "os")}
-            aria-pressed={viewMode === "editorial"}
+          <Link
+            href="/"
             className="border-glass-border bg-surface-elevated/55 text-text-primary hover:border-glass-highlight focus-visible:outline-ring rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors focus-visible:outline-2"
           >
-            {viewMode === "os" ? "Editorial" : "macOS"}
-          </button>
+            Portfolio
+          </Link>
 
           <span
             className="hidden items-center px-1 opacity-85 sm:inline-flex"
@@ -309,19 +305,14 @@ export function MenuBar() {
             <span className="font-mono text-[10px] opacity-75">Cmd+K</span>
           </button>
 
-          <button
-            type="button"
+          <Link
+            href="/"
             role="menuitem"
-            onClick={() => {
-              setAppleMenuOpen(false);
-              setViewMode(viewMode === "os" ? "editorial" : "os");
-            }}
+            onClick={() => setAppleMenuOpen(false)}
             className="hover:bg-os-accent hover:text-os-accent-foreground focus-visible:outline-ring flex w-full items-center rounded-xl px-3 py-1.5 text-left transition-colors focus-visible:outline-2"
           >
-            {viewMode === "os"
-              ? "Switch to Editorial View"
-              : "Switch to macOS Desktop"}
-          </button>
+            Switch to Portfolio
+          </Link>
 
           <div className="bg-divider my-1 h-px" role="separator" />
 

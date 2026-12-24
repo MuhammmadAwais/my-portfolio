@@ -267,7 +267,7 @@
   --font-sans:
     var(--font-geist-sans), -apple-system, BlinkMacSystemFont, system-ui,
     sans-serif;
-  --font-display: "Instrument Serif", Georgia, serif;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
   --radius-window: 0.875rem;
