@@ -341,12 +341,12 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 - **Last updated:** 2026-12-23
 - **Role:** Glow-free monochrome CTA tokens (`--cta-primary-bg`/`fg` + `.classic-arrow-swap` dual diagonal arrow hover), mathematically centered 3-zone sibling navbars with unobstructed `AWAIS°` branding, 3D scroll-scrubbed upward-tilted-to-flat Case Study video stage (`rotateX: 18deg -> 0deg`, `scale: 0.92 -> 1.0`, zero hero pill badges), and dedicated studio Light Mode across all 9 Editorial sections (`ContactShadows` replacing dark floor puddles, Daylight Ceramic 3D Globe, `--editorial-media-well` recessed frames, `overflow-x-clip` sticky FAQ fix, and `.editorial-dot-vignette` dark Approach reveal).
 
-| Property               | Classes                                                                                                                       |
-| :--------------------- | :---------------------------------------------------------------------------------------------------------------------------- |
-| Classic Monochrome CTA | `group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover rounded-full` + `.classic-arrow-swap` |
-| 3D Tilt Video Stage    | `[perspective:1600px]` + `motion.div` (`useSpring(useScroll().scrollY)` `rotateX: 18 -> 0`, `scale: 0.92 -> 1.0`)             |
-| Light Mode 3D Stage    | `bg-editorial-stage border-editorial-elevated rounded-2xl border` + R3F `<ContactShadows />` + `<hemisphereLight />`          |
-| Bento Visual Well      | `bg-editorial-media-well relative overflow-hidden rounded-xl ring-1 ring-black/10 dark:ring-0`                                |
+| Property               | Classes                                                                                                                               |
+| :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------ |
+| Classic Monochrome CTA | `group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover rounded-full` + `.classic-arrow-swap`         |
+| 3D Tilt Video Stage    | `[perspective:1600px]` + `motion.div` (`useSpring(useScroll().scrollY)` `rotateX: 18 -> 0`, `scale: 0.92 -> 1.0`)                     |
+| Light Mode 3D Stage    | `bg-editorial-stage border-editorial-elevated rounded-2xl border` + R3F `<ContactShadows />` + `<hemisphereLight />`                  |
+| Bento Visual Well      | `bg-editorial-media-well` (`transparent` in both Light & Dark) + `ThemeAwareIllustration` (`block dark:hidden` / `hidden dark:block`) |
 
 ### AboutManifesto & Cohesive EditorialCta
 

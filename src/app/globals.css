@@ -55,7 +55,7 @@
   --editorial-muted: #d4ccc0;
   --editorial-badge: #ebe6de;
   --editorial-stage: #e9e4dc;
-  --editorial-media-well: #121318;
+  --editorial-media-well: transparent;
   --editorial-glass: rgba(23, 23, 28, 0.06);
   --editorial-overlay: rgba(244, 241, 236, 0.86);
   --editorial-text: #141519;

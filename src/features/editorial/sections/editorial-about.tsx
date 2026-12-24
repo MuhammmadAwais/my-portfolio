@@ -9,10 +9,50 @@ import { SITE_CONFIG } from "@/config/site";
 import { AboutManifesto } from "@/features/editorial/components/about-manifesto";
 import { EditorialButton } from "@/features/editorial/components/editorial-ui";
 import { NightEarthGlobe } from "@/features/editorial/components/night-earth-globe";
+import { cn } from "@/lib/utils";
 
 export interface EditorialAboutProps {
   /** Passed only when Editorial runs inside `/` overlay scroll container. */
   scrollContainerRef?: React.RefObject<HTMLElement | null>;
+}
+
+interface ThemeAwareIllustrationProps {
+  lightSrc: string;
+  darkSrc: string;
+  alt: string;
+  sizes: string;
+  className?: string;
+}
+
+/**
+ * Pure-CSS Light/Dark illustration pair (`block dark:hidden` / `hidden dark:block`)
+ * preventing hydration flicker while floating seamlessly on transparent card surfaces.
+ */
+function ThemeAwareIllustration({
+  lightSrc,
+  darkSrc,
+  alt,
+  sizes,
+  className,
+}: ThemeAwareIllustrationProps) {
+  return (
+    <>
+      <Image
+        src={lightSrc}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className={cn("block dark:hidden", className)}
+      />
+      <Image
+        src={darkSrc}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className={cn("hidden dark:block", className)}
+      />
+    </>
+  );
 }
 
 export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
@@ -36,13 +76,13 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
         {/* Card 1 — Tech Stack (Expanded across both left columns) */}
         <div className="md:col-span-2 xl:col-span-2 xl:row-span-3">
           <div className="editorial-grid-container">
-            <div className="bg-editorial-media-well relative h-[220px] w-full overflow-hidden rounded-xl ring-1 ring-black/10 sm:h-[276px] dark:ring-0">
-              <Image
-                src="/editorial/assets/grid2.png"
-                alt="Tech stack illustration"
-                fill
+            <div className="bg-editorial-media-well relative h-[230px] w-full overflow-hidden rounded-xl sm:h-[276px]">
+              <ThemeAwareIllustration
+                lightSrc="/editorial/assets/tech-stack-light.webp"
+                darkSrc="/editorial/assets/tech-stack-dark.webp"
+                alt="Awais tech stack orbs featuring Next.js, Tailwind CSS, Node.js, TypeScript, Supabase, and React"
                 sizes="(max-width: 768px) 100vw, 800px"
-                className="object-contain p-3 dark:p-0"
+                className="object-contain"
               />
             </div>
 
@@ -102,13 +142,13 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
         {/* Card 4 — Passion for Coding */}
         <div className="xl:col-span-2 xl:row-span-3">
           <div className="editorial-grid-container">
-            <div className="bg-editorial-media-well relative h-[220px] w-full overflow-hidden rounded-xl ring-1 ring-black/10 sm:h-[266px] dark:ring-0">
-              <Image
-                src="/editorial/assets/grid3.png"
-                alt="Coding keyboard visualization"
-                fill
+            <div className="bg-editorial-media-well relative h-[200px] w-full overflow-hidden rounded-xl sm:h-[266px]">
+              <ThemeAwareIllustration
+                lightSrc="/editorial/assets/passion-light.webp"
+                darkSrc="/editorial/assets/grid3.png"
+                alt="Minimalist coding keyboard visualization"
                 sizes="(max-width: 768px) 100vw, 800px"
-                className="object-contain p-3 dark:p-0"
+                className="object-contain"
               />
             </div>
 
@@ -126,13 +166,13 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
         {/* Card 5 — Copy Email */}
         <div className="xl:col-span-1 xl:row-span-2">
           <div className="editorial-grid-container">
-            <div className="bg-editorial-media-well relative h-[160px] w-full overflow-hidden rounded-xl ring-1 ring-black/10 sm:h-[220px] md:h-[126px] dark:ring-0">
-              <Image
-                src="/editorial/assets/grid4.png"
-                alt="Contact graphic"
-                fill
+            <div className="bg-editorial-media-well relative h-[160px] w-full overflow-hidden rounded-xl sm:h-[190px] md:h-[144px]">
+              <ThemeAwareIllustration
+                lightSrc="/editorial/assets/contact-light.webp"
+                darkSrc="/editorial/assets/grid4.png"
+                alt="Minimalist radial dial contact graphic"
                 sizes="(max-width: 768px) 100vw, 400px"
-                className="object-cover sm:object-top"
+                className="object-cover object-top"
               />
             </div>
 
