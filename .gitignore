@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# performance profiling raw traces (keep multi-MB DevTools traces out of git)
+context/perf-baselines/*.trace.json
+context/perf-baselines/*.cpuprofile
+context/perf-baselines/*.heapsnapshot

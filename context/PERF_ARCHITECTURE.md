@@ -1,0 +1,130 @@
+# Performance Architecture & Live Scoreboard — `my-portfolio`
+
+> **Single Source of Truth** for Phase 10 (`10.0`–`10.5`): lifting `my-portfolio` from `<50` Lighthouse to **95+ Performance** (and **95+ Accessibility, Best Practices, SEO**) across all **4 Core Surfaces** + secondary routes without sacrificing visual craft, mobile/desktop animations, or future SEO/Analytics architecture.
+
+---
+
+## 1. Surface Topology & Route Contract
+
+| Surface / Route      | URL                                                                      | Viewport                          | Visitor-Facing Name            | Internal Code Root                                   | Target Lighthouse              |
+| :------------------- | :----------------------------------------------------------------------- | :-------------------------------- | :----------------------------- | :--------------------------------------------------- | :----------------------------- |
+| **Surface 1**        | `/` (default)                                                            | `<768px` (Mobile 4× CPU, Slow 4G) | **Portfolio**                  | `src/app/page.tsx` → `src/features/editorial/`       | **≥95** Perf / A11y / BP / SEO |
+| **Surface 2**        | `/` (default)                                                            | `>=768px` (Desktop `1440px`)      | **Portfolio**                  | `src/app/page.tsx` → `src/features/editorial/`       | **≥95** Perf / A11y / BP / SEO |
+| **Surface 3**        | `/os`                                                                    | `<768px` (Mobile 4× CPU, Slow 4G) | **Awais OS** (iOS)             | `src/app/os/page.tsx` → `src/features/mobile-shell/` | **≥95** Perf / A11y / BP / SEO |
+| **Surface 4**        | `/os`                                                                    | `>=768px` (Desktop `1440px`)      | **Awais OS** (macOS)           | `src/app/os/page.tsx` → `src/features/desktop/`      | **≥95** Perf / A11y / BP / SEO |
+| **Legacy Redirect**  | `/editorial`                                                             | All                               | `308` Permanent Redirect → `/` | `next.config.ts` `redirects()`                       | N/A                            |
+| **Secondary Routes** | `/skills`, `/contact`, `/projects/[slug]`, `/projects/[slug]/case-study` | Mobile & Desktop                  | **Portfolio** sub-routes       | `src/app/{skills,contact,projects}/`                 | **≥95** Perf / A11y / BP / SEO |
+
+> **Internal Refactor Guardrail:** Visitor-facing labels, metadata, and routes rename `"Editorial"` → **`Portfolio`** (`/`) and **`Awais OS`** (`/os`), and `EditorialViewGate` is retired. Keep internal folder `src/features/editorial/` intact during Phase 10 to keep diffs surgical and avoid cross-repo import churn mid-optimization.
+
+---
+
+## 2. Non-Negotiable Performance Guardrails
+
+### A. Zero Cross-Surface Bundle Leakage (Verified via `npm run analyze`)
+
+| Surface                             | Allowed in Initial Boot JS                                                                                  | Strictly Forbidden in Initial Boot JS (`0 KB`)                                                                                                                                                                                                                                               |
+| :---------------------------------- | :---------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Portfolio Mobile (`/`)**          | Minimal SSR shell hydration, lightweight nav/theme toggle                                                   | `useWindowStore`, `desktop/*`, `mobile-shell/*`, `finder/*`, `safari/*`, `photos/*`, `resume/*`, `pdfjs-dist`, `three`, `@react-three/*`, `lenis`, `posthog-js`, eager `gsap` blocking LCP                                                                                                   |
+| **Portfolio Desktop (`/`)**         | Minimal SSR shell hydration, nav/theme toggle                                                               | All OS features (`desktop/*`, `mobile-shell/*`, `window-manager/*`, `finder/*`, `pdfjs-dist`), `posthog-js`                                                                                                                                                                                  |
+| **iOS Mobile (`/os` `<768px`)**     | Static SSR LCP shell + client `matchMedia` gate + `MobileIosShell` home grid                                | `MacosDesktopShell`, `MenuBar`, `MacosDock`, `DesktopCanvas`, `DesktopWallpaper`, all 10 desktop macOS windows, `three`, `gsap`, `lenis`, `pdfjs-dist`, unopened iOS app views (`IosSafariView`, `IosPhotosView`, `IosResumeView`, `AndroidVideoPlayer`, `IosSpotlight`, `IosControlCenter`) |
+| **macOS Desktop (`/os` `>=768px`)** | Static SSR LCP shell + client `matchMedia` gate + `MenuBar`, `DesktopCanvas`, `MacosDock`, active wallpaper | `MobileIosShell`, all 10 closed macOS windows (`Finder`, `Resume`, `Photos`, `About`, `Contact`, `Safari`, `CaseStudy`, `Terminal`, `ImgFile`, `TxtFile`), `ShowreelModalHost`, `SpotlightPalette`, `ControlCenter`, `MacosContextMenuHost`, `three`, `gsap`, `lenis`, `pdfjs-dist`          |
+
+### B. LCP & Dark/Light SSR Image Preload Guardrail (`10.0`, `10.1`, `10.4`)
+
+- **Never hide LCP behind GSAP `opacity: 0`** or whole-page `ssr: false` spinners. Above-the-fold hero text and visual poster MUST render in initial SSR HTML.
+- **Single-Asset Dark/Light Preload Rule:** **NEVER mount two `priority` Dark/Light `<Image>` tags simultaneously** (e.g., `dark:hidden` + `hidden dark:block`) where the browser's preload scanner downloads both images on initial load!
+  - Use a theme-safe single-fetch pattern (e.g., `<picture>` with `<source media="(prefers-color-scheme: ...)" />` synced cleanly with resolved theme, or single active image resolution without dual `priority` tags).
+  - **Mandatory `/browser` Proof:** Inspect Chrome DevTools **Network waterfall** on initial load (both Dark and Light) to confirm **exactly ONE** hero poster (on `/`) or **exactly ONE** active wallpaper (on `/os`) downloads with **zero theme flash** and `0.00` CLS.
+- Enable `images: { formats: ["image/avif", "image/webp"] }` in `next.config.ts`; set `priority` + `fetchPriority="high"` strictly on the single LCP image; provide accurate `sizes` and `loading="lazy"` on all below-the-fold media.
+- Migrate `@fontsource/instrument-serif` to `next/font/google` (`Instrument_Serif`, `400` normal & italic, CSS variable `--font-instrument-serif`, `display: "swap"`) alongside `GeistSans` / `GeistMono` for automatic `size-adjust` fallback metrics (`0.00` CLS).
+
+### C. Mobile 3D TBT, Meshopt & Self-Hosted Decoder Guardrail (`10.1`, `10.2`)
+
+- **Poster-First Hero:** Capture exact 2× Dark & Light renders of the live 3D Hero scene via `/browser` in Pass `10.0` → ship optimized AVIF/WebP posters (`public/assets/hero-workspace-{dark,light}.{avif,webp}`) so first paint matches the 3D scene pixel-for-pixel (`0.00` CLS crossfade).
+- **Mobile 3D Hero (`<768px`):**
+  - **Prefer first-user-intent hydration (`pointerdown` / `touchstart` / `scroll` / `keydown`, `{ once: true, passive: true }`)** so an automatic idle timer **never** triggers Three.js / WebGL shader compilation inside Lighthouse's TBT observation window.
+  - **Only** enable a fallback idle timer if `/browser` production Lighthouse proves **`0ms` TBT impact** (never UA-cloak!). Respect `prefers-reduced-motion`, `navigator.connection?.saveData`, and WebGL capability checks cleanly.
+  - Use mobile-tuned WebGL settings: `dpr={1}`, lightweight lighting (no expensive realtime shadow maps/post-processing), and `IntersectionObserver` pause when scrolled offscreen.
+- **Desktop 3D Hero (`>=768px`):**
+  - Full-fidelity experience: instant SSR poster LCP → immediately auto-hydrate live `<Canvas>` on first idle frame after paint (`dpr` capped at `[1, 1.5]` or `[1, 2]` within frame budget, crisp lighting, `frameloop="demand"` + `IntersectionObserver` pause when offscreen).
+- **3D Compression & Self-Hosted Decoders:**
+  - **Prefer Meshopt compression over Draco** if visual/size parity holds (Meshopt decodes 5–10× faster on mobile CPUs with lower main-thread blocking).
+  - **Self-host any Meshopt/Draco decoders under `public/`** (e.g., `public/decoders/`) — zero third-party CDN requests, 100% `'self'` CSP compliant.
+- **Strict GPU Disposal:** Max **1 active WebGL `<Canvas>`** at any time; explicitly dispose geometries, materials, textures, and renderer contexts on route unmount (`/` ↔ `/os`, `/contact`) or window close (`ContactGlobeScene`).
+
+### D. GSAP, Lenis & Motion Hygiene (Preserving All Mobile Animations)
+
+- **Keep every visual animation on Mobile** — optimize execution, never delete craft.
+- Lazy-load `gsap` and `gsap/ScrollTrigger` dynamically after hydration; always wrap in `gsap.context()` with clean revert on unmount.
+- Animate compositor-only properties (`transform`, `opacity`); keep `will-change` surgical.
+- Preserve native touch scrolling on touch/mobile devices (avoid Lenis wheel-hijacking on `<768px` / touch pointers while ensuring every GSAP `ScrollTrigger` animation binds cleanly to native scroll).
+- Use `LazyMotion` (`domAnimation`) for `motion` where feasible and `content-visibility: auto` (with explicit `contain-intrinsic-size`) on deep below-the-fold sections per `modern-web-guidance`.
+
+### E. SSR, `cacheComponents: true`, SEO & Analytics Compatibility
+
+- Keep `cacheComponents: true` and `partialPrefetching: true` intact in `next.config.ts` — **never** call `cookies()` or read `User-Agent` headers in `RootLayout`, `src/app/page.tsx`, or `src/app/os/page.tsx`.
+- On `/os`, use **Static SSR LCP Shell + Client `matchMedia("(min-width: 768px)")` Dynamic Split** so `/os` remains statically cacheable, supports live desktop browser resizing, and avoids React hydration mismatch errors (`#418/#425`).
+- Keep `@vercel/analytics`, `@vercel/speed-insights`, and `requestIdleCallback`-deferred cookieless `posthog-js` at `0ms` TBT impact.
+
+---
+
+## 3. Measurement & Verification Protocol
+
+1. **Query `modern-web-guidance` FIRST** before every pass (`npx -y modern-web-guidance@latest search "<query>" --skill-version 2026_12_03-43a3eefc` + `retrieve`).
+2. **Production Builds Only:** Never benchmark `next dev`. Always build and serve production:
+   ```powershell
+   npm run build; if ($?) { npm run start }
+   ```
+3. **Native Turbopack Bundle Audit (Next.js `16.5.3`):** Run `npm run analyze` (`next build --analyze`) before and after each surface to inspect client/server treemaps and exact **import chains** proving zero cross-surface leakage.
+4. **`/browser` Verification Gate (After Every Pass):**
+   - Run Lighthouse audit (Mobile: throttled 4× CPU / Slow 4G; Desktop: Desktop preset) via `browser` subagent (`chrome-devtools-mcp`).
+   - Run Chrome DevTools performance trace (`performance_start_trace` / `performance_stop_trace` / `performance_analyze_insight`) to identify long tasks, LCP blockers, and layout shifts.
+   - Verify Network waterfall (single active hero poster/wallpaper, zero forbidden chunks, zero third-party decoder CDNs).
+   - Capture Dark & Light visual regression screenshots into `context/perf-baselines/` (raw `.trace.json` files remain gitignored).
+5. **Cross-Surface Regression Gate:** Completing any surface requires re-verifying every previously completed surface before merging into `main`.
+
+---
+
+## 4. Git Branching & Commit Protocol
+
+- **`main` is always green & deployable** (protected baseline tag: `v0.9.0-pre-perf-baseline`).
+- **One short-lived branch per shard:** `perf/10.0-next16.5-route-split`, `perf/10.1-portfolio-mobile`, `perf/10.2-portfolio-desktop`, `perf/10.3-ios-mobile`, `perf/10.4-macos-desktop`, `perf/10.5-secondary-routes-signoff`.
+- **Atomic commits per pass:** Commit each isolated pass with Conventional Commits (`chore(deps):`, `feat(routing):`, `perf(portfolio-mobile):`, `docs(perf):`).
+  - **Mandatory `10.0` Split:** Commit the `next@16.5.3` + `eslint-config-next@16.5.3` + `analyze` script upgrade **alone** after green `typecheck + lint + build` **before** starting the `/` ↔ `/os` route swap.
+- **Closeout Merge:** Run `npm run format`, `npm run typecheck`, `npm run lint`, `npm run build` + `/browser` gate → merge into `main` with `git merge --no-ff <branch>` → delete merged local branch (`git branch -d <branch>`). Tag `v0.10.0-perf-95plus` on `main` after `10.5`.
+
+---
+
+## 5. Live 4-Surface & Secondary Routes Scoreboard
+
+### Pre-Split Historical Baseline (Before `10.0` Route Swap — `next@16.4.6`)
+
+| Legacy Route & Viewport    | Perf  | A11y  |  BP   |  SEO  |  LCP  |  TBT  |  CLS  | Initial JS (KB) | Notes                                      |
+| :------------------------- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :-------------: | :----------------------------------------- |
+| `/editorial` Mobile (Old)  | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | Whole-page `ssr: false` spinner            |
+| `/editorial` Desktop (Old) | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | Whole-page `ssr: false` spinner            |
+| `/` Mobile iOS (Old)       | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | CSS-hidden macOS + iOS simultaneous mount  |
+| `/` Desktop macOS (Old)    | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | Simultaneous iOS + 10 idle windows mounted |
+
+### Core 4 Surfaces Progression (Post-`10.0` Architecture — `next@16.5.3`)
+
+| Surface                        | Stage           | Perf  | A11y  |  BP   |  SEO  |  LCP  |  TBT  |  CLS  | Initial JS (KB) | Notes       |
+| :----------------------------- | :-------------- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :-------------: | :---------- |
+| **1. Portfolio Mobile (`/`)**  | `10.0` Baseline | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      |             |
+| **1. Portfolio Mobile (`/`)**  | `10.1` Final    | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | Target: ≥95 |
+| **2. Portfolio Desktop (`/`)** | `10.0` Baseline | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      |             |
+| **2. Portfolio Desktop (`/`)** | `10.2` Final    | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | Target: ≥95 |
+| **3. iOS Mobile (`/os`)**      | `10.0` Baseline | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      |             |
+| **3. iOS Mobile (`/os`)**      | `10.3` Final    | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | Target: ≥95 |
+| **4. macOS Desktop (`/os`)**   | `10.0` Baseline | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      |             |
+| **4. macOS Desktop (`/os`)**   | `10.4` Final    | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | Target: ≥95 |
+
+### Secondary Routes (`10.5` Sweep)
+
+| Route                         | Viewport         | Perf  | A11y  |  BP   |  SEO  |  LCP  |  TBT  |  CLS  | Notes                            |
+| :---------------------------- | :--------------- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :------------------------------- |
+| `/skills`                     | Mobile / Desktop | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |                                  |
+| `/contact`                    | Mobile / Desktop | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Desktop-only 3D Avatar isolation |
+| `/projects/[slug]`            | Mobile / Desktop | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Single LCP print, lazy gallery   |
+| `/projects/[slug]/case-study` | Mobile / Desktop | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Lazy Lenis/GSAP + 3D Carousel    |
