@@ -433,3 +433,15 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Display Heading   | `text-editorial-text text-3xl leading-[1.12] font-semibold tracking-[-0.03em] sm:text-5xl` + `.editorial-serif-accent` |
 | Bento / Card Copy | `.editorial-grid-headtext` (`tracking-[-0.025em]`) + `.editorial-grid-subtext` (`text-[15px] leading-[1.76]`)          |
 | Form Meta Labels  | `.editorial-field-label` (`text-editorial-text-500 font-mono text-[11px] font-medium tracking-[0.18em] uppercase`)     |
+
+### Light Mode Studio Craft & Signature Matte Petrol CTAs
+
+- **Files:** `src/app/globals.css`, `src/features/editorial/sections/editorial-hero.tsx`, `src/features/editorial/components/editorial-spotlight.tsx`, `src/features/editorial/components/night-earth-globe.tsx`, `src/features/editorial/sections/editorial-approach.tsx`, `src/features/editorial/components/demo-computer.tsx`
+- **Last updated:** 2026-12-24
+- **Role:** Signature Matte Petrol primary CTA tokens (`#246179` light / `#286c87` dark with `#ffffff` ink and subtle top bevel across navbars, hero, contact, case study, and CTA banners), pure Petrol Light Mode footer wordmark hover (`#246179 -> #4ea2be`), Daylight Architectural Studio Hero backdrop (`.editorial-hero-studio-light` + daylight beams), procedural Sculpted Editorial Atlas 3D Globe derived from `earth-topology.png`, Luminous Daylight Petrol-Mist Approach card hovers (`#e4eef2/#eaeef2/#dfecee` + crisp dark ink), and honed-marble / carved-basalt textured stone desk replacing the flat black `base__0` slab under `DemoComputer`.
+
+| Property          | Classes / Values                                                                                                                           |
+| :---------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
+| Primary CTA Token | `--cta-primary-bg: #246179` (light) / `#286c87` (dark), `--cta-primary-fg: #ffffff`, `.unified-nav-cta` subtle `inset 0 1px 0` bevel       |
+| Daylight Hero     | `.editorial-hero-studio-light` (`marble-texture-3-1.jpg` soft-light + sunlit radial depth) + `daylight-sun` / `daylight-petrol` spotlights |
+| Light Approach    | `.editorial-approach-phase-{1..3}` (`#e4eef2 / #eaeef2 / #dfecee`) + `phase.lightColors` dots + `text-editorial-text` revealed copy        |

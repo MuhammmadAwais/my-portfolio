@@ -1,14 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { useTheme } from "next-themes";
 import {
   EDITORIAL_APPROACH_PHASES,
   type EditorialApproachPhase,
 } from "@/features/editorial/data/editorial-data";
 import { DotMatrixReveal } from "@/features/editorial/components/dot-matrix-reveal";
 import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
+
+const emptySubscribe = () => () => {};
 
 function CrosshairIcon({ className }: { className?: string }) {
   return (
@@ -40,7 +43,13 @@ function PhasePill({ order }: { order: string }) {
   );
 }
 
-function ApproachCard({ phase }: { phase: EditorialApproachPhase }) {
+function ApproachCard({
+  phase,
+  isLight,
+}: {
+  phase: EditorialApproachPhase;
+  isLight: boolean;
+}) {
   const [hovered, setHovered] = useState(false);
   const [pinned, setPinned] = useState(false);
   const active = hovered || pinned;
@@ -88,7 +97,7 @@ function ApproachCard({ phase }: { phase: EditorialApproachPhase }) {
           >
             <DotMatrixReveal
               animationSpeed={phase.animationSpeed}
-              colors={phase.colors}
+              colors={isLight ? phase.lightColors : phase.colors}
               dotSize={phase.dotSize}
               containerClassName={phase.backdropClassName}
             />
@@ -106,7 +115,7 @@ function ApproachCard({ phase }: { phase: EditorialApproachPhase }) {
         </div>
 
         <h3
-          className={`text-editorial-accent-foreground relative z-10 mt-4 text-center text-2xl font-semibold tracking-[-0.025em] transition duration-200 sm:text-3xl ${
+          className={`text-editorial-text dark:text-editorial-accent-foreground relative z-10 mt-4 text-center text-2xl font-semibold tracking-[-0.025em] transition duration-200 sm:text-3xl ${
             active ? "-translate-y-2 opacity-100" : "translate-y-1 opacity-0"
           }`}
         >
@@ -114,7 +123,7 @@ function ApproachCard({ phase }: { phase: EditorialApproachPhase }) {
         </h3>
 
         <p
-          className={`text-editorial-accent-foreground/85 relative z-10 mt-4 text-center text-[15px] leading-[1.75] transition duration-200 ${
+          className={`text-editorial-text-700 dark:text-editorial-accent-foreground/85 relative z-10 mt-4 text-center text-[15px] leading-[1.75] transition duration-200 ${
             active ? "-translate-y-2 opacity-100" : "translate-y-1 opacity-0"
           }`}
         >
@@ -127,16 +136,24 @@ function ApproachCard({ phase }: { phase: EditorialApproachPhase }) {
 
 /**
  * Interactive 3-Phase `"My approach"` section adapted from
- * `portfolio-main/Approach.tsx` into our Obsidian Dark + Sequoia palette.
+ * `portfolio-main/Approach.tsx` into our Obsidian Dark + Daylight Studio palette.
  */
 export function EditorialApproach() {
+  const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const isLight = mounted && resolvedTheme === "light";
+
   return (
     <section className="editorial-c-space my-20 w-full" id="approach">
       <EditorialHeading align="center" lead="My" accent="approach" />
 
       <div className="my-14 flex w-full flex-col items-center justify-center gap-6 lg:flex-row">
         {EDITORIAL_APPROACH_PHASES.map((phase) => (
-          <ApproachCard key={phase.id} phase={phase} />
+          <ApproachCard key={phase.id} phase={phase} isLight={isLight} />
         ))}
       </div>
     </section>

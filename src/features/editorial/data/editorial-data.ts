@@ -52,6 +52,7 @@ export interface EditorialApproachPhase {
   dotSize: number;
   backdropClassName: string;
   colors: readonly (readonly [number, number, number])[];
+  lightColors: readonly (readonly [number, number, number])[];
 }
 
 export interface EditorialFaqItem {
@@ -276,6 +277,10 @@ export const EDITORIAL_APPROACH_PHASES: readonly EditorialApproachPhase[] = [
       [78, 162, 190],
       [186, 212, 224],
     ],
+    lightColors: [
+      [36, 97, 121],
+      [84, 140, 162],
+    ],
   },
   {
     id: 2,
@@ -290,6 +295,10 @@ export const EDITORIAL_APPROACH_PHASES: readonly EditorialApproachPhase[] = [
       [213, 216, 234],
       [122, 178, 198],
     ],
+    lightColors: [
+      [62, 82, 102],
+      [36, 97, 121],
+    ],
   },
   {
     id: 3,
@@ -303,6 +312,10 @@ export const EDITORIAL_APPROACH_PHASES: readonly EditorialApproachPhase[] = [
     colors: [
       [36, 97, 121],
       [124, 196, 218],
+    ],
+    lightColors: [
+      [28, 84, 106],
+      [74, 134, 154],
     ],
   },
 ];

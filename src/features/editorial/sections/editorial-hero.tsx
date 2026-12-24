@@ -54,11 +54,26 @@ export function EditorialHero() {
 
   return (
     <section className="relative flex min-h-screen w-full flex-col" id="home">
-      {/* Full-bleed Backdrop: Volumetric Dark-Room Beams (Dark) + Crisp Architectural Drafting Grid */}
+      {/* Full-bleed Backdrop: Volumetric Dark-Room Beams (Dark) + Daylight Architectural Studio (Light) */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-1/2 z-0 w-screen -translate-x-1/2 overflow-hidden"
       >
+        <div className="block dark:hidden">
+          <div className="editorial-hero-studio-light absolute inset-0" />
+          <EditorialSpotlight
+            className="-top-36 -left-16 h-screen md:-top-20 md:-left-28"
+            tone="daylight-sun"
+          />
+          <EditorialSpotlight
+            className="top-12 left-full h-[78vh] w-[52vw]"
+            tone="daylight-petrol"
+          />
+          <EditorialSpotlight
+            className="top-32 left-72 h-[72vh] w-[46vw]"
+            tone="daylight-petrol"
+          />
+        </div>
         <div className="hidden dark:block">
           <EditorialSpotlight
             className="-top-40 -left-10 h-screen md:-top-20 md:-left-32"

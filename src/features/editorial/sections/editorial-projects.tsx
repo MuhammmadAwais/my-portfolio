@@ -205,7 +205,10 @@ export function EditorialProjects() {
             <Center>
               <Suspense fallback={<EditorialCanvasLoader />}>
                 <group scale={2} position={[0, -3, 0]} rotation={[0, -0.1, 0]}>
-                  <DemoComputer texture={currentProject.texture} />
+                  <DemoComputer
+                    texture={currentProject.texture}
+                    isLight={isLight}
+                  />
                 </group>
               </Suspense>
             </Center>

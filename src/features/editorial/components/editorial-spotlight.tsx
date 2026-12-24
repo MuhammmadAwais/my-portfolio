@@ -4,18 +4,23 @@ import * as React from "react";
 import { useId } from "react";
 import { cn } from "@/lib/utils";
 
-export type SpotlightTone = "white" | "accent" | "slate";
+export type SpotlightTone =
+  "white" | "accent" | "slate" | "daylight-sun" | "daylight-petrol";
 
 const TONE_FILL: Record<SpotlightTone, string> = {
   white: "var(--editorial-spotlight-main)",
   accent: "var(--editorial-accent-bright)",
   slate: "var(--editorial-accent)",
+  "daylight-sun": "#ffffff",
+  "daylight-petrol": "var(--editorial-accent)",
 };
 
 const TONE_OPACITY: Record<SpotlightTone, number> = {
   white: 0.14,
   accent: 0.18,
   slate: 0.12,
+  "daylight-sun": 0.42,
+  "daylight-petrol": 0.11,
 };
 
 export interface EditorialSpotlightProps {
