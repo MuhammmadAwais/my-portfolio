@@ -271,7 +271,7 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | CTA Button      | `editorial-cta-glow bg-os-accent text-os-accent-foreground inline-flex items-center justify-center gap-3 rounded-2xl font-bold`                                  |
 | Massive Heading | Inline vector SVG (`viewBox="24 52 844 186"`) with exact `AWAIS°` brand logo paths, `.editorial-wordmark-hollow` wireframe + `<radialGradient>` cursor spotlight |
 | Kinetic Email   | `border-editorial-elevated border-y pt-12 pb-8` + `.kinetic-email-char` (`4.8s` looping elastic squash-and-stretch Petrol wave per glyph)                        |
-| Kinetic Email   | `border-editorial-elevated border-y pt-12 pb-8` + `.kinetic-email-char` (`4.8s` looping elastic squash-and-stretch Petrol wave per glyph)                       |
+| Kinetic Email   | `border-editorial-elevated border-y pt-12 pb-8` + `.kinetic-email-char` (`4.8s` looping elastic squash-and-stretch Petrol wave per glyph)                        |
 
 ### EditorialFaq
 
@@ -374,17 +374,17 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Floating Plate | `.inspector-plate relative overflow-hidden rounded-xl` + `h-auto max-h-[78vh] w-auto max-w-[88vw] object-contain`                 |
 | Bottom Float   | Single-line `text-showcase-ink-secondary text-xs sm:text-sm` + hairline progress dashes (`w-5` -> `w-10 bg-showcase-ink h-[2px]`) |
 
-### Cardless Luxury CaseStudyReader, Sticky Tilt Runway & Navbar Reading Progress
+### Cardless Luxury CaseStudyReader, Swiss Asymmetric Negative-Whitespace Grid & Navbar Progress
 
 - **Files:** `src/features/safari/components/case-study-reader.tsx`, `src/features/safari/components/scroll-tilt-video-stage.tsx`, `src/features/safari/components/case-study-navbar.tsx`, `src/features/safari/components/interactive-grid-backdrop.tsx`
-- **Last updated:** 2026-12-23
-- **Role:** Full cardless editorial monograph for `/projects/[slug]/case-study`: hero-only fading `64px` hover-glow boxes grid (`.case-study-grid-bg` bottom fade mask), tightened top typography + `md:pb-[360px]` sticky video straightening runway (`transformOrigin: "center top"`, `17deg -> 0deg` across `0..420px` + flat beat), left-to-right `2px` Petrol reading progress bar directly beneath `CaseStudyNavbar`, borderless sticky `Summary` margin rail (zero pills, zero `Other Case Studies` cards), open-canvas Architecture section, hairline-numbered `01..04` objectives, left-ruled italic thesis callout, frameless `.inspector-plate` inline figures, and open hairline closing CTA.
+- **Last updated:** 2026-12-24
+- **Role:** Swiss Asymmetric Negative-Whitespace monograph for `/projects/[slug]/case-study`: hero-only fading `64px` hover-glow boxes grid + sticky 3D video runway (`17deg -> 0deg`), left-to-right `2px` Petrol navbar reading progress bar, unboxed Petrol stats ledger, horizontal `3/9` Overview Dossier band (replacing the dense sticky right sidebar), sequential `3/9` asymmetric chapters (`py-20 sm:py-28 lg:py-32` with quiet sticky `01..05` left-margin markers over open negative space and `max-w-[58ch]` prose), standalone full-width italic pull-quote interlude, shadowless full-width breakout figures, full-width SVG flowchart & textured spec table, 3-column Key Decisions triptych, 2-column hairline Objectives/Results grids, `CaseStudyCarousel3D`, open-air CTA, and full `EditorialFooter`.
 
-| Property          | Classes                                                                                                                              |
-| :---------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
-| Sticky Runway     | `relative mt-6 sm:mt-8 md:pb-[360px]` + `md:sticky md:top-24 [perspective:1600px]` (`transformOrigin: "center top"`)                 |
-| Navbar Progress   | `bg-showcase-accent pointer-events-none absolute right-0 -bottom-px left-0 h-[2px] origin-left` (`scaleX: smoothProgress`)           |
-| Borderless Margin | `border-showcase-border space-y-6 border-t pt-6 lg:sticky lg:top-24 lg:col-span-4` (zero card background, plain dot-separated stack) |
+| Property          | Classes                                                                                                                                        |
+| :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sticky Runway     | `relative mt-6 sm:mt-8` + `md:sticky md:top-24 [perspective:1600px]` + content-box `md:h-[280px]` spacer (`transformOrigin: "center top"`)     |
+| Navbar Progress   | `bg-showcase-accent pointer-events-none absolute right-0 -bottom-px left-0 h-[2px] origin-left` (`scaleX: smoothProgress`)                     |
+| Swiss 3/9 Chapter | `border-showcase-border border-t py-20 sm:py-28 lg:py-32` + `lg:grid-cols-12 lg:gap-12` (`lg:col-span-3` sticky index + `lg:col-span-9` prose) |
 
 ### EditorialRichText & Luxury Textured ArchitectureSpecTable
 
