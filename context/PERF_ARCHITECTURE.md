@@ -98,14 +98,16 @@
 
 ## 5. Live 4-Surface & Secondary Routes Scoreboard
 
-### Pre-Split Historical Baseline (Before `10.0` Route Swap — `next@16.4.6`)
+### Pre-Split Historical Baseline (Before `10.0` Route Swap — `next@16.5.3` pre-split build)
 
-| Legacy Route & Viewport    | Perf  | A11y  |  BP   |  SEO  |  LCP  |  TBT  |  CLS  | Initial JS (KB) | Notes                                      |
-| :------------------------- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :-------------: | :----------------------------------------- |
-| `/editorial` Mobile (Old)  | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | Whole-page `ssr: false` spinner            |
-| `/editorial` Desktop (Old) | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | Whole-page `ssr: false` spinner            |
-| `/` Mobile iOS (Old)       | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | CSS-hidden macOS + iOS simultaneous mount  |
-| `/` Desktop macOS (Old)    | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |      _TBD_      | Simultaneous iOS + 10 idle windows mounted |
+> Measured against production `next start` (`http://localhost:3010`) in an extension-free Chrome context (`lighthouse_audit` for A11y/BP/SEO/CLS + cold-cache `performance_start_trace` for LCP/TTFB/ForcedReflow; `next analyze export --snapshot pre-split` for exact compressed Client JS KB). Local `next start` returns `404` on `/_vercel/{insights,speed-insights}/script.js`, deducting Best Practices locally (resolves on Vercel production).
+
+| Legacy Route & Viewport    | Perf (Trace LCP / Main-Thread)                   | A11y |  BP  | SEO |        LCP (TTFB / Delay)        | Main-Thread / ForcedReflow                    |  CLS  |      Client JS (Init + Async KB)       | Top Bottlenecks                                                                                                                                                                                                          |
+| :------------------------- | :----------------------------------------------- | :--: | :--: | :-: | :------------------------------: | :-------------------------------------------- | :---: | :------------------------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/editorial` Mobile (Old)  | **Critical (<50)** — `7.95s` LCP, `952ms` reflow |  85  | 92\* | 100 | **7,946 ms** (573 ms / 7,373 ms) | **952 ms ForcedReflow** + 281 ms style recalc | 0.001 | **216.2 KB** init + **831.7 KB** async | Whole-page `ssr: false` spinner; 7.7s font chain (`@fontsource/instrument-serif`); eager `three` (181 KB), `hls.js` (176 KB via `@react-three/drei`), `motion-dom` (89 KB), Draco + 3 GLBs; 1,066 ms render-blocking CSS |
+| `/editorial` Desktop (Old) | **Moderate** — `0.97s` LCP, `212ms` reflow       |  91  | 92\* | 100 |    **968 ms** (9 ms / 959 ms)    | **212 ms ForcedReflow** + 45 ms style recalc  | 0.002 | **216.2 KB** init + **831.7 KB** async | 99.1% render delay from `ssr: false`; 866 ms Fontsource chain; eager WebGL/GLB/Draco + `hls.js` + `useWindowStore`/`portfolio-data` leak                                                                                 |
+| `/` Mobile iOS (Old)       | **Poor** — `4.16s` LCP, `2.6 MB` wasted          |  96  | 96\* | 100 | **4,162 ms** (572 ms / 3,590 ms) | **559 ms** layout updates (4× CPU)            | 0.000 | **487.7 KB** init + **831.2 KB** async | Simultaneous `hidden md:block` mounts all 14 macOS components + downloads unused desktop PNG wallpapers (`2.4 MB` + `160 KB`); lazy `/assets/ios/clock.svg` LCP                                                          |
+| `/` Desktop macOS (Old)    | **Good LCP / Heavy JS** — `2.6 MB` PNGs          | 100  | 96\* | 100 |   **421 ms** (15 ms / 406 ms)    | **41 ms** layout update                       | 0.000 | **487.7 KB** init + **831.2 KB** async | Downloads full `MobileIosShell` + all 10 idle macOS windows at boot; downloads BOTH Dark (`160 KB`) & Light (`2.4 MB`) unoptimized PNG wallpapers                                                                        |
 
 ### Core 4 Surfaces Progression (Post-`10.0` Architecture — `next@16.5.3`)
 
