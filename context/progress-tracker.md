@@ -8,9 +8,9 @@
 
 ## Live Status
 
-- **Active Phase:** Phase 8 — Full-App Bug Hunt, Cross-Mode QA & Additional Features (plus Cloudinary video + final `resume.pdf` drop when ready)
-- **Last Completed:** `7.1` — Real 5-Project Showcase (`Integri AI`, `Ride With Pals`, `Zentris`, `AutoNexa`, `Conversion & Motion Lab`), Unified `16:10` WebP Pipeline (`36` assets), Two-Route `100vh` Editorial Project Detail (`/projects/[slug]`) & Classic Technical Case Study (`/projects/[slug]/case-study`)
-- **Next Command to Run:** Preview `/`, `/editorial`, and `/projects/integri-ai` → confirm any final copy/video/UI polish tweaks before Phase 8 QA & Phase 9 `awais-latif.dev` Vercel deploy
+- **Active Phase:** Phase 10 — Systematic `95+` Lighthouse Performance Campaign (`context/PERF_ARCHITECTURE.md`)
+- **Last Completed:** `v0.9.0-pre-perf-baseline` — Core macOS Sequoia Desktop, Editorial 3D, Case Studies, Skills & Mobile iOS Replica Complete + `modern-web-guidance` Skill + Phase 10 Perf Architecture & Shards (`10.0`–`10.5`)
+- **Next Command to Run:** **`Execute 10.0`** (`context/prompts/10.0.md` on branch `perf/10.0-next16.5-route-split`) — Isolated `next@16.5.3` upgrade + native `next build --analyze`, `/` Portfolio ↔ `/os` Awais OS route split, `next/font` `Instrument_Serif`, AVIF config, 2× Dark/Light hero posters & 4-surface production baselines
 
 ---
 
@@ -66,6 +66,11 @@
 
 - [ ] `9.1` **`[JIT — Deploy & DNS]`** — Vercel (`prj_ofejdIHjnYY6wJEP31VvKwlFkrJ6`) Production Env Vars, Name.com Custom Domain + `A`/`CNAME`/`MX`/`SPF`/`DKIM`/`DMARC` DNS, Live OG Cards, JSON-LD, `sitemap.xml` & `/llms.txt` Audit
 
-### Phase 10 — Final `95+` Lighthouse, `.glb` Compression & Performance Sign-Off
+### Phase 10 — Systematic `95+` Lighthouse Performance Campaign (`context/PERF_ARCHITECTURE.md`)
 
-- [ ] `10.1` **`[JIT — Perf Pass]`** — Bundle Audit, Draco/Meshopt `.glb` & Media Optimization, WebGL/ScrollTrigger Frame-Budget Tuning & `95+` Lighthouse Core Web Vitals (`LCP`, `INP`, `CLS`)
+- [ ] `10.0` **`Execute 10.0`** (`context/prompts/10.0.md` | branch `perf/10.0-next16.5-route-split`) — Isolated `next@16.5.3` Upgrade & Native `--analyze`, `/` Portfolio ↔ `/os` Awais OS Route Split (`/editorial` `308` → `/`), `next/font` `Instrument_Serif`, AVIF Config, 2× Hero Posters & 4-Surface Baselines
+- [ ] `10.1` **`Execute 10.1`** (`context/prompts/10.1.md` | branch `perf/10.1-portfolio-mobile`) — Surface 1: **Portfolio Mobile (`/`, `<768px`)** — Zero Leakage, Single-Fetch Hero Poster LCP, Mobile GSAP/INP & First-Intent Meshopt 3D (`≥95`)
+- [ ] `10.2` **`Execute 10.2`** (`context/prompts/10.2.md` | branch `perf/10.2-portfolio-desktop`) — Surface 2: **Portfolio Desktop (`/`, `>=768px`)** — Chunk Split, Zero-CLS Poster→Canvas Crossfade, Lenis/GSAP Frame Budget & Full-Fidelity 3D/GPU Disposal (`≥95`)
+- [ ] `10.3` **`Execute 10.3`** (`context/prompts/10.3.md` | branch `perf/10.3-ios-mobile`) — Surface 3: **iOS Mobile (`/os`, `<768px`)** — Static SSR LCP Shell + `matchMedia` Split (0 KB macOS), Lazy iOS Views, Motion/INP & Media Disposal (`≥95`)
+- [ ] `10.4` **`Execute 10.4`** (`context/prompts/10.4.md` | branch `perf/10.4-macos-desktop`) — Surface 4: **macOS Desktop (`/os`, `>=768px`)** — 0 KB iOS + 10 Lazy Idle Windows, Single-Fetch Sequoia Wallpaper, Dock/Zustand & 3D/PDF Disposal (`≥95`)
+- [ ] `10.5` **`Execute 10.5`** (`context/prompts/10.5.md` | branch `perf/10.5-secondary-routes-signoff`) — Secondary Routes (`/skills`, `/contact`, `/projects/[slug]`, `/case-study`), Analytics/SEO Check, Cross-Surface Regression & `v0.10.0-perf-95plus` Sign-Off
