@@ -57,16 +57,16 @@ export function DiagonalRibbons() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
-      {/* Back Ribbon — Smoked Dark Slate passing behind flap (z-20) & cards (z-16) */}
+      {/* Back Ribbon — Crisp Ivory (Light) / Smoked Dark Slate (Dark) passing behind flap & cards */}
       <div className="editorial-ribbon-slate absolute top-[46%] -left-[12%] z-[8] flex w-[124%] -rotate-[9deg] overflow-hidden py-2.5 lg:top-[44%] lg:-rotate-[10deg] lg:py-3">
-        <div className="animate-editorial-ribbon-reverse text-editorial-accent-foreground/85 dark:text-editorial-text-600 flex w-max">
+        <div className="animate-editorial-ribbon-reverse text-editorial-text-700 dark:text-editorial-text-600 flex w-max">
           <TickerTrack
             items={RIBBON_ITEMS_SLATE}
-            separatorClass="text-editorial-accent-foreground/45 dark:text-editorial-text-500"
+            separatorClass="text-editorial-accent dark:text-editorial-text-500"
           />
           <TickerTrack
             items={RIBBON_ITEMS_SLATE}
-            separatorClass="text-editorial-accent-foreground/45 dark:text-editorial-text-500"
+            separatorClass="text-editorial-accent dark:text-editorial-text-500"
           />
         </div>
       </div>

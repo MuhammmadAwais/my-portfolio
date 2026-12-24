@@ -64,12 +64,12 @@ export function EditorialClients() {
                 04 / Reviews
               </p>
 
-              <h2 className="text-editorial-text font-sans text-3xl leading-[1.12] font-semibold tracking-tight sm:text-4xl lg:text-[2.75rem]">
+              <h2 className="text-editorial-text font-sans text-3xl leading-[1.12] font-semibold tracking-[-0.03em] sm:text-4xl lg:text-[2.75rem]">
                 Words from <br />
                 people we&apos;ve{" "}
-                <span className="font-display text-editorial-text-700 font-normal italic">
+                <em className="editorial-serif-accent cursor-default">
                   built with.
-                </span>
+                </em>
               </h2>
 
               <p className="text-editorial-text-600 text-sm leading-relaxed">
