@@ -38,25 +38,50 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
   const gradientId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const gradientRef = useRef<SVGRadialGradientElement>(null);
+  const rectRef = useRef<DOMRect | null>(null);
+  const pendingPointRef = useRef<{ x: number; y: number } | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const glowActiveRef = useRef(false);
   const fadeTimerRef = useRef<number | null>(null);
   const [isGlowActive, setIsGlowActive] = useState(false);
 
   useEffect(() => {
+    const invalidateRect = () => {
+      rectRef.current = null;
+    };
+    window.addEventListener("resize", invalidateRect, { passive: true });
+    window.addEventListener("scroll", invalidateRect, { passive: true });
+    if ("onscrollend" in window) {
+      window.addEventListener("scrollend", invalidateRect, { passive: true });
+    }
     return () => {
+      window.removeEventListener("resize", invalidateRect);
+      window.removeEventListener("scroll", invalidateRect);
+      if ("onscrollend" in window) {
+        window.removeEventListener("scrollend", invalidateRect);
+      }
       if (fadeTimerRef.current !== null) {
         window.clearTimeout(fadeTimerRef.current);
+      }
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
       }
     };
   }, []);
 
-  const updateGlowAtPoint = (clientX: number, clientY: number) => {
+  const flushGlowPoint = () => {
+    rafRef.current = null;
+    const pt = pendingPointRef.current;
     const svg = svgRef.current;
     const grad = gradientRef.current;
-    if (!svg || !grad) return;
-    const rect = svg.getBoundingClientRect();
+    if (!pt || !svg || !grad) return;
+    if (!rectRef.current) {
+      rectRef.current = svg.getBoundingClientRect();
+    }
+    const rect = rectRef.current;
     if (rect.width === 0 || rect.height === 0) return;
-    const cx = 24 + ((clientX - rect.left) / rect.width) * 844;
-    const cy = 52 + ((clientY - rect.top) / rect.height) * 186;
+    const cx = 24 + ((pt.x - rect.left) / rect.width) * 844;
+    const cy = 52 + ((pt.y - rect.top) / rect.height) * 186;
     grad.setAttribute("cx", cx.toFixed(1));
     grad.setAttribute("cy", cy.toFixed(1));
   };
@@ -66,8 +91,14 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
       window.clearTimeout(fadeTimerRef.current);
       fadeTimerRef.current = null;
     }
-    updateGlowAtPoint(clientX, clientY);
-    setIsGlowActive(true);
+    pendingPointRef.current = { x: clientX, y: clientY };
+    if (rafRef.current === null) {
+      rafRef.current = window.requestAnimationFrame(flushGlowPoint);
+    }
+    if (!glowActiveRef.current) {
+      glowActiveRef.current = true;
+      setIsGlowActive(true);
+    }
   };
 
   const scheduleGlowFade = (delayMs: number) => {
@@ -75,6 +106,7 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
       window.clearTimeout(fadeTimerRef.current);
     }
     fadeTimerRef.current = window.setTimeout(() => {
+      glowActiveRef.current = false;
       setIsGlowActive(false);
       fadeTimerRef.current = null;
     }, delayMs);
@@ -85,10 +117,12 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    rectRef.current = null;
     activateGlow(e.clientX, e.clientY);
   };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    rectRef.current = null;
     const touch = e.touches[0];
     if (touch) activateGlow(touch.clientX, touch.clientY);
   };
@@ -104,13 +138,19 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
     <footer className="bg-editorial-bg editorial-defer-section border-editorial-elevated relative left-1/2 z-20 w-screen -translate-x-1/2 border-t px-6 pt-12 pb-16 md:px-12 md:pt-16">
       {/* Massive Outlined Brand Logo Geometry + Cursor & Touch/Swipe Radial Glow */}
       <div
+        onPointerEnter={() => {
+          rectRef.current = null;
+        }}
         onPointerMove={handlePointerMove}
         onPointerDown={handlePointerDown}
         onPointerUp={(e) => {
           if (e.pointerType === "touch") scheduleGlowFade(650);
         }}
         onPointerLeave={(e) => {
-          if (e.pointerType !== "touch") setIsGlowActive(false);
+          if (e.pointerType !== "touch") {
+            glowActiveRef.current = false;
+            setIsGlowActive(false);
+          }
         }}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}

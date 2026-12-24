@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useEffect, useMemo, useRef } from "react";
 import type { ThreeElements } from "@react-three/fiber";
-import { useGLTF, useTexture, useVideoTexture } from "@react-three/drei";
+import { useGLTF, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
 export type DemoComputerProps = ThreeElements["group"] & {
@@ -38,6 +38,10 @@ function applyMonitorTexture(
   };
 }
 
+/**
+ * Lightweight native HTML5 `THREE.VideoTexture` replacing `@react-three/drei`'s
+ * `useVideoTexture` (which unconditionally bundles `hls.js` ~176 KB compressed).
+ */
 function VideoMonitorMesh({
   clonedScene,
   texture,
@@ -45,16 +49,38 @@ function VideoMonitorMesh({
   clonedScene: THREE.Object3D;
   texture: string;
 }) {
-  const videoTexture = useVideoTexture(texture, {
-    muted: true,
-    loop: true,
-    start: true,
-    crossOrigin: "Anonymous",
-  });
-
   useEffect(() => {
-    return applyMonitorTexture(clonedScene, videoTexture, false);
-  }, [clonedScene, videoTexture]);
+    const video = document.createElement("video");
+    video.src = texture;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.crossOrigin = "anonymous";
+    video.preload = "metadata";
+
+    const videoTexture = new THREE.VideoTexture(video);
+    videoTexture.colorSpace = THREE.SRGBColorSpace;
+    videoTexture.minFilter = THREE.LinearFilter;
+    videoTexture.magFilter = THREE.LinearFilter;
+
+    const cleanupMaterial = applyMonitorTexture(
+      clonedScene,
+      videoTexture,
+      false
+    );
+
+    void video.play().catch(() => {
+      // Autoplay blocked or aborted during unmount — safe no-op
+    });
+
+    return () => {
+      cleanupMaterial();
+      videoTexture.dispose();
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    };
+  }, [clonedScene, texture]);
 
   return <primitive object={clonedScene} />;
 }
@@ -87,18 +113,18 @@ export function DemoComputer({
   ...props
 }: DemoComputerProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const { scene } = useGLTF("/editorial/models/computer.glb", "/draco/");
-  const [lightStoneMap, darkBasaltMap] = useTexture([
-    "/assets/textures/marble-texture-3-1.jpg",
-    "/assets/textures/download.webp",
-  ]);
+  const { scene } = useGLTF("/editorial/models/computer.glb", false, true);
+  const deskTextureUrl = isLight
+    ? "/assets/textures/marble-texture-3-1.webp"
+    : "/assets/textures/download.webp";
+  const deskSourceMap = useTexture(deskTextureUrl);
 
   const clonedScene = useMemo(() => scene.clone(true), [scene]);
   const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(texture);
 
   // Replace the flat [0,0,0] black `base__0` slab with honed stone / carved basalt
   useEffect(() => {
-    const activeMap = (isLight ? lightStoneMap : darkBasaltMap).clone();
+    const activeMap = deskSourceMap.clone();
     activeMap.wrapS = THREE.RepeatWrapping;
     activeMap.wrapT = THREE.RepeatWrapping;
     activeMap.repeat.set(2, 2);
@@ -157,7 +183,7 @@ export function DemoComputer({
       deskMaterial.dispose();
       activeMap.dispose();
     };
-  }, [clonedScene, darkBasaltMap, isLight, lightStoneMap]);
+  }, [clonedScene, deskSourceMap, isLight]);
 
   useEffect(() => {
     let cancelled = false;
