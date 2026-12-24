@@ -104,10 +104,6 @@ function ContactGlobeDisposalGuard() {
       try {
         gl.renderLists.dispose();
         gl.dispose();
-        const ctx = gl.getContext?.();
-        if (ctx && !ctx.isContextLost()) {
-          gl.forceContextLoss?.();
-        }
       } catch {
         // Context already released by browser
       }

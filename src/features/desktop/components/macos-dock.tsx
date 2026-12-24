@@ -55,8 +55,9 @@ const DockIconItem = React.memo(function DockIconItem({
       : Boolean(s.windows[app.id]?.isOpen)
   );
 
-  // Cache icon center X once on mount, resize, or Dock pointer-enter (zero pointermove reflows)
+  // Cache icon center X strictly on resize or Dock pointer-enter (0ms boot ForcedReflow)
   useEffect(() => {
+    if (measureTick === 0) return;
     const rect = ref.current?.getBoundingClientRect();
     if (rect) {
       centerXRef.current = rect.left + rect.width / 2;

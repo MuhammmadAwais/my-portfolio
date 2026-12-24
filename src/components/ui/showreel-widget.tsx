@@ -119,7 +119,6 @@ export function ShowreelWidget({
         layoutId={prefersReducedMotion ? undefined : layoutId}
         onClick={openShowreel}
         onContextMenu={handleContextMenu}
-        aria-label={`Showreel ${SHOWREEL_CONFIG.durationLabel} — ${SHOWREEL_CONFIG.title}`}
         className={cn(
           "macos-widget-card border-glass-highlight bg-foreground dark:bg-canvas shadow-window-focused focus-visible:outline-ring group relative cursor-pointer overflow-hidden border text-left transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.985]",
           variant === "desktop"
@@ -146,7 +145,7 @@ export function ShowreelWidget({
           ) : (
             <Image
               src={posterUrl}
-              alt={SHOWREEL_CONFIG.title}
+              alt=""
               fill
               loading="eager"
               sizes={
@@ -177,11 +176,12 @@ export function ShowreelWidget({
           {/* Whisper-Quiet Bottom Caption */}
           <div className="pointer-events-none absolute inset-x-3.5 bottom-2.5 flex items-baseline justify-between gap-2">
             <span className="macos-desktop-label text-[12px] font-medium tracking-[-0.01em]">
-              Showreel
+              Showreel{" "}
             </span>
             <span className="macos-desktop-label font-mono text-[11px] font-normal tabular-nums opacity-80">
               {SHOWREEL_CONFIG.durationLabel}
             </span>
+            <span className="sr-only"> — Watch Flagship Engineering Reel</span>
           </div>
         </div>
       </m.button>
