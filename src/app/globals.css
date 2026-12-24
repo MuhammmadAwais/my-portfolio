@@ -1075,6 +1075,11 @@ body {
 
 .ios-status-ink {
   color: #000000;
+  background-image: linear-gradient(
+    90deg,
+    rgba(250, 213, 195, 0.01),
+    rgba(232, 198, 126, 0.01)
+  );
 }
 
 .ios-island {

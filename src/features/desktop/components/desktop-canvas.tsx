@@ -7,7 +7,9 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   animate,
-  motion,
+  domMax,
+  LazyMotion,
+  m,
   useMotionValue,
   useReducedMotion,
 } from "motion/react";
@@ -29,7 +31,7 @@ import {
   useMacosMenuStore,
   type ContextMenuEntry,
   type MacosInfoPayload,
-} from "@/components/ui/macos-context-menu";
+} from "@/components/ui/macos-menu-store";
 import { ShowreelWidget } from "@/components/ui/showreel-widget";
 import {
   ABOUT_PROFILE,
@@ -94,7 +96,7 @@ function DraggableDesktopIcon({
   }, [cleanUpTick, mvX, mvY, prefersReducedMotion]);
 
   return (
-    <motion.button
+    <m.button
       type="button"
       data-desktop-icon={id}
       drag
@@ -145,6 +147,7 @@ function DraggableDesktopIcon({
           alt=""
           width={54}
           height={54}
+          loading="eager"
           draggable={false}
           className="macos-desktop-icon-glyph pointer-events-none h-auto max-h-[52px] w-auto max-w-[52px] object-contain transition-transform duration-150 group-hover:scale-[1.04]"
         />
@@ -160,7 +163,7 @@ function DraggableDesktopIcon({
       >
         {label}
       </span>
-    </motion.button>
+    </m.button>
   );
 }
 
@@ -578,73 +581,75 @@ export function DesktopCanvas() {
   };
 
   return (
-    <div
-      ref={canvasRef}
-      onClick={() => setSelectedIconId(null)}
-      onContextMenu={handleDesktopContextMenu}
-      className="relative z-10 h-dvh w-dvw overflow-hidden pt-9 pb-20 select-none"
-    >
-      {/* Centered Desktop Hero Greeting (softly recedes while Spotlight is open) */}
+    <LazyMotion features={domMax} strict>
       <div
-        className={cn(
-          "pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-200",
-          spotlightOpen ? "opacity-25" : "opacity-100"
-        )}
+        ref={canvasRef}
+        onClick={() => setSelectedIconId(null)}
+        onContextMenu={handleDesktopContextMenu}
+        className="relative z-10 h-dvh w-dvw overflow-hidden pt-9 pb-20 select-none"
       >
-        <p className="macos-desktop-hero-subtitle text-os-accent-foreground/95 text-lg font-light tracking-[-0.015em] drop-shadow-sm sm:text-2xl md:text-[26px]">
-          Hey, welcome to my
-        </p>
-        <h1 className="font-display macos-desktop-hero-title text-os-accent-foreground mt-0.5 text-7xl leading-[0.94] tracking-[-0.02em] italic drop-shadow-md sm:text-8xl md:text-[106px]">
-          portfolio.
-        </h1>
-        <p className="macos-desktop-pill border-glass-highlight bg-foreground/25 dark:bg-window/55 text-os-accent-foreground shadow-window mt-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px] backdrop-blur-xl">
-          Awais Latif · Lead Frontend Engineer
-        </p>
-      </div>
+        {/* Centered Desktop Hero Greeting (softly recedes while Spotlight is open) */}
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-200",
+            spotlightOpen ? "opacity-25" : "opacity-100"
+          )}
+        >
+          <p className="macos-desktop-hero-subtitle text-os-accent-foreground/95 text-lg font-light tracking-[-0.015em] drop-shadow-sm sm:text-2xl md:text-[26px]">
+            Hey, welcome to my
+          </p>
+          <h1 className="font-display macos-desktop-hero-title text-os-accent-foreground mt-0.5 text-7xl leading-[0.94] tracking-[-0.02em] italic drop-shadow-md sm:text-8xl md:text-[106px]">
+            portfolio.
+          </h1>
+          <p className="macos-desktop-pill border-glass-highlight bg-foreground/25 dark:bg-window/55 text-os-accent-foreground shadow-window mt-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px] backdrop-blur-xl">
+            Awais Latif · Lead Frontend Engineer
+          </p>
+        </div>
 
-      {/* Left Desktop Shortcut: Resume.pdf */}
-      <div className="absolute top-16 left-5 hidden flex-col gap-4 md:flex lg:top-20 lg:left-8">
-        <DraggableDesktopIcon
-          id="resume"
-          label="Resume.pdf"
-          iconSrc="/assets/apps/pdf.png"
-          isSelected={selectedIconId === "resume"}
-          cleanUpTick={cleanUpTick}
-          onSelect={() => setSelectedIconId("resume")}
-          onOpen={() => openWindow("resume")}
-          onContextMenu={handleResumeContextMenu}
-          constraintsRef={canvasRef}
-          className="w-[92px]"
-        />
-      </div>
-
-      {/* Right Desktop Shortcuts: Featured Project Folders */}
-      <div className="absolute top-16 right-5 hidden flex-col items-end gap-3.5 md:flex lg:top-20 lg:right-8">
-        {featuredProjects.map((project) => (
+        {/* Left Desktop Shortcut: Resume.pdf */}
+        <div className="absolute top-16 left-5 hidden flex-col gap-4 md:flex lg:top-20 lg:left-8">
           <DraggableDesktopIcon
-            key={project.id}
-            id={project.id}
-            label={project.shortName}
-            iconSrc={project.icon}
-            isSelected={selectedIconId === project.id}
+            id="resume"
+            label="Resume.pdf"
+            iconSrc="/assets/apps/pdf.png"
+            isSelected={selectedIconId === "resume"}
             cleanUpTick={cleanUpTick}
-            onSelect={() => setSelectedIconId(project.id)}
-            onOpen={() => openProjectFolder(project)}
-            onContextMenu={(e) => handleProjectContextMenu(project, e)}
+            onSelect={() => setSelectedIconId("resume")}
+            onOpen={() => openWindow("resume")}
+            onContextMenu={handleResumeContextMenu}
             constraintsRef={canvasRef}
-            className="w-[98px]"
+            className="w-[92px]"
           />
-        ))}
-      </div>
+        </div>
 
-      {/* Sonoma Desktop Liquid-Glass Showreel Widget */}
-      <div
-        data-showreel-widget
-        onClick={(e) => e.stopPropagation()}
-        className="absolute bottom-24 left-6 hidden md:block lg:left-9"
-      >
-        <ShowreelWidget variant="desktop" />
+        {/* Right Desktop Shortcuts: Featured Project Folders */}
+        <div className="absolute top-16 right-5 hidden flex-col items-end gap-3.5 md:flex lg:top-20 lg:right-8">
+          {featuredProjects.map((project) => (
+            <DraggableDesktopIcon
+              key={project.id}
+              id={project.id}
+              label={project.shortName}
+              iconSrc={project.icon}
+              isSelected={selectedIconId === project.id}
+              cleanUpTick={cleanUpTick}
+              onSelect={() => setSelectedIconId(project.id)}
+              onOpen={() => openProjectFolder(project)}
+              onContextMenu={(e) => handleProjectContextMenu(project, e)}
+              constraintsRef={canvasRef}
+              className="w-[98px]"
+            />
+          ))}
+        </div>
+
+        {/* Sonoma Desktop Liquid-Glass Showreel Widget */}
+        <div
+          data-showreel-widget
+          onClick={(e) => e.stopPropagation()}
+          className="absolute bottom-24 left-6 hidden md:block lg:left-9"
+        >
+          <ShowreelWidget variant="desktop" />
+        </div>
       </div>
-    </div>
+    </LazyMotion>
   );
 }

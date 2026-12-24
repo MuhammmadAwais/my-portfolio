@@ -279,6 +279,7 @@ export function SafariWindow() {
                           src={project.posterImage}
                           alt={project.name}
                           fill
+                          loading="lazy"
                           sizes="144px"
                           className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
                         />

@@ -3,7 +3,13 @@
 import * as React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  domMax,
+  LazyMotion,
+  m,
+  useReducedMotion,
+} from "motion/react";
 import {
   Captions,
   FastForward,
@@ -152,6 +158,23 @@ export function QuickTimePlayer({
     toggleQuicktimeFullscreen();
   }, [scheduleControlsHide, toggleQuicktimeFullscreen]);
 
+  // Release media buffers and decoder resources immediately when closed or unmounted
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!open && video) {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+    }
+    return () => {
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+    };
+  }, [open]);
+
   // Smooth progress ticker when playing poster preview before final MP4 upload
   useEffect(() => {
     if (!open || videoSrc || !isPlaying) return;
@@ -217,380 +240,389 @@ export function QuickTimePlayer({
     duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
-    <AnimatePresence>
-      {open ? (
-        <div
-          className={cn(
-            "fixed inset-0 z-[980] flex items-center justify-center bg-transparent",
-            isFullscreen ? "top-9 p-0" : "p-4 sm:p-8"
-          )}
-          role="dialog"
-          aria-modal="true"
-          aria-label={config.title}
-          onClick={isFullscreen ? undefined : onClose}
-        >
-          <motion.div
-            layout
-            layoutId={
-              prefersReducedMotion || isFullscreen ? undefined : layoutId
-            }
-            transition={
-              prefersReducedMotion ? { duration: 0.16 } : QUICKTIME_SPRING
-            }
-            onClick={(e) => e.stopPropagation()}
-            onMouseMove={scheduleControlsHide}
-            onTouchStart={scheduleControlsHide}
+    <LazyMotion features={domMax} strict>
+      <AnimatePresence>
+        {open ? (
+          <div
             className={cn(
-              "bg-foreground dark:bg-canvas relative overflow-hidden select-none",
-              isFullscreen
-                ? "quicktime-stage-fullscreen h-full w-full rounded-none"
-                : "rounded-window quicktime-stage border-glass-highlight shadow-window-focused aspect-video w-full max-w-4xl border"
+              "fixed inset-0 z-[980] flex items-center justify-center bg-transparent",
+              isFullscreen ? "top-9 p-0" : "p-4 sm:p-8"
             )}
+            role="dialog"
+            aria-modal="true"
+            aria-label={config.title}
+            onClick={isFullscreen ? undefined : onClose}
           >
-            {/* Clean Full-Bleed Cinema Frame (Zero Placeholder Overlay Copy) */}
-            {videoSrc ? (
-              <video
-                ref={videoRef}
-                src={videoSrc}
-                poster={posterUrl}
-                autoPlay
-                muted={isMuted}
-                playsInline
-                onLoadedMetadata={(e) => {
-                  const d = e.currentTarget.duration;
-                  if (Number.isFinite(d) && d > 0) setDuration(d);
-                  e.currentTarget.volume = volume;
-                }}
-                onTimeUpdate={(e) =>
-                  setCurrentTime(e.currentTarget.currentTime)
-                }
-                onPlay={() => setIsPlaying(true)}
-                onPause={() => setIsPlaying(false)}
-                onClick={togglePlay}
-                onDoubleClick={toggleWindowedFullscreen}
+            <m.div
+              layout
+              layoutId={
+                prefersReducedMotion || isFullscreen ? undefined : layoutId
+              }
+              transition={
+                prefersReducedMotion ? { duration: 0.16 } : QUICKTIME_SPRING
+              }
+              onClick={(e) => e.stopPropagation()}
+              onMouseMove={scheduleControlsHide}
+              onTouchStart={scheduleControlsHide}
+              className={cn(
+                "bg-foreground dark:bg-canvas relative overflow-hidden select-none",
+                isFullscreen
+                  ? "quicktime-stage-fullscreen h-full w-full rounded-none"
+                  : "rounded-window quicktime-stage border-glass-highlight shadow-window-focused aspect-video w-full max-w-4xl border"
+              )}
+            >
+              {/* Clean Full-Bleed Cinema Frame (Zero Placeholder Overlay Copy) */}
+              {videoSrc ? (
+                <video
+                  ref={videoRef}
+                  src={videoSrc}
+                  poster={posterUrl}
+                  width={1280}
+                  height={720}
+                  preload="metadata"
+                  autoPlay={!prefersReducedMotion}
+                  muted={isMuted}
+                  playsInline
+                  onLoadedMetadata={(e) => {
+                    const d = e.currentTarget.duration;
+                    if (Number.isFinite(d) && d > 0) setDuration(d);
+                    e.currentTarget.volume = volume;
+                  }}
+                  onTimeUpdate={(e) =>
+                    setCurrentTime(e.currentTarget.currentTime)
+                  }
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  onClick={togglePlay}
+                  onDoubleClick={toggleWindowedFullscreen}
+                  className={cn(
+                    "h-full w-full cursor-pointer",
+                    isFullscreen ? "object-contain" : "object-cover"
+                  )}
+                >
+                  {config.captionsUrl && captionsOn ? (
+                    <track
+                      kind="captions"
+                      src={config.captionsUrl}
+                      srcLang="en"
+                      label="English"
+                      default
+                    />
+                  ) : null}
+                </video>
+              ) : (
+                <div
+                  onClick={togglePlay}
+                  onDoubleClick={toggleWindowedFullscreen}
+                  className="relative h-full w-full cursor-pointer overflow-hidden"
+                >
+                  <m.div
+                    animate={
+                      prefersReducedMotion || !isPlaying
+                        ? undefined
+                        : { scale: [1, 1.04, 1] }
+                    }
+                    transition={{
+                      duration: 16,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="relative h-full w-full"
+                  >
+                    <Image
+                      src={posterUrl}
+                      alt={config.title}
+                      fill
+                      sizes={
+                        isFullscreen
+                          ? "100vw"
+                          : "(max-width: 1024px) 100vw, 896px"
+                      }
+                      className={
+                        isFullscreen ? "object-contain" : "object-cover"
+                      }
+                    />
+                  </m.div>
+                </div>
+              )}
+
+              {/* Authentic QuickTime X Auto-Hiding Top Chrome (Traffic Lights + Filename) */}
+              <div
                 className={cn(
-                  "h-full w-full cursor-pointer",
-                  isFullscreen ? "object-contain" : "object-cover"
+                  "quicktime-top-scrim absolute inset-x-0 top-0 flex h-12 items-center justify-between px-4 transition-opacity duration-200",
+                  controlsVisible
+                    ? "opacity-100"
+                    : "pointer-events-none opacity-0"
                 )}
               >
-                {config.captionsUrl && captionsOn ? (
-                  <track
-                    kind="captions"
-                    src={config.captionsUrl}
-                    srcLang="en"
-                    label="English"
-                    default
-                  />
-                ) : null}
-              </video>
-            ) : (
-              <div
-                onClick={togglePlay}
-                onDoubleClick={toggleWindowedFullscreen}
-                className="relative h-full w-full cursor-pointer overflow-hidden"
-              >
-                <motion.div
-                  animate={
-                    prefersReducedMotion || !isPlaying
-                      ? undefined
-                      : { scale: [1, 1.04, 1] }
-                  }
-                  transition={{
-                    duration: 16,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="relative h-full w-full"
+                <div
+                  className="group/lights flex items-center gap-2"
+                  role="group"
+                  aria-label="QuickTime window controls"
                 >
-                  <Image
-                    src={posterUrl}
-                    alt={config.title}
-                    fill
-                    sizes={
-                      isFullscreen
-                        ? "100vw"
-                        : "(max-width: 1024px) 100vw, 896px"
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close QuickTime Player"
+                    className="bg-traffic-close quicktime-traffic-glyph text-foreground/75 dark:text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
+                  >
+                    <svg
+                      viewBox="0 0 8 8"
+                      className="size-2 opacity-0 transition-opacity group-hover/lights:opacity-100"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M1.75 1.75L6.25 6.25M6.25 1.75L1.75 6.25"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Minimize QuickTime Player"
+                    className="bg-traffic-minimize quicktime-traffic-glyph text-foreground/75 dark:text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
+                  >
+                    <svg
+                      viewBox="0 0 8 8"
+                      className="size-2 opacity-0 transition-opacity group-hover/lights:opacity-100"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M1.5 4H6.5"
+                        stroke="currentColor"
+                        strokeWidth="1.35"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleWindowedFullscreen}
+                    aria-label={
+                      isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"
                     }
-                    className={isFullscreen ? "object-contain" : "object-cover"}
-                  />
-                </motion.div>
-              </div>
-            )}
+                    title={
+                      isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"
+                    }
+                    className="bg-traffic-maximize quicktime-traffic-glyph text-foreground/75 dark:text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
+                  >
+                    {isFullscreen ? (
+                      <svg
+                        viewBox="0 0 8 8"
+                        className="size-2 opacity-0 transition-opacity group-hover/lights:opacity-100"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M1.2 3.8H3.8V1.2M6.8 4.2H4.2V6.8"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.25"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    ) : (
+                      <svg
+                        viewBox="0 0 8 8"
+                        className="size-2 opacity-0 transition-opacity group-hover/lights:opacity-100"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M1.6 4.4V1.6H4.4M6.4 3.6V6.4H3.6"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.25"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    )}
+                  </button>
+                </div>
 
-            {/* Authentic QuickTime X Auto-Hiding Top Chrome (Traffic Lights + Filename) */}
-            <div
-              className={cn(
-                "quicktime-top-scrim absolute inset-x-0 top-0 flex h-12 items-center justify-between px-4 transition-opacity duration-200",
-                controlsVisible
-                  ? "opacity-100"
-                  : "pointer-events-none opacity-0"
-              )}
-            >
+                <span className="macos-desktop-label truncate px-3 text-[12.5px] font-medium tracking-[-0.01em]">
+                  Showreel.mov
+                </span>
+
+                <span className="w-13 shrink-0" aria-hidden="true" />
+              </div>
+
+              {/* Authentic Centered Floating QuickTime X Dark-Glass HUD Capsule */}
               <div
-                className="group/lights flex items-center gap-2"
-                role="group"
-                aria-label="QuickTime window controls"
+                className={cn(
+                  "pointer-events-none absolute inset-x-4 bottom-5 flex justify-center transition-all duration-200",
+                  controlsVisible
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-2 opacity-0"
+                )}
               >
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close QuickTime Player"
-                  className="bg-traffic-close quicktime-traffic-glyph text-foreground/75 dark:text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
-                >
-                  <svg
-                    viewBox="0 0 8 8"
-                    className="size-2 opacity-0 transition-opacity group-hover/lights:opacity-100"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M1.75 1.75L6.25 6.25M6.25 1.75L1.75 6.25"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Minimize QuickTime Player"
-                  className="bg-traffic-minimize quicktime-traffic-glyph text-foreground/75 dark:text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
-                >
-                  <svg
-                    viewBox="0 0 8 8"
-                    className="size-2 opacity-0 transition-opacity group-hover/lights:opacity-100"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M1.5 4H6.5"
-                      stroke="currentColor"
-                      strokeWidth="1.35"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleWindowedFullscreen}
-                  aria-label={
-                    isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"
-                  }
-                  title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
-                  className="bg-traffic-maximize quicktime-traffic-glyph text-foreground/75 dark:text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
-                >
-                  {isFullscreen ? (
-                    <svg
-                      viewBox="0 0 8 8"
-                      className="size-2 opacity-0 transition-opacity group-hover/lights:opacity-100"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M1.2 3.8H3.8V1.2M6.8 4.2H4.2V6.8"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.25"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
+                <div className="quicktime-hud pointer-events-auto w-full max-w-[490px] space-y-2 rounded-[14px] px-4 py-2.5">
+                  {/* Row 1: Volume (Left) · « Play/Pause » (Center) · CC / Windowed Fullscreen (Right) */}
+                  <div className="grid grid-cols-3 items-center gap-2">
+                    {/* Volume Cluster */}
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={toggleMute}
+                        aria-label={isMuted ? "Unmute" : "Mute"}
+                        className="rounded p-1 opacity-80 transition-opacity hover:opacity-100"
+                      >
+                        {isMuted || volume === 0 ? (
+                          <VolumeX className="size-4" aria-hidden="true" />
+                        ) : volume < 0.5 ? (
+                          <Volume1 className="size-4" aria-hidden="true" />
+                        ) : (
+                          <Volume2 className="size-4" aria-hidden="true" />
+                        )}
+                      </button>
+                      <input
+                        type="range"
+                        min={0}
+                        max={1}
+                        step={0.05}
+                        value={isMuted ? 0 : volume}
+                        onChange={(e) =>
+                          handleVolumeChange(Number(e.target.value))
+                        }
+                        aria-label="Volume"
+                        className="quicktime-range hidden w-16 cursor-pointer sm:block"
                       />
-                    </svg>
-                  ) : (
-                    <svg
-                      viewBox="0 0 8 8"
-                      className="size-2 opacity-0 transition-opacity group-hover/lights:opacity-100"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M1.6 4.4V1.6H4.4M6.4 3.6V6.4H3.6"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.25"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  )}
-                </button>
-              </div>
+                    </div>
 
-              <span className="macos-desktop-label truncate px-3 text-[12.5px] font-medium tracking-[-0.01em]">
-                Showreel.mov
-              </span>
-
-              <span className="w-13 shrink-0" aria-hidden="true" />
-            </div>
-
-            {/* Authentic Centered Floating QuickTime X Dark-Glass HUD Capsule */}
-            <div
-              className={cn(
-                "pointer-events-none absolute inset-x-4 bottom-5 flex justify-center transition-all duration-200",
-                controlsVisible
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-2 opacity-0"
-              )}
-            >
-              <div className="quicktime-hud pointer-events-auto w-full max-w-[490px] space-y-2 rounded-[14px] px-4 py-2.5">
-                {/* Row 1: Volume (Left) · « Play/Pause » (Center) · CC / Windowed Fullscreen (Right) */}
-                <div className="grid grid-cols-3 items-center gap-2">
-                  {/* Volume Cluster */}
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={toggleMute}
-                      aria-label={isMuted ? "Unmute" : "Mute"}
-                      className="rounded p-1 opacity-80 transition-opacity hover:opacity-100"
-                    >
-                      {isMuted || volume === 0 ? (
-                        <VolumeX className="size-4" aria-hidden="true" />
-                      ) : volume < 0.5 ? (
-                        <Volume1 className="size-4" aria-hidden="true" />
-                      ) : (
-                        <Volume2 className="size-4" aria-hidden="true" />
-                      )}
-                    </button>
-                    <input
-                      type="range"
-                      min={0}
-                      max={1}
-                      step={0.05}
-                      value={isMuted ? 0 : volume}
-                      onChange={(e) =>
-                        handleVolumeChange(Number(e.target.value))
-                      }
-                      aria-label="Volume"
-                      className="quicktime-range hidden w-16 cursor-pointer sm:block"
-                    />
-                  </div>
-
-                  {/* Monochrome Transport Controls */}
-                  <div className="flex items-center justify-center gap-4">
-                    <button
-                      type="button"
-                      onClick={() => seekTo(currentTime - 5)}
-                      aria-label="Rewind 5 seconds"
-                      className="rounded p-1 opacity-80 transition-all hover:opacity-100 active:scale-90"
-                    >
-                      <Rewind
-                        className="size-4 fill-current"
-                        aria-hidden="true"
-                      />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={togglePlay}
-                      aria-label={isPlaying ? "Pause" : "Play"}
-                      className="rounded-full p-1 opacity-95 transition-transform hover:scale-108 active:scale-92"
-                    >
-                      {isPlaying ? (
-                        <Pause
-                          className="size-5 fill-current"
+                    {/* Monochrome Transport Controls */}
+                    <div className="flex items-center justify-center gap-4">
+                      <button
+                        type="button"
+                        onClick={() => seekTo(currentTime - 5)}
+                        aria-label="Rewind 5 seconds"
+                        className="rounded p-1 opacity-80 transition-all hover:opacity-100 active:scale-90"
+                      >
+                        <Rewind
+                          className="size-4 fill-current"
                           aria-hidden="true"
                         />
-                      ) : (
-                        <Play
-                          className="ml-0.5 size-5 fill-current"
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={togglePlay}
+                        aria-label={isPlaying ? "Pause" : "Play"}
+                        className="rounded-full p-1 opacity-95 transition-transform hover:scale-108 active:scale-92"
+                      >
+                        {isPlaying ? (
+                          <Pause
+                            className="size-5 fill-current"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Play
+                            className="ml-0.5 size-5 fill-current"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => seekTo(currentTime + 5)}
+                        aria-label="Forward 5 seconds"
+                        className="rounded p-1 opacity-80 transition-all hover:opacity-100 active:scale-90"
+                      >
+                        <FastForward
+                          className="size-4 fill-current"
                           aria-hidden="true"
                         />
-                      )}
-                    </button>
+                      </button>
+                    </div>
 
-                    <button
-                      type="button"
-                      onClick={() => seekTo(currentTime + 5)}
-                      aria-label="Forward 5 seconds"
-                      className="rounded p-1 opacity-80 transition-all hover:opacity-100 active:scale-90"
-                    >
-                      <FastForward
-                        className="size-4 fill-current"
-                        aria-hidden="true"
-                      />
-                    </button>
+                    {/* Secondary Media Actions */}
+                    <div className="flex items-center justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          scheduleControlsHide();
+                          setCaptionsOn((c) => !c);
+                        }}
+                        aria-label="Toggle captions"
+                        aria-pressed={captionsOn}
+                        className={cn(
+                          "rounded p-1 transition-opacity",
+                          captionsOn
+                            ? "opacity-100"
+                            : "opacity-55 hover:opacity-90"
+                        )}
+                      >
+                        <Captions className="size-4" aria-hidden="true" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={toggleWindowedFullscreen}
+                        aria-label={
+                          isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"
+                        }
+                        className="rounded p-1 opacity-75 transition-opacity hover:opacity-100"
+                      >
+                        {isFullscreen ? (
+                          <Minimize2 className="size-3.5" aria-hidden="true" />
+                        ) : (
+                          <Maximize2 className="size-3.5" aria-hidden="true" />
+                        )}
+                      </button>
+                    </div>
                   </div>
 
-                  {/* Secondary Media Actions */}
-                  <div className="flex items-center justify-end gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        scheduleControlsHide();
-                        setCaptionsOn((c) => !c);
-                      }}
-                      aria-label="Toggle captions"
-                      aria-pressed={captionsOn}
-                      className={cn(
-                        "rounded p-1 transition-opacity",
-                        captionsOn
-                          ? "opacity-100"
-                          : "opacity-55 hover:opacity-90"
-                      )}
-                    >
-                      <Captions className="size-4" aria-hidden="true" />
-                    </button>
+                  {/* Row 2: Elapsed · Ultra-Thin Scrubber with Chapter Ticks · -Remaining */}
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-8 shrink-0 font-mono text-[10.5px] tabular-nums opacity-75">
+                      {formatClockSeconds(currentTime)}
+                    </span>
 
-                    <button
-                      type="button"
-                      onClick={toggleWindowedFullscreen}
-                      aria-label={
-                        isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"
-                      }
-                      className="rounded p-1 opacity-75 transition-opacity hover:opacity-100"
-                    >
-                      {isFullscreen ? (
-                        <Minimize2 className="size-3.5" aria-hidden="true" />
-                      ) : (
-                        <Maximize2 className="size-3.5" aria-hidden="true" />
-                      )}
-                    </button>
+                    <div className="relative flex flex-1 items-center">
+                      <div
+                        aria-hidden="true"
+                        style={{ width: `${progressPercent}%` }}
+                        className="pointer-events-none absolute left-0 h-[4px] rounded-full bg-white/85"
+                      />
+                      {config.chapters.map((chapter) => {
+                        if (chapter.timestampSeconds <= 0 || duration <= 0) {
+                          return null;
+                        }
+                        const pct = (chapter.timestampSeconds / duration) * 100;
+                        return (
+                          <span
+                            key={chapter.label}
+                            aria-hidden="true"
+                            style={{ left: `${pct}%` }}
+                            className="pointer-events-none absolute h-2 w-px bg-white/35"
+                          />
+                        );
+                      })}
+                      <input
+                        type="range"
+                        min={0}
+                        max={duration}
+                        step={0.25}
+                        value={Math.min(currentTime, duration)}
+                        onChange={(e) => seekTo(Number(e.target.value))}
+                        aria-label="Seek timeline"
+                        className="quicktime-range relative z-10 w-full cursor-pointer"
+                      />
+                    </div>
+
+                    <span className="w-9 shrink-0 text-right font-mono text-[10.5px] tabular-nums opacity-75">
+                      -{formatClockSeconds(remainingSeconds)}
+                    </span>
                   </div>
                 </div>
-
-                {/* Row 2: Elapsed · Ultra-Thin Scrubber with Chapter Ticks · -Remaining */}
-                <div className="flex items-center gap-2.5">
-                  <span className="w-8 shrink-0 font-mono text-[10.5px] tabular-nums opacity-75">
-                    {formatClockSeconds(currentTime)}
-                  </span>
-
-                  <div className="relative flex flex-1 items-center">
-                    <div
-                      aria-hidden="true"
-                      style={{ width: `${progressPercent}%` }}
-                      className="pointer-events-none absolute left-0 h-[4px] rounded-full bg-white/85"
-                    />
-                    {config.chapters.map((chapter) => {
-                      if (chapter.timestampSeconds <= 0 || duration <= 0) {
-                        return null;
-                      }
-                      const pct = (chapter.timestampSeconds / duration) * 100;
-                      return (
-                        <span
-                          key={chapter.label}
-                          aria-hidden="true"
-                          style={{ left: `${pct}%` }}
-                          className="pointer-events-none absolute h-2 w-px bg-white/35"
-                        />
-                      );
-                    })}
-                    <input
-                      type="range"
-                      min={0}
-                      max={duration}
-                      step={0.25}
-                      value={Math.min(currentTime, duration)}
-                      onChange={(e) => seekTo(Number(e.target.value))}
-                      aria-label="Seek timeline"
-                      className="quicktime-range relative z-10 w-full cursor-pointer"
-                    />
-                  </div>
-
-                  <span className="w-9 shrink-0 text-right font-mono text-[10.5px] tabular-nums opacity-75">
-                    -{formatClockSeconds(remainingSeconds)}
-                  </span>
-                </div>
               </div>
-            </div>
-          </motion.div>
-        </div>
-      ) : null}
-    </AnimatePresence>
+            </m.div>
+          </div>
+        ) : null}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }

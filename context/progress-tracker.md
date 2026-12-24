@@ -9,8 +9,8 @@
 ## Live Status
 
 - **Active Phase:** Phase 10 — Systematic `95+` Lighthouse Performance Campaign (`context/PERF_ARCHITECTURE.md`)
-- **Last Completed:** `10.2` — Surface 2 **Portfolio Desktop (`/`)** Complete: Desktop LCP `440–636 ms` (CLS `0.000`, 0 CSS/ImageDelivery/ForcedReflow), `hls.js` (`−176 KB`) eliminated from `DemoComputer`, Meshopt `computer.glb` (`91 KB` gzip), single-theme WebP Earth/stone textures (`−98%`), RAF footer glow, offscreen-paused ribbons/fog/CTA, single-active-WebGL coordinator + disposal, and Surface 1 Mobile regression improved to **`2,057 ms` LCP** (`27` cold reqs)
-- **Next Command to Run:** **`Execute 10.3`** (`context/prompts/10.3.md` on branch `perf/10.3-ios-mobile`) — Surface 3: **iOS Mobile (`/os`, `<768px`)** — Static SSR LCP Shell + `matchMedia` Split (`0 KB` macOS, `−2.6 MB` unused desktop PNGs), Lazy iOS App Views, Motion/INP & Media Disposal (`≥95`)
+- **Last Completed:** `10.4` — Surface 3 (**iOS Mobile `/os`**, LCP **`2,043 ms`**, A11y **`100`**, `7.4 KB` AVIF, `31` cold reqs) & Surface 4 (**macOS Desktop `/os`**, LCP **`281 ms`**, A11y **`100`**, `0` ForcedReflow, `0.9 KB` shell chunk, `21.2 KB` Dark / `24.8 KB` Light single-fetch AVIF, lazy 10 windows & overlays, WebP Contact Globe disposal) verified across all 4 surfaces (`/` Mobile `1,833 ms`, `/` Desktop `450 ms`, all `0.00` CLS & `100` A11y/SEO)
+- **Next Command to Run:** **`Execute 10.5`** (`context/prompts/10.5.md` on branch `perf/10.5-secondary-routes-signoff`) — Secondary Routes Sweep (`/skills`, `/contact`, `/projects/[slug]`, `/projects/[slug]/case-study`), Analytics/SEO Check, Cross-Surface Regression & `v0.10.0-perf-95plus` Sign-Off
 
 ---
 
@@ -72,5 +72,5 @@
 - [x] `10.1` **`Execute 10.1`** (`context/prompts/10.1.md` | branch `perf/10.1-portfolio-mobile`) — Surface 1: **Portfolio Mobile (`/`, `<768px`)** — Zero Leakage, Single-Fetch Hero Poster LCP, Mobile GSAP/INP & First-Intent Meshopt 3D (`≥95`)
 - [x] `10.2` **`Execute 10.2`** (`context/prompts/10.2.md` | branch `perf/10.2-portfolio-desktop`) — Surface 2: **Portfolio Desktop (`/`, `>=768px`)** — Chunk Split, Zero-CLS Poster→Canvas Crossfade, Lenis/GSAP Frame Budget & Full-Fidelity 3D/GPU Disposal (`≥95`)
 - [x] `10.3` **`Execute 10.3`** (`context/prompts/10.3.md` | branch `perf/10.3-ios-mobile`) — Surface 3: **iOS Mobile (`/os`, `<768px`)** — Static SSR LCP Shell + `matchMedia` Split (0 KB macOS), Lazy iOS Views, Motion/INP & Media Disposal (`≥95`)
-- [ ] `10.4` **`Execute 10.4`** (`context/prompts/10.4.md` | branch `perf/10.4-macos-desktop`) — Surface 4: **macOS Desktop (`/os`, `>=768px`)** — 0 KB iOS + 10 Lazy Idle Windows, Single-Fetch Sequoia Wallpaper, Dock/Zustand & 3D/PDF Disposal (`≥95`)
+- [x] `10.4` **`Execute 10.4`** (`context/prompts/10.4.md` | branch `perf/10.4-macos-desktop`) — Surface 4: **macOS Desktop (`/os`, `>=768px`)** — 0 KB iOS + 10 Lazy Idle Windows, Single-Fetch Sequoia Wallpaper, Dock/Zustand & 3D/PDF Disposal (`≥95`)
 - [ ] `10.5` **`Execute 10.5`** (`context/prompts/10.5.md` | branch `perf/10.5-secondary-routes-signoff`) — Secondary Routes (`/skills`, `/contact`, `/projects/[slug]`, `/case-study`), Analytics/SEO Check, Cross-Surface Regression & `v0.10.0-perf-95plus` Sign-Off

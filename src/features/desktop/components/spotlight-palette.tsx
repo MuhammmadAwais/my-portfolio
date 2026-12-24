@@ -1,10 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  domAnimation,
+  LazyMotion,
+  m,
+  useReducedMotion,
+} from "motion/react";
 import { useTheme } from "next-themes";
 import {
   CornerDownLeft,
@@ -222,133 +228,139 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
 
   const isDark = (resolvedTheme ?? "dark") === "dark";
 
-  const baseActions: SpotlightAction[] = [
-    {
-      id: "app-finder",
-      label: "Finder",
-      subtitle: "Portfolio Work & Project Folders",
-      category: "Application",
-      keywords: "finder projects work portfolio folders ui mockups",
-      iconSrc: "/assets/apps/finder.png",
-      targetWindow: "finder",
-    },
-    {
-      id: "app-safari",
-      label: "Safari",
-      subtitle: "Engineering Case Studies",
-      category: "Application",
-      keywords: "safari case studies architecture reading articles",
-      iconSrc: "/assets/apps/safari.png",
-      targetWindow: "safari",
-    },
-    {
-      id: "app-photos",
-      label: "Photos",
-      subtitle: "Project Screens, Highlights & Favorites",
-      category: "Application",
-      keywords: "photos gallery screens mockups favorites albums",
-      iconSrc: "/assets/apps/photos.png",
-      targetWindow: "photos",
-    },
-    {
-      id: "app-resume",
-      label: "Resume.pdf",
-      subtitle: "Preview Document",
-      category: "Document",
-      keywords: "resume cv experience education pdf download",
-      iconSrc: "/assets/apps/pdf.png",
-      targetWindow: "resume",
-    },
-    {
-      id: "app-contact",
-      label: "Contact",
-      subtitle: "Direct Composer & 3D Globe",
-      category: "Application",
-      keywords: "contact email hire schedule call globe 3d message",
-      iconSrc: "/assets/apps/contact.png",
-      targetWindow: "contact",
-    },
-    {
-      id: "app-terminal",
-      label: "Terminal",
-      subtitle: "@awais % Interactive CLI",
-      category: "Application",
-      keywords: "terminal cli tech stack github commands",
-      iconSrc: "/assets/apps/terminal.png",
-      targetWindow: "terminal",
-    },
-    {
-      id: "app-about",
-      label: "About Me",
-      subtitle: "General, Philosophy & Core Stack",
-      category: "System",
-      keywords: "about bio philosophy stack awais profile",
-      iconKind: "about",
-      targetWindow: "about",
-    },
-    {
-      id: "act-showreel",
-      label: "Showreel.mov",
-      subtitle: "QuickTime Player · 0:40",
-      category: "Media",
-      keywords: "showreel video quicktime player demo",
-      iconKind: "showreel",
-      special: "showreel",
-    },
-    {
-      id: "act-theme",
-      label: `Switch to ${isDark ? "Light" : "Dark"} Appearance`,
-      subtitle: "macOS System Appearance",
-      category: "System",
-      keywords: "theme dark light appearance mode toggle",
-      iconKind: "theme",
-      special: "theme",
-    },
-    {
-      id: "act-editorial",
-      label: "Portfolio View",
-      subtitle: "Default Web Portfolio Experience",
-      category: "View",
-      keywords: "portfolio editorial scroll recruiter summary mode",
-      iconKind: "editorial",
-      special: "editorial",
-    },
-    ...DEMO_PROJECTS.map((project) => ({
-      id: `proj-${project.id}`,
-      label: project.shortName,
-      subtitle: `Open Case Study in Safari · ${project.year}`,
-      category: "Case Study",
-      keywords: `${project.name} ${project.slug} ${project.stack.join(" ")}`,
-      iconSrc: project.icon,
-      projectSlug: project.slug,
-    })),
-  ];
-
-  const trimmedQuery = query.trim();
-  const normalizedQuery = trimmedQuery.toLowerCase();
-
-  const filteredActions = baseActions.filter(
-    (item) =>
-      !normalizedQuery ||
-      item.label.toLowerCase().includes(normalizedQuery) ||
-      (item.subtitle?.toLowerCase().includes(normalizedQuery) ?? false) ||
-      item.keywords.toLowerCase().includes(normalizedQuery)
+  const baseActions = useMemo<SpotlightAction[]>(
+    () => [
+      {
+        id: "app-finder",
+        label: "Finder",
+        subtitle: "Portfolio Work & Project Folders",
+        category: "Application",
+        keywords: "finder projects work portfolio folders ui mockups",
+        iconSrc: "/assets/apps/finder.png",
+        targetWindow: "finder",
+      },
+      {
+        id: "app-safari",
+        label: "Safari",
+        subtitle: "Engineering Case Studies",
+        category: "Application",
+        keywords: "safari case studies architecture reading articles",
+        iconSrc: "/assets/apps/safari.png",
+        targetWindow: "safari",
+      },
+      {
+        id: "app-photos",
+        label: "Photos",
+        subtitle: "Project Screens, Highlights & Favorites",
+        category: "Application",
+        keywords: "photos gallery screens mockups favorites albums",
+        iconSrc: "/assets/apps/photos.png",
+        targetWindow: "photos",
+      },
+      {
+        id: "app-resume",
+        label: "Resume.pdf",
+        subtitle: "Preview Document",
+        category: "Document",
+        keywords: "resume cv experience education pdf download",
+        iconSrc: "/assets/apps/pdf.png",
+        targetWindow: "resume",
+      },
+      {
+        id: "app-contact",
+        label: "Contact",
+        subtitle: "Direct Composer & 3D Globe",
+        category: "Application",
+        keywords: "contact email hire schedule call globe 3d message",
+        iconSrc: "/assets/apps/contact.png",
+        targetWindow: "contact",
+      },
+      {
+        id: "app-terminal",
+        label: "Terminal",
+        subtitle: "@awais % Interactive CLI",
+        category: "Application",
+        keywords: "terminal cli tech stack github commands",
+        iconSrc: "/assets/apps/terminal.png",
+        targetWindow: "terminal",
+      },
+      {
+        id: "app-about",
+        label: "About Me",
+        subtitle: "General, Philosophy & Core Stack",
+        category: "System",
+        keywords: "about bio philosophy stack awais profile",
+        iconKind: "about",
+        targetWindow: "about",
+      },
+      {
+        id: "act-showreel",
+        label: "Showreel.mov",
+        subtitle: "QuickTime Player · 0:40",
+        category: "Media",
+        keywords: "showreel video quicktime player demo",
+        iconKind: "showreel",
+        special: "showreel",
+      },
+      {
+        id: "act-theme",
+        label: `Switch to ${isDark ? "Light" : "Dark"} Appearance`,
+        subtitle: "macOS System Appearance",
+        category: "System",
+        keywords: "theme dark light appearance mode toggle",
+        iconKind: "theme",
+        special: "theme",
+      },
+      {
+        id: "act-editorial",
+        label: "Portfolio View",
+        subtitle: "Default Web Portfolio Experience",
+        category: "View",
+        keywords: "portfolio editorial scroll recruiter summary mode",
+        iconKind: "editorial",
+        special: "editorial",
+      },
+      ...DEMO_PROJECTS.map((project) => ({
+        id: `proj-${project.id}`,
+        label: project.shortName,
+        subtitle: `Open Case Study in Safari · ${project.year}`,
+        category: "Case Study",
+        keywords: `${project.name} ${project.slug} ${project.stack.join(" ")}`,
+        iconSrc: project.icon,
+        projectSlug: project.slug,
+      })),
+    ],
+    [isDark]
   );
 
-  const visibleActions: SpotlightAction[] = trimmedQuery
-    ? [
-        ...filteredActions,
-        {
-          id: "ask-ai-dynamic",
-          label: `Ask Awais AI: "${trimmedQuery}"`,
-          subtitle: "Stream grounded portfolio answer",
-          category: "AI",
-          keywords: trimmedQuery,
-          iconKind: "ai",
-          special: "ai-query",
-        },
-      ]
-    : filteredActions.slice(0, 8);
+  const trimmedQuery = query.trim();
+
+  const visibleActions = useMemo<SpotlightAction[]>(() => {
+    const normalizedQuery = trimmedQuery.toLowerCase();
+    const filteredActions = normalizedQuery
+      ? baseActions.filter(
+          (item) =>
+            item.label.toLowerCase().includes(normalizedQuery) ||
+            (item.subtitle?.toLowerCase().includes(normalizedQuery) ?? false) ||
+            item.keywords.toLowerCase().includes(normalizedQuery)
+        )
+      : baseActions;
+
+    return trimmedQuery
+      ? [
+          ...filteredActions,
+          {
+            id: "ask-ai-dynamic",
+            label: `Ask Awais AI: "${trimmedQuery}"`,
+            subtitle: "Stream grounded portfolio answer",
+            category: "AI",
+            keywords: trimmedQuery,
+            iconKind: "ai",
+            special: "ai-query",
+          },
+        ]
+      : filteredActions.slice(0, 8);
+  }, [baseActions, trimmedQuery]);
 
   const safeIndex =
     visibleActions.length > 0
@@ -442,7 +454,7 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
         onClose();
       }}
     >
-      <motion.div
+      <m.div
         initial={
           prefersReducedMotion
             ? { opacity: 0 }
@@ -664,7 +676,7 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
             <span>⌘K</span>
           </span>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }
@@ -692,10 +704,12 @@ export function SpotlightPalette() {
   }, [toggleSpotlight]);
 
   return (
-    <AnimatePresence>
-      {spotlightOpen ? (
-        <SpotlightDialogContent onClose={closeSpotlight} />
-      ) : null}
-    </AnimatePresence>
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence>
+        {spotlightOpen ? (
+          <SpotlightDialogContent onClose={closeSpotlight} />
+        ) : null}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }

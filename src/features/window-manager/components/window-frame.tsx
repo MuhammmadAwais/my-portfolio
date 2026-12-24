@@ -5,7 +5,9 @@ import { useEffect, useRef } from "react";
 import {
   AnimatePresence,
   animate,
-  motion,
+  domAnimation,
+  LazyMotion,
+  m,
   useMotionValue,
   useReducedMotion,
 } from "motion/react";
@@ -402,201 +404,211 @@ export function WindowFrame({
   };
 
   return (
-    <AnimatePresence>
-      {isVisible ? (
-        <motion.section
-          key={id}
-          role="dialog"
-          aria-label={win.title}
-          initial={
-            prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }
-          }
-          animate={
-            prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
-          }
-          exit={
-            prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }
-          }
-          transition={prefersReducedMotion ? { duration: 0.16 } : APPLE_SPRING}
-          onPointerDownCapture={() => focusWindow(id)}
-          style={{
-            x: mvX,
-            y: mvY,
-            zIndex: win.zIndex,
-            width: mvW,
-            height: mvH,
-          }}
-          className={cn(
-            "bg-window text-text-primary fixed top-0 left-0 flex flex-col overflow-hidden border backdrop-blur-2xl transition-[border-radius] duration-200 will-change-transform",
-            win.isMaximized
-              ? "rounded-none border-x-0 border-b-0"
-              : "rounded-window",
-            isFocused
-              ? "border-glass-highlight shadow-window-focused"
-              : "border-glass-border shadow-window",
-            className
-          )}
-        >
-          {/* 8-Direction Invisible macOS Resize Handles (Windowed Mode Only) */}
-          {!win.isMaximized
-            ? RESIZE_HANDLES.map((handle) => (
-                <div
-                  key={handle.dir}
-                  aria-hidden="true"
-                  data-no-drag
-                  onPointerDown={handleResizePointerDown(handle.dir)}
-                  onPointerMove={handleResizePointerMove}
-                  onPointerUp={finishResize}
-                  onPointerCancel={finishResize}
-                  className={cn("absolute touch-none", handle.className)}
-                />
-              ))
-            : null}
-
-          <header
-            onPointerDown={handleTitlePointerDown}
-            onPointerMove={handleTitlePointerMove}
-            onPointerUp={finishDrag}
-            onPointerCancel={finishDrag}
-            onDoubleClick={(e) => {
-              const target = e.target as HTMLElement | null;
-              if (
-                target?.closest(
-                  "button, a, input, textarea, select, [data-no-drag]"
-                )
-              ) {
-                return;
-              }
-              toggleMaximize(id);
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence>
+        {isVisible ? (
+          <m.section
+            key={id}
+            role="dialog"
+            aria-label={win.title}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.96 }
+            }
+            animate={
+              prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }
+            }
+            exit={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, scale: 0.96 }
+            }
+            transition={
+              prefersReducedMotion ? { duration: 0.16 } : APPLE_SPRING
+            }
+            onPointerDownCapture={() => focusWindow(id)}
+            style={{
+              x: mvX,
+              y: mvY,
+              zIndex: win.zIndex,
+              width: mvW,
+              height: mvH,
             }}
             className={cn(
-              "bg-window-header border-divider flex h-10 shrink-0 items-center justify-between border-b px-3.5 select-none",
+              "bg-window text-text-primary fixed top-0 left-0 flex flex-col overflow-hidden border backdrop-blur-2xl transition-[border-radius] duration-200 will-change-transform",
               win.isMaximized
-                ? "cursor-default"
-                : "cursor-grab active:cursor-grabbing"
+                ? "rounded-none border-x-0 border-b-0"
+                : "rounded-window",
+              isFocused
+                ? "border-glass-highlight shadow-window-focused"
+                : "border-glass-border shadow-window",
+              className
             )}
           >
-            <div
-              className="group/lights flex items-center gap-2"
-              data-no-drag
-              role="group"
-              aria-label={`${win.title} window controls`}
-            >
-              <button
-                type="button"
-                onClick={() => closeWindow(id)}
-                aria-label={`Close ${win.title}`}
-                className="bg-traffic-close text-canvas/85 focus-visible:outline-ring relative flex size-3 items-center justify-center rounded-full transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95"
-              >
-                <svg
-                  viewBox="0 0 8 8"
-                  className="size-2 opacity-0 transition-opacity duration-100 group-hover/lights:opacity-100"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M1.75 1.75L6.25 6.25M6.25 1.75L1.75 6.25"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                    strokeLinecap="round"
+            {/* 8-Direction Invisible macOS Resize Handles (Windowed Mode Only) */}
+            {!win.isMaximized
+              ? RESIZE_HANDLES.map((handle) => (
+                  <div
+                    key={handle.dir}
+                    aria-hidden="true"
+                    data-no-drag
+                    onPointerDown={handleResizePointerDown(handle.dir)}
+                    onPointerMove={handleResizePointerMove}
+                    onPointerUp={finishResize}
+                    onPointerCancel={finishResize}
+                    className={cn("absolute touch-none", handle.className)}
                   />
-                </svg>
-              </button>
+                ))
+              : null}
 
-              <button
-                type="button"
-                onClick={() => minimizeWindow(id)}
-                aria-label={`Minimize ${win.title}`}
-                className="bg-traffic-minimize text-canvas/85 focus-visible:outline-ring relative flex size-3 items-center justify-center rounded-full transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95"
-              >
-                <svg
-                  viewBox="0 0 8 8"
-                  className="size-2 opacity-0 transition-opacity duration-100 group-hover/lights:opacity-100"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M1.5 4H6.5"
-                    stroke="currentColor"
-                    strokeWidth="1.35"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => toggleMaximize(id)}
-                aria-label={
-                  win.isMaximized
-                    ? `Exit Fullscreen ${win.title}`
-                    : `Enter Fullscreen ${win.title}`
+            <header
+              onPointerDown={handleTitlePointerDown}
+              onPointerMove={handleTitlePointerMove}
+              onPointerUp={finishDrag}
+              onPointerCancel={finishDrag}
+              onDoubleClick={(e) => {
+                const target = e.target as HTMLElement | null;
+                if (
+                  target?.closest(
+                    "button, a, input, textarea, select, [data-no-drag]"
+                  )
+                ) {
+                  return;
                 }
-                title={win.isMaximized ? "Exit Fullscreen" : "Enter Fullscreen"}
-                className="bg-traffic-maximize text-canvas/85 focus-visible:outline-ring relative flex size-3 items-center justify-center rounded-full transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95"
+                toggleMaximize(id);
+              }}
+              className={cn(
+                "bg-window-header border-divider flex h-10 shrink-0 items-center justify-between border-b px-3.5 select-none",
+                win.isMaximized
+                  ? "cursor-default"
+                  : "cursor-grab active:cursor-grabbing"
+              )}
+            >
+              <div
+                className="group/lights flex items-center gap-2"
+                data-no-drag
+                role="group"
+                aria-label={`${win.title} window controls`}
               >
-                {win.isMaximized ? (
-                  /* Authentic macOS Exit Fullscreen Inward Diagonal Arrows */
+                <button
+                  type="button"
+                  onClick={() => closeWindow(id)}
+                  aria-label={`Close ${win.title}`}
+                  className="bg-traffic-close text-canvas/85 focus-visible:outline-ring relative flex size-3 items-center justify-center rounded-full transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95"
+                >
                   <svg
                     viewBox="0 0 8 8"
                     className="size-2 opacity-0 transition-opacity duration-100 group-hover/lights:opacity-100"
                     aria-hidden="true"
                   >
                     <path
-                      d="M1.2 3.8H3.8V1.2M6.8 4.2H4.2V6.8"
-                      fill="none"
+                      d="M1.75 1.75L6.25 6.25M6.25 1.75L1.75 6.25"
                       stroke="currentColor"
-                      strokeWidth="1.25"
+                      strokeWidth="1.35"
                       strokeLinecap="round"
-                      strokeLinejoin="round"
                     />
                   </svg>
-                ) : (
-                  /* Authentic macOS Enter Fullscreen Outward Diagonal Arrows */
-                  <svg
-                    viewBox="0 0 8 8"
-                    className="size-2 opacity-0 transition-opacity duration-100 group-hover/lights:opacity-100"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M1.6 4.4V1.6H4.4M6.4 3.6V6.4H3.6"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.25"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                )}
-              </button>
-            </div>
+                </button>
 
-            {headerContent ? (
-              <div className="mx-0 ml-3 flex min-w-0 flex-1 items-center">
-                {headerContent}
+                <button
+                  type="button"
+                  onClick={() => minimizeWindow(id)}
+                  aria-label={`Minimize ${win.title}`}
+                  className="bg-traffic-minimize text-canvas/85 focus-visible:outline-ring relative flex size-3 items-center justify-center rounded-full transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95"
+                >
+                  <svg
+                    viewBox="0 0 8 8"
+                    className="size-2 opacity-0 transition-opacity duration-100 group-hover/lights:opacity-100"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M1.5 4H6.5"
+                      stroke="currentColor"
+                      strokeWidth="1.35"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => toggleMaximize(id)}
+                  aria-label={
+                    win.isMaximized
+                      ? `Exit Fullscreen ${win.title}`
+                      : `Enter Fullscreen ${win.title}`
+                  }
+                  title={
+                    win.isMaximized ? "Exit Fullscreen" : "Enter Fullscreen"
+                  }
+                  className="bg-traffic-maximize text-canvas/85 focus-visible:outline-ring relative flex size-3 items-center justify-center rounded-full transition-transform duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95"
+                >
+                  {win.isMaximized ? (
+                    /* Authentic macOS Exit Fullscreen Inward Diagonal Arrows */
+                    <svg
+                      viewBox="0 0 8 8"
+                      className="size-2 opacity-0 transition-opacity duration-100 group-hover/lights:opacity-100"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M1.2 3.8H3.8V1.2M6.8 4.2H4.2V6.8"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.25"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  ) : (
+                    /* Authentic macOS Enter Fullscreen Outward Diagonal Arrows */
+                    <svg
+                      viewBox="0 0 8 8"
+                      className="size-2 opacity-0 transition-opacity duration-100 group-hover/lights:opacity-100"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M1.6 4.4V1.6H4.4M6.4 3.6V6.4H3.6"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.25"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  )}
+                </button>
               </div>
-            ) : (
-              <>
-                {showTitle ? (
-                  <h2 className="text-text-secondary truncate px-3 text-[13px] font-semibold tracking-[-0.005em]">
-                    {win.title}
-                  </h2>
-                ) : (
-                  <span />
-                )}
-                <div className="w-13 shrink-0" aria-hidden="true" />
-              </>
-            )}
-          </header>
 
-          <div
-            className={cn(
-              "min-h-0 flex-1 overflow-x-hidden overflow-y-auto",
-              bodyClassName
-            )}
-          >
-            {children}
-          </div>
-        </motion.section>
-      ) : null}
-    </AnimatePresence>
+              {headerContent ? (
+                <div className="mx-0 ml-3 flex min-w-0 flex-1 items-center">
+                  {headerContent}
+                </div>
+              ) : (
+                <>
+                  {showTitle ? (
+                    <h2 className="text-text-secondary truncate px-3 text-[13px] font-semibold tracking-[-0.005em]">
+                      {win.title}
+                    </h2>
+                  ) : (
+                    <span />
+                  )}
+                  <div className="w-13 shrink-0" aria-hidden="true" />
+                </>
+              )}
+            </header>
+
+            <div
+              className={cn(
+                "min-h-0 flex-1 overflow-x-hidden overflow-y-auto [contain:layout_style]",
+                bodyClassName
+              )}
+            >
+              {children}
+            </div>
+          </m.section>
+        ) : null}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }

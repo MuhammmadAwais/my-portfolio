@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Suspense, useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, useTexture } from "@react-three/drei";
 import type * as THREE from "three";
 
@@ -33,8 +33,8 @@ function NightEarthGlobeMesh({ isPaused }: { isPaused: boolean }) {
   const pulseRef = useRef<THREE.Mesh>(null);
 
   const [nightMap, topologyMap] = useTexture([
-    "/editorial/textures/earth/earth-night.jpg",
-    "/editorial/textures/earth/earth-topology.png",
+    "/editorial/textures/earth/earth-night.webp",
+    "/editorial/textures/earth/earth-topology.webp",
   ]);
 
   const beaconPos = useMemo(
@@ -96,22 +96,40 @@ function NightEarthGlobeMesh({ isPaused }: { isPaused: boolean }) {
   );
 }
 
+function ContactGlobeDisposalGuard() {
+  const gl = useThree((s) => s.gl);
+
+  useEffect(() => {
+    return () => {
+      try {
+        gl.renderLists.dispose();
+        gl.dispose();
+      } catch {
+        // Context already released by browser
+      }
+    };
+  }, [gl]);
+
+  return null;
+}
+
 /**
  * Self-hosted realistic Night-Earth 3D Location & Timezone Globe for
- * `ContactWindow`, matching the Editorial Night-Earth globe while staying
- * self-contained inside `src/features/contact/`.
+ * `ContactWindow`, using optimized WebP Earth textures, capped DPR,
+ * and deterministic WebGL renderer/context disposal on window close.
  */
 export function ContactGlobeScene({
   isPaused = false,
 }: ContactGlobeSceneProps) {
   return (
     <Canvas
-      dpr={[1, 1.75]}
+      dpr={[1, 1.5]}
       frameloop={isPaused ? "demand" : "always"}
       gl={{ antialias: true, powerPreference: "high-performance", alpha: true }}
       camera={{ position: [0, 0, 5.9], fov: 42 }}
       className="h-full w-full"
     >
+      <ContactGlobeDisposalGuard />
       <ambientLight intensity={0.95} />
       <directionalLight position={[6, 4, 6]} intensity={1.3} />
 

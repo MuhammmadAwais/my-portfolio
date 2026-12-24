@@ -2,15 +2,23 @@
 
 import * as React from "react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { NAV_LINKS } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
 import { useWindowStore } from "@/features/window-manager";
-import { ControlCenter } from "@/features/desktop/components/control-center";
 import { cn } from "@/lib/utils";
 import type { AppWindowId } from "@/types";
+
+const DynamicControlCenter = dynamic(
+  () =>
+    import("@/features/desktop/components/control-center").then(
+      (m) => m.ControlCenter
+    ),
+  { ssr: false }
+);
 
 const APP_LABEL_MAP: Record<AppWindowId, string> = {
   finder: "Finder",
@@ -40,15 +48,40 @@ function formatNow(): string {
 }
 
 function subscribeClock(onStoreChange: () => void) {
-  cachedClockString = formatNow();
-  const interval = window.setInterval(() => {
+  let timerId: number | null = null;
+
+  const syncAndSchedule = () => {
     const next = formatNow();
     if (next !== cachedClockString) {
       cachedClockString = next;
       onStoreChange();
     }
-  }, 15_000);
-  return () => window.clearInterval(interval);
+    if (document.hidden) return;
+    const msUntilNextMinute = 60_000 - (Date.now() % 60_000) + 50;
+    timerId = window.setTimeout(syncAndSchedule, msUntilNextMinute);
+  };
+
+  const handleVisibilityChange = () => {
+    if (timerId !== null) {
+      window.clearTimeout(timerId);
+      timerId = null;
+    }
+    if (!document.hidden) {
+      syncAndSchedule();
+    }
+  };
+
+  cachedClockString = formatNow();
+  if (!document.hidden) {
+    const msUntilNextMinute = 60_000 - (Date.now() % 60_000) + 50;
+    timerId = window.setTimeout(syncAndSchedule, msUntilNextMinute);
+  }
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  return () => {
+    if (timerId !== null) window.clearTimeout(timerId);
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+  };
 }
 
 function getClockSnapshot(): string {
@@ -68,6 +101,7 @@ function getServerClockSnapshot(): string {
  */
 export function MenuBar() {
   const [controlCenterOpen, setControlCenterOpen] = useState(false);
+  const [controlCenterMounted, setControlCenterMounted] = useState(false);
   const [appleMenuOpen, setAppleMenuOpen] = useState(false);
   const [aboutModalOpen, setAboutModalOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -145,6 +179,7 @@ export function MenuBar() {
               alt=""
               width={13}
               height={16}
+              loading="eager"
               className="h-4 w-auto dark:invert"
             />
           </button>
@@ -199,6 +234,7 @@ export function MenuBar() {
               alt=""
               width={16}
               height={11}
+              loading="eager"
               className="h-3 w-auto dark:invert"
             />
           </span>
@@ -214,6 +250,7 @@ export function MenuBar() {
               alt=""
               width={14}
               height={13}
+              loading="eager"
               className="h-3.5 w-auto opacity-90 dark:invert"
             />
           </button>
@@ -221,7 +258,10 @@ export function MenuBar() {
           <button
             ref={triggerRef}
             type="button"
-            onClick={() => setControlCenterOpen((prev) => !prev)}
+            onClick={() => {
+              setControlCenterMounted(true);
+              setControlCenterOpen((prev) => !prev);
+            }}
             aria-label="Toggle Control Center"
             aria-expanded={controlCenterOpen}
             className={cn(
@@ -236,6 +276,7 @@ export function MenuBar() {
               alt=""
               width={14}
               height={13}
+              loading="eager"
               className="h-3.5 w-auto opacity-90 dark:invert"
             />
           </button>
@@ -249,11 +290,13 @@ export function MenuBar() {
         </div>
       </header>
 
-      <ControlCenter
-        open={controlCenterOpen}
-        onClose={() => setControlCenterOpen(false)}
-        triggerRef={triggerRef}
-      />
+      {controlCenterMounted ? (
+        <DynamicControlCenter
+          open={controlCenterOpen}
+          onClose={() => setControlCenterOpen(false)}
+          triggerRef={triggerRef}
+        />
+      ) : null}
 
       {/* Apple Menu Dropdown */}
       {appleMenuOpen ? (
