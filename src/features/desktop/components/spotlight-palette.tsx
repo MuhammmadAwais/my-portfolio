@@ -457,7 +457,7 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
         }
         transition={prefersReducedMotion ? { duration: 0.14 } : APPLE_SPRING}
         onClick={(e) => e.stopPropagation()}
-        className="macos-spotlight-shell text-text-primary w-full max-w-[640px] overflow-hidden rounded-[18px]"
+        className="macos-spotlight-shell border-glass-border bg-surface/90 dark:bg-window/88 text-text-primary shadow-window-focused w-full max-w-[640px] overflow-hidden rounded-[18px] border backdrop-blur-3xl backdrop-saturate-200"
       >
         {/* Authentic macOS Sequoia Spotlight Search Bar */}
         <div className="border-divider flex items-center gap-3 border-b px-4 py-3.5">
@@ -528,7 +528,7 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
           <ul
             id="spotlight-results"
             role="listbox"
-            className="macos-scroll-subtle max-h-[348px] space-y-0.5 overflow-y-auto p-2"
+            className="macos-scroll-subtle max-h-[440px] [scrollbar-width:none] space-y-0.5 overflow-y-auto p-2 [&::-webkit-scrollbar]:hidden"
           >
             {visibleActions.map((item, idx) => {
               const isSelected = idx === safeIndex;

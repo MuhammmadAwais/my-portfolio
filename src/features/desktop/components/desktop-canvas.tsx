@@ -583,15 +583,20 @@ export function DesktopCanvas() {
       onContextMenu={handleDesktopContextMenu}
       className="relative z-10 h-dvh w-dvw overflow-hidden pt-9 pb-20 select-none"
     >
-      {/* Centered Desktop Hero Greeting */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-        <p className="macos-desktop-hero-subtitle text-lg font-light tracking-[-0.015em] sm:text-2xl md:text-[26px]">
+      {/* Centered Desktop Hero Greeting (softly recedes while Spotlight is open) */}
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-200",
+          spotlightOpen ? "opacity-25" : "opacity-100"
+        )}
+      >
+        <p className="macos-desktop-hero-subtitle text-os-accent-foreground/95 text-lg font-light tracking-[-0.015em] drop-shadow-sm sm:text-2xl md:text-[26px]">
           Hey, welcome to my
         </p>
-        <h1 className="font-display macos-desktop-hero-title mt-0.5 text-7xl leading-[0.94] tracking-[-0.02em] italic sm:text-8xl md:text-[106px]">
+        <h1 className="font-display macos-desktop-hero-title text-os-accent-foreground mt-0.5 text-7xl leading-[0.94] tracking-[-0.02em] italic drop-shadow-md sm:text-8xl md:text-[106px]">
           portfolio.
         </h1>
-        <p className="macos-desktop-pill mt-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[11px]">
+        <p className="macos-desktop-pill border-glass-highlight bg-foreground/25 dark:bg-window/55 text-os-accent-foreground shadow-window mt-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px] backdrop-blur-xl">
           Awais Latif · Lead Frontend Engineer
         </p>
       </div>

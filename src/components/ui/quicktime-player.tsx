@@ -241,10 +241,10 @@ export function QuickTimePlayer({
             onMouseMove={scheduleControlsHide}
             onTouchStart={scheduleControlsHide}
             className={cn(
-              "relative overflow-hidden select-none",
+              "bg-foreground dark:bg-canvas relative overflow-hidden select-none",
               isFullscreen
                 ? "quicktime-stage-fullscreen h-full w-full rounded-none"
-                : "rounded-window quicktime-stage aspect-video w-full max-w-4xl"
+                : "rounded-window quicktime-stage border-glass-highlight shadow-window-focused aspect-video w-full max-w-4xl border"
             )}
           >
             {/* Clean Full-Bleed Cinema Frame (Zero Placeholder Overlay Copy) */}
@@ -335,7 +335,7 @@ export function QuickTimePlayer({
                   type="button"
                   onClick={onClose}
                   aria-label="Close QuickTime Player"
-                  className="bg-traffic-close quicktime-traffic-glyph focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
+                  className="bg-traffic-close quicktime-traffic-glyph text-foreground/75 dark:text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
                 >
                   <svg
                     viewBox="0 0 8 8"
@@ -354,7 +354,7 @@ export function QuickTimePlayer({
                   type="button"
                   onClick={onClose}
                   aria-label="Minimize QuickTime Player"
-                  className="bg-traffic-minimize quicktime-traffic-glyph focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
+                  className="bg-traffic-minimize quicktime-traffic-glyph text-foreground/75 dark:text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
                 >
                   <svg
                     viewBox="0 0 8 8"
@@ -376,7 +376,7 @@ export function QuickTimePlayer({
                     isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"
                   }
                   title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
-                  className="bg-traffic-maximize quicktime-traffic-glyph focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
+                  className="bg-traffic-maximize quicktime-traffic-glyph text-foreground/75 dark:text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
                 >
                   {isFullscreen ? (
                     <svg

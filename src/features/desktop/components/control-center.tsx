@@ -104,7 +104,7 @@ export function ControlCenter({
               : { opacity: 0, scale: 0.95, y: -4 }
           }
           transition={prefersReducedMotion ? { duration: 0.14 } : APPLE_SPRING}
-          className="rounded-widget macos-popover-vibrancy text-text-primary fixed top-11 right-3 z-[950] w-76 origin-top-right space-y-3.5 p-3.5"
+          className="rounded-widget macos-popover-vibrancy border-glass-border bg-surface/88 dark:bg-window/88 text-text-primary shadow-window-focused fixed top-11 right-3 z-[950] w-76 origin-top-right space-y-3.5 border p-3.5 backdrop-blur-3xl backdrop-saturate-200"
         >
           <div>
             <p className="text-text-muted mb-2 px-0.5 text-[11px] font-semibold tracking-wider uppercase">
@@ -194,7 +194,7 @@ export function ControlCenter({
             <p className="text-text-muted mb-2 px-0.5 text-[11px] font-semibold tracking-wider uppercase">
               Wallpaper
             </p>
-            <div className="macos-scroll-subtle max-h-52 space-y-1.5 overflow-y-auto pr-1">
+            <div className="macos-scroll-subtle max-h-60 [scrollbar-width:none] space-y-1.5 overflow-y-auto [&::-webkit-scrollbar]:hidden">
               {WALLPAPERS.map((wp) => {
                 const isActive = wallpaperId === wp.id;
                 const isDynamic = "lightImage" in wp && Boolean(wp.lightImage);

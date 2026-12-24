@@ -124,7 +124,7 @@ export function MenuBar() {
 
   return (
     <>
-      <header className="macos-menubar-vibrancy bg-menubar text-text-primary fixed inset-x-0 top-0 z-[940] flex h-9 items-center justify-between px-3.5 text-[13px] select-none">
+      <header className="macos-menubar-vibrancy border-divider bg-menubar text-text-primary fixed inset-x-0 top-0 z-[940] flex h-9 items-center justify-between border-b px-3.5 text-[13px] backdrop-blur-2xl backdrop-saturate-200 select-none">
         <div className="flex min-w-0 items-center gap-1 sm:gap-2">
           <button
             ref={appleTriggerRef}
@@ -356,7 +356,7 @@ export function MenuBar() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="macos-popover-vibrancy text-text-primary w-full max-w-sm rounded-2xl p-6 text-center"
+            className="macos-popover-vibrancy border-glass-border bg-surface/90 dark:bg-window/88 text-text-primary shadow-window-focused w-full max-w-sm rounded-2xl border p-6 text-center backdrop-blur-3xl backdrop-saturate-200"
           >
             <div className="flex justify-end">
               <button

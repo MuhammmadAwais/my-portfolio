@@ -244,7 +244,7 @@ export function MacosContextMenuHost() {
               left: menu.x,
               top: menu.y,
             }}
-            className="macos-popover-vibrancy text-text-primary fixed z-[975] min-w-[216px] origin-top-left rounded-[10px] p-1.5 select-none"
+            className="macos-popover-vibrancy border-glass-border bg-surface/90 dark:bg-window/88 text-text-primary shadow-window-focused fixed z-[975] min-w-[216px] origin-top-left rounded-[10px] border p-1.5 backdrop-blur-3xl backdrop-saturate-200 select-none"
           >
             {menu.items.map((entry) => {
               if (entry.kind === "separator") {
@@ -337,7 +337,7 @@ export function MacosContextMenuHost() {
                 : { opacity: 0, scale: 0.96, y: 6 }
             }
             transition={{ type: "spring", bounce: 0, duration: 0.28 }}
-            className="rounded-window macos-popover-vibrancy text-text-primary fixed top-14 right-6 z-[970] w-[312px] overflow-hidden"
+            className="rounded-window macos-popover-vibrancy border-glass-border bg-surface/90 dark:bg-window/88 text-text-primary shadow-window-focused fixed top-14 right-6 z-[970] w-[312px] overflow-hidden border backdrop-blur-3xl backdrop-saturate-200"
           >
             {/* Compact macOS Info Title Bar */}
             <div className="bg-window-header border-divider flex h-9 items-center justify-between border-b px-3 select-none">
