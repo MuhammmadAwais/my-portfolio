@@ -70,6 +70,16 @@ function PdfPageCanvas({
   const cssHeight = Math.round(meta.height * scale);
 
   useEffect(() => {
+    const canvas = canvasRef.current;
+    return () => {
+      if (canvas) {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     let cancelled = false;
     let renderTask: { cancel: () => void; promise: Promise<void> } | null =
       null;
@@ -194,6 +204,16 @@ function PdfThumbnail({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    const canvas = canvasRef.current;
+    return () => {
+      if (canvas) {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
     let cancelled = false;
     let renderTask: { cancel: () => void; promise: Promise<void> } | null =
       null;
@@ -302,6 +322,8 @@ export function PdfDocumentCanvas({
   useEffect(() => {
     let cancelled = false;
     let activeLoadingTask: { destroy: () => Promise<void> } | null = null;
+    let activeDoc: PDFDocumentProxy | null = null;
+    const refsMap = pageRefs.current;
 
     async function loadPdf() {
       try {
@@ -311,7 +333,9 @@ export function PdfDocumentCanvas({
         const loadingTask = pdfjsLib.getDocument({ url: pdfUrl });
         activeLoadingTask = loadingTask;
         const doc = await loadingTask.promise;
+        activeDoc = doc;
         if (cancelled) {
+          void doc.cleanup(false);
           void loadingTask.destroy();
           return;
         }
@@ -385,6 +409,10 @@ export function PdfDocumentCanvas({
 
     return () => {
       cancelled = true;
+      refsMap.clear();
+      if (activeDoc) {
+        void activeDoc.cleanup(false);
+      }
       if (activeLoadingTask) {
         void activeLoadingTask.destroy();
       }

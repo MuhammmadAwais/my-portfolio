@@ -84,7 +84,7 @@ export function IosStatusBar({
           type="button"
           onClick={onOpenControlCenter}
           aria-label="Open Control Center"
-          className="focus-visible:outline-ring -mr-1.5 flex w-[76px] items-center justify-end gap-[5px] rounded-full px-1.5 py-1 pt-[5px] transition-opacity focus-visible:outline-2 active:opacity-60"
+          className="focus-visible:outline-ring -mr-1.5 flex w-[76px] touch-manipulation items-center justify-end gap-[5px] rounded-full px-1.5 py-1 pt-[5px] transition-opacity focus-visible:outline-2 active:opacity-60"
         >
           <CellularIcon />
           <WifiIcon />
@@ -138,7 +138,7 @@ export function IosNavBar({
       <button
         type="button"
         onClick={onBack}
-        className="text-os-accent focus-visible:outline-ring inline-flex max-w-full min-w-0 items-center justify-self-start rounded-lg px-1 py-1 text-[15px] leading-tight font-normal focus-visible:outline-2 active:opacity-60"
+        className="text-os-accent focus-visible:outline-ring inline-flex max-w-full min-w-0 touch-manipulation items-center justify-self-start rounded-lg px-1 py-1 text-[15px] leading-tight font-normal focus-visible:outline-2 active:opacity-60"
       >
         <ChevronLeft
           className="-ml-1 size-[20px] shrink-0"
@@ -193,7 +193,7 @@ export function IosTabBar<T extends string>({
             onClick={() => onChange(tab.id)}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "focus-visible:outline-ring flex min-w-[72px] flex-col items-center gap-0.5 rounded-lg px-2 py-0.5 text-[10px] leading-3 font-medium focus-visible:outline-2",
+              "focus-visible:outline-ring flex min-w-[72px] touch-manipulation flex-col items-center gap-0.5 rounded-lg px-2 py-0.5 text-[10px] leading-3 font-medium focus-visible:outline-2",
               isActive ? activeClassName : "text-text-muted"
             )}
           >
@@ -211,6 +211,7 @@ export function IosTabBar<T extends string>({
 export interface IosAppIconProps {
   src: string;
   size?: number;
+  eager?: boolean;
   className?: string;
   children?: React.ReactNode;
 }
@@ -219,6 +220,7 @@ export interface IosAppIconProps {
 export function IosAppIcon({
   src,
   size = 60,
+  eager = false,
   className,
   children,
 }: IosAppIconProps) {
@@ -232,6 +234,7 @@ export function IosAppIcon({
         alt=""
         width={size}
         height={size}
+        loading={eager ? "eager" : "lazy"}
         draggable={false}
         className="pointer-events-none size-full object-cover"
       />

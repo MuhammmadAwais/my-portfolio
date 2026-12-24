@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { Cpu, Heart, Images, Layers, Search, Sparkles, X } from "lucide-react";
 import { DEMO_PROJECTS } from "@/config/portfolio-data";
@@ -14,6 +14,7 @@ import {
   IosTabBar,
   type IosTabItem,
 } from "@/features/mobile-shell/components/ios-ui";
+import { useMobileFavoritesStore } from "@/features/mobile-shell/store/use-mobile-favorites-store";
 import { cn } from "@/lib/utils";
 
 interface MobilePhotoRecord extends IosPhotoViewerItem {
@@ -113,8 +114,6 @@ const SEARCH_SUGGESTIONS = [
 ] as const;
 
 export interface IosPhotosViewProps {
-  favoriteIds: readonly string[];
-  onToggleFavorite: (id: string) => void;
   onOpenViewer: (payload: IosPhotoViewerPayload) => void;
   onClose: () => void;
 }
@@ -126,16 +125,19 @@ export interface IosPhotosViewProps {
  * - Live Search tab filtering titles, projects, tags, and captions
  * - Tapping any photo opens the full-screen swipeable IosPhotoViewer
  */
-export function IosPhotosView({
-  favoriteIds,
-  onToggleFavorite,
-  onOpenViewer,
-  onClose,
-}: IosPhotosViewProps) {
+export function IosPhotosView({ onOpenViewer, onClose }: IosPhotosViewProps) {
   const [tab, setTab] = useState<PhotosTab>("all");
   const [filter, setFilter] = useState<LibraryFilter>("all");
   const [activeAlbumId, setActiveAlbumId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+
+  const favoriteIds = useMobileFavoritesStore((s) => s.favoriteIds);
+  const hydrateFavorites = useMobileFavoritesStore((s) => s.hydrate);
+  const onToggleFavorite = useMobileFavoritesStore((s) => s.toggle);
+
+  useEffect(() => {
+    hydrateFavorites();
+  }, [hydrateFavorites]);
 
   const favoriteSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
 
@@ -239,7 +241,8 @@ export function IosPhotosView({
                   src={photo.imageUrl}
                   alt={photo.title}
                   fill
-                  sizes="34vw"
+                  loading="lazy"
+                  sizes="(max-width: 767px) 33vw, 240px"
                   className="object-cover"
                 />
               </button>
@@ -374,7 +377,8 @@ export function IosPhotosView({
                           src={cover.imageUrl}
                           alt={album.title}
                           fill
-                          sizes="48vw"
+                          loading="lazy"
+                          sizes="(max-width: 767px) 46vw, 320px"
                           className="object-cover"
                         />
                       ) : (

@@ -138,3 +138,14 @@
 | `/contact`                    | Mobile / Desktop | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Desktop-only 3D Avatar isolation |
 | `/projects/[slug]`            | Mobile / Desktop | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Single LCP print, lazy gallery   |
 | `/projects/[slug]/case-study` | Mobile / Desktop | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | Lazy Lenis/GSAP + 3D Carousel    |
+
+
+---
+
+### `10.3 Final` — Surface 3: iOS Mobile (`/os`, `<768px`)
+
+- **Bundle (measured, `next analyze`):** `/os` Initial Client JS `487.0 → 220.1 KB` compressed (`−266.9 KB`); app code at boot `0.6 KB`. `MacosDesktopShell` and `MobileIosShell` load via `OsViewportGate` (`matchMedia`), and every iOS app view, sheet and overlay loads on tap.
+- **Wallpaper:** the SSR shell serves one `home-wallpaper.avif` (`7.4 KB`) or `.webp` (`13.5 KB`) `<picture>` on mobile. Desktop skips it through `<source media>`, and `DesktopWallpaper` no longer mounts on mobile (`−2.6 MB` PNG).
+- **Pass 3–4:** `LazyMotion` across all mobile overlays, a minute-aligned visibility-aware clock, `touch-manipulation` taps, and cleanup for video buffers, PDF.js canvases and timers.
+- **Contrast:** the Calendar tile and weekday now use fixed tokens.
+- **Browser verification (Lighthouse and trace) for `/os`, `/` Mobile and `/` Desktop: PENDING.** The browser subagent hit its quota. Re-run these before the `10.5` sign-off.

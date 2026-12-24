@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRef, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -34,14 +35,11 @@ import {
   TECH_STACK,
 } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
-import { IosPhotosView } from "@/features/mobile-shell/components/ios-photos-view";
 import type {
   IosPhotoViewerItem,
   IosPhotoViewerPayload,
   IosTextViewerPayload,
 } from "@/features/mobile-shell/components/ios-quick-look";
-import { IosResumeView } from "@/features/mobile-shell/components/ios-resume-view";
-import { IosSafariView } from "@/features/mobile-shell/components/ios-safari-view";
 import {
   IosAppIcon,
   IosNavBar,
@@ -50,6 +48,30 @@ import {
 } from "@/features/mobile-shell/components/ios-ui";
 import { cn } from "@/lib/utils";
 import type { PortfolioProject, ProjectFileItem } from "@/types";
+
+const DynamicIosPhotosView = dynamic(
+  () =>
+    import("@/features/mobile-shell/components/ios-photos-view").then(
+      (m) => m.IosPhotosView
+    ),
+  { ssr: false }
+);
+
+const DynamicIosSafariView = dynamic(
+  () =>
+    import("@/features/mobile-shell/components/ios-safari-view").then(
+      (m) => m.IosSafariView
+    ),
+  { ssr: false }
+);
+
+const DynamicIosResumeView = dynamic(
+  () =>
+    import("@/features/mobile-shell/components/ios-resume-view").then(
+      (m) => m.IosResumeView
+    ),
+  { ssr: false }
+);
 
 export type MobileAppId =
   "projects" | "about" | "skills" | "photos" | "safari" | "resume" | "contact";
@@ -60,8 +82,6 @@ export interface MobileAppContentProps {
   appId: MobileAppId;
   safariInitialSlug: string | null;
   contactInitialTab: ContactTab;
-  favoriteIds: readonly string[];
-  onToggleFavorite: (id: string) => void;
   onOpenSafari: (slug?: string | null) => void;
   onOpenResume: () => void;
   onOpenPhotoViewer: (payload: IosPhotoViewerPayload) => void;
@@ -1550,8 +1570,6 @@ export function MobileAppContent({
   appId,
   safariInitialSlug,
   contactInitialTab,
-  favoriteIds,
-  onToggleFavorite,
   onOpenSafari,
   onOpenResume,
   onOpenPhotoViewer,
@@ -1575,23 +1593,21 @@ export function MobileAppContent({
       return <MobileSkillsView onOpenSafari={onOpenSafari} onClose={onClose} />;
     case "photos":
       return (
-        <IosPhotosView
-          favoriteIds={favoriteIds}
-          onToggleFavorite={onToggleFavorite}
+        <DynamicIosPhotosView
           onOpenViewer={onOpenPhotoViewer}
           onClose={onClose}
         />
       );
     case "safari":
       return (
-        <IosSafariView
+        <DynamicIosSafariView
           initialSlug={safariInitialSlug}
           onOpenResume={onOpenResume}
           onClose={onClose}
         />
       );
     case "resume":
-      return <IosResumeView onClose={onClose} />;
+      return <DynamicIosResumeView onClose={onClose} />;
     case "contact":
       return (
         <MobileContactView initialTab={contactInitialTab} onClose={onClose} />
