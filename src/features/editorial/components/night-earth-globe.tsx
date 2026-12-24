@@ -30,10 +30,13 @@ function EarthMesh({ isLight }: { isLight: boolean }) {
   const globeRef = useRef<THREE.Group>(null);
   const pulseRef = useRef<THREE.Mesh>(null);
 
-  const [dayMap, nightMap, topologyMap] = useTexture([
-    "/editorial/textures/earth/earth-day.jpg",
-    "/editorial/textures/earth/earth-night.jpg",
-    "/editorial/textures/earth/earth-topology.png",
+  const surfaceUrl = isLight
+    ? "/editorial/textures/earth/earth-day.webp"
+    : "/editorial/textures/earth/earth-night.webp";
+
+  const [surfaceMap, topologyMap] = useTexture([
+    surfaceUrl,
+    "/editorial/textures/earth/earth-topology.webp",
   ]);
 
   // Beacon positioned over Pakistan (31.5° N, 74.3° E)
@@ -53,11 +56,11 @@ function EarthMesh({ isLight }: { isLight: boolean }) {
     <group ref={globeRef} rotation={[0.28, -2.75, 0]}>
       {/* Adaptive Globe Surface: Daylight Blue Marble Earth (Light) vs City-Lights Night Earth (Dark) */}
       <mesh>
-        <sphereGeometry args={[2, 64, 64]} />
+        <sphereGeometry args={[2, 48, 48]} />
         {isLight ? (
           <meshStandardMaterial
             key="daylight-blue-marble-earth"
-            map={dayMap}
+            map={surfaceMap}
             bumpMap={topologyMap}
             bumpScale={0.055}
             roughness={0.78}
@@ -66,12 +69,12 @@ function EarthMesh({ isLight }: { isLight: boolean }) {
         ) : (
           <meshStandardMaterial
             key="night-earth"
-            map={nightMap}
+            map={surfaceMap}
             bumpMap={topologyMap}
             bumpScale={0.04}
             roughness={0.75}
             metalness={0.12}
-            emissiveMap={nightMap}
+            emissiveMap={surfaceMap}
             emissive="#ffffff"
             emissiveIntensity={0.65}
           />
