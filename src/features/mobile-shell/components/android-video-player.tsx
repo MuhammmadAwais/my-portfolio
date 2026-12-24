@@ -3,7 +3,13 @@
 import * as React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  domAnimation,
+  LazyMotion,
+  m,
+  useReducedMotion,
+} from "motion/react";
 import {
   ArrowLeft,
   Captions,
@@ -259,18 +265,19 @@ export function AndroidVideoPlayer({
     duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   return (
-    <AnimatePresence>
-      {open ? (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label={config.title}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
-          className="quicktime-stage-fullscreen bg-foreground dark:bg-canvas text-os-accent-foreground fixed inset-0 z-[985] flex flex-col overflow-hidden select-none"
-        >
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence>
+        {open ? (
+          <m.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={config.title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="quicktime-stage-fullscreen bg-foreground dark:bg-canvas text-os-accent-foreground fixed inset-0 z-[985] flex flex-col overflow-hidden select-none"
+          >
           {/* Full-Bleed Cinema Viewport + Double-Tap Skip Zones */}
           <div
             onClick={handleStageTap}
@@ -312,7 +319,7 @@ export function AndroidVideoPlayer({
               </video>
             ) : (
               <div className="relative h-full w-full overflow-hidden">
-                <motion.div
+                <m.div
                   animate={
                     prefersReducedMotion || !isPlaying
                       ? undefined
@@ -336,14 +343,14 @@ export function AndroidVideoPlayer({
                       fillMode ? "object-cover" : "object-contain"
                     )}
                   />
-                </motion.div>
+                </m.div>
               </div>
             )}
 
             {/* Android Double-Tap +/-10s Ripple Indicator */}
             <AnimatePresence>
               {skipFeedback ? (
-                <motion.div
+                <m.div
                   key={skipFeedback}
                   initial={{ opacity: 0, scale: 0.85 }}
                   animate={{ opacity: 1, scale: 1 }}
@@ -362,7 +369,7 @@ export function AndroidVideoPlayer({
                   <span className="font-mono text-[11px] font-semibold">
                     {skipFeedback === "back" ? "-10s" : "+10s"}
                   </span>
-                </motion.div>
+                </m.div>
               ) : null}
             </AnimatePresence>
 
@@ -385,7 +392,7 @@ export function AndroidVideoPlayer({
             {/* Center Android Material Transport Overlay */}
             <AnimatePresence>
               {!isLocked && controlsVisible ? (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -435,28 +442,28 @@ export function AndroidVideoPlayer({
                       10
                     </span>
                   </button>
-                </motion.div>
+                </m.div>
               ) : null}
             </AnimatePresence>
 
             {/* Subtle Android Toast */}
             <AnimatePresence>
               {toast ? (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 4 }}
                   className="quicktime-hud pointer-events-none absolute top-24 z-30 rounded-full px-4 py-1.5 text-[12px] font-medium"
                 >
                   {toast}
-                </motion.div>
+                </m.div>
               ) : null}
             </AnimatePresence>
 
             {/* Top Android Player Header Gradient */}
             <AnimatePresence>
               {!isLocked && controlsVisible ? (
-                <motion.header
+                <m.header
                   initial={{ opacity: 0, y: -12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
@@ -518,14 +525,14 @@ export function AndroidVideoPlayer({
                       <Lock className="size-4.5" aria-hidden="true" />
                     </button>
                   </div>
-                </motion.header>
+                </m.header>
               ) : null}
             </AnimatePresence>
 
             {/* Bottom Android Scrubber, Chapters & Utility Controls */}
             <AnimatePresence>
               {!isLocked && controlsVisible ? (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 14 }}
@@ -665,12 +672,13 @@ export function AndroidVideoPlayer({
                       <span>{fillMode ? "Fit" : "Zoom"}</span>
                     </button>
                   </div>
-                </motion.div>
+                </m.div>
               ) : null}
             </AnimatePresence>
           </div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+          </m.div>
+        ) : null}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }

@@ -1,10 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  domAnimation,
+  LazyMotion,
+  m,
+  useReducedMotion,
+} from "motion/react";
 import { useTheme } from "next-themes";
 import {
   ChevronRight,
@@ -163,117 +169,122 @@ export function IosSpotlight({
     }
   };
 
-  const allItems: SpotlightItem[] = [
-    {
-      id: "ios-files",
-      label: "Work (Files)",
-      subtitle: "Projects, UI & Mockups, TLDRs",
-      category: "App",
-      keywords: "files work projects folders mockups",
-      iconSrc: "/assets/ios/files.svg",
-      target: { kind: "app", app: "projects" },
-    },
-    {
-      id: "ios-safari",
-      label: "Safari — Case Studies",
-      subtitle: "5 Flagship Engineering Monographs",
-      category: "App",
-      keywords: "safari case studies architecture projects",
-      iconSrc: "/assets/ios/safari.svg",
-      target: { kind: "app", app: "safari" },
-    },
-    {
-      id: "ios-photos",
-      label: "Photos",
-      subtitle: "36 Screens, Albums & Favorites",
-      category: "App",
-      keywords: "photos gallery images mockups favorites",
-      iconSrc: "/assets/ios/photos.svg",
-      target: { kind: "app", app: "photos" },
-    },
-    {
-      id: "ios-resume",
-      label: "Resume.pdf",
-      subtitle: "Live PDF Viewer & Download",
-      category: "Document",
-      keywords: "resume cv pdf download experience",
-      iconSrc: "/assets/apps/pdf.png",
-      target: { kind: "app", app: "resume" },
-    },
-    {
-      id: "ios-contact",
-      label: "Contact & Schedule",
-      subtitle: "Direct Message, WhatsApp & PKT Hours",
-      category: "App",
-      keywords: "contact mail message calendar schedule call",
-      iconSrc: "/assets/ios/contacts.svg",
-      target: { kind: "app", app: "contact", contactTab: "message" },
-    },
-    {
-      id: "ios-skills",
-      label: "Skills & Terminal",
-      subtitle: "@awais % Interactive Stack Explorer",
-      category: "App",
-      keywords: "skills stack terminal cli tech github",
-      iconSrc: "/assets/ios/settings.svg",
-      target: { kind: "app", app: "skills" },
-    },
-    {
-      id: "ios-about",
-      label: "About Me",
-      subtitle: "General, Philosophy & Core Stack",
-      category: "App",
-      keywords: "about bio philosophy awais profile",
-      iconSrc: "/assets/ios/clock.svg",
-      target: { kind: "app", app: "about" },
-    },
-    {
-      id: "ios-showreel",
-      label: "Showreel.mov",
-      subtitle: "Watch Engineering Showreel",
-      category: "Media",
-      keywords: "showreel video player demo",
-      glyph: "showreel",
-      target: { kind: "showreel" },
-    },
-    {
-      id: "ios-theme",
-      label: `Switch to ${isDark ? "Light" : "Dark"} Mode`,
-      subtitle: "iOS System Appearance",
-      category: "System",
-      keywords: "theme light dark appearance",
-      glyph: "theme",
-      target: { kind: "theme" },
-    },
-    {
-      id: "ios-editorial",
-      label: "Portfolio",
-      subtitle: "Switch to Default Portfolio",
-      category: "View",
-      keywords: "portfolio editorial scroll website mode",
-      glyph: "editorial",
-      target: { kind: "editorial" },
-    },
-    ...DEMO_PROJECTS.map((project) => ({
-      id: `ios-proj-${project.id}`,
-      label: project.shortName,
-      subtitle: `${project.role} · ${project.year}`,
-      category: "Case Study",
-      keywords: `${project.name} ${project.slug} ${project.stack.join(" ")}`,
-      iconSrc: project.icon,
-      target: { kind: "safari" as const, slug: project.slug },
-    })),
-  ];
+  const allItems = useMemo<SpotlightItem[]>(
+    () => [
+      {
+        id: "ios-files",
+        label: "Work (Files)",
+        subtitle: "Projects, UI & Mockups, TLDRs",
+        category: "App",
+        keywords: "files work projects folders mockups",
+        iconSrc: "/assets/ios/files.svg",
+        target: { kind: "app", app: "projects" },
+      },
+      {
+        id: "ios-safari",
+        label: "Safari — Case Studies",
+        subtitle: "5 Flagship Engineering Monographs",
+        category: "App",
+        keywords: "safari case studies architecture projects",
+        iconSrc: "/assets/ios/safari.svg",
+        target: { kind: "app", app: "safari" },
+      },
+      {
+        id: "ios-photos",
+        label: "Photos",
+        subtitle: "36 Screens, Albums & Favorites",
+        category: "App",
+        keywords: "photos gallery images mockups favorites",
+        iconSrc: "/assets/ios/photos.svg",
+        target: { kind: "app", app: "photos" },
+      },
+      {
+        id: "ios-resume",
+        label: "Resume.pdf",
+        subtitle: "Live PDF Viewer & Download",
+        category: "Document",
+        keywords: "resume cv pdf download experience",
+        iconSrc: "/assets/apps/pdf.png",
+        target: { kind: "app", app: "resume" },
+      },
+      {
+        id: "ios-contact",
+        label: "Contact & Schedule",
+        subtitle: "Direct Message, WhatsApp & PKT Hours",
+        category: "App",
+        keywords: "contact mail message calendar schedule call",
+        iconSrc: "/assets/ios/contacts.svg",
+        target: { kind: "app", app: "contact", contactTab: "message" },
+      },
+      {
+        id: "ios-skills",
+        label: "Skills & Terminal",
+        subtitle: "@awais % Interactive Stack Explorer",
+        category: "App",
+        keywords: "skills stack terminal cli tech github",
+        iconSrc: "/assets/ios/settings.svg",
+        target: { kind: "app", app: "skills" },
+      },
+      {
+        id: "ios-about",
+        label: "About Me",
+        subtitle: "General, Philosophy & Core Stack",
+        category: "App",
+        keywords: "about bio philosophy awais profile",
+        iconSrc: "/assets/ios/clock.svg",
+        target: { kind: "app", app: "about" },
+      },
+      {
+        id: "ios-showreel",
+        label: "Showreel.mov",
+        subtitle: "Watch Engineering Showreel",
+        category: "Media",
+        keywords: "showreel video player demo",
+        glyph: "showreel",
+        target: { kind: "showreel" },
+      },
+      {
+        id: "ios-theme",
+        label: `Switch to ${isDark ? "Light" : "Dark"} Mode`,
+        subtitle: "iOS System Appearance",
+        category: "System",
+        keywords: "theme light dark appearance",
+        glyph: "theme",
+        target: { kind: "theme" },
+      },
+      {
+        id: "ios-editorial",
+        label: "Portfolio",
+        subtitle: "Switch to Default Portfolio",
+        category: "View",
+        keywords: "portfolio editorial scroll website mode",
+        glyph: "editorial",
+        target: { kind: "editorial" },
+      },
+      ...DEMO_PROJECTS.map((project) => ({
+        id: `ios-proj-${project.id}`,
+        label: project.shortName,
+        subtitle: `${project.role} · ${project.year}`,
+        category: "Case Study",
+        keywords: `${project.name} ${project.slug} ${project.stack.join(" ")}`,
+        iconSrc: project.icon,
+        target: { kind: "safari" as const, slug: project.slug },
+      })),
+    ],
+    [isDark]
+  );
 
   const trimmed = query.trim();
-  const q = trimmed.toLowerCase();
-  const filtered = allItems.filter(
-    (item) =>
-      !q ||
-      item.label.toLowerCase().includes(q) ||
-      item.subtitle.toLowerCase().includes(q) ||
-      item.keywords.toLowerCase().includes(q)
-  );
+  const filtered = useMemo(() => {
+    const q = trimmed.toLowerCase();
+    if (!q) return allItems;
+    return allItems.filter(
+      (item) =>
+        item.label.toLowerCase().includes(q) ||
+        item.subtitle.toLowerCase().includes(q) ||
+        item.keywords.toLowerCase().includes(q)
+    );
+  }, [allItems, trimmed]);
 
   const runTarget = (target: IosSpotlightTarget) => {
     abortRef.current?.abort();
@@ -290,23 +301,24 @@ export function IosSpotlight({
   };
 
   return (
-    <AnimatePresence>
-      {open ? (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label="iOS Spotlight Search"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
-          onClick={() => {
-            abortRef.current?.abort();
-            onClose();
-          }}
-          className="bg-foreground/35 dark:bg-canvas/55 fixed inset-0 z-[975] flex flex-col px-3.5 pt-14 pb-6 backdrop-blur-2xl"
-        >
-          <motion.div
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence>
+        {open ? (
+          <m.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="iOS Spotlight Search"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={() => {
+              abortRef.current?.abort();
+              onClose();
+            }}
+            className="bg-foreground/35 dark:bg-canvas/55 fixed inset-0 z-[975] flex flex-col px-3.5 pt-14 pb-6 backdrop-blur-2xl"
+          >
+            <m.div
             initial={
               prefersReducedMotion
                 ? { opacity: 0 }
@@ -545,9 +557,10 @@ export function IosSpotlight({
                 </div>
               )}
             </div>
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+            </m.div>
+          </m.div>
+        ) : null}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }

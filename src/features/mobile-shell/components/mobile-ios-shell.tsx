@@ -98,15 +98,40 @@ function getMobileTimeNow() {
 }
 
 function subscribeMobileClock(onChange: () => void) {
-  cachedTime = getMobileTimeNow();
-  const id = window.setInterval(() => {
+  let timerId: number | null = null;
+
+  const syncAndSchedule = () => {
     const next = getMobileTimeNow();
     if (next !== cachedTime) {
       cachedTime = next;
       onChange();
     }
-  }, 15_000);
-  return () => window.clearInterval(id);
+    if (document.hidden) return;
+    const msUntilNextMinute = 60_000 - (Date.now() % 60_000) + 50;
+    timerId = window.setTimeout(syncAndSchedule, msUntilNextMinute);
+  };
+
+  const handleVisibilityChange = () => {
+    if (timerId !== null) {
+      window.clearTimeout(timerId);
+      timerId = null;
+    }
+    if (!document.hidden) {
+      syncAndSchedule();
+    }
+  };
+
+  cachedTime = getMobileTimeNow();
+  if (!document.hidden) {
+    const msUntilNextMinute = 60_000 - (Date.now() % 60_000) + 50;
+    timerId = window.setTimeout(syncAndSchedule, msUntilNextMinute);
+  }
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  return () => {
+    if (timerId !== null) window.clearTimeout(timerId);
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+  };
 }
 
 function getMobileClockSnapshot() {
@@ -420,7 +445,7 @@ export function MobileIosShell() {
               key={app.key}
               type="button"
               onClick={() => runAction(app.action)}
-              className="focus-visible:outline-ring flex w-[72px] flex-col items-center gap-[6px] rounded-2xl focus-visible:outline-2 active:scale-95 active:opacity-80"
+              className="focus-visible:outline-ring flex w-[72px] touch-manipulation flex-col items-center gap-[6px] rounded-2xl focus-visible:outline-2 active:scale-95 active:opacity-80"
             >
               {app.key === "calendar" ? (
                 <span
@@ -450,7 +475,7 @@ export function MobileIosShell() {
             type="button"
             onClick={() => setTheme(isDark ? "light" : "dark")}
             aria-label={`Switch to ${isDark ? "light" : "dark"} appearance`}
-            className="ios-round-glass focus-visible:outline-ring flex size-[32px] items-center justify-center rounded-full focus-visible:outline-2 active:scale-95"
+            className="ios-round-glass focus-visible:outline-ring flex size-[32px] touch-manipulation items-center justify-center rounded-full focus-visible:outline-2 active:scale-95"
           >
             {isDark ? (
               <Sun className="size-4" aria-hidden="true" />
@@ -463,7 +488,7 @@ export function MobileIosShell() {
             type="button"
             onClick={openSpotlight}
             aria-label="Open Spotlight Search and Ask Awais AI"
-            className="ios-search-pill focus-visible:outline-ring inline-flex h-[32px] items-center gap-1.5 rounded-full px-4 text-[12.5px] leading-4 font-medium focus-visible:outline-2 active:scale-95"
+            className="ios-search-pill focus-visible:outline-ring inline-flex h-[32px] touch-manipulation items-center gap-1.5 rounded-full px-4 text-[12.5px] leading-4 font-medium focus-visible:outline-2 active:scale-95"
           >
             <Search className="size-3.5" strokeWidth={2.4} aria-hidden="true" />
             <span>Search</span>
@@ -473,7 +498,7 @@ export function MobileIosShell() {
             type="button"
             onClick={() => router.push("/")}
             aria-label="Switch to Portfolio"
-            className="ios-round-glass focus-visible:outline-ring flex size-[32px] items-center justify-center rounded-full focus-visible:outline-2 active:scale-95"
+            className="ios-round-glass focus-visible:outline-ring flex size-[32px] touch-manipulation items-center justify-center rounded-full focus-visible:outline-2 active:scale-95"
           >
             <ScrollText className="size-4" aria-hidden="true" />
           </button>
@@ -495,7 +520,7 @@ export function MobileIosShell() {
               else openApp(app.app);
             }}
             aria-label={`Open ${app.label}`}
-            className="focus-visible:outline-ring rounded-[14px] transition-transform focus-visible:outline-2 active:scale-90"
+            className="focus-visible:outline-ring touch-manipulation rounded-[14px] transition-transform focus-visible:outline-2 active:scale-90"
           >
             <IosAppIcon src={app.icon} eager />
           </button>

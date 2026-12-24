@@ -2,7 +2,13 @@
 
 import * as React from "react";
 import { useEffect } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  domMax,
+  LazyMotion,
+  m,
+  useReducedMotion,
+} from "motion/react";
 import {
   IosHomeIndicator,
   IosStatusBar,
@@ -52,35 +58,40 @@ export function IosSpringSheet({
   }, [open, onClose]);
 
   return (
-    <AnimatePresence>
-      {open ? (
-        <motion.section
-          role="dialog"
-          aria-modal="true"
-          aria-label={title}
-          initial={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
-          animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
-          transition={
-            prefersReducedMotion ? { duration: 0.16 } : IOS_PUSH_SPRING
-          }
-          drag={prefersReducedMotion || disableDragDismiss ? false : "x"}
-          dragDirectionLock
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={{ left: 0, right: 0.5 }}
-          onDragEnd={(_e, info) => {
-            if (disableDragDismiss) return;
-            if (info.offset.x > 110 || info.velocity.x > 520) onClose();
-          }}
-          className="bg-window-solid text-text-primary fixed inset-0 z-[945] flex flex-col overflow-hidden"
-        >
-          <IosStatusBar time={time} onOpenControlCenter={onOpenControlCenter} />
-          <div className="relative flex min-h-0 flex-1 flex-col">
-            {children}
-          </div>
-          <IosHomeIndicator />
-        </motion.section>
-      ) : null}
-    </AnimatePresence>
+    <LazyMotion features={domMax} strict>
+      <AnimatePresence>
+        {open ? (
+          <m.section
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
+            initial={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { x: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { x: "100%" }}
+            transition={
+              prefersReducedMotion ? { duration: 0.16 } : IOS_PUSH_SPRING
+            }
+            drag={prefersReducedMotion || disableDragDismiss ? false : "x"}
+            dragDirectionLock
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={{ left: 0, right: 0.5 }}
+            onDragEnd={(_e, info) => {
+              if (disableDragDismiss) return;
+              if (info.offset.x > 110 || info.velocity.x > 520) onClose();
+            }}
+            className="bg-window-solid text-text-primary fixed inset-0 z-[945] flex flex-col overflow-hidden"
+          >
+            <IosStatusBar
+              time={time}
+              onOpenControlCenter={onOpenControlCenter}
+            />
+            <div className="relative flex min-h-0 flex-1 flex-col">
+              {children}
+            </div>
+            <IosHomeIndicator />
+          </m.section>
+        ) : null}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }

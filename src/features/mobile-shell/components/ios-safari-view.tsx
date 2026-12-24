@@ -6,7 +6,13 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  domAnimation,
+  LazyMotion,
+  m,
+  useReducedMotion,
+} from "motion/react";
 import {
   ArrowUpRight,
   BookOpen,
@@ -259,7 +265,8 @@ export function IosSafariView({
   };
 
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+    <LazyMotion features={domAnimation} strict>
+      <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
       <IosNavBar
         title={selectedProject ? selectedProject.shortName : "Case Studies"}
         backLabel={selectedProject ? "Back" : "Home"}
@@ -380,28 +387,28 @@ export function IosSafariView({
       {/* Share / Copy Feedback Toast */}
       <AnimatePresence>
         {toast ? (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             className="quicktime-hud pointer-events-none absolute bottom-[114px] left-1/2 z-20 -translate-x-1/2 rounded-full px-4 py-1.5 text-[12px] font-medium whitespace-nowrap"
           >
             {toast}
-          </motion.div>
+          </m.div>
         ) : null}
       </AnimatePresence>
 
       {/* Bookmarks / Reading List & Multi-Tab Switcher Drawers */}
       <AnimatePresence>
         {drawer ? (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setDrawer(null)}
             className="bg-foreground/30 dark:bg-canvas/55 absolute inset-0 z-30 flex items-end backdrop-blur-sm"
           >
-            <motion.div
+            <m.div
               initial={prefersReducedMotion ? { opacity: 0 } : { y: "100%" }}
               animate={prefersReducedMotion ? { opacity: 1 } : { y: 0 }}
               exit={prefersReducedMotion ? { opacity: 0 } : { y: "100%" }}
@@ -626,8 +633,8 @@ export function IosSafariView({
                   })}
                 </div>
               )}
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         ) : null}
       </AnimatePresence>
 
@@ -734,6 +741,7 @@ export function IosSafariView({
           </button>
         </div>
       </div>
-    </div>
+      </div>
+    </LazyMotion>
   );
 }

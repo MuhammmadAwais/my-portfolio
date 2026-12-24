@@ -4,7 +4,13 @@ import * as React from "react";
 import { useEffect, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  domAnimation,
+  LazyMotion,
+  m,
+  useReducedMotion,
+} from "motion/react";
 import { useTheme } from "next-themes";
 import {
   Check,
@@ -79,20 +85,21 @@ export function IosControlCenter({
   const isDark = mounted ? (resolvedTheme ?? "dark") === "dark" : true;
 
   return (
-    <AnimatePresence>
-      {open ? (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label="iOS Control Center"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.16 }}
-          onClick={onClose}
-          className="bg-foreground/35 dark:bg-canvas/55 fixed inset-0 z-[975] flex flex-col justify-start p-3 pt-12 backdrop-blur-2xl"
-        >
-          <motion.div
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence>
+        {open ? (
+          <m.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="iOS Control Center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={onClose}
+            className="bg-foreground/35 dark:bg-canvas/55 fixed inset-0 z-[975] flex flex-col justify-start p-3 pt-12 backdrop-blur-2xl"
+          >
+            <m.div
             initial={
               prefersReducedMotion
                 ? { opacity: 0 }
@@ -332,9 +339,10 @@ export function IosControlCenter({
                 />
               </span>
             </button>
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+            </m.div>
+          </m.div>
+        ) : null}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }

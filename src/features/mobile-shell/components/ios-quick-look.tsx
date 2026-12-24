@@ -3,7 +3,14 @@
 import * as React from "react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  domAnimation,
+  domMax,
+  LazyMotion,
+  m,
+  useReducedMotion,
+} from "motion/react";
 import {
   BookOpen,
   Check,
@@ -137,18 +144,19 @@ export function IosPhotoViewer({
   const isFavorite = activeItem ? favoriteIds.includes(activeItem.id) : false;
 
   return (
-    <AnimatePresence>
-      {payload && activeItem ? (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeItem.title}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
-          className="quicktime-stage-fullscreen bg-foreground dark:bg-canvas text-os-accent-foreground fixed inset-0 z-[970] flex flex-col select-none"
-        >
+    <LazyMotion features={domMax} strict>
+      <AnimatePresence>
+        {payload && activeItem ? (
+          <m.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeItem.title}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            className="quicktime-stage-fullscreen bg-foreground dark:bg-canvas text-os-accent-foreground fixed inset-0 z-[970] flex flex-col select-none"
+          >
           {/* Symmetric Collision-Proof Dark iOS Photo Top Bar */}
           <div className="quicktime-top-scrim grid h-14 shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,2.1fr)_minmax(0,1fr)] items-center gap-2 px-2.5">
             <button
@@ -186,7 +194,7 @@ export function IosPhotoViewer({
 
           {/* Center Swipeable & Zoomable Photo Stage */}
           <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-2">
-            <motion.div
+            <m.div
               key={activeItem.id}
               drag={zoomed || items.length <= 1 ? false : "x"}
               dragConstraints={{ left: 0, right: 0 }}
@@ -223,7 +231,7 @@ export function IosPhotoViewer({
                 draggable={false}
                 className="pointer-events-none object-contain"
               />
-            </motion.div>
+            </m.div>
 
             {/* Edge Navigation Chevrons */}
             {items.length > 1 && activeIndex > 0 ? (
@@ -251,14 +259,14 @@ export function IosPhotoViewer({
             {/* Subtle iOS Action Toast */}
             <AnimatePresence>
               {toast ? (
-                <motion.div
+                <m.div
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
                   className="quicktime-hud pointer-events-none absolute bottom-4 rounded-full px-4 py-1.5 text-[12px] font-medium"
                 >
                   {toast}
-                </motion.div>
+                </m.div>
               ) : null}
             </AnimatePresence>
           </div>
@@ -356,7 +364,7 @@ export function IosPhotoViewer({
           {/* Slide-Up iOS Photo Info Sheet */}
           <AnimatePresence>
             {infoOpen ? (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 120 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 120 }}
@@ -412,12 +420,13 @@ export function IosPhotoViewer({
                     <span>Open Case Study in Safari</span>
                   </button>
                 ) : null}
-              </motion.div>
+              </m.div>
             ) : null}
           </AnimatePresence>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+          </m.div>
+        ) : null}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }
 
@@ -489,18 +498,19 @@ export function IosTextViewer({ payload, onClose }: IosTextViewerProps) {
   const wordCount = fullText.trim() ? fullText.trim().split(/\s+/).length : 0;
 
   return (
-    <AnimatePresence>
-      {payload ? (
-        <motion.div
-          role="dialog"
-          aria-modal="true"
-          aria-label={payload.title}
-          initial={prefersReducedMotion ? { opacity: 0 } : { y: "100%" }}
-          animate={prefersReducedMotion ? { opacity: 1 } : { y: 0 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { y: "100%" }}
-          transition={prefersReducedMotion ? { duration: 0.16 } : APPLE_SPRING}
-          className="bg-window-solid text-text-primary fixed inset-0 z-[970] flex flex-col overflow-hidden"
-        >
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence>
+        {payload ? (
+          <m.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={payload.title}
+            initial={prefersReducedMotion ? { opacity: 0 } : { y: "100%" }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { y: "100%" }}
+            transition={prefersReducedMotion ? { duration: 0.16 } : APPLE_SPRING}
+            className="bg-window-solid text-text-primary fixed inset-0 z-[970] flex flex-col overflow-hidden"
+          >
           {/* Symmetric Collision-Proof iOS Quick Look Nav Bar */}
           <div className="border-divider bg-window-solid/95 grid h-14 shrink-0 grid-cols-[minmax(0,1fr)_minmax(0,1.9fr)_minmax(0,1fr)] items-center gap-2 border-b px-2.5 backdrop-blur-xl">
             <button
@@ -624,8 +634,9 @@ export function IosTextViewer({ payload, onClose }: IosTextViewerProps) {
               </button>
             </div>
           </div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+          </m.div>
+        ) : null}
+      </AnimatePresence>
+    </LazyMotion>
   );
 }
