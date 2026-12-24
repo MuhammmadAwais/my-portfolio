@@ -29,6 +29,9 @@ export async function generateMetadata({
   return {
     title: `${project.shortName} — Technical Case Study`,
     description: project.caseStudy.summary,
+    alternates: {
+      canonical: `/projects/${project.slug}/case-study`,
+    },
   };
 }
 
@@ -92,7 +95,7 @@ export default async function ProjectCaseStudyArticlePage({
             className="border-showcase-border mt-6 flex flex-wrap items-center justify-between gap-4 border-t pt-8"
           >
             <Link
-              href="/editorial"
+              href="/"
               className="text-showcase-ink-muted hover:text-showcase-ink inline-flex items-center gap-1.5 text-xs font-medium transition-colors"
             >
               <ArrowLeft className="size-3.5" aria-hidden="true" />
@@ -110,7 +113,7 @@ export default async function ProjectCaseStudyArticlePage({
         ) : null}
       </main>
 
-      <EditorialFooter sectionPrefix="/editorial" />
+      <EditorialFooter sectionPrefix="/" />
     </div>
   );
 }

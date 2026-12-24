@@ -2,11 +2,14 @@
 
 import * as React from "react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import {
   AnimatePresence,
-  motion,
+  domAnimation,
+  LazyMotion,
+  m,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -14,16 +17,21 @@ import {
 } from "motion/react";
 import { ArrowLeft, ArrowUpRight, Expand, Pause, Play } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import {
-  FullscreenImageInspector,
-  type InspectorSlide,
-} from "@/features/safari/components/fullscreen-image-inspector";
+import type { InspectorSlide } from "@/features/safari/components/fullscreen-image-inspector";
 import {
   getOptimizedVideoUrl,
   getVideoPosterUrl,
 } from "@/lib/media/cloudinary";
 import { cn } from "@/lib/utils";
 import type { PortfolioProject, ProjectFeatureGroup } from "@/types";
+
+const DynamicFullscreenImageInspector = dynamic(
+  () =>
+    import("@/features/safari/components/fullscreen-image-inspector").then(
+      (mod) => mod.FullscreenImageInspector
+    ),
+  { ssr: false }
+);
 
 export interface ProjectDetailShowcaseProps {
   project: PortfolioProject;
@@ -312,679 +320,672 @@ export function ProjectDetailShowcase({
   const activeReelSlide = overviewSlides[safeReelIndex];
 
   return (
-    <div className="bg-showcase-bg text-showcase-ink relative min-h-dvh w-full transition-colors duration-300 lg:grid lg:h-dvh lg:grid-cols-[290px_1fr] lg:overflow-hidden xl:grid-cols-[330px_1fr]">
-      {/* ── FLOATING TOP-RIGHT STAGE CHROME (Bare Theme Icon Only) ───────────── */}
-      <div className="fixed top-5 right-5 z-40 flex items-center lg:top-8 lg:right-9">
-        <ThemeToggle variant="bare" />
-      </div>
-
-      {/* ── LEFT FLOATING EDITORIAL COLUMN ───────────────────────────────────── */}
-      <aside className="relative z-30 flex flex-col justify-between gap-7 px-6 py-6 sm:px-9 lg:h-dvh lg:py-9 lg:pr-2 lg:pl-11">
-        {/* Top Back Navigation + 2-Line Headline */}
-        <div className="space-y-8">
-          <div className="flex items-center">
-            <Link
-              href="/"
-              className="group text-showcase-ink-muted hover:text-showcase-ink focus-visible:outline-ring inline-flex items-center gap-2 font-sans text-xs tracking-normal transition-colors focus-visible:outline-2"
-            >
-              <ArrowLeft
-                className="size-3.5 transition-transform group-hover:-translate-x-0.5"
-                aria-hidden="true"
-              />
-              <span className="text-showcase-ink font-medium">Awais</span>
-              <span className="text-showcase-ink-muted/70">/ Work</span>
-            </Link>
-          </div>
-
-          <header>
-            <h1 className="text-showcase-ink text-[30px] leading-[1.08] font-medium tracking-[-0.035em] sm:text-[34px] xl:text-[38px]">
-              <span className="block">{project.shortName}</span>
-              <span className="block">
-                {project.caseStudy.headlineLead ?? "Interactive"}{" "}
-                <em className="font-display text-showcase-accent text-[1.14em] font-normal italic">
-                  {project.caseStudy.headlineItalic ?? "showcase"}
-                </em>
-              </span>
-            </h1>
-          </header>
+    <LazyMotion features={domAnimation} strict>
+      <div className="bg-showcase-bg text-showcase-ink relative min-h-dvh w-full transition-colors duration-300 lg:grid lg:h-dvh lg:grid-cols-[290px_1fr] lg:overflow-hidden xl:grid-cols-[330px_1fr]">
+        {/* ── FLOATING TOP-RIGHT STAGE CHROME (Bare Theme Icon Only) ───────────── */}
+        <div className="fixed top-5 right-5 z-40 flex items-center lg:top-8 lg:right-9">
+          <ThemeToggle variant="bare" />
         </div>
 
-        {/* Middle Floating Serif Sub-Headings (Underline Active State) */}
-        <nav
-          aria-label="Project feature sections"
-          className="flex [scrollbar-width:none] flex-row gap-5 overflow-x-auto pb-1 lg:my-auto lg:flex-col lg:gap-5 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden"
-        >
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTabId("overview");
-              setHoveredCardId(null);
-            }}
-            aria-current={activeTabId === "overview" ? "page" : undefined}
-            className="group focus-visible:outline-ring shrink-0 cursor-pointer text-left focus-visible:outline-2"
+        {/* ── LEFT FLOATING EDITORIAL COLUMN ───────────────────────────────────── */}
+        <aside className="relative z-30 flex flex-col justify-between gap-7 px-6 py-6 sm:px-9 lg:h-dvh lg:py-9 lg:pr-2 lg:pl-11">
+          {/* Top Back Navigation + 2-Line Headline */}
+          <div className="space-y-8">
+            <div className="flex items-center">
+              <Link
+                href="/"
+                className="group text-showcase-ink-muted hover:text-showcase-ink focus-visible:outline-ring inline-flex items-center gap-2 font-sans text-xs tracking-normal transition-colors focus-visible:outline-2"
+              >
+                <ArrowLeft
+                  className="size-3.5 transition-transform group-hover:-translate-x-0.5"
+                  aria-hidden="true"
+                />
+                <span className="text-showcase-ink font-medium">Awais</span>
+                <span className="text-showcase-ink-muted/70">/ Work</span>
+              </Link>
+            </div>
+
+            <header>
+              <h1 className="text-showcase-ink text-[30px] leading-[1.08] font-medium tracking-[-0.035em] sm:text-[34px] xl:text-[38px]">
+                <span className="block">{project.shortName}</span>
+                <span className="block">
+                  {project.caseStudy.headlineLead ?? "Interactive"}{" "}
+                  <em className="font-display text-showcase-accent text-[1.14em] font-normal italic">
+                    {project.caseStudy.headlineItalic ?? "showcase"}
+                  </em>
+                </span>
+              </h1>
+            </header>
+          </div>
+
+          {/* Middle Floating Serif Sub-Headings (Underline Active State) */}
+          <nav
+            aria-label="Project feature sections"
+            className="flex [scrollbar-width:none] flex-row gap-5 overflow-x-auto pb-1 lg:my-auto lg:flex-col lg:gap-5 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden"
           >
-            <span
-              className={cn(
-                "font-display relative inline-block pb-0.5 text-[22px] leading-tight tracking-[-0.01em] transition-colors lg:text-[26px]",
-                activeTabId === "overview"
-                  ? "text-showcase-accent"
-                  : "text-showcase-ink/85 group-hover:text-showcase-ink"
-              )}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTabId("overview");
+                setHoveredCardId(null);
+              }}
+              aria-current={activeTabId === "overview" ? "page" : undefined}
+              className="group focus-visible:outline-ring shrink-0 cursor-pointer text-left focus-visible:outline-2"
             >
-              Overview
               <span
-                aria-hidden="true"
                 className={cn(
-                  "bg-showcase-accent absolute right-0 bottom-0 left-0 h-[1.5px] origin-left transition-transform duration-300 ease-out",
+                  "font-display relative inline-block pb-0.5 text-[22px] leading-tight tracking-[-0.01em] transition-colors lg:text-[26px]",
                   activeTabId === "overview"
-                    ? "scale-x-100"
-                    : "scale-x-0 group-hover:scale-x-50"
+                    ? "text-showcase-accent"
+                    : "text-showcase-ink/85 group-hover:text-showcase-ink"
                 )}
-              />
-            </span>
-            <span className="text-showcase-ink-muted mt-1 hidden max-w-[220px] text-[11.5px] leading-snug lg:block">
-              Product reel &amp; snapshot
-            </span>
-          </button>
-
-          {featureGroups.map((group) => {
-            const isActive = activeTabId === group.id;
-            return (
-              <button
-                key={group.id}
-                type="button"
-                onClick={() => {
-                  setActiveTabId(group.id);
-                  setHoveredCardId(null);
-                }}
-                aria-current={isActive ? "page" : undefined}
-                className="group focus-visible:outline-ring shrink-0 cursor-pointer text-left focus-visible:outline-2"
               >
+                Overview
                 <span
+                  aria-hidden="true"
                   className={cn(
-                    "font-display relative inline-block pb-0.5 text-[22px] leading-tight tracking-[-0.01em] transition-colors lg:text-[26px]",
-                    isActive
-                      ? "text-showcase-accent"
-                      : "text-showcase-ink/85 group-hover:text-showcase-ink"
+                    "bg-showcase-accent absolute right-0 bottom-0 left-0 h-[1.5px] origin-left transition-transform duration-300 ease-out",
+                    activeTabId === "overview"
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-50"
                   )}
-                >
-                  {group.label}
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "bg-showcase-accent absolute right-0 bottom-0 left-0 h-[1.5px] origin-left transition-transform duration-300 ease-out",
-                      isActive
-                        ? "scale-x-100"
-                        : "scale-x-0 group-hover:scale-x-50"
-                    )}
-                  />
-                </span>
-                <span className="text-showcase-ink-muted mt-1 hidden max-w-[225px] text-[11.5px] leading-snug lg:block">
-                  {group.subtitle}
-                </span>
-              </button>
-            );
-          })}
-        </nav>
-
-        {/* Bottom-Left Case Study CTA + Quiet Links */}
-        <div className="hidden space-y-4 lg:block">
-          <Link
-            href={`/projects/${project.slug}/case-study`}
-            className="group focus-visible:outline-ring inline-block focus-visible:outline-2"
-          >
-            <span className="font-display text-showcase-ink group-hover:text-showcase-accent relative inline-flex items-center gap-1.5 pb-0.5 text-[24px] leading-tight transition-colors">
-              <span>Case Study</span>
-              <ArrowUpRight
-                className="text-showcase-accent size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-              <span
-                aria-hidden="true"
-                className="bg-showcase-accent absolute right-0 bottom-0 left-0 h-px origin-left scale-x-45 transition-transform duration-300 group-hover:scale-x-100"
-              />
-            </span>
-            <span className="text-showcase-ink-muted mt-0.5 block text-[11px]">
-              Architecture, story &amp; outcomes
-            </span>
-          </Link>
-
-          <div className="text-showcase-ink-muted flex items-center gap-4 text-[11.5px]">
-            {project.liveUrl ? (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-showcase-ink transition-colors"
-              >
-                Live ↗
-              </a>
-            ) : null}
-            {project.githubUrl ? (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-showcase-ink transition-colors"
-              >
-                GitHub ↗
-              </a>
-            ) : null}
-          </div>
-        </div>
-      </aside>
-
-      {/* ── RIGHT INTERACTIVE EDITORIAL STAGE ────────────────────────────────── */}
-      <main
-        onMouseMove={handleStageMouseMove}
-        onMouseLeave={handleStageMouseLeave}
-        className="relative flex min-h-[64dvh] flex-1 flex-col justify-center overflow-hidden px-5 pt-4 pb-24 sm:px-8 lg:h-dvh lg:min-h-0 lg:p-0"
-      >
-        {/* Solid Tone-on-Tone 2-Line Staggered Italic Serif Watermark */}
-        <motion.div
-          aria-hidden="true"
-          style={
-            prefersReducedMotion ? undefined : { x: watermarkX, y: watermarkY }
-          }
-          className="pointer-events-none absolute inset-0 flex flex-col justify-center overflow-hidden px-4 select-none lg:px-8"
-        >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={bgKey}
-              initial={
-                prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 18 }
-              }
-              animate={{ opacity: 1, x: 0 }}
-              exit={
-                prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -16 }
-              }
-              transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-showcase-watermark flex flex-col leading-[0.76] font-normal tracking-[-0.03em] italic"
-            >
-              <span className="self-center pl-[14%] text-[clamp(6.8rem,18.5vw,20.5rem)] whitespace-nowrap">
-                {bgLineOne}
+                />
               </span>
-              {bgLineTwo ? (
-                <span className="-mt-[0.06em] self-start pl-[3%] text-[clamp(7.2rem,20vw,22rem)] whitespace-nowrap">
-                  {bgLineTwo}
-                </span>
-              ) : null}
-            </motion.div>
-          </AnimatePresence>
-        </motion.div>
+              <span className="text-showcase-ink-muted mt-1 hidden max-w-[220px] text-[11.5px] leading-snug lg:block">
+                Product reel &amp; snapshot
+              </span>
+            </button>
 
-        {/* STATE A: Overview Cover Composition (Hero Showreel Print + 2 Supporting Prints) */}
-        <AnimatePresence mode="wait">
-          {activeTabId === "overview" ? (
-            <motion.section
-              key="stage-overview"
-              aria-label={`${project.shortName} showreel and highlights`}
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
-              transition={{ duration: 0.32 }}
-              className="relative z-10 h-full w-full"
-            >
-              {/* Desktop Magazine Cover Composition: Hero Reel + 2 Supporting Prints */}
-              <motion.div
-                style={
-                  prefersReducedMotion
-                    ? undefined
-                    : { x: printDriftX, y: printDriftY }
-                }
-                className="relative hidden h-full w-full lg:block"
-              >
-                {/* Supporting Print 01 — Upper Right Counter-Space */}
-                {supportingSlides[0] ? (
-                  <motion.div
-                    initial={
-                      prefersReducedMotion
-                        ? { opacity: 1 }
-                        : { opacity: 0, y: 14, scale: 0.96 }
-                    }
-                    animate={{
-                      opacity:
-                        hoveredCardId && hoveredCardId !== "ov-sup-0"
-                          ? 0.38
-                          : 1,
-                      y: 0,
-                      scale: hoveredCardId === "ov-sup-0" ? 1.04 : 1,
-                    }}
-                    transition={{
-                      duration: 0.4,
-                      delay: 0.08,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    onMouseEnter={() => setHoveredCardId("ov-sup-0")}
-                    onMouseLeave={() => setHoveredCardId(null)}
-                    className={cn(
-                      "absolute top-[8%] right-[5%] w-[21%]",
-                      hoveredCardId === "ov-sup-0" ? "z-40" : "z-20"
-                    )}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => openInspector(overviewSlides, 1)}
-                      aria-label={`Inspect ${supportingSlides[0].title}`}
-                      className="showcase-print-mat focus-visible:outline-ring block w-full cursor-pointer rounded-[5px] text-left transition-transform focus-visible:outline-2"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px]">
-                        <Image
-                          src={supportingSlides[0].image}
-                          alt={supportingSlides[0].title}
-                          fill
-                          sizes="22vw"
-                          className="object-cover object-top"
-                        />
-                      </div>
-                    </button>
-                  </motion.div>
-                ) : null}
-
-                {/* Supporting Print 02 — Lower Left Counter-Space */}
-                {supportingSlides[1] ? (
-                  <motion.div
-                    initial={
-                      prefersReducedMotion
-                        ? { opacity: 1 }
-                        : { opacity: 0, y: 16, scale: 0.96 }
-                    }
-                    animate={{
-                      opacity:
-                        hoveredCardId && hoveredCardId !== "ov-sup-1"
-                          ? 0.38
-                          : 1,
-                      y: 0,
-                      scale: hoveredCardId === "ov-sup-1" ? 1.04 : 1,
-                    }}
-                    transition={{
-                      duration: 0.42,
-                      delay: 0.14,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    onMouseEnter={() => setHoveredCardId("ov-sup-1")}
-                    onMouseLeave={() => setHoveredCardId(null)}
-                    className={cn(
-                      "absolute bottom-[11%] left-[4%] w-[22%]",
-                      hoveredCardId === "ov-sup-1" ? "z-40" : "z-20"
-                    )}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => openInspector(overviewSlides, 2)}
-                      aria-label={`Inspect ${supportingSlides[1].title}`}
-                      className="showcase-print-mat focus-visible:outline-ring block w-full cursor-pointer rounded-[5px] text-left transition-transform focus-visible:outline-2"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px]">
-                        <Image
-                          src={supportingSlides[1].image}
-                          alt={supportingSlides[1].title}
-                          fill
-                          sizes="23vw"
-                          className="object-cover object-top"
-                        />
-                      </div>
-                    </button>
-                  </motion.div>
-                ) : null}
-
-                {/* Primary Hero Showreel Print — Centered Over Counter-Space (Leaves Both Watermark Words Visible) */}
-                <motion.div
-                  initial={
-                    prefersReducedMotion
-                      ? { opacity: 1 }
-                      : { opacity: 0, y: 14, scale: 0.97 }
-                  }
-                  animate={{
-                    opacity:
-                      hoveredCardId && hoveredCardId !== "ov-hero" ? 0.55 : 1,
-                    y: 0,
-                    scale: 1,
+            {featureGroups.map((group) => {
+              const isActive = activeTabId === group.id;
+              return (
+                <button
+                  key={group.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveTabId(group.id);
+                    setHoveredCardId(null);
                   }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  onMouseEnter={() => setHoveredCardId("ov-hero")}
-                  onMouseLeave={() => setHoveredCardId(null)}
-                  className="absolute top-[26%] left-[24%] z-30 w-[46%]"
+                  aria-current={isActive ? "page" : undefined}
+                  className="group focus-visible:outline-ring shrink-0 cursor-pointer text-left focus-visible:outline-2"
                 >
-                  <div className="group showcase-print-mat rounded-[6px]">
-                    <div className="relative aspect-video w-full overflow-hidden rounded-[3px]">
-                      {walkthroughSrc ? (
-                        <video
-                          src={walkthroughSrc}
-                          poster={posterUrl}
-                          controls
-                          playsInline
-                          className="h-full w-full object-cover"
-                        >
-                          {project.walkthroughCaptionsUrl ? (
-                            <track
-                              kind="captions"
-                              src={project.walkthroughCaptionsUrl}
-                              srcLang="en"
-                              label="English"
-                            />
-                          ) : null}
-                        </video>
-                      ) : activeReelSlide ? (
-                        <div className="relative h-full w-full overflow-hidden">
-                          <AnimatePresence mode="wait">
-                            <motion.div
-                              key={activeReelSlide.id}
-                              initial={
-                                prefersReducedMotion
-                                  ? { opacity: 1 }
-                                  : { opacity: 0 }
-                              }
-                              animate={{ opacity: 1 }}
-                              exit={
-                                prefersReducedMotion
-                                  ? { opacity: 0 }
-                                  : { opacity: 0 }
-                              }
-                              transition={{ duration: 0.55 }}
-                              className="relative h-full w-full"
-                            >
-                              <Image
-                                src={activeReelSlide.image}
-                                alt={activeReelSlide.title}
-                                fill
-                                priority
-                                sizes="48vw"
-                                className={cn(
-                                  "object-cover object-top",
-                                  !reelPaused && "animate-showcase-ken-burns"
-                                )}
-                              />
-                            </motion.div>
-                          </AnimatePresence>
+                  <span
+                    className={cn(
+                      "font-display relative inline-block pb-0.5 text-[22px] leading-tight tracking-[-0.01em] transition-colors lg:text-[26px]",
+                      isActive
+                        ? "text-showcase-accent"
+                        : "text-showcase-ink/85 group-hover:text-showcase-ink"
+                    )}
+                  >
+                    {group.label}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "bg-showcase-accent absolute right-0 bottom-0 left-0 h-[1.5px] origin-left transition-transform duration-300 ease-out",
+                        isActive
+                          ? "scale-x-100"
+                          : "scale-x-0 group-hover:scale-x-50"
+                      )}
+                    />
+                  </span>
+                  <span className="text-showcase-ink-muted mt-1 hidden max-w-[225px] text-[11.5px] leading-snug lg:block">
+                    {group.subtitle}
+                  </span>
+                </button>
+              );
+            })}
+          </nav>
 
-                          <div className="absolute right-2.5 bottom-2.5 flex items-center gap-1.5 opacity-0 transition-opacity group-hover:opacity-100">
-                            <button
-                              type="button"
-                              onClick={() => setReelPaused((p) => !p)}
-                              aria-label={
-                                reelPaused ? "Resume reel" : "Pause reel"
-                              }
-                              className="border-showcase-border bg-showcase-surface/90 text-showcase-ink hover:border-showcase-accent flex size-7 items-center justify-center rounded-full border backdrop-blur-md transition-colors"
-                            >
-                              {reelPaused ? (
-                                <Play className="size-3" aria-hidden="true" />
-                              ) : (
-                                <Pause className="size-3" aria-hidden="true" />
-                              )}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                openInspector(overviewSlides, safeReelIndex)
-                              }
-                              aria-label="Inspect showreel fullscreen"
-                              className="border-showcase-border bg-showcase-surface/90 text-showcase-ink hover:border-showcase-accent flex size-7 items-center justify-center rounded-full border backdrop-blur-md transition-colors"
-                            >
-                              <Expand className="size-3" aria-hidden="true" />
-                            </button>
-                          </div>
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-
-                  {/* Hairline Reel Ticks Only (Zero Text Below Video) */}
-                  {activeReelSlide && !walkthroughSrc ? (
-                    <div className="mt-2.5 flex items-center justify-end gap-1.5 px-0.5">
-                      {overviewSlides.map((slide, idx) => (
-                        <button
-                          key={slide.id}
-                          type="button"
-                          onClick={() => setReelIndex(idx)}
-                          aria-label={`Jump to ${slide.title}`}
-                          className={cn(
-                            "h-[2px] cursor-pointer transition-all",
-                            idx === safeReelIndex
-                              ? "bg-showcase-accent w-6"
-                              : "bg-showcase-border hover:bg-showcase-ink-muted w-2.5"
-                          )}
-                        />
-                      ))}
-                    </div>
-                  ) : null}
-                </motion.div>
-              </motion.div>
-
-              {/* Mobile Overview Reel */}
-              <div className="mx-auto w-full max-w-xl space-y-3 lg:hidden">
-                <div className="showcase-print-mat rounded-[6px]">
-                  <div className="relative aspect-video w-full overflow-hidden rounded-[3px]">
-                    {walkthroughSrc ? (
-                      <video
-                        src={walkthroughSrc}
-                        poster={posterUrl}
-                        controls
-                        playsInline
-                        className="h-full w-full object-cover"
-                      />
-                    ) : activeReelSlide ? (
-                      <Image
-                        src={activeReelSlide.image}
-                        alt={activeReelSlide.title}
-                        fill
-                        priority
-                        sizes="92vw"
-                        className="object-cover object-top"
-                      />
-                    ) : null}
-                  </div>
-                </div>
-              </div>
-            </motion.section>
-          ) : activeGroup ? (
-            /* STATE B: Unified Counter-Space Feature Prints + Hover Hairline Callout */
-            <motion.section
-              key={`stage-${activeGroup.id}`}
-              aria-label={`${activeGroup.label} interface gallery`}
-              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
-              transition={{ duration: 0.28 }}
-              className="relative z-10 h-full w-full"
+          {/* Bottom-Left Case Study CTA + Quiet Links */}
+          <div className="hidden space-y-4 lg:block">
+            <Link
+              href={`/projects/${project.slug}/case-study`}
+              className="group focus-visible:outline-ring inline-block focus-visible:outline-2"
             >
-              <motion.div
-                style={
-                  prefersReducedMotion
-                    ? undefined
-                    : { x: printDriftX, y: printDriftY }
-                }
-                className="relative hidden h-full w-full lg:block"
-              >
-                {activeGroup.slides.map((slide, idx) => {
-                  const slot = resolveDesktopSlot(
-                    idx,
-                    activeGroup.slides.length
-                  );
-                  const isHovered = hoveredCardId === slide.id;
-                  const isDimmed =
-                    hoveredCardId !== null && hoveredCardId !== slide.id;
+              <span className="font-display text-showcase-ink group-hover:text-showcase-accent relative inline-flex items-center gap-1.5 pb-0.5 text-[24px] leading-tight transition-colors">
+                <span>Case Study</span>
+                <ArrowUpRight
+                  className="text-showcase-accent size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+                <span
+                  aria-hidden="true"
+                  className="bg-showcase-accent absolute right-0 bottom-0 left-0 h-px origin-left scale-x-45 transition-transform duration-300 group-hover:scale-x-100"
+                />
+              </span>
+              <span className="text-showcase-ink-muted mt-0.5 block text-[11px]">
+                Architecture, story &amp; outcomes
+              </span>
+            </Link>
 
-                  return (
-                    <motion.div
-                      key={slide.id}
+            <div className="text-showcase-ink-muted flex items-center gap-4 text-[11.5px]">
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-showcase-ink transition-colors"
+                >
+                  Live ↗
+                </a>
+              ) : null}
+              {project.githubUrl ? (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-showcase-ink transition-colors"
+                >
+                  GitHub ↗
+                </a>
+              ) : null}
+            </div>
+          </div>
+        </aside>
+
+        {/* ── RIGHT INTERACTIVE EDITORIAL STAGE ────────────────────────────────── */}
+        <main
+          onMouseMove={handleStageMouseMove}
+          onMouseLeave={handleStageMouseLeave}
+          className="relative flex min-h-[64dvh] flex-1 flex-col justify-center overflow-hidden px-5 pt-4 pb-24 sm:px-8 lg:h-dvh lg:min-h-0 lg:p-0"
+        >
+          {/* Solid Tone-on-Tone 2-Line Staggered Italic Serif Watermark */}
+          <m.div
+            aria-hidden="true"
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { x: watermarkX, y: watermarkY }
+            }
+            className="pointer-events-none absolute inset-0 flex flex-col justify-center overflow-hidden px-4 select-none lg:px-8"
+          >
+            <AnimatePresence mode="wait">
+              <m.div
+                key={bgKey}
+                initial={
+                  prefersReducedMotion ? { opacity: 1 } : { opacity: 0, x: 18 }
+                }
+                animate={{ opacity: 1, x: 0 }}
+                exit={
+                  prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -16 }
+                }
+                transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
+                className="font-display text-showcase-watermark flex flex-col leading-[0.76] font-normal tracking-[-0.03em] italic"
+              >
+                <span className="self-center pl-[14%] text-[clamp(6.8rem,18.5vw,20.5rem)] whitespace-nowrap">
+                  {bgLineOne}
+                </span>
+                {bgLineTwo ? (
+                  <span className="-mt-[0.06em] self-start pl-[3%] text-[clamp(7.2rem,20vw,22rem)] whitespace-nowrap">
+                    {bgLineTwo}
+                  </span>
+                ) : null}
+              </m.div>
+            </AnimatePresence>
+          </m.div>
+
+          {/* STATE A: Overview Cover Composition (Hero Showreel Print + 2 Supporting Prints) */}
+          <AnimatePresence mode="wait">
+            {activeTabId === "overview" ? (
+              <m.section
+                key="stage-overview"
+                aria-label={`${project.shortName} showreel and highlights`}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+                transition={{ duration: 0.32 }}
+                className="relative z-10 h-full w-full"
+              >
+                {/* Unified Responsive Magazine Cover Composition (Single Priority LCP Print) */}
+                <m.div
+                  style={
+                    prefersReducedMotion
+                      ? undefined
+                      : { x: printDriftX, y: printDriftY }
+                  }
+                  className="relative h-full w-full"
+                >
+                  {/* Supporting Print 01 — Upper Right Counter-Space (Desktop Only) */}
+                  {supportingSlides[0] ? (
+                    <m.div
                       initial={
                         prefersReducedMotion
                           ? { opacity: 1 }
-                          : { opacity: 0, y: 18, scale: 0.96 }
+                          : { opacity: 0, y: 14, scale: 0.96 }
                       }
                       animate={{
-                        opacity: isDimmed ? 0.34 : 1,
+                        opacity:
+                          hoveredCardId && hoveredCardId !== "ov-sup-0"
+                            ? 0.38
+                            : 1,
                         y: 0,
-                        scale: isHovered ? 1.04 : 1,
+                        scale: hoveredCardId === "ov-sup-0" ? 1.04 : 1,
                       }}
                       transition={{
-                        duration: 0.38,
-                        delay: isDimmed || isHovered ? 0 : idx * 0.06,
+                        duration: 0.4,
+                        delay: 0.08,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      onMouseEnter={() => setHoveredCardId(slide.id)}
+                      onMouseEnter={() => setHoveredCardId("ov-sup-0")}
                       onMouseLeave={() => setHoveredCardId(null)}
                       className={cn(
-                        "absolute",
-                        slot.wrapperClass,
-                        isHovered ? "z-40" : "z-20"
+                        "absolute top-[8%] right-[5%] hidden w-[21%] lg:block",
+                        hoveredCardId === "ov-sup-0" ? "z-40" : "z-20"
                       )}
                     >
                       <button
                         type="button"
-                        onClick={() =>
-                          openInspector(activeGroupInspectorSlides, idx)
-                        }
-                        onFocus={() => setHoveredCardId(slide.id)}
-                        onBlur={() => setHoveredCardId(null)}
-                        aria-label={`Inspect ${slide.title} fullscreen`}
-                        className="showcase-print-mat focus-visible:outline-ring block w-full cursor-pointer rounded-[5px] text-left transition-colors focus-visible:outline-2"
+                        onClick={() => openInspector(overviewSlides, 1)}
+                        aria-label={`Inspect ${supportingSlides[0].title}`}
+                        className="showcase-print-mat focus-visible:outline-ring block w-full cursor-pointer rounded-[5px] text-left transition-transform focus-visible:outline-2"
                       >
                         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px]">
                           <Image
-                            src={slide.image}
-                            alt={slide.title}
+                            src={supportingSlides[0].image}
+                            alt={supportingSlides[0].title}
                             fill
-                            sizes="30vw"
+                            loading="lazy"
+                            sizes="22vw"
                             className="object-cover object-top"
                           />
                         </div>
                       </button>
+                    </m.div>
+                  ) : null}
 
-                      {/* Architectural Hover Linear Callout Bar */}
-                      <div
-                        aria-hidden={!isHovered}
+                  {/* Supporting Print 02 — Lower Left Counter-Space (Desktop Only) */}
+                  {supportingSlides[1] ? (
+                    <m.div
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 1 }
+                          : { opacity: 0, y: 16, scale: 0.96 }
+                      }
+                      animate={{
+                        opacity:
+                          hoveredCardId && hoveredCardId !== "ov-sup-1"
+                            ? 0.38
+                            : 1,
+                        y: 0,
+                        scale: hoveredCardId === "ov-sup-1" ? 1.04 : 1,
+                      }}
+                      transition={{
+                        duration: 0.42,
+                        delay: 0.14,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                      onMouseEnter={() => setHoveredCardId("ov-sup-1")}
+                      onMouseLeave={() => setHoveredCardId(null)}
+                      className={cn(
+                        "absolute bottom-[11%] left-[4%] hidden w-[22%] lg:block",
+                        hoveredCardId === "ov-sup-1" ? "z-40" : "z-20"
+                      )}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => openInspector(overviewSlides, 2)}
+                        aria-label={`Inspect ${supportingSlides[1].title}`}
+                        className="showcase-print-mat focus-visible:outline-ring block w-full cursor-pointer rounded-[5px] text-left transition-transform focus-visible:outline-2"
+                      >
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px]">
+                          <Image
+                            src={supportingSlides[1].image}
+                            alt={supportingSlides[1].title}
+                            fill
+                            loading="lazy"
+                            sizes="23vw"
+                            className="object-cover object-top"
+                          />
+                        </div>
+                      </button>
+                    </m.div>
+                  ) : null}
+
+                  {/* Single Responsive Primary Hero Showreel Print (Mobile & Desktop) */}
+                  <m.div
+                    initial={
+                      prefersReducedMotion
+                        ? { opacity: 1 }
+                        : { opacity: 0, y: 14, scale: 0.97 }
+                    }
+                    animate={{
+                      opacity:
+                        hoveredCardId && hoveredCardId !== "ov-hero" ? 0.55 : 1,
+                      y: 0,
+                      scale: 1,
+                    }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    onMouseEnter={() => setHoveredCardId("ov-hero")}
+                    onMouseLeave={() => setHoveredCardId(null)}
+                    className="relative z-30 mx-auto w-full max-w-xl lg:absolute lg:top-[26%] lg:left-[24%] lg:mx-0 lg:w-[46%] lg:max-w-none"
+                  >
+                    <div className="group showcase-print-mat rounded-[6px]">
+                      <div className="relative aspect-video w-full overflow-hidden rounded-[3px]">
+                        {walkthroughSrc ? (
+                          <video
+                            src={walkthroughSrc}
+                            poster={posterUrl}
+                            width={1280}
+                            height={720}
+                            preload="none"
+                            controls
+                            playsInline
+                            className="h-full w-full object-cover"
+                          >
+                            {project.walkthroughCaptionsUrl ? (
+                              <track
+                                kind="captions"
+                                src={project.walkthroughCaptionsUrl}
+                                srcLang="en"
+                                label="English"
+                              />
+                            ) : null}
+                          </video>
+                        ) : activeReelSlide ? (
+                          <div className="relative h-full w-full overflow-hidden">
+                            <AnimatePresence mode="wait">
+                              <m.div
+                                key={activeReelSlide.id}
+                                initial={
+                                  prefersReducedMotion
+                                    ? { opacity: 1 }
+                                    : { opacity: 0 }
+                                }
+                                animate={{ opacity: 1 }}
+                                exit={
+                                  prefersReducedMotion
+                                    ? { opacity: 0 }
+                                    : { opacity: 0 }
+                                }
+                                transition={{ duration: 0.55 }}
+                                className="relative h-full w-full"
+                              >
+                                <Image
+                                  src={activeReelSlide.image}
+                                  alt={activeReelSlide.title}
+                                  fill
+                                  priority
+                                  fetchPriority="high"
+                                  sizes="(max-width: 1023px) 92vw, 48vw"
+                                  className={cn(
+                                    "object-cover object-top",
+                                    !reelPaused && "animate-showcase-ken-burns"
+                                  )}
+                                />
+                              </m.div>
+                            </AnimatePresence>
+
+                            <div className="absolute right-2.5 bottom-2.5 hidden items-center gap-1.5 opacity-0 transition-opacity group-hover:opacity-100 lg:flex">
+                              <button
+                                type="button"
+                                onClick={() => setReelPaused((p) => !p)}
+                                aria-label={
+                                  reelPaused ? "Resume reel" : "Pause reel"
+                                }
+                                className="border-showcase-border bg-showcase-surface/90 text-showcase-ink hover:border-showcase-accent flex size-7 items-center justify-center rounded-full border backdrop-blur-md transition-colors"
+                              >
+                                {reelPaused ? (
+                                  <Play className="size-3" aria-hidden="true" />
+                                ) : (
+                                  <Pause
+                                    className="size-3"
+                                    aria-hidden="true"
+                                  />
+                                )}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  openInspector(overviewSlides, safeReelIndex)
+                                }
+                                aria-label="Inspect showreel fullscreen"
+                                className="border-showcase-border bg-showcase-surface/90 text-showcase-ink hover:border-showcase-accent flex size-7 items-center justify-center rounded-full border backdrop-blur-md transition-colors"
+                              >
+                                <Expand className="size-3" aria-hidden="true" />
+                              </button>
+                            </div>
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
+
+                    {/* Hairline Reel Ticks Only (Zero Text Below Video) */}
+                    {activeReelSlide && !walkthroughSrc ? (
+                      <div className="mt-2.5 hidden items-center justify-end gap-1.5 px-0.5 lg:flex">
+                        {overviewSlides.map((slide, idx) => (
+                          <button
+                            key={slide.id}
+                            type="button"
+                            onClick={() => setReelIndex(idx)}
+                            aria-label={`Jump to ${slide.title}`}
+                            className={cn(
+                              "h-[2px] cursor-pointer transition-all",
+                              idx === safeReelIndex
+                                ? "bg-showcase-accent w-6"
+                                : "bg-showcase-border hover:bg-showcase-ink-muted w-2.5"
+                            )}
+                          />
+                        ))}
+                      </div>
+                    ) : null}
+                  </m.div>
+                </m.div>
+              </m.section>
+            ) : activeGroup ? (
+              /* STATE B: Unified Counter-Space Feature Prints + Hover Hairline Callout */
+              <m.section
+                key={`stage-${activeGroup.id}`}
+                aria-label={`${activeGroup.label} interface gallery`}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+                transition={{ duration: 0.28 }}
+                className="relative z-10 h-full w-full"
+              >
+                <m.div
+                  style={
+                    prefersReducedMotion
+                      ? undefined
+                      : { x: printDriftX, y: printDriftY }
+                  }
+                  className="relative hidden h-full w-full lg:block"
+                >
+                  {activeGroup.slides.map((slide, idx) => {
+                    const slot = resolveDesktopSlot(
+                      idx,
+                      activeGroup.slides.length
+                    );
+                    const isHovered = hoveredCardId === slide.id;
+                    const isDimmed =
+                      hoveredCardId !== null && hoveredCardId !== slide.id;
+
+                    return (
+                      <m.div
+                        key={slide.id}
+                        initial={
+                          prefersReducedMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, y: 18, scale: 0.96 }
+                        }
+                        animate={{
+                          opacity: isDimmed ? 0.34 : 1,
+                          y: 0,
+                          scale: isHovered ? 1.04 : 1,
+                        }}
+                        transition={{
+                          duration: 0.38,
+                          delay: isDimmed || isHovered ? 0 : idx * 0.06,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        onMouseEnter={() => setHoveredCardId(slide.id)}
+                        onMouseLeave={() => setHoveredCardId(null)}
                         className={cn(
-                          "pointer-events-none absolute top-[45%] z-50 flex -translate-y-1/2 items-center transition-opacity duration-200",
-                          slot.calloutSide === "right"
-                            ? "left-full flex-row"
-                            : "right-full flex-row-reverse",
-                          isHovered ? "opacity-100" : "opacity-0"
+                          "absolute",
+                          slot.wrapperClass,
+                          isHovered ? "z-40" : "z-20"
                         )}
                       >
-                        <span
-                          className={cn(
-                            "bg-showcase-accent ring-showcase-bg size-1.5 shrink-0 rounded-full ring-2 transition-transform duration-200",
-                            slot.calloutSide === "right"
-                              ? "-ml-[3px]"
-                              : "-mr-[3px]",
-                            isHovered ? "scale-100" : "scale-0"
-                          )}
-                        />
-                        <span
-                          className={cn(
-                            "bg-showcase-accent h-px w-8 shrink-0 transition-transform duration-300 ease-out xl:w-11",
-                            slot.calloutSide === "right"
-                              ? "origin-left"
-                              : "origin-right",
-                            isHovered ? "scale-x-100" : "scale-x-0"
-                          )}
-                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openInspector(activeGroupInspectorSlides, idx)
+                          }
+                          onFocus={() => setHoveredCardId(slide.id)}
+                          onBlur={() => setHoveredCardId(null)}
+                          aria-label={`Inspect ${slide.title} fullscreen`}
+                          className="showcase-print-mat focus-visible:outline-ring block w-full cursor-pointer rounded-[5px] text-left transition-colors focus-visible:outline-2"
+                        >
+                          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px]">
+                            <Image
+                              src={slide.image}
+                              alt={slide.title}
+                              fill
+                              loading="lazy"
+                              sizes="30vw"
+                              className="object-cover object-top"
+                            />
+                          </div>
+                        </button>
+
+                        {/* Architectural Hover Linear Callout Bar */}
                         <div
+                          aria-hidden={!isHovered}
                           className={cn(
-                            "border-showcase-border bg-showcase-surface/96 showcase-card-frame w-52 rounded-[6px] border px-3.5 py-2.5 backdrop-blur-xl transition-all duration-300 xl:w-60",
-                            isHovered
-                              ? "translate-x-0 opacity-100"
-                              : slot.calloutSide === "right"
-                                ? "-translate-x-2 opacity-0"
-                                : "translate-x-2 opacity-0"
+                            "pointer-events-none absolute top-[45%] z-50 flex -translate-y-1/2 items-center transition-opacity duration-200",
+                            slot.calloutSide === "right"
+                              ? "left-full flex-row"
+                              : "right-full flex-row-reverse",
+                            isHovered ? "opacity-100" : "opacity-0"
                           )}
                         >
-                          <span className="text-showcase-accent block font-mono text-[10px] font-semibold tracking-wider uppercase">
-                            {slide.calloutTag}
-                          </span>
-                          <p className="text-showcase-ink mt-0.5 text-xs font-semibold">
-                            {slide.title}
-                          </p>
-                          <p className="text-showcase-ink-secondary mt-1 text-[11px] leading-relaxed">
-                            {slide.calloutNote}
-                          </p>
+                          <span
+                            className={cn(
+                              "bg-showcase-accent ring-showcase-bg size-1.5 shrink-0 rounded-full ring-2 transition-transform duration-200",
+                              slot.calloutSide === "right"
+                                ? "-ml-[3px]"
+                                : "-mr-[3px]",
+                              isHovered ? "scale-100" : "scale-0"
+                            )}
+                          />
+                          <span
+                            className={cn(
+                              "bg-showcase-accent h-px w-8 shrink-0 transition-transform duration-300 ease-out xl:w-11",
+                              slot.calloutSide === "right"
+                                ? "origin-left"
+                                : "origin-right",
+                              isHovered ? "scale-x-100" : "scale-x-0"
+                            )}
+                          />
+                          <div
+                            className={cn(
+                              "border-showcase-border bg-showcase-surface/96 showcase-card-frame w-52 rounded-[6px] border px-3.5 py-2.5 backdrop-blur-xl transition-all duration-300 xl:w-60",
+                              isHovered
+                                ? "translate-x-0 opacity-100"
+                                : slot.calloutSide === "right"
+                                  ? "-translate-x-2 opacity-0"
+                                  : "translate-x-2 opacity-0"
+                            )}
+                          >
+                            <span className="text-showcase-accent block font-mono text-[10px] font-semibold tracking-wider uppercase">
+                              {slide.calloutTag}
+                            </span>
+                            <p className="text-showcase-ink mt-0.5 text-xs font-semibold">
+                              {slide.title}
+                            </p>
+                            <p className="text-showcase-ink-secondary mt-1 text-[11px] leading-relaxed">
+                              {slide.calloutNote}
+                            </p>
+                          </div>
                         </div>
+                      </m.div>
+                    );
+                  })}
+                </m.div>
+
+                {/* Mobile / Tablet Pure Print Staggered Gallery (Zero Text Below Prints) */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
+                  {activeGroup.slides.map((slide, idx) => (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() =>
+                        openInspector(activeGroupInspectorSlides, idx)
+                      }
+                      aria-label={`Inspect ${slide.title} fullscreen`}
+                      className={cn(
+                        "showcase-print-mat focus-visible:outline-ring rounded-[6px] text-left transition-transform focus-visible:outline-2 active:scale-[0.99]",
+                        idx % 2 === 1 && "sm:mt-6"
+                      )}
+                    >
+                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px]">
+                        <Image
+                          src={slide.image}
+                          alt={slide.title}
+                          fill
+                          loading="lazy"
+                          sizes="(max-width: 640px) 92vw, 46vw"
+                          className="object-cover object-top"
+                        />
                       </div>
-                    </motion.div>
-                  );
-                })}
-              </motion.div>
+                    </button>
+                  ))}
+                </div>
+              </m.section>
+            ) : null}
+          </AnimatePresence>
 
-              {/* Mobile / Tablet Pure Print Staggered Gallery (Zero Text Below Prints) */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
-                {activeGroup.slides.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() =>
-                      openInspector(activeGroupInspectorSlides, idx)
-                    }
-                    aria-label={`Inspect ${slide.title} fullscreen`}
-                    className={cn(
-                      "showcase-print-mat focus-visible:outline-ring rounded-[6px] text-left transition-transform focus-visible:outline-2 active:scale-[0.99]",
-                      idx % 2 === 1 && "sm:mt-6"
-                    )}
-                  >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px]">
-                      <Image
-                        src={slide.image}
-                        alt={slide.title}
-                        fill
-                        sizes="(max-width: 640px) 92vw, 46vw"
-                        className="object-cover object-top"
-                      />
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </motion.section>
-          ) : null}
-        </AnimatePresence>
+          {/* Quiet Bottom-Right Project Switcher (Prev · Next, kept clear of bottom edge) */}
+          <div className="text-showcase-ink-muted pointer-events-auto absolute right-9 bottom-7 z-30 hidden items-center gap-3 text-xs lg:flex">
+            {prevProject ? (
+              <Link
+                href={`/projects/${prevProject.slug}`}
+                className="hover:text-showcase-ink transition-colors"
+              >
+                ← {prevProject.shortName}
+              </Link>
+            ) : null}
+            {prevProject && nextProject ? (
+              <span className="opacity-40">·</span>
+            ) : null}
+            {nextProject ? (
+              <Link
+                href={`/projects/${nextProject.slug}`}
+                className="hover:text-showcase-ink transition-colors"
+              >
+                {nextProject.shortName} →
+              </Link>
+            ) : null}
+          </div>
+        </main>
 
-        {/* Quiet Bottom-Right Project Switcher (Prev · Next, kept clear of bottom edge) */}
-        <div className="text-showcase-ink-muted pointer-events-auto absolute right-9 bottom-7 z-30 hidden items-center gap-3 text-xs lg:flex">
-          {prevProject ? (
-            <Link
-              href={`/projects/${prevProject.slug}`}
-              className="hover:text-showcase-ink transition-colors"
-            >
-              ← {prevProject.shortName}
-            </Link>
-          ) : null}
-          {prevProject && nextProject ? (
-            <span className="opacity-40">·</span>
-          ) : null}
-          {nextProject ? (
-            <Link
-              href={`/projects/${nextProject.slug}`}
-              className="hover:text-showcase-ink transition-colors"
-            >
-              {nextProject.shortName} →
-            </Link>
-          ) : null}
+        {/* Mobile Sticky Bottom Bar -> Case Study */}
+        <div className="border-showcase-border bg-showcase-bg/92 fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t px-5 py-3 backdrop-blur-xl lg:hidden">
+          <span className="text-showcase-ink-muted text-xs">
+            Architecture, story &amp; outcomes
+          </span>
+          <Link
+            href={`/projects/${project.slug}/case-study`}
+            className="font-display text-showcase-accent inline-flex items-center gap-1 text-lg underline underline-offset-4"
+          >
+            <span>Case Study</span>
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
-      </main>
 
-      {/* Mobile Sticky Bottom Bar -> Case Study */}
-      <div className="border-showcase-border bg-showcase-bg/92 fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t px-5 py-3 backdrop-blur-xl lg:hidden">
-        <span className="text-showcase-ink-muted text-xs">
-          Architecture, story &amp; outcomes
-        </span>
-        <Link
-          href={`/projects/${project.slug}/case-study`}
-          className="font-display text-showcase-accent inline-flex items-center gap-1 text-lg underline underline-offset-4"
-        >
-          <span>Case Study</span>
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </Link>
+        {/* Fullscreen Image Inspector (Loaded Strictly When Opened) */}
+        {inspectorState.open ? (
+          <DynamicFullscreenImageInspector
+            key={inspectorState.key}
+            isOpen={inspectorState.open}
+            projectName={project.shortName}
+            slides={inspectorState.slides}
+            initialIndex={inspectorState.initialIndex}
+            onClose={() =>
+              setInspectorState((prev) => ({ ...prev, open: false }))
+            }
+          />
+        ) : null}
       </div>
-
-      {/* Fullscreen Image Inspector */}
-      <FullscreenImageInspector
-        key={inspectorState.key}
-        isOpen={inspectorState.open}
-        projectName={project.shortName}
-        slides={inspectorState.slides}
-        initialIndex={inspectorState.initialIndex}
-        onClose={() => setInspectorState((prev) => ({ ...prev, open: false }))}
-      />
-    </div>
+    </LazyMotion>
   );
 }

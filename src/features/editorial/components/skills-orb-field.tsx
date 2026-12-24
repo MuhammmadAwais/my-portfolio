@@ -3,6 +3,7 @@
 import * as React from "react";
 import {
   Suspense,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -11,7 +12,7 @@ import {
 import Image from "next/image";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Decal, useTexture } from "@react-three/drei";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useTheme } from "next-themes";
 import type * as THREE from "three";
 import { Scene3DBoundary } from "@/components/ui/scene-3d-boundary";
@@ -452,13 +453,28 @@ function StaticOrbFallback({
   );
 }
 
+function SkillsOrbDisposalGuard() {
+  const gl = useThree((s) => s.gl);
+
+  useEffect(() => {
+    return () => {
+      try {
+        gl.renderLists.dispose();
+        gl.dispose();
+      } catch {
+        // Context already released
+      }
+    };
+  }, [gl]);
+
+  return null;
+}
+
 /**
  * Single-Canvas 3D Magnetic Repulsion & Spring-Collision Skill Orbs Arena:
  * - Strictly 1 WebGL `<Canvas>` for all 14 faceted icosahedron skill orbs
- * - Cursor acts as an invisible 3D magnet repelling nearby orbs with organic
- *   3D spin, elastic orb-to-orb collisions, and smooth Hooke's Law spring return
- * - Zero rectangular proficiency box — paired strictly with a whisper-quiet
- *   single-line luxury hover caption beneath the stage
+ * - Pauses WebGL loop when scrolled offscreen via `IntersectionObserver` and
+ *   disposes renderer resources on route unmount
  */
 export function SkillsOrbField({ activeDomain = null }: SkillsOrbFieldProps) {
   const { resolvedTheme } = useTheme();
@@ -469,9 +485,25 @@ export function SkillsOrbField({ activeDomain = null }: SkillsOrbFieldProps) {
   );
   const isLight = mounted && resolvedTheme === "light";
 
+  const stageRef = useRef<HTMLDivElement>(null);
   const pointerActiveRef = useRef(false);
+  const [inView, setInView] = useState(true);
   const [hoveredOrb, setHoveredOrb] = useState<SkillOrbItem | null>(null);
   const [pinnedOrb, setPinnedOrb] = useState<SkillOrbItem | null>(null);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.some((entry) => entry.isIntersecting);
+        setInView(visible);
+      },
+      { rootMargin: "120px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const displayedOrb = hoveredOrb ?? pinnedOrb;
 
@@ -490,6 +522,7 @@ export function SkillsOrbField({ activeDomain = null }: SkillsOrbFieldProps) {
 
       {/* Unified Single-Canvas 3D Magnetic Repulsion Stage */}
       <div
+        ref={stageRef}
         onPointerEnter={(e) => {
           if (e.pointerType === "mouse") {
             pointerActiveRef.current = true;
@@ -521,7 +554,8 @@ export function SkillsOrbField({ activeDomain = null }: SkillsOrbFieldProps) {
           }
         >
           <Canvas
-            dpr={[1, 2]}
+            dpr={[1, 1.5]}
+            frameloop={inView ? "always" : "demand"}
             camera={{ position: [0, 0, 14], fov: 36 }}
             gl={{
               antialias: true,
@@ -530,6 +564,7 @@ export function SkillsOrbField({ activeDomain = null }: SkillsOrbFieldProps) {
             }}
             className="h-full w-full cursor-default"
           >
+            <SkillsOrbDisposalGuard />
             <Suspense fallback={null}>
               <PhysicsOrbCluster
                 isLight={isLight}
@@ -552,7 +587,7 @@ export function SkillsOrbField({ activeDomain = null }: SkillsOrbFieldProps) {
       >
         <AnimatePresence mode="wait">
           {displayedOrb ? (
-            <motion.p
+            <m.p
               key={displayedOrb.id}
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
@@ -572,7 +607,7 @@ export function SkillsOrbField({ activeDomain = null }: SkillsOrbFieldProps) {
               <span className="text-editorial-text-600 text-sm">
                 {displayedOrb.summary}
               </span>
-            </motion.p>
+            </m.p>
           ) : null}
         </AnimatePresence>
       </div>
