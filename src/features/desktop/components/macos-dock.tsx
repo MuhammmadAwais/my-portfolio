@@ -201,7 +201,7 @@ export function MacosDock() {
         <div
           onPointerMove={(e) => mouseX.set(e.clientX)}
           onPointerLeave={() => mouseX.set(Infinity)}
-          className="rounded-dock border-glass-highlight bg-dock shadow-dock flex h-[72px] items-end gap-2.5 border px-3 pt-2 pb-1.5 backdrop-blur-2xl"
+          className="rounded-dock macos-dock-vibrancy bg-dock flex h-[72px] items-end gap-2.5 px-3 pt-2 pb-1.5"
         >
           {DOCK_APPS.map((app) => {
             const isArchiveActive =

@@ -104,7 +104,7 @@ export function ControlCenter({
               : { opacity: 0, scale: 0.95, y: -4 }
           }
           transition={prefersReducedMotion ? { duration: 0.14 } : APPLE_SPRING}
-          className="rounded-widget border-glass-highlight bg-window text-text-primary shadow-window-focused fixed top-11 right-3 z-[950] w-76 origin-top-right space-y-3.5 border p-3.5 backdrop-blur-2xl"
+          className="rounded-widget macos-popover-vibrancy text-text-primary fixed top-11 right-3 z-[950] w-76 origin-top-right space-y-3.5 p-3.5"
         >
           <div>
             <p className="text-text-muted mb-2 px-0.5 text-[11px] font-semibold tracking-wider uppercase">
@@ -194,9 +194,16 @@ export function ControlCenter({
             <p className="text-text-muted mb-2 px-0.5 text-[11px] font-semibold tracking-wider uppercase">
               Wallpaper
             </p>
-            <div className="max-h-52 space-y-1.5 overflow-y-auto pr-1">
+            <div className="macos-scroll-subtle max-h-52 space-y-1.5 overflow-y-auto pr-1">
               {WALLPAPERS.map((wp) => {
                 const isActive = wallpaperId === wp.id;
+                const isDynamic = "lightImage" in wp && Boolean(wp.lightImage);
+                const thumbSrc =
+                  currentTheme === "light" &&
+                  "lightImage" in wp &&
+                  wp.lightImage
+                    ? wp.lightImage
+                    : wp.previewImage;
                 return (
                   <button
                     key={wp.id}
@@ -211,7 +218,7 @@ export function ControlCenter({
                     )}
                   >
                     <Image
-                      src={wp.previewImage}
+                      src={thumbSrc}
                       alt=""
                       width={36}
                       height={24}
@@ -221,6 +228,11 @@ export function ControlCenter({
                       <span className="text-text-primary block truncate text-xs font-medium">
                         {wp.label}
                       </span>
+                      {isDynamic ? (
+                        <span className="text-text-muted block text-[10px]">
+                          Dynamic
+                        </span>
+                      ) : null}
                     </span>
                     {isActive ? (
                       <Check
@@ -256,12 +268,12 @@ export function ControlCenter({
               aria-hidden="true"
               className={cn(
                 "relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors",
-                soundEnabled ? "bg-os-accent" : "bg-surface-elevated"
+                soundEnabled ? "bg-os-accent" : "bg-text-muted/30"
               )}
             >
               <span
                 className={cn(
-                  "bg-os-accent-foreground inline-block size-3.5 rounded-full transition-transform",
+                  "bg-os-accent-foreground shadow-window inline-block size-3.5 rounded-full transition-transform",
                   soundEnabled ? "translate-x-4.5" : "translate-x-1"
                 )}
               />

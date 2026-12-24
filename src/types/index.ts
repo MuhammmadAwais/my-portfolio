@@ -106,6 +106,8 @@ export interface WallpaperOption {
   label: string;
   description: string;
   previewImage: string;
+  /** Optional bright daylight variant shown automatically in Light Mode */
+  lightImage?: string;
 }
 
 export type ProjectFileKind = "txt" | "url" | "img" | "fig" | "casestudy";

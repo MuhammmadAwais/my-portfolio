@@ -124,7 +124,7 @@ export function MenuBar() {
 
   return (
     <>
-      <header className="border-divider bg-menubar text-text-primary fixed inset-x-0 top-0 z-[940] flex h-9 items-center justify-between border-b px-3.5 text-[13px] backdrop-blur-xl select-none">
+      <header className="macos-menubar-vibrancy bg-menubar text-text-primary fixed inset-x-0 top-0 z-[940] flex h-9 items-center justify-between px-3.5 text-[13px] select-none">
         <div className="flex min-w-0 items-center gap-1 sm:gap-2">
           <button
             ref={appleTriggerRef}
@@ -352,11 +352,11 @@ export function MenuBar() {
           aria-modal="true"
           aria-label="About This Portfolio"
           onClick={() => setAboutModalOpen(false)}
-          className="bg-canvas/60 fixed inset-0 z-[980] flex items-center justify-center p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[980] flex items-center justify-center bg-transparent p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="border-glass-highlight bg-window text-text-primary shadow-window-focused w-full max-w-sm rounded-2xl border p-6 text-center backdrop-blur-2xl"
+            className="macos-popover-vibrancy text-text-primary w-full max-w-sm rounded-2xl p-6 text-center"
           >
             <div className="flex justify-end">
               <button

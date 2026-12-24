@@ -221,10 +221,8 @@ export function QuickTimePlayer({
       {open ? (
         <div
           className={cn(
-            "fixed inset-0 z-[980] flex items-center justify-center transition-colors duration-200",
-            isFullscreen
-              ? "top-9 bg-transparent p-0"
-              : "bg-canvas/70 p-4 backdrop-blur-xl sm:p-8"
+            "fixed inset-0 z-[980] flex items-center justify-center bg-transparent",
+            isFullscreen ? "top-9 p-0" : "p-4 sm:p-8"
           )}
           role="dialog"
           aria-modal="true"
@@ -243,10 +241,10 @@ export function QuickTimePlayer({
             onMouseMove={scheduleControlsHide}
             onTouchStart={scheduleControlsHide}
             className={cn(
-              "border-glass-highlight bg-canvas shadow-window-focused relative overflow-hidden border select-none",
+              "relative overflow-hidden select-none",
               isFullscreen
-                ? "h-full w-full rounded-none border-x-0 border-b-0"
-                : "rounded-window aspect-video w-full max-w-4xl"
+                ? "quicktime-stage-fullscreen h-full w-full rounded-none"
+                : "rounded-window quicktime-stage aspect-video w-full max-w-4xl"
             )}
           >
             {/* Clean Full-Bleed Cinema Frame (Zero Placeholder Overlay Copy) */}
@@ -337,7 +335,7 @@ export function QuickTimePlayer({
                   type="button"
                   onClick={onClose}
                   aria-label="Close QuickTime Player"
-                  className="bg-traffic-close text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
+                  className="bg-traffic-close quicktime-traffic-glyph focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
                 >
                   <svg
                     viewBox="0 0 8 8"
@@ -356,7 +354,7 @@ export function QuickTimePlayer({
                   type="button"
                   onClick={onClose}
                   aria-label="Minimize QuickTime Player"
-                  className="bg-traffic-minimize text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
+                  className="bg-traffic-minimize quicktime-traffic-glyph focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
                 >
                   <svg
                     viewBox="0 0 8 8"
@@ -378,7 +376,7 @@ export function QuickTimePlayer({
                     isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"
                   }
                   title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
-                  className="bg-traffic-maximize text-canvas/85 focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
+                  className="bg-traffic-maximize quicktime-traffic-glyph focus-visible:outline-ring flex size-3 items-center justify-center rounded-full transition-transform focus-visible:outline-2 active:scale-95"
                 >
                   {isFullscreen ? (
                     <svg

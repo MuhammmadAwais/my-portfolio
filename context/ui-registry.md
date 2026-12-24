@@ -251,13 +251,14 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 ### SpotlightPalette
 
 - **File:** `src/features/desktop/components/spotlight-palette.tsx`
-- **Last updated:** 2026-12-09
-- **Role:** Global `Cmd+K` / Menu Bar search combobox & streaming Gemini `"Ask Awais AI"` modal (`z-[980]`) with keyboard navigation (`↑`/`↓`/`Enter`/`Tab`/`Escape`).
+- **Last updated:** 2026-12-24
+- **Role:** Authentic macOS Sequoia `Cmd+K` Spotlight command palette floating over the live unblurred desktop (`z-[980]`) with Apple Light/Dark Vibrancy frosted glass, real colorful app icons, solid System Blue active row pill, Case Study Safari routing, and streaming Gemini `"Ask Awais AI"` mode.
 
-| Property   | Classes                                                                                                                                 |
-| :--------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| Scrim      | `bg-canvas/55 fixed inset-0 z-[980] flex items-start justify-center px-4 pt-[12vh] backdrop-blur-md`                                    |
-| Modal Card | `border-glass-highlight bg-window/92 text-text-primary shadow-window-focused w-full max-w-[620px] rounded-2xl border backdrop-blur-2xl` |
+| Property    | Classes                                                                                                      |
+| :---------- | :----------------------------------------------------------------------------------------------------------- |
+| Backdrop    | `fixed inset-0 z-[980] flex items-start justify-center bg-transparent px-4 pt-[13vh]`                        |
+| Glass Shell | `macos-spotlight-shell text-text-primary w-full max-w-[640px] overflow-hidden rounded-[18px]`                |
+| Active Row  | `bg-os-accent text-os-accent-foreground rounded-[10px] px-2.5 py-1.5` with real `/assets/apps/*.png` emblems |
 
 ### InteractiveTerminal
 

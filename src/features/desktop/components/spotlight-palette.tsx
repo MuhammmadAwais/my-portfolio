@@ -2,13 +2,12 @@
 
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import {
-  AppWindow,
   CornerDownLeft,
-  FileText,
-  FolderKanban,
+  Info,
   Moon,
   Play,
   ScrollText,
@@ -24,10 +23,11 @@ import { cn } from "@/lib/utils";
 interface SpotlightAction {
   id: string;
   label: string;
+  subtitle?: string;
   category: string;
   keywords: string;
-  icon:
-    "app" | "project" | "showreel" | "theme" | "editorial" | "resume" | "ai";
+  iconSrc?: string;
+  iconKind?: "showreel" | "theme" | "editorial" | "about" | "ai";
   targetWindow?:
     | "finder"
     | "terminal"
@@ -47,27 +47,70 @@ const SUGGESTED_AI_PROMPTS = [
   "How is this macOS portfolio engineered?",
 ] as const;
 
-function ActionIcon({ kind }: { kind: SpotlightAction["icon"] }) {
-  switch (kind) {
-    case "project":
-      return (
-        <FolderKanban className="text-os-accent size-4" aria-hidden="true" />
-      );
+function SpotlightRowIcon({
+  action,
+  isSelected,
+  isDark,
+}: {
+  action: SpotlightAction;
+  isSelected: boolean;
+  isDark: boolean;
+}) {
+  if (action.iconSrc) {
+    return (
+      <span className="flex size-6 shrink-0 items-center justify-center">
+        <Image
+          src={action.iconSrc}
+          alt=""
+          width={22}
+          height={22}
+          className="h-[22px] w-[22px] object-contain drop-shadow-xs"
+        />
+      </span>
+    );
+  }
+
+  const glyphWrap = cn(
+    "flex size-6 shrink-0 items-center justify-center rounded-md transition-colors",
+    isSelected
+      ? "bg-os-accent-foreground/20 text-os-accent-foreground"
+      : "bg-surface-muted/85 text-text-secondary"
+  );
+
+  switch (action.iconKind) {
     case "showreel":
-      return <Play className="text-os-accent size-4" aria-hidden="true" />;
+      return (
+        <span className={glyphWrap}>
+          <Play className="ml-0.5 size-3.5 fill-current" aria-hidden="true" />
+        </span>
+      );
     case "theme":
-      return <Sun className="text-os-warning size-4" aria-hidden="true" />;
+      return (
+        <span className={glyphWrap}>
+          {isDark ? (
+            <Sun className="size-3.5" aria-hidden="true" />
+          ) : (
+            <Moon className="size-3.5" aria-hidden="true" />
+          )}
+        </span>
+      );
     case "editorial":
       return (
-        <ScrollText className="text-text-secondary size-4" aria-hidden="true" />
+        <span className={glyphWrap}>
+          <ScrollText className="size-3.5" aria-hidden="true" />
+        </span>
       );
-    case "resume":
-      return <FileText className="text-os-danger size-4" aria-hidden="true" />;
-    case "ai":
-      return <Sparkles className="text-os-accent size-4" aria-hidden="true" />;
+    case "about":
+      return (
+        <span className={glyphWrap}>
+          <Info className="size-3.5" aria-hidden="true" />
+        </span>
+      );
     default:
       return (
-        <AppWindow className="text-text-secondary size-4" aria-hidden="true" />
+        <span className={glyphWrap}>
+          <Sparkles className="size-3.5" aria-hidden="true" />
+        </span>
       );
   }
 }
@@ -181,90 +224,101 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
   const baseActions: SpotlightAction[] = [
     {
       id: "app-finder",
-      label: "Open Finder (Portfolio Work)",
-      category: "App",
-      keywords: "finder projects work portfolio folders",
-      icon: "app",
+      label: "Finder",
+      subtitle: "Portfolio Work & Project Folders",
+      category: "Application",
+      keywords: "finder projects work portfolio folders ui mockups",
+      iconSrc: "/assets/apps/finder.png",
       targetWindow: "finder",
     },
     {
-      id: "app-terminal",
-      label: "Open Terminal (@awais %)",
-      category: "App",
-      keywords: "terminal cli tech stack github commands",
-      icon: "app",
-      targetWindow: "terminal",
-    },
-    {
-      id: "app-contact",
-      label: "Open Contact Me & 3D Globe",
-      category: "App",
-      keywords: "contact email hire schedule call globe 3d",
-      icon: "app",
-      targetWindow: "contact",
-    },
-    {
-      id: "app-resume",
-      label: "Open Resume.pdf",
-      category: "Document",
-      keywords: "resume cv experience education pdf",
-      icon: "resume",
-      targetWindow: "resume",
-    },
-    {
       id: "app-safari",
-      label: "Open Safari Developer Blog",
-      category: "App",
-      keywords: "safari articles blog posts reading",
-      icon: "app",
+      label: "Safari",
+      subtitle: "Engineering Case Studies",
+      category: "Application",
+      keywords: "safari case studies architecture reading articles",
+      iconSrc: "/assets/apps/safari.png",
       targetWindow: "safari",
     },
     {
       id: "app-photos",
-      label: "Open Photos Gallery",
-      category: "App",
-      keywords: "photos gallery pictures showcase",
-      icon: "app",
+      label: "Photos",
+      subtitle: "Project Screens, Highlights & Favorites",
+      category: "Application",
+      keywords: "photos gallery screens mockups favorites albums",
+      iconSrc: "/assets/apps/photos.png",
       targetWindow: "photos",
     },
     {
+      id: "app-resume",
+      label: "Resume.pdf",
+      subtitle: "Preview Document",
+      category: "Document",
+      keywords: "resume cv experience education pdf download",
+      iconSrc: "/assets/apps/pdf.png",
+      targetWindow: "resume",
+    },
+    {
+      id: "app-contact",
+      label: "Contact",
+      subtitle: "Direct Composer & 3D Globe",
+      category: "Application",
+      keywords: "contact email hire schedule call globe 3d message",
+      iconSrc: "/assets/apps/contact.png",
+      targetWindow: "contact",
+    },
+    {
+      id: "app-terminal",
+      label: "Terminal",
+      subtitle: "@awais % Interactive CLI",
+      category: "Application",
+      keywords: "terminal cli tech stack github commands",
+      iconSrc: "/assets/apps/terminal.png",
+      targetWindow: "terminal",
+    },
+    {
       id: "app-about",
-      label: "Open About Me (+ 3D Pass)",
-      category: "App",
-      keywords: "about bio philosophy 3d pass awais",
-      icon: "app",
+      label: "About Me",
+      subtitle: "General, Philosophy & Core Stack",
+      category: "System",
+      keywords: "about bio philosophy stack awais profile",
+      iconKind: "about",
       targetWindow: "about",
     },
     {
       id: "act-showreel",
-      label: "Watch Engineering Showreel",
+      label: "Showreel.mov",
+      subtitle: "QuickTime Player · 0:40",
       category: "Media",
       keywords: "showreel video quicktime player demo",
-      icon: "showreel",
+      iconKind: "showreel",
       special: "showreel",
     },
     {
       id: "act-theme",
       label: `Switch to ${isDark ? "Light" : "Dark"} Appearance`,
+      subtitle: "macOS System Appearance",
       category: "System",
       keywords: "theme dark light appearance mode toggle",
-      icon: "theme",
+      iconKind: "theme",
       special: "theme",
     },
     {
       id: "act-editorial",
-      label: "Switch to Editorial Scroll View",
+      label: "Editorial Portfolio View",
+      subtitle: "Full-Screen Scroll Experience",
       category: "View",
       keywords: "editorial scroll recruiter summary mode",
-      icon: "editorial",
+      iconKind: "editorial",
       special: "editorial",
     },
     ...DEMO_PROJECTS.map((project) => ({
       id: `proj-${project.id}`,
-      label: `Case Study: ${project.shortName}`,
-      category: project.year,
+      label: project.shortName,
+      subtitle: `Open Case Study in Safari · ${project.year}`,
+      category: "Case Study",
       keywords: `${project.name} ${project.slug} ${project.stack.join(" ")}`,
-      icon: "project" as const,
+      iconSrc: project.icon,
       projectSlug: project.slug,
     })),
   ];
@@ -276,6 +330,7 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
     (item) =>
       !normalizedQuery ||
       item.label.toLowerCase().includes(normalizedQuery) ||
+      (item.subtitle?.toLowerCase().includes(normalizedQuery) ?? false) ||
       item.keywords.toLowerCase().includes(normalizedQuery)
   );
 
@@ -285,9 +340,10 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
         {
           id: "ask-ai-dynamic",
           label: `Ask Awais AI: "${trimmedQuery}"`,
+          subtitle: "Stream grounded portfolio answer",
           category: "AI",
           keywords: trimmedQuery,
-          icon: "ai",
+          iconKind: "ai",
           special: "ai-query",
         },
       ]
@@ -319,11 +375,10 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
       return;
     }
     if (action.projectSlug) {
-      const project = DEMO_PROJECTS.find((p) => p.slug === action.projectSlug);
       openWindow(
-        "casestudy",
+        "safari",
         { kind: "project", slug: action.projectSlug },
-        project ? `${project.shortName} — Case Study` : "Case Study"
+        "Safari — Case Studies"
       );
       onClose();
       return;
@@ -377,7 +432,7 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
 
   return (
     <div
-      className="bg-canvas/55 fixed inset-0 z-[980] flex items-start justify-center px-4 pt-[12vh] backdrop-blur-md"
+      className="fixed inset-0 z-[980] flex items-start justify-center bg-transparent px-4 pt-[13vh]"
       role="dialog"
       aria-modal="true"
       aria-label="Spotlight Search & Ask Awais AI"
@@ -390,7 +445,7 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
         initial={
           prefersReducedMotion
             ? { opacity: 0 }
-            : { opacity: 0, scale: 0.97, y: -8 }
+            : { opacity: 0, scale: 0.96, y: -10 }
         }
         animate={
           prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }
@@ -402,18 +457,18 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
         }
         transition={prefersReducedMotion ? { duration: 0.14 } : APPLE_SPRING}
         onClick={(e) => e.stopPropagation()}
-        className="border-glass-highlight bg-window/92 text-text-primary shadow-window-focused w-full max-w-[620px] overflow-hidden rounded-2xl border backdrop-blur-2xl"
+        className="macos-spotlight-shell text-text-primary w-full max-w-[640px] overflow-hidden rounded-[18px]"
       >
-        {/* Top Command Input Row */}
-        <div className="border-divider flex items-center gap-3 border-b px-4 py-3">
+        {/* Authentic macOS Sequoia Spotlight Search Bar */}
+        <div className="border-divider flex items-center gap-3 border-b px-4 py-3.5">
           {mode === "ai" ? (
             <Sparkles
-              className="text-os-accent size-4 shrink-0"
+              className="text-os-accent size-5 shrink-0"
               aria-hidden="true"
             />
           ) : (
             <Search
-              className="text-text-muted size-4 shrink-0"
+              className="text-text-secondary/75 size-5 shrink-0"
               aria-hidden="true"
             />
           )}
@@ -432,10 +487,10 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
             onKeyDown={handleInputKeyDown}
             placeholder={
               mode === "ai"
-                ? "Ask anything about Awais's projects, stack, or availability…"
-                : "Spotlight Search — apps, projects, actions…"
+                ? "Ask Awais AI about stack, systems, or availability…"
+                : "Spotlight Search"
             }
-            className="text-text-primary placeholder:text-text-muted flex-1 bg-transparent text-sm outline-none"
+            className="text-text-primary placeholder:text-text-muted/85 flex-1 bg-transparent text-[17px] font-normal tracking-[-0.015em] outline-none"
           />
 
           <button
@@ -445,32 +500,35 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
               "focus-visible:outline-ring inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2",
               mode === "ai"
                 ? "border-os-accent bg-os-accent text-os-accent-foreground"
-                : "border-divider bg-surface-muted text-text-primary hover:bg-surface-elevated"
+                : "border-divider bg-surface/65 text-text-secondary hover:bg-surface-elevated hover:text-text-primary"
             )}
           >
             <Sparkles className="size-3" aria-hidden="true" />
-            <span>{mode === "ai" ? "Ask AI Active" : "Ask Awais AI"}</span>
+            <span>{mode === "ai" ? "Ask AI" : "Ask Awais AI"}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              abortRef.current?.abort();
-              onClose();
-            }}
-            aria-label="Close Spotlight"
-            className="text-text-muted hover:text-text-primary focus-visible:outline-ring rounded-md p-1 transition-colors focus-visible:outline-2"
-          >
-            <X className="size-4" aria-hidden="true" />
-          </button>
+          {query ? (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setActiveIndex(0);
+                inputRef.current?.focus();
+              }}
+              aria-label="Clear search query"
+              className="text-text-muted hover:text-text-primary focus-visible:outline-ring rounded-full p-1 transition-colors focus-visible:outline-2"
+            >
+              <X className="size-3.5" aria-hidden="true" />
+            </button>
+          ) : null}
         </div>
 
-        {/* Search Results or AI Streaming Stage */}
+        {/* Clean Single-Column macOS Results or AI Streaming Panel */}
         {mode === "search" ? (
           <ul
             id="spotlight-results"
             role="listbox"
-            className="max-h-80 overflow-y-auto p-2"
+            className="macos-scroll-subtle max-h-[348px] space-y-0.5 overflow-y-auto p-2"
           >
             {visibleActions.map((item, idx) => {
               const isSelected = idx === safeIndex;
@@ -481,26 +539,51 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => executeAction(item)}
                     className={cn(
-                      "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left text-xs transition-colors",
+                      "flex w-full items-center justify-between gap-3 rounded-[10px] px-2.5 py-1.5 text-left transition-colors duration-75",
                       isSelected
-                        ? "bg-os-accent-soft text-text-primary"
-                        : "text-text-secondary hover:bg-surface-elevated/55"
+                        ? "bg-os-accent text-os-accent-foreground"
+                        : "text-text-primary hover:bg-surface-elevated/45"
                     )}
                   >
                     <span className="flex min-w-0 items-center gap-2.5">
-                      <ActionIcon kind={item.icon} />
-                      <span className="text-text-primary truncate font-medium">
-                        {item.label}
+                      <SpotlightRowIcon
+                        action={item}
+                        isSelected={isSelected}
+                        isDark={isDark}
+                      />
+                      <span className="min-w-0">
+                        <span className="block truncate text-[13px] font-medium tracking-[-0.01em]">
+                          {item.label}
+                        </span>
+                        {item.subtitle ? (
+                          <span
+                            className={cn(
+                              "block truncate text-[11px]",
+                              isSelected
+                                ? "text-os-accent-foreground/80"
+                                : "text-text-muted"
+                            )}
+                          >
+                            {item.subtitle}
+                          </span>
+                        ) : null}
                       </span>
                     </span>
 
                     <span className="flex shrink-0 items-center gap-2">
-                      <span className="text-text-muted font-mono text-[10px]">
+                      <span
+                        className={cn(
+                          "text-[11px] font-medium",
+                          isSelected
+                            ? "text-os-accent-foreground/85"
+                            : "text-text-muted"
+                        )}
+                      >
                         {item.category}
                       </span>
                       {isSelected ? (
                         <CornerDownLeft
-                          className="text-os-accent size-3"
+                          className="text-os-accent-foreground size-3.5"
                           aria-hidden="true"
                         />
                       ) : null}
@@ -511,8 +594,7 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
             })}
           </ul>
         ) : (
-          <div id="spotlight-results" className="space-y-4 p-4">
-            {/* Quick Suggested Prompts */}
+          <div id="spotlight-results" className="space-y-3.5 p-4">
             <div className="flex flex-wrap gap-1.5">
               {SUGGESTED_AI_PROMPTS.map((suggestion) => (
                 <button
@@ -522,7 +604,7 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
                     setQuery(suggestion);
                     void askAi(suggestion);
                   }}
-                  className="border-divider bg-surface-muted/75 text-text-secondary hover:bg-surface-elevated hover:text-text-primary focus-visible:outline-ring rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2"
+                  className="border-divider bg-surface/65 text-text-secondary hover:bg-surface-elevated hover:text-text-primary focus-visible:outline-ring rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-2"
                 >
                   {suggestion}
                 </button>
@@ -539,13 +621,13 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
             ) : null}
 
             {aiQuestion ? (
-              <div className="border-divider bg-surface-muted/65 space-y-2.5 rounded-xl border p-4">
+              <div className="border-divider bg-surface/65 space-y-2.5 rounded-xl border p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-text-primary text-xs font-semibold">
                     {aiQuestion}
                   </span>
                   {aiModeBadge ? (
-                    <span className="border-divider bg-surface text-os-accent shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px]">
+                    <span className="border-divider bg-surface-muted text-os-accent shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px]">
                       {aiModeBadge}
                     </span>
                   ) : null}
@@ -570,22 +652,15 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
           </div>
         )}
 
-        {/* Footer Hints */}
-        <div className="border-divider bg-surface-muted/45 text-text-muted flex items-center justify-between border-t px-4 py-2 font-mono text-[10.5px]">
-          <span className="inline-flex items-center gap-2">
-            <span>↑↓ Navigate</span>
-            <span>·</span>
-            <span>Enter Run</span>
-            <span>·</span>
-            <span>Tab AI Mode</span>
+        {/* Minimal macOS Spotlight Footer */}
+        <div className="border-divider text-text-muted flex items-center justify-between border-t px-4 py-2 text-[11px]">
+          <span className="inline-flex items-center gap-2.5">
+            <span>↑↓ Select</span>
+            <span>↵ Open</span>
+            <span>Tab AI</span>
           </span>
-          <span className="inline-flex items-center gap-1">
-            {isDark ? (
-              <Moon className="size-3" aria-hidden="true" />
-            ) : (
-              <Sun className="size-3" aria-hidden="true" />
-            )}
-            <span>Cmd+K</span>
+          <span className="inline-flex items-center gap-1 font-mono text-[10.5px]">
+            <span>⌘K</span>
           </span>
         </div>
       </motion.div>
@@ -594,8 +669,9 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
 }
 
 /**
- * Global `Cmd+K` / `Ctrl+K` macOS Spotlight command palette with fuzzy search
- * and streaming Gemini Flash "Ask Awais AI" Q&A mode.
+ * Global `Cmd+K` / `Ctrl+K` macOS Sequoia Spotlight command palette floating
+ * cleanly over the live desktop with real app icons, solid System Blue selection,
+ * and streaming Gemini Flash "Ask Awais AI" mode.
  */
 export function SpotlightPalette() {
   const spotlightOpen = useWindowStore((s) => s.spotlightOpen);

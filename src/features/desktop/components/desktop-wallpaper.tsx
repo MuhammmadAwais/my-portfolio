@@ -196,6 +196,11 @@ export function DesktopWallpaper({ className }: { className?: string }) {
     };
   }, [isAuroraActive, isLightMode, hasMaximized]);
 
+  const lightImage =
+    "lightImage" in selectedWallpaper
+      ? selectedWallpaper.lightImage
+      : undefined;
+
   return (
     <div
       aria-hidden="true"
@@ -204,13 +209,29 @@ export function DesktopWallpaper({ className }: { className?: string }) {
         className
       )}
     >
+      {/* Base / Dark-Appearance Wallpaper Layer */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 bg-cover bg-center transition-opacity duration-500"
         style={{
           backgroundImage: `url("${selectedWallpaper.previewImage}")`,
         }}
       />
+
+      {/* Dynamic Daylight Wallpaper Crossfade Layer (Light Mode) */}
+      {lightImage ? (
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0 bg-cover bg-center transition-opacity duration-500 ease-out",
+            isLightMode ? "opacity-100" : "opacity-0"
+          )}
+          style={{
+            backgroundImage: `url("${lightImage}")`,
+          }}
+        />
+      ) : null}
+
       {isAuroraActive ? (
         <canvas
           ref={canvasRef}

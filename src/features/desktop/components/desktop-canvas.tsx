@@ -585,13 +585,13 @@ export function DesktopCanvas() {
     >
       {/* Centered Desktop Hero Greeting */}
       <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-        <p className="text-text-primary/85 text-lg font-light tracking-[-0.015em] sm:text-2xl md:text-[26px]">
+        <p className="macos-desktop-hero-subtitle text-lg font-light tracking-[-0.015em] sm:text-2xl md:text-[26px]">
           Hey, welcome to my
         </p>
-        <h1 className="font-display text-text-primary mt-0.5 text-7xl leading-[0.94] tracking-[-0.02em] italic sm:text-8xl md:text-[106px]">
+        <h1 className="font-display macos-desktop-hero-title mt-0.5 text-7xl leading-[0.94] tracking-[-0.02em] italic sm:text-8xl md:text-[106px]">
           portfolio.
         </h1>
-        <p className="border-glass-border bg-window/55 text-text-secondary shadow-window mt-4 inline-flex items-center gap-2 rounded-full border px-3.5 py-1 font-mono text-[11px] backdrop-blur-md">
+        <p className="macos-desktop-pill mt-4 inline-flex items-center gap-2 rounded-full px-3.5 py-1 font-mono text-[11px]">
           Awais Latif · Lead Frontend Engineer
         </p>
       </div>
