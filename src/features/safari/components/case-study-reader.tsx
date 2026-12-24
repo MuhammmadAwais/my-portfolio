@@ -270,16 +270,26 @@ export function CaseStudyReader({
             : "grid-cols-2 sm:grid-cols-3"
         )}
       >
-        {stats.map((stat) => (
-          <div key={stat.label} className="space-y-1.5">
-            <p className="text-showcase-accent text-2xl font-semibold tracking-[-0.03em] tabular-nums sm:text-3xl">
-              {stat.value}
-            </p>
-            <p className="text-showcase-ink-muted text-xs leading-snug">
-              {stat.label}
-            </p>
-          </div>
-        ))}
+        {stats.map((stat, idx) => {
+          const centerLastOddOnMobile =
+            stats.length % 2 === 1 && idx === stats.length - 1;
+          return (
+            <div
+              key={stat.label}
+              className={cn(
+                "space-y-1.5",
+                centerLastOddOnMobile && "col-span-2 sm:col-span-1"
+              )}
+            >
+              <p className="text-showcase-accent text-2xl font-semibold tracking-[-0.03em] tabular-nums sm:text-3xl">
+                {stat.value}
+              </p>
+              <p className="text-showcase-ink-muted text-xs leading-snug">
+                {stat.label}
+              </p>
+            </div>
+          );
+        })}
       </div>
 
       {/* ── ACT 2: SWISS OVERVIEW DOSSIER BAND (Replaces Permanent Right Rail) ── */}

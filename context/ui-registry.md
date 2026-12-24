@@ -271,7 +271,6 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | CTA Button      | `editorial-cta-glow bg-os-accent text-os-accent-foreground inline-flex items-center justify-center gap-3 rounded-2xl font-bold`                                  |
 | Massive Heading | Inline vector SVG (`viewBox="24 52 844 186"`) with exact `AWAIS°` brand logo paths, `.editorial-wordmark-hollow` wireframe + `<radialGradient>` cursor spotlight |
 | Kinetic Email   | `border-editorial-elevated border-y pt-12 pb-8` + `.kinetic-email-char` (`4.8s` looping elastic squash-and-stretch Petrol wave per glyph)                        |
-| Kinetic Email   | `border-editorial-elevated border-y pt-12 pb-8` + `.kinetic-email-char` (`4.8s` looping elastic squash-and-stretch Petrol wave per glyph)                        |
 
 ### EditorialFaq
 
@@ -445,3 +444,16 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Primary CTA Token | `--cta-primary-bg: #246179` (light) / `#286c87` (dark), `--cta-primary-fg: #ffffff`, `.unified-nav-cta` subtle `inset 0 1px 0` bevel       |
 | Daylight Hero     | `.editorial-hero-studio-light` (`marble-texture-3-1.jpg` soft-light + sunlit radial depth) + `daylight-sun` / `daylight-petrol` spotlights |
 | Light Approach    | `.editorial-approach-phase-{1..3}` (`#e4eef2 / #eaeef2 / #dfecee`) + `phase.lightColors` dots + `text-editorial-text` revealed copy        |
+
+### FullscreenMobileMenu
+
+- **File:** `src/components/ui/fullscreen-mobile-menu.tsx` (consumed by `EditorialNavbar` and `CaseStudyNavbar`)
+- **Last updated:** 2026-12-24
+- **Role:** Classic full-viewport (`fixed inset-0 z-40`) architectural mobile navigation modal inspired by `Integri-Landing`, featuring concentric hairline rings, vertical framing side-lines, subtle Petrol dots, staggered centered monumental navigation links, body scroll lock, and `Escape` dismissal across both `editorial` and `showcase` surfaces.
+
+| Property          | Classes                                                                                                                                     |
+| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| Overlay Shell     | `fixed inset-0 z-40 flex flex-col overflow-hidden overscroll-none pt-24 pb-8` (`bg-editorial-bg` or `bg-showcase-bg`)                       |
+| Concentric Rings  | `absolute top-1/2 left-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border` (`w-[42rem]` / `w-[29rem]` / `w-[17.5rem]`) |
+| Framing SideLines | `absolute top-0 left-5 h-full w-px` & `absolute top-0 right-5 h-full w-px` (`bg-editorial-elevated/80` or `bg-showcase-border`)             |
+| Monumental Links  | `inline-block px-6 py-3 font-sans text-2xl font-medium tracking-[-0.025em] sm:text-3xl`                                                     |

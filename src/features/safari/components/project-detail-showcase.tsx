@@ -907,7 +907,7 @@ export function ProjectDetailShowcase({
                 })}
               </motion.div>
 
-              {/* Mobile / Tablet Compact Staggered Gallery */}
+              {/* Mobile / Tablet Pure Print Staggered Gallery (Zero Text Below Prints) */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
                 {activeGroup.slides.map((slide, idx) => (
                   <button
@@ -916,8 +916,9 @@ export function ProjectDetailShowcase({
                     onClick={() =>
                       openInspector(activeGroupInspectorSlides, idx)
                     }
+                    aria-label={`Inspect ${slide.title} fullscreen`}
                     className={cn(
-                      "showcase-print-mat rounded-[6px] text-left transition-transform active:scale-[0.99]",
+                      "showcase-print-mat focus-visible:outline-ring rounded-[6px] text-left transition-transform focus-visible:outline-2 active:scale-[0.99]",
                       idx % 2 === 1 && "sm:mt-6"
                     )}
                   >
@@ -929,18 +930,6 @@ export function ProjectDetailShowcase({
                         sizes="(max-width: 640px) 92vw, 46vw"
                         className="object-cover object-top"
                       />
-                    </div>
-                    <div className="px-2 pt-2.5 pb-1.5">
-                      <span className="text-showcase-accent font-mono text-[10px] font-semibold tracking-wider uppercase">
-                        Fig. {String(idx + 1).padStart(2, "0")} ·{" "}
-                        {slide.calloutTag}
-                      </span>
-                      <p className="text-showcase-ink mt-0.5 text-sm font-semibold">
-                        {slide.title}
-                      </p>
-                      <p className="text-showcase-ink-secondary mt-1 text-xs leading-relaxed">
-                        {slide.calloutNote}
-                      </p>
                     </div>
                   </button>
                 ))}

@@ -122,11 +122,11 @@ export function EditorialCta() {
 
       {/* Foreground Typography & Cohesive Color Hierarchy */}
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center justify-center px-6 text-center">
-        <h2 className="mb-7 font-sans text-3xl leading-[1.28] font-bold tracking-[-0.03em] sm:text-4xl md:text-5xl md:leading-[1.18] lg:text-[4rem]">
-          <span className="editorial-gray-gradient">
+        <h2 className="mb-7 font-sans text-3xl leading-[1.24] font-bold tracking-[-0.03em] sm:text-4xl md:text-5xl md:leading-[1.18] lg:text-[4rem]">
+          <span className="editorial-gray-gradient block md:inline">
             Build Your Product Like a
           </span>{" "}
-          <span className="border-editorial-accent/40 bg-editorial-accent/10 dark:border-editorial-accent-bright/35 dark:bg-editorial-accent/15 relative mx-1.5 inline-block -translate-y-[2px] border px-4 py-1 align-middle md:px-6 md:py-1.5">
+          <span className="border-editorial-accent/40 bg-editorial-accent/10 dark:border-editorial-accent-bright/35 dark:bg-editorial-accent/15 relative my-2.5 inline-block border px-4 py-1 align-middle md:mx-1.5 md:my-0 md:-translate-y-[2px] md:px-6 md:py-1.5">
             {/* Refined Corner Selection Handles */}
             <span className="bg-editorial-accent dark:bg-editorial-accent-bright absolute -top-[2.5px] -left-[2.5px] h-[5px] w-[5px]" />
             <span className="bg-editorial-accent dark:bg-editorial-accent-bright absolute -top-[2.5px] -right-[2.5px] h-[5px] w-[5px]" />
@@ -136,8 +136,7 @@ export function EditorialCta() {
               Flagship
             </em>
           </span>
-          <br className="hidden md:block" />{" "}
-          <span className="editorial-gray-gradient">Not a Template</span>
+          <span className="editorial-gray-gradient block">Not a Template</span>
         </h2>
 
         <p className="text-editorial-text-600 mx-auto mb-11 max-w-2xl text-base leading-relaxed md:mb-12 md:text-lg">

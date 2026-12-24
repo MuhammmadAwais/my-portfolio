@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import { SITE_CONFIG } from "@/config/site";
@@ -39,28 +39,86 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
   const gradientId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const gradientRef = useRef<SVGRadialGradientElement>(null);
+  const fadeTimerRef = useRef<number | null>(null);
+  const [isGlowActive, setIsGlowActive] = useState(false);
   const setViewMode = useWindowStore((s) => s.setViewMode);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  useEffect(() => {
+    return () => {
+      if (fadeTimerRef.current !== null) {
+        window.clearTimeout(fadeTimerRef.current);
+      }
+    };
+  }, []);
+
+  const updateGlowAtPoint = (clientX: number, clientY: number) => {
     const svg = svgRef.current;
     const grad = gradientRef.current;
     if (!svg || !grad) return;
     const rect = svg.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
-    const cx = 24 + ((e.clientX - rect.left) / rect.width) * 844;
-    const cy = 52 + ((e.clientY - rect.top) / rect.height) * 186;
+    const cx = 24 + ((clientX - rect.left) / rect.width) * 844;
+    const cy = 52 + ((clientY - rect.top) / rect.height) * 186;
     grad.setAttribute("cx", cx.toFixed(1));
     grad.setAttribute("cy", cy.toFixed(1));
+  };
+
+  const activateGlow = (clientX: number, clientY: number) => {
+    if (fadeTimerRef.current !== null) {
+      window.clearTimeout(fadeTimerRef.current);
+      fadeTimerRef.current = null;
+    }
+    updateGlowAtPoint(clientX, clientY);
+    setIsGlowActive(true);
+  };
+
+  const scheduleGlowFade = (delayMs: number) => {
+    if (fadeTimerRef.current !== null) {
+      window.clearTimeout(fadeTimerRef.current);
+    }
+    fadeTimerRef.current = window.setTimeout(() => {
+      setIsGlowActive(false);
+      fadeTimerRef.current = null;
+    }, delayMs);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    activateGlow(e.clientX, e.clientY);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    activateGlow(e.clientX, e.clientY);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (touch) activateGlow(touch.clientX, touch.clientY);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (touch) activateGlow(touch.clientX, touch.clientY);
   };
 
   const anchor = (hash: string) => `${sectionPrefix}${hash}`;
 
   return (
     <footer className="bg-editorial-bg border-editorial-elevated relative left-1/2 z-20 w-screen -translate-x-1/2 border-t px-6 pt-12 pb-16 md:px-12 md:pt-16">
-      {/* Massive Outlined Brand Logo Geometry + Cursor-Tracking Radial Glow */}
+      {/* Massive Outlined Brand Logo Geometry + Cursor & Touch/Swipe Radial Glow */}
       <div
-        onMouseMove={handleMouseMove}
-        className="editorial-wordmark-stage group relative mx-auto mb-14 flex w-full max-w-[1440px] cursor-default justify-center overflow-hidden md:mb-20"
+        onPointerMove={handlePointerMove}
+        onPointerDown={handlePointerDown}
+        onPointerUp={(e) => {
+          if (e.pointerType === "touch") scheduleGlowFade(650);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== "touch") setIsGlowActive(false);
+        }}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={() => scheduleGlowFade(650)}
+        onTouchCancel={() => scheduleGlowFade(300)}
+        className="editorial-wordmark-stage group relative mx-auto mb-14 flex w-full max-w-[1440px] cursor-default touch-pan-y justify-center overflow-hidden md:mb-20"
       >
         <svg
           ref={svgRef}
@@ -107,11 +165,13 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
             ))}
           </g>
 
-          {/* Cursor-Tracking Radial Glow Fill */}
+          {/* Cursor & Touch/Swipe Radial Glow Fill */}
           <g
             fill={`url(#${gradientId})`}
             fillRule="evenodd"
-            className="pointer-events-none opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            className={`pointer-events-none transition-opacity duration-500 ${
+              isGlowActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+            }`}
           >
             {BRAND_WORDMARK_PATHS.map((d, idx) => (
               <path key={`glow-${idx}`} d={d} />
