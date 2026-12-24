@@ -9,8 +9,8 @@
 ## Live Status
 
 - **Active Phase:** Phase 10 — Systematic `95+` Lighthouse Performance Campaign (`context/PERF_ARCHITECTURE.md`)
-- **Last Completed:** `v0.9.0-pre-perf-baseline` — Core macOS Sequoia Desktop, Editorial 3D, Case Studies, Skills & Mobile iOS Replica Complete + `modern-web-guidance` Skill + Phase 10 Perf Architecture & Shards (`10.0`–`10.5`)
-- **Next Command to Run:** **`Execute 10.0`** (`context/prompts/10.0.md` on branch `perf/10.0-next16.5-route-split`) — Isolated `next@16.5.3` upgrade + native `next build --analyze`, `/` Portfolio ↔ `/os` Awais OS route split, `next/font` `Instrument_Serif`, AVIF config, 2× Dark/Light hero posters & 4-surface production baselines
+- **Last Completed:** `10.0` — Next.js `16.5.3` + Native `next analyze`, `/` Portfolio (SSR-first, LCP `7,946→3,103 ms` Mobile / `968→489 ms` Desktop) ↔ `/os` Awais OS (`/editorial` `308` → `/`), `next/font/google` `Instrument_Serif`, AVIF Config, 2× Dark/Light Hero Posters (`30.4 KB` / `55.4 KB`) & 4-Surface Baselines
+- **Next Command to Run:** **`Execute 10.1`** (`context/prompts/10.1.md` on branch `perf/10.1-portfolio-mobile`) — Surface 1: **Portfolio Mobile (`/`, `<768px`)** — Split `ViewportCanvas` (`−233 KB` `three`+R3F from initial JS), Single-Fetch Hero Poster LCP, Mobile GSAP/INP & First-Intent Meshopt 3D (`≥95`)
 
 ---
 
@@ -68,7 +68,7 @@
 
 ### Phase 10 — Systematic `95+` Lighthouse Performance Campaign (`context/PERF_ARCHITECTURE.md`)
 
-- [ ] `10.0` **`Execute 10.0`** (`context/prompts/10.0.md` | branch `perf/10.0-next16.5-route-split`) — Isolated `next@16.5.3` Upgrade & Native `--analyze`, `/` Portfolio ↔ `/os` Awais OS Route Split (`/editorial` `308` → `/`), `next/font` `Instrument_Serif`, AVIF Config, 2× Hero Posters & 4-Surface Baselines
+- [x] `10.0` **`Execute 10.0`** (`context/prompts/10.0.md` | branch `perf/10.0-next16.5-route-split`) — Isolated `next@16.5.3` Upgrade & Native `--analyze`, `/` Portfolio ↔ `/os` Awais OS Route Split (`/editorial` `308` → `/`), `next/font` `Instrument_Serif`, AVIF Config, 2× Hero Posters & 4-Surface Baselines
 - [ ] `10.1` **`Execute 10.1`** (`context/prompts/10.1.md` | branch `perf/10.1-portfolio-mobile`) — Surface 1: **Portfolio Mobile (`/`, `<768px`)** — Zero Leakage, Single-Fetch Hero Poster LCP, Mobile GSAP/INP & First-Intent Meshopt 3D (`≥95`)
 - [ ] `10.2` **`Execute 10.2`** (`context/prompts/10.2.md` | branch `perf/10.2-portfolio-desktop`) — Surface 2: **Portfolio Desktop (`/`, `>=768px`)** — Chunk Split, Zero-CLS Poster→Canvas Crossfade, Lenis/GSAP Frame Budget & Full-Fidelity 3D/GPU Disposal (`≥95`)
 - [ ] `10.3` **`Execute 10.3`** (`context/prompts/10.3.md` | branch `perf/10.3-ios-mobile`) — Surface 3: **iOS Mobile (`/os`, `<768px`)** — Static SSR LCP Shell + `matchMedia` Split (0 KB macOS), Lazy iOS Views, Motion/INP & Media Disposal (`≥95`)
