@@ -1081,8 +1081,31 @@ body {
   background-color: #000000;
 }
 
+.ios-calendar-tile {
+  background-color: #ffffff;
+}
+
+.ios-calendar-weekday {
+  color: #d70015;
+}
+
 .ios-calendar-day {
   color: #111111;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ios-search-pill,
+  .ios-round-glass {
+    background-color: rgba(10, 40, 60, 0.88);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .ios-dock-glass {
+    background-color: rgba(20, 70, 96, 0.92);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 
 .ios-card-red {

@@ -211,6 +211,7 @@ export function IosTabBar<T extends string>({
 export interface IosAppIconProps {
   src: string;
   size?: number;
+  eager?: boolean;
   className?: string;
   children?: React.ReactNode;
 }
@@ -219,6 +220,7 @@ export interface IosAppIconProps {
 export function IosAppIcon({
   src,
   size = 60,
+  eager = false,
   className,
   children,
 }: IosAppIconProps) {
@@ -232,6 +234,7 @@ export function IosAppIcon({
         alt=""
         width={size}
         height={size}
+        loading={eager ? "eager" : "lazy"}
         draggable={false}
         className="pointer-events-none size-full object-cover"
       />

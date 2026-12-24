@@ -238,7 +238,7 @@ export function IosControlCenter({
                   )}
                 >
                   <Image
-                    src="/assets/ios/home-wallpaper.svg"
+                    src="/assets/ios/home-wallpaper.webp"
                     alt=""
                     width={36}
                     height={24}

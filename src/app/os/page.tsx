@@ -64,11 +64,12 @@ export default function AwaisOsPage() {
       >
         <picture className="block size-full">
           <source media="(min-width: 768px)" srcSet={TRANSPARENT_1PX_GIF} />
+          <source type="image/avif" srcSet="/assets/ios/home-wallpaper.avif" />
           <img
-            src="/assets/ios/home-wallpaper.svg"
+            src="/assets/ios/home-wallpaper.webp"
             alt=""
-            width={390}
-            height={844}
+            width={780}
+            height={1688}
             decoding="sync"
             fetchPriority="high"
             className="size-full object-cover object-center"

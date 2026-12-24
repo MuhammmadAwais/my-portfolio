@@ -424,10 +424,10 @@ export function MobileIosShell() {
             >
               {app.key === "calendar" ? (
                 <span
-                  className="bg-surface shadow-window relative flex size-[60px] shrink-0 flex-col items-center overflow-hidden"
+                  className="ios-calendar-tile shadow-window relative flex size-[60px] shrink-0 flex-col items-center overflow-hidden"
                   style={{ borderRadius: 13.4 }}
                 >
-                  <span className="text-os-danger mt-[7px] text-[11px] leading-[11px] font-semibold tracking-wide">
+                  <span className="ios-calendar-weekday mt-[7px] text-[11px] leading-[11px] font-semibold tracking-wide">
                     {weekday}
                   </span>
                   <span className="ios-calendar-day -mt-px text-[38px] leading-[40px] font-light">
@@ -435,7 +435,7 @@ export function MobileIosShell() {
                   </span>
                 </span>
               ) : (
-                <IosAppIcon src={app.icon} className="shadow-window" />
+                <IosAppIcon src={app.icon} eager className="shadow-window" />
               )}
               <span className="ios-icon-label macos-desktop-label text-os-accent-foreground">
                 {app.label}
@@ -497,7 +497,7 @@ export function MobileIosShell() {
             aria-label={`Open ${app.label}`}
             className="focus-visible:outline-ring rounded-[14px] transition-transform focus-visible:outline-2 active:scale-90"
           >
-            <IosAppIcon src={app.icon} />
+            <IosAppIcon src={app.icon} eager />
           </button>
         ))}
       </nav>
