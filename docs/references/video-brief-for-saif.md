@@ -1,187 +1,205 @@
-# Master Video Production, Self-Capture & Brand Requirements — For Saif
+# Master Luxury Video Production & Raw-Vault Handover Brief — For Saif
 
-> **Client / Developer:** Muhammad Awais Latif — _Senior Frontend Engineer & Full-Stack AI-Assisted Web Developer_  
-> **Project:** Flagship Interactive macOS Portfolio (`my-portfolio`)  
-> **Visual Benchmark:** Apple WWDC Product Films · Linear.app Launch Reels · Raycast / Screen Studio Demos
-
----
-
-## 1. Live Project URLs & Access Cheat Sheet _(Awais Fills Before Handover)_
-
-> **How This Works:** You are receiving **live production URLs** below. You have full creative freedom to explore every page, capture crisp `60fps` desktop & mobile screen recordings yourself, extract logos/UI elements directly from the browser, and edit according to the brand & motion rules in this handbook.
-
-|  #  | Project Name                    | Live URL      | Demo Login _(if required)_             | Signature Feature / Screen to Highlight    | Include in Tier 3 Walkthrough? |
-| :-: | :------------------------------ | :------------ | :------------------------------------- | :----------------------------------------- | :----------------------------: |
-|  1  | `[Project 1 — e.g. Zentris]`    | `https://...` | `Email: ... / Pass: ...` _(or Public)_ | `[Optional 3-word hint or explore freely]` |              Yes               |
-|  2  | `[Project 2 — e.g. Integri AI]` | `https://...` | `Email: ... / Pass: ...` _(or Public)_ | `[Optional 3-word hint or explore freely]` |              Yes               |
-|  3  | `[Project 3 — e.g. PGC Arena]`  | `https://...` | `Email: ... / Pass: ...` _(or Public)_ | `[Optional 3-word hint or explore freely]` |         Yes / Optional         |
-|  4  | `[Project 4 — Optional]`        | `https://...` | `Email: ... / Pass: ...` _(or Public)_ | `[Optional 3-word hint or explore freely]` |            Optional            |
+> **Client / Engineer:** Muhammad Awais Latif — _Lead Frontend Engineer & Full-Stack AI Builder_ (`https://awais-latif.dev`)  
+> **Project:** Flagship Interactive Portfolio (`my-portfolio` — Dual-Mode Editorial + macOS/iOS Shell)  
+> **Visual Benchmark:** Apple WWDC Product Films · Linear.app Launch Reels · Screen Studio / Raycast Demos  
+> **Production Model:** **Raw-Vault Handover** — Awais captures **100% of raw `60fps` desktop & mobile screen recordings locally** across all 12 repositories into `04-raw-60fps-captures/<slug>/` (plus brand logo files), so you focus **100% on Apple-grade luxury editing, compositing, pacing, motion graphics, and sound design.**
 
 ---
 
-## 2. Portfolio Concept, Audience & How Videos Live Inside the Website
+## 1. Raw `60fps` Footage Vault Manifest & 5-Project Shot Map
 
-### The Big Idea
+All five portfolio showcase groups live inside `04-raw-60fps-captures/<slug>/`. Every clip is pre-recorded by Awais at crisp HiDPI `60fps` CFR with clean chrome and realistic domain inputs (zero dummy data, zero PII). Public live URLs are listed strictly as optional secondary visual reference.
 
-Instead of a generic scrolling template, this portfolio behaves like **macOS Sequoia (Dark Liquid Glass Mode) running live inside the browser**, paired with **Apple-product-page Case Study views** and an **iOS Mobile Shell** on phones.
+|   #   | Showcase Group (`slug`)                                                         | Raw Vault Folder & Logo Asset                                                                                                                        |                                                                Luxury Studio Rim-Glow Hexes (`8%–14%` on `#07080D`)                                                                | Signature Hero Moment to Feature                                                                                              |                Tier 2 Silent Loop (`5–8s`)                |    Tier 3 VO Walkthrough (`90–150s`)     | Optional Live Visual Reference                                       |
+| :---: | :------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------: | :--------------------------------------: | :------------------------------------------------------------------- |
+| **1** | **Zentris** (`zentris`)                                                         | `04-raw-60fps-captures/zentris/` · `logo.png` _(or vector-traced `logo.svg`)_                                                                        |                                                    **`#CAC5FE`** _(Lavender)_ · **`#67E8F9`** _(Cyan)_ · `#34D399` _(Emerald)_                                                     | Dr. Aris voice HUD illuminating ELKjs/RoughJS Star Topology on beat + WASM `ProctorCameraHud` reticle                         |               `zentris-loop.mp4` (`~6.5s`)                | **YES — Flagship #1** (`~120s` + `.vtt`) | `https://zentris-beige.vercel.app`                                   |
+| **2** | **Integri AI Ecosystem** (`integri-ai`)                                         | `04-raw-60fps-captures/integri-ai/` · `dark-theme-logo.png` _(or `logo.svg`)_                                                                        |                                                   **`#AC6AFF`** _(Violet)_ · **`#858DFF`** _(Periwinkle)_ · `#FFC876` _(Amber)_                                                    | 4-column concurrent Multi-Chat streaming (`GPT-5.2`, `Claude`, `Gemini`, `Grok`) + 23-card 3D feature ring                    |              `integri-ai-loop.mp4` (`~6.5s`)              | **YES — Flagship #2** (`~135s` + `.vtt`) | `https://www.integri.app` _(Web only; Funnel & Admin via raw vault)_ |
+| **3** | **AutoNexa** (`autonexa`)                                                       | `04-raw-60fps-captures/autonexa/` · `logo-clean.png` + `logo-mark-tight.png`                                                                         |                                               **`#E59344`** _(Honey Amber)_ · **`#8C383E`** _(Burgundy Wine)_ · `#3B82F6` _(OMVIC)_                                                | Dramatic Warm Autumn Consumer VIN Funnel → Dark Obsidian Dealer Floor `SealedBidSlip` + `PASSED_SHA256_CHAIN`                 |               `autonexa-loop.mp4` (`~6.5s`)               | **YES — Flagship #3** (`~120s` + `.vtt`) | `https://camp-amber.vercel.app`                                      |
+| **4** | **Ride With Pals** (`ride-with-pals`)                                           | `04-raw-60fps-captures/ride-with-pals/` · `dark-theme-logo.png` + `short-logo.png`                                                                   |                                                    **`#EB712B`** _(Endurance Tangerine)_ · **`#10B981`** _(Telemetry Emerald)_                                                     | Clustered dark club map filter sweep zooming into Cornisas GPX route polyline & elevation profile                             |            `ride-with-pals-loop.mp4` (`~6.5s`)            |        `No` _(Tier 2 + Showreel)_        | `https://ride-with-pals.vercel.app`                                  |
+| **5** | **Conversion & Motion Lab — 5 High-Converting Pages** (`conversion-motion-lab`) | `04-raw-60fps-captures/conversion-motion-lab/` · `db10-logo.svg`, `nexar-logo-white.png`, `lotessa-logo.png`, `mr-dentist-logo.png`, `saif-logo.png` | **DB10:** `#4C0E12` / `#9C824A` · **Nexar:** `#50C878` / `#0B3D2E` · **Lotessa:** `#2FB4A5` / `#FF8A73` · **Mr. Dentist:** `#1488CC` / `#C4A96A` · **Saif:** `#6366F1` / `#F59E0B` | Single rhythmic **5-beat montage (`6.60s`)** cutting `DB10` → `Nexar Dispatch` → `Lotessa` → `Mr. Dentist` → `Saif Portfolio` | `conversion-motion-lab-loop.mp4` (`6.60s` 5-beat montage) |    `No` _(Tier 2 5-beat + Showreel)_     | `https://saiflatif.me/` _(Saif Portfolio live; all 5 in raw vault)_  |
+
+> **NDA & Privacy Rule:** `Integri AI`, `Ride With Pals`, `DB10`, `Lotessa`, and `Nexar Dispatch` are private client/office builds. Never show private GitHub URLs, `.env` values, browser DevTools panels, or personal user emails anywhere in final renders.
+
+---
+
+## 2. Portfolio Concept, Live UI Containers & Framing Constraints
+
+### The Dual-Mode Experience
+
+The live portfolio pairs two cohesive experiences on `https://awais-latif.dev`:
+
+1. **Default Flagship Editorial Portfolio (`/`):** Minimalist Apple-editorial showcase with 3D studio hardware, interactive project stages (`/projects/[slug]`), and Swiss-grid engineering monographs (`/projects/[slug]/case-study`).
+2. **Interactive Awais OS (`/os`):** Pixel-faithful **macOS Sequoia Dark Liquid Glass** desktop (and **iOS Mobile Shell** `<768px`) featuring Finder, QuickTime X Glass Player, Safari Case Studies, Terminal, and Contact.
 
 ### Who Is Watching
 
-- **Engineering Managers, CTOs, Startup Founders, and International Recruiters** evaluating Awais for **Senior Frontend & AI Full-Stack** roles.
-- They judge **craft, restraint, speed, and polish** in the first **5 to 35 seconds**. Every frame must look calm, expensive, sharp, and intentional — like an official Apple or Linear launch film.
+- **Engineering Managers, CTOs, Startup Founders, and Global Remote Recruiters** evaluating Awais for **Lead Frontend Engineer & Full-Stack AI Builder** engagements.
+- They judge **restraint, typography, 60fps smoothness, and architectural depth** in the first **5 to 35 seconds**. Every cut must feel calm, sharp, and studio-lit — like an official Apple WWDC or Linear launch film.
 
-### Physical Container Constraint (Important for Framing!)
+### Exact Live UI Containers & Safe-Margin Rules
 
-Every video on the website plays inside a **dark frosted macOS glass window or widget with `14px–20px` rounded corners** (and floating player controls along the bottom edge):
+Every video renders inside one of these five live components in `my-portfolio`:
 
-- **6% Safe Margin Rule:** Keep all key cursor clicks, zoomed UI text, and callout labels inside the **central `88%` safe zone** (at least `6%` away from top/bottom/left/right edges) so nothing is clipped by rounded macOS corners or covered by the QuickTime glass scrub bar.
+1. **`ScrollTiltVideoStage` (`/projects/[slug]/case-study` Hero):** Full-width `16:9` stage that starts subtly tilted in 3D perspective and smoothly straightens flat as the visitor scrolls — plays Tier 3 walkthroughs with native controls & `.vtt` captions (or clean cycling poster scenes for non-Tier-3 projects).
+2. **`ProjectDetailShowcase` (`/projects/[slug]` Overview Hero Print):** Gallery-matted `16:9` print floating over giant italic `Instrument Serif` watermarks with a bottom-left dark glass status pill (`Play / Pause`).
+3. **macOS QuickTime X Glass Player (`/os` Modal):** Frameless centered dark Liquid Glass window (`16px` radius) with floating bottom glass transport & chapter scrub bar — plays **Tier 1A (`showreel-full.mp4`)** with **Sound ON**.
+4. **macOS Sonoma Desktop Widget (`/os` Homepage):** Compact `280×176` floating frosted card playing **Tier 1B (`showreel-widget-6s.mp4`)** silently behind a bottom-left `"▶ Watch Showreel"` glass pill.
+5. **macOS Finder Split Preview Pane (`/os` Finder Inspector):** Side-pane `16:10` / `16:9` preview card auto-playing **Tier 2 (`<slug>-loop.mp4`)** silently at `60fps` whenever a visitor clicks a project folder.
 
----
-
-## 3. Complete Master Deliverables (Full Scope — Zero Cuts)
-
-We need **all 4 deliverable tiers** below across the full project:
-
-| Tier   | Deliverable                                                                       |                   Quantity                   |         Target Length         | Audio Setup                                                          | Exact Placement & Behavior in the Portfolio                                                                                                                                                              |
-| :----- | :-------------------------------------------------------------------------------- | :------------------------------------------: | :---------------------------: | :------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1A** | **Master Portfolio Showreel** (`showreel-full.mp4`)                               |                 **1 total**                  |         **30–45 sec**         | **Subtle electronic/lo-fi beat + crisp UI SFX** (`-14 LUFS`)         | Opens in a centered frameless **macOS QuickTime X Glass Player** with **Sound ON**, chapter pills, and scrub bar when a visitor clicks the Desktop Showreel Widget or Menu Bar button.                   |
-| **1B** | **Desktop Widget Teaser Cut** (`showreel-widget-6s.mp4`)                          |       **1 total** _(trimmed from 1A)_        | **5–6 sec** _(seamless loop)_ | **No Audio Track** _(100% silent)_                                   | Loops continuously inside a floating **macOS Sonoma Desktop Widget** (`280×176` card on the homepage) behind a `"▶ Watch Showreel"` glass pill.                                                          |
-| **2**  | **Project Micro UI Loops** (`<project-slug>-loop.mp4`)                            |     **1 per project URL** _(3–4 total)_      | **5–8 sec** _(seamless loop)_ | **No Audio Track** _(100% silent)_                                   | Auto-plays silently at `60fps` inside **macOS Finder's Split Preview Pane** when hovering/selecting a project folder, and inside project cards in Editorial Scroll Mode.                                 |
-| **3**  | **Deep-Dive Case Study Walkthroughs** (`<project-slug>-walkthrough.mp4` + `.vtt`) | **1 per top flagship project** _(2–3 total)_ |        **90–150 sec**         | **Awais Voice-Over (`-16 LUFS`) + subtle `-28 dB` background music** | Hero video inside each project's **`Full Case Study` page**. Automatically docks into a **macOS Picture-in-Picture (PiP)** corner player while recruiters scroll the system architecture diagrams below. |
+- **Mandatory `6%` Safe-Margin Rule:** Keep all cursor actions, zoomed UI copy, and mono callout tags strictly inside the **central `88%` safe zone** (minimum `6%` clearance on all 4 edges) so rounded glass borders and bottom transport bars never clip anything. For **Tier 1B (`showreel-widget-6s.mp4`)**, also keep the **bottom-left quadrant clear of text** so the `"▶ Watch Showreel"` pill stays crisp.
 
 ---
 
-## 4. Two-Stage Production Schedule (3-Day Vacation Split)
+## 3. Complete Master Deliverables (Locked Scope)
 
-Because Awais is away for **3 days**, execution is split into **Stage 1 (100% Solo from URLs)** and **Stage 2 (Voice-Over & Architecture Pass Together)** so you never get blocked AND technical accuracy never drops:
+| Tier   | Deliverable                                                             |                                Quantity                                 |         Target Length         | Audio Setup                                                                                   | Live Portfolio Placement                                                                                                                                                                                          |
+| :----- | :---------------------------------------------------------------------- | :---------------------------------------------------------------------: | :---------------------------: | :-------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1A** | **Master Portfolio Showreel** (`showreel-full.mp4`)                     |                                  **1**                                  |         **30–45 sec**         | **Subtle ambient electronic pulse + soft mechanical UI SFX** (`-14 LUFS`, `-1.0 dBTP`)        | Centered **macOS QuickTime X Glass Player** (`/os` widget & menu bar) with Sound ON + 4 chapter markers (`0:00` Intro · `0:08` Flagship AI & Systems · `0:20` Exchanges & Geospatial · `0:30` Motion Lab & Close) |
+| **1B** | **Desktop Widget Teaser** (`showreel-widget-6s.mp4`)                    |                          **1** _(cut from 1A)_                          | **5–6 sec** _(seamless loop)_ | **Audio Track Disabled** _(100% silent)_                                                      | Continuous background loop inside the **macOS Sonoma Desktop Widget** (`280×176`) behind `"▶ Watch Showreel"`                                                                                                     |
+| **2**  | **Project Micro UI Loops** (`<slug>-loop.mp4`)                          |                   **5 total** _(1 per showcase slug)_                   | **5–8 sec** _(seamless loop)_ | **Audio Track Disabled** _(100% silent)_                                                      | Silent `60fps` loop inside **macOS Finder Split Preview Pane** & showcase previews. **`conversion-motion-lab-loop.mp4`** is a single **`6.60s` rhythmic 5-beat montage** covering all 5 pages.                    |
+| **3**  | **Deep-Dive Flagship Walkthroughs** (`<slug>-walkthrough.mp4` + `.vtt`) | **3 total** _(Top 3 Flagships ONLY: **Zentris, Integri AI, AutoNexa**)_ |        **120–135 sec**        | **Awais Voice-Over (`-16 LUFS`) + subtle `-28 dB` background bed** + separate `.vtt` captions | Hero player inside **`ScrollTiltVideoStage`** on `/projects/<slug>/case-study` and Overview Hero Print on `/projects/<slug>`                                                                                      |
 
-### Stage 1 — During the 3-Day Vacation _(100% Autonomous — Zero Input Needed from Awais)_
+---
 
-1. **Step 1 — Capture the Master `60fps` Raw UI Vault (Desktop + Mobile):**
-   - Open every live URL from Section 1, explore its best screens/interactions, and record ultra-clean `60fps` desktop (`16:9`) and mobile (`402×874` responsive) sequences following Section 5.
-   - Save all clean unedited recordings per project — **70%+ of this footage will also power Tier 3 in Stage 2!**
-2. **Step 2 — Complete 100% of Tier 2 (`5–8s` Silent Micro UI Loops for every project):**
-   - Pick the single most impressive interactive moment of each project (e.g., AI response streaming, live dashboard filter, animated interaction, checkout/match flow).
-   - Add smooth cursor glide, crisp zoom-in (`100% → 118%`), subtle `8°–12°` 3D perspective tilt, and export a seamless `5–8s` silent `60fps` loop per project. **No intro/outro title cards.**
-3. **Step 3 — Edit Draft `v1` of Tier 1A (`30–45s` Master Showreel) + Tier 1B (`6s` Widget Cut):**
-   - Cut a fast-paced, rhythmic montage combining all projects (desktop + iPhone mockups, dark/light transitions, zoom-ins, beat + subtle clicks/whooshes).
-   - **Strict Text Rule for Stage 1:** Do **NOT** guess or write technical architecture paragraphs! Only use these verified text strings on title/label cards:
+## 4. Streamlined Raw-Vault Production & Two-Stage Delivery Playbook
+
+Because Awais hands over the complete pre-recorded `60fps` raw vault upfront, you never need to spin up repos, fight logins, or record screens yourself.
+
+### Stage 1 — Immediate Autonomous Edit (From Awais's Raw Vault)
+
+1. **Ingest & Conform Raw Vault (`04-raw-60fps-captures/`):**
+   - Import all 5 project folders on a **`60 fps` Rec.709** timeline (`2560×1440` master comp for Tier 1A/3; `1920×1080` comp for Tier 1B/2).
+   - Wrap clean viewport captures inside a subtle dark-obsidian studio frame (`1px` `14%` white hairline border `#2E2E36`, `14px` corner radius, soft dark floor shadow, subtle `8°–12°` 3D tilt, and restrained `8%–14%` per-project ambient rim glow from Section 6).
+2. **Deliver All 5 Tier 2 Silent Micro UI Loops (`02-micro-loops/`):**
+   - **No intro/outro title cards** — jump straight into peak interactive motion and loop seamlessly back to frame `0`.
+   - **`zentris-loop.mp4` (`~6.5s`):** Cut from `zentris-01-forge-whiteboard.mp4` — smooth `100% → 115%` exponential zoom as Dr. Aris illuminates ELKjs Star Topology nodes on beat (`#CAC5FE` / `#67E8F9` rim glow).
+   - **`integri-ai-loop.mp4` (`~6.5s`):** Cut from `integri-01-multichat-stream.mp4` — global prompt triggers 4 concurrent frontier model columns streaming live (`#AC6AFF` / `#858DFF` rim glow).
+   - **`autonexa-loop.mp4` (`~6.5s`):** Cut from `autonexa-02-dealer-sealed-bid.mp4` — PostGIS distance filter → vehicle card click → `SealedBidSlip` drawer glide (`#E59344` Honey Amber rim glow).
+   - **`ride-with-pals-loop.mp4` (`~6.5s`):** Cut from `rwp-01-map-gpx-flow.mp4` — floating dark-glass sport filters updating clustered regional pins → smooth zoom into Cornisas GPX elevation card (`#EB712B` Tangerine rim glow).
+   - **`conversion-motion-lab-loop.mp4` (`6.60s` Rhythmic 5-Beat Montage — Locked Timecodes):**
+     - `0.00s–1.30s` **Beat 1 · DB10** (`db10-02-career-split-desktop.mp4`): White editorial split scrolling `JOURNEY → 1995/1998` with sticky Arsenal portrait crossfade + floating `Artistic.mp4` PiP (`#4C0E12` / `#9C824A`).
+     - `1.30s–2.60s` **Beat 2 · Nexar Dispatch** (`nexar-02-highway-motionpath-desktop.mp4`): Dark asphalt `RoadJourney` mid-hairpin sweep as semi auto-rotates past `#50C878` `Always in the Loop` (`#50C878` / `#0B3D2E`).
+     - `2.60s–3.90s` **Beat 3 · Lotessa** (`lotessa-01-hero-bento-desktop.mp4`): Diagonal hover tilt across 6-card clinical Bento (`#2FB4A5` `GLP-1` highlights) clicking cleanly into GSAP `ArticleDialog` (`#2FB4A5` / `#FF8A73`).
+     - `3.90s–5.25s` **Beat 4 · Mr. Dentist** (`novasmile-02-accordion-portal-desktop.mp4`): Deep navy `#071624` `ServicesRowAccordion` splitting `EB Garamond` words open around the `260px` photo portal (`#1488CC` / `#C4A96A`).
+     - `5.25s–6.60s` **Beat 5 · Saif Portfolio** (`saif-01-hero-reel-desktop.mp4`): GSAP `power4.out` per-character clip-path hero snap whip-scrolling into the live Edge-streamed `16:9` inline showreel (`#6366F1` / `#F59E0B`), matching velocity back to `0.00s`.
+3. **Deliver Tier 1A (`showreel-full.mp4`, `38–42s`) + Tier 1B (`showreel-widget-6s.mp4`, `5.5–6.0s`):**
+   - **Recommended Tier 1A Beat Architecture (`~40s` matching `SHOWREEL_CONFIG.chapters`):**
+     - `0:00–0:08` **Intro Hook:** Deep Obsidian studio slate → `Muhammad Awais Latif` · `Lead Frontend Engineer & Full-Stack AI Builder` → crisp kinetic flash of `awais-latif.dev` editorial + macOS glass chrome.
+     - `0:08–0:14` **Zentris (`5.5s`):** Tilted Obsidian Forge whiteboard live beat illumination + dark titanium iPhone (`zentris-05`) overlay.
+     - `0:14–0:20` **Integri AI (`5.5s`):** 4-column Multi-Chat simultaneous streaming speed-ramping into rotating 23-card 3D feature ring (`integri-03`) + mobile iPhone (`integri-05`).
+     - `0:20–0:25` **AutoNexa (`5.0s`):** Warm Autumn VIN entry (`autonexa-01`) hard-matching into dark Dealer Trading Floor `SealedBidSlip` (`autonexa-02`) + mobile iPhone (`autonexa-04`).
+     - `0:25–0:30` **Ride With Pals (`5.0s`):** Clustered dark club map zoom into Cornisas GPX route (`rwp-01`) + mobile iPhone (`rwp-03`).
+     - `0:30–0:36` **Conversion & Motion Lab (`5.5s`):** High-velocity 5-build montage sprint across DB10, Nexar Dispatch, Lotessa, Mr. Dentist, and Saif Portfolio with floating mobile frames.
+     - `0:36–0:40` **Clean Close (`4.0s`):** Calm resolve to `#07080D` studio slate: **`Muhammad Awais Latif`** · **`awais-latif.dev`** · **`contact@awais-latif.dev`**.
+   - **Verified Stage-1 Text Strings ONLY (Zero Invented Copy):**
      - Name: **`Muhammad Awais Latif`**
-     - Role: **`Senior Frontend & Full-Stack AI Engineer`**
-     - Exact **Project Names** from Section 1 (e.g., `Zentris`, `Integri AI`, `PGC Arena`)
-   - Trim the single most visually magnetic `5–6s` sequence from `1A` (keeping the bottom-left corner clear of text for our widget button) and export without audio as **Tier 1B (`showreel-widget-6s.mp4`)**.
-4. **Step 4 — Pre-Organize Tier 3 User-Journey Timelines:**
-   - Place clean, end-to-end user workflow recordings (`Login/Landing → Core Action → Result`) for each top project into `04-raw-60fps-captures/<project-slug>/` so Stage 2 takes half the time.
+     - Title: **`Lead Frontend Engineer & Full-Stack AI Builder`**
+     - URL / Email: **`awais-latif.dev`** · **`contact@awais-latif.dev`**
+     - Exact Project Names: **`Zentris`**, **`Integri AI`**, **`AutoNexa`**, **`Ride With Pals`**, **`Conversion & Motion Lab`** (`DB10`, `Nexar Dispatch`, `Lotessa`, `Mr. Dentist`, `Saif Portfolio`)
+   - **Tier 1B (`showreel-widget-6s.mp4`):** Trim the single most kinetic `5.5–6.0s` dark-studio medley (`Zentris` whiteboard → `Integri AI` 4-lane stream → `AutoNexa` dark `SealedBidSlip` → `Nexar` highway hairpin), keep bottom-left clean, disable audio.
 
-### Stage 2 — Right After Vacation _(Awais + Saif Together)_
+### Stage 2 — Tier 3 Flagship Voice-Over Walkthroughs (Top 3 ONLY)
 
-1. **10-Minute Review of Tier `1A`, `1B`, and `2`:** Quick feedback pass on pacing/labels and lock final exports.
-2. **Complete Tier 3 (`90–150s` Deep-Dive Case Study Walkthroughs):**
-   - Awais records the structured **Voice-Over** (`0:00–0:20` Business Problem → `0:20–1:10` Live Product Flow → `1:10–2:15` Next.js/Supabase/AI System Architecture) and shares bullet cues for architecture diagrams.
-   - You layer your Stage-1 `60fps` captures, cursor spotlights, minimal animated architecture boxes/arrows, `-28 dB` background bed, and export a separate **`.srt` / `.vtt` subtitle file**.
-
----
-
-## 5. Self-Capture & Asset Extraction Playbook _(Getting Everything From URLs)_
-
-Since you are capturing directly from live websites, follow these rules so every pixel looks like a native Apple display render — **never** like a casual Loom screen recording:
-
-### A. Clean Browser Recording Setup
-
-1. **Use a Fresh Incognito / Guest Profile** in Chrome, Arc, or Edge:
-   - Hide the Bookmarks Bar (`Ctrl+Shift+B` / `Cmd+Shift+B`).
-   - Hide all browser extensions, ad-block badges, Grammarly bubbles, and translation popups.
-   - **Never capture your Windows taskbar, system clock, or messy browser tabs!** Either record strictly the **viewport area** (`F11` Fullscreen) or composite the clean viewport inside a sleek dark macOS Safari/Arc window frame in After Effects / Premiere / DaVinci / Screen Studio.
-2. **Razor-Sharp Resolution (`Retina / HiDPI` Trick):**
-   - Record on a **`2560×1440` (2K) or `3840×2160` (4K)** canvas at **`60 fps` Constant Frame Rate**.
-   - _If recording on a `1920×1080` monitor:_ Open Chrome DevTools (`F12`) → Toggle Device Toolbar (`Ctrl+Shift+M`) → set Responsive resolution to **`1920 × 1080`** and **Device Pixel Ratio (`DPR`) = `2.0`**, or set browser zoom to **`110%–125%`** so fonts stay razor-sharp when you zoom in `120%` during editing!
-3. **Capturing Mobile Mockup Shots From the Same URL:**
-   - Open Chrome DevTools Device Toolbar → set **`402 × 874` (iPhone 16 Pro)** at **`DPR = 3.0`** → refresh the page so mobile responsive layouts trigger cleanly → record smooth mobile interactions to place inside sleek dark titanium iPhone mockups in the Showreel!
-4. **Realistic On-Screen Data Only:**
-   - Whenever you type into an input, search bar, or form on camera, type **realistic, domain-accurate English words** (e.g., `"Senior Frontend Engineer"`, `"Analyze Resume"`, `"Toronto, ON"`) — **NEVER** type `"test"`, `"asdf"`, `"12345"`, or dummy gibberish!
-
-### B. Extracting Crisp Logos, Icons & Colors From the URLs
-
-- **SVG Logos & Icons:** Right-click any logo or icon on the live site → **Inspect** → right-click the `<svg>` element → **Copy outerHTML** → save as `logo.svg` (or use the free _SVG Export_ Chrome extension) so logos scale infinitely in 4K with zero pixelation.
-- **Exact Project Colors:** Use DevTools Eyedropper on the live site if you add subtle project-specific accent glows behind a mockup.
+1. **Quick 10-Minute Review** of Stage-1 Tier `1A`, `1B`, and all 5 Tier `2` loops → lock final exports.
+2. **Edit All 3 Tier 3 Flagships (`03-walkthroughs/`)** using Awais's recorded Voice-Over audio + exact timed cue sheets in `docs/project-dossiers/06-tier3-vo-scripts.md`:
+   - **`zentris-walkthrough.mp4` + `.vtt`** (`~120s`)
+   - **`integri-ai-walkthrough.mp4` + `.vtt`** (`~135s`)
+   - **`autonexa-walkthrough.mp4` + `.vtt`** (`~120s`)
+3. Layer Awais's raw clips, clean Screen-Studio-style cursor spotlight zoom-ins, minimalist `Geist Mono` frosted architecture boxes/arrows (matching each project's rim-glow hexes), `-28 dB` subtle ambient bed under `-16 LUFS` voice, and export clean **WebVTT (`.vtt`)** subtitles (never burned-in).
 
 ---
 
-## 6. Portfolio Brand Kit (Colors & Free Fonts)
+## 5. Apple-Grade Luxury Cinema Brand Kit (`Rec.709` sRGB)
 
-Match these exact tokens from our portfolio's `DESIGN.md` so every video blends seamlessly into the macOS Dark Liquid Glass interface:
+### Core Studio Foundation Palette
 
-### Color Palette (`Rec.709` sRGB)
+| Role                              |            Hex            | Luxury Cinema Usage                                                                                |
+| :-------------------------------- | :-----------------------: | :------------------------------------------------------------------------------------------------- |
+| **Deep Obsidian Studio Void**     |         `#07080D`         | Master studio canvas behind all tilted product frames (crisp OLED-grade dark, never muddy gray)    |
+| **Frosted Titanium Glass**        |         `#16161A`         | Callout pills, architecture cards, and lower-third tags (`78%–84%` opacity + `24px` backdrop blur) |
+| **Hairline Specular Rim**         | `#2E2E36` _(White `14%`)_ | Crisp `1px` bezel border separating dark app windows and diagram nodes from `#07080D`              |
+| **Apple Off-White Display Ink**   |         `#F5F5F7`         | Primary titles, chapter headers, and crisp high-contrast labels                                    |
+| **Muted Titanium Secondary Ink**  |         `#A1A1AA`         | Subtitles, technical annotations, and timestamps                                                   |
+| **Portfolio Neutral System Blue** |         `#0A84FF`         | Intro/outro portfolio accent & neutral cursor ring when not tinted to a specific project           |
+| **Verified Signal Emerald**       |         `#30D158`         | Integrity / verified badge indicators (`0 KB UPLOAD`, `PASSED_SHA256_CHAIN`)                       |
 
-| Role                         |             Hex              | Usage in Videos                                                                    |
-| :--------------------------- | :--------------------------: | :--------------------------------------------------------------------------------- |
-| **Deep Obsidian Canvas**     |          `#07080D`           | Primary studio background behind tilted UI mockups (avoids washed-out gray blacks) |
-| **Liquid Glass Surface**     |          `#16161A`           | Elevated dark card / callout pill background (`80%` opacity + blur)                |
-| **Hairline Glass Border**    | `#2E2E36` _(or White `14%`)_ | `1px` crisp border around callout tags, device frames, and architecture boxes      |
-| **Primary Display Text**     |          `#F5F5F7`           | Crisp Apple off-white for main titles and callouts                                 |
-| **Secondary / Label Text**   |          `#A1A1AA`           | Supporting captions, timestamps, and subtle subtitles                              |
-| **macOS System Blue Accent** |          `#0A84FF`           | Primary highlight accent, active arrows, cursor ring/glow (use sparingly!)         |
-| **Terminal Success Green**   |          `#30D158`           | Positive metric callouts or status indicators                                      |
+### Per-Project Restrained Studio Rim-Lighting Accents (From Verified Dossiers `01`–`05`)
 
-### Official Typography _(100% Free Downloads)_
+> **Restraint Rule:** Use project hexes strictly at **`8%–14%` opacity** as soft studio edge rim-light behind dark glass frames, `1px` diagram connector strokes, or subtle mono badge dots — never full-screen neon washes.
 
-1. **Primary UI & Title Font — `Geist` (SemiBold `600` & Bold `700`, tight `-2%` to `-3%` tracking):**
-   - Free download: `https://fonts.google.com/specimen/Geist` (or Vercel GitHub release).
-2. **Editorial Accent Word Font — `Instrument Serif` (Regular Italic `400i`):**
-   - Optional 1-word italic accent inside the Showreel opening hook (e.g., _"Engineering Interfaces That Feel *Alive*"_).
-   - Free download: `https://fonts.google.com/specimen/Instrument+Serif`
-3. **Technical / Code / Metric Font — `Geist Mono` (Medium `500`):**
-   - Use for small uppercase tags, architecture labels (`NEXT.JS 16 · SUPABASE`), and timers.
-   - Free download: `https://fonts.google.com/specimen/Geist+Mono`
+| Showcase Group           |        Primary Rim Accent         |         Secondary Accent          | Native App Surface Contrast Note                                           |
+| :----------------------- | :-------------------------------: | :-------------------------------: | :------------------------------------------------------------------------- |
+| **Zentris**              |  `#CAC5FE` _(Electric Lavender)_  |   `#67E8F9` _(Whiteboard Cyan)_   | Native `#08080A` matte canvas — use `1px` `14%` white hairline bezel       |
+| **Integri AI**           |   `#AC6AFF` _(Integri Violet)_    | `#858DFF` _(Electric Periwinkle)_ | `#09090B` / `#050816` dark + crisp `#FFFFFF` Light Theme parity cuts       |
+| **AutoNexa**             |     `#E59344` _(Honey Amber)_     |    `#8C383E` _(Burgundy Wine)_    | Dramatic `#FFF8F2` Autumn Consumer → `#0C0A09` Obsidian Dealer Floor shift |
+| **Ride With Pals**       | `#EB712B` _(Endurance Tangerine)_ |  `#10B981` _(Telemetry Emerald)_  | `#121212` / `#181818` matte charcoal map & admin surfaces                  |
+| **Lab · DB10**           |  `#4C0E12` _(Highbury Burgundy)_  |   `#9C824A` _(Heritage Brass)_    | High-key `#FFFFFF` / `#F4EEE9` editorial + `#4C0E12` curtain               |
+| **Lab · Nexar Dispatch** |    `#50C878` _(Nexar Emerald)_    |     `#0B3D2E` _(Deep Forest)_     | Pitch-black `#000000` canvas + subtle emerald glow                         |
+| **Lab · Lotessa**        |    `#2FB4A5` _(Clinical Teal)_    |     `#FF8A73` _(Warm Coral)_      | Luminous `#F6F8F7` clinical light bento + sticky iPhone                    |
+| **Lab · Mr. Dentist**    |    `#1488CC` _(Cerulean Blue)_    |   `#C4A96A` _(Champagne Gold)_    | Warm `#FCF9F6` linen alternating with `#071624` deep navy portals          |
+| **Lab · Saif Portfolio** |  `#6366F1` _(Editorial Indigo)_   |    `#F59E0B` _(Studio Amber)_     | Iridescent pastel mesh transitioning into `#000000` cinema reel            |
 
----
+### Official Free Typography
 
-## 7. Motion & Editing Taste Rules (Do's vs. Strict Don'ts)
-
-| DO (Apple / Linear / Screen Studio Standard)                                                               | NEVER DO (Instant Portfolio Dealbreakers)                                        |
-| :--------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------- |
-| Smooth **exponential ease-out** speed ramps & camera zooms (fast start, silky-slow settle)                 | **No** CapCut bounce/shake/whip-pan/spin transitions                             |
-| Subtle **`8°–12°` 3D perspective tilts** with soft dark drop shadows                                       | **No** glitch effects, RGB chromatic aberration, VHS static, or lens flares      |
-| Clean, smooth cursor movement (Screen Studio / smoothed Bezier keyframes)                                  | **No** jittery raw mouse shaking, frantic circling, or huge yellow cursor halos  |
-| Restrained sound design: soft mechanical clicks, subtle air whooshes, clean lo-fi/ambient electronic pulse | **No** loud dubstep/trap drops, cinematic boom horns, or cartoonish pop/ding SFX |
-| Separate `.srt` / `.vtt` subtitle file for Tier 3 Walkthroughs                                             | **No** burned-in TikTok/Reels word-by-word colorful bouncing captions            |
-| Let the **product UI itself** fill `75%–85%` of the frame                                                  | **No** generic stock video clips (people typing on laptops, matrix code rain)    |
+1. **Primary Display & UI — `Geist`** (`SemiBold 600` & `Bold 700`, `-2%` to `-3%` tracking): `https://fonts.google.com/specimen/Geist`
+2. **Editorial Serif Accent — `Instrument Serif`** (`Regular Italic 400i`, 1–2 italicized hero accent words only): `https://fonts.google.com/specimen/Instrument+Serif`
+3. **Architecture & Metric Tags — `Geist Mono`** (`Medium 500`, uppercase `+8%` tracking for badges like `6 WS LANES · 28 MODELS` or `0 KB VIDEO UPLOAD`): `https://fonts.google.com/specimen/Geist+Mono`
 
 ---
 
-## 8. Export Settings & Delivery Folder Structure
+## 6. Motion & Editing Taste Guardrails (Do's vs. Strict Don'ts)
 
-Send clean high-bitrate master files (our website's Cloudinary CDN automatically generates compressed `AV1` / `WebM` streams from your masters):
+| DO (Apple WWDC / Linear / Screen Studio Standard)                                            | NEVER DO (Instant Dealbreakers)                                            |
+| :------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
+| Smooth **exponential ease-out** zooms (`100% → 116%`) and velocity-matched cuts              | **No** CapCut bounce, shake, whip-spin, or rubber-band transitions         |
+| Subtle **`8°–12°` 3D perspective tilts** over `#07080D` with `1px` `14%` white glass bezels  | **No** glitch effects, RGB chromatic aberration, VHS noise, or lens flares |
+| Clean cursor spotlight rings & smoothed Bezier camera pans following real UI clicks          | **No** erratic mouse jitter, giant yellow rings, or frantic circling       |
+| Restrained sound design: soft mechanical clicks, subtle air transitions, clean ambient pulse | **No** trap/dubstep drops, cinema brass horns, or cartoon pop/ding SFX     |
+| Separate **`.vtt` caption files** for Tier 3 walkthroughs                                    | **No** burned-in bouncing TikTok/Reels word-by-word captions               |
+| Let the **real product UI** occupy `75%–85%` of the viewport                                 | **No** generic stock B-roll (hands on keyboards, matrix code rain)         |
 
-- **Aspect Ratio:** `16:9` for all deliverables.
+---
+
+## 7. Export Settings & Delivery Folder Tree
+
+Deliver crisp high-bitrate masters (`my-portfolio`'s Cloudinary CDN auto-transcodes `f_auto,q_auto` `AV1`/`WebM` streams for production):
+
+- **Aspect Ratio:** `16:9` across all deliverables.
 - **Resolution:**
-  - `showreel-full.mp4` (`1A`) & Walkthroughs (`3`): **`2560×1440` (2K)** preferred _(or crisp `1920×1080`)_.
-  - `showreel-widget-6s.mp4` (`1B`) & Micro UI Loops (`2`): **`1920×1080` (1080p)**.
-- **Frame Rate:** **`60 fps`** mandatory for Micro UI Loops (`2`) and recommended for Showreel (`1A`/`1B`) so UI motion feels `120Hz`-smooth.
-- **Format & Bitrate:** `MP4` (`H.264`, High Profile, `Rec.709`, `15–25 Mbps` VBR 2-pass).
-- **Audio:**
-  - **Tier `1B` & Tier `2`:** Export with **Audio Disabled** (zero audio stream in the file).
+  - Tier `1A` (`showreel-full.mp4`) & Tier `3` (`*-walkthrough.mp4`): **`2560×1440` (2K)** preferred _(or razor-sharp `1920×1080`)_.
+  - Tier `1B` (`showreel-widget-6s.mp4`) & Tier `2` (`*-loop.mp4`): **`1920×1080` (1080p)**.
+- **Frame Rate:** **`60 fps` CFR** mandatory for all 5 Tier 2 loops and strongly preferred for Tier 1A/1B so UI choreography reads at `120Hz` smoothness; `60 fps` (or `30 fps` locked) for Tier 3.
+- **Codec & Bitrate:** `MP4` (`H.264`, High Profile, `Rec.709`, `15–25 Mbps` VBR 2-pass).
+- **Audio Specs:**
+  - **Tier `1B` & all 5 Tier `2` loops:** **Zero audio stream** (audio disabled on export).
   - **Tier `1A` Showreel:** Stereo `AAC 320 kbps`, integrated loudness **`-14 LUFS`**, true peak `-1.0 dBTP`.
-  - **Tier `3` Walkthroughs (Stage 2):** Stereo `AAC 320 kbps`, Voice-Over at **`-16 LUFS`** with background track ducked around **`-28 dB`**, plus matching `<project-slug>-walkthrough.vtt` captions.
+  - **Tier `3` Walkthroughs:** Stereo `AAC 320 kbps`, Voice-Over **`-16 LUFS`**, background bed ducked **`-28 dB`**, paired with UTF-8 **`.vtt`** captions.
 
-### Delivery Google Drive / Folder Layout
+### Exact Handover & Delivery Folder Structure
 
 ```text
 portfolio-videos-delivery/
 ├── 01-showreel/
-│   ├── showreel-full.mp4                 # 30–45s Master Showreel (with music + SFX)
-│   └── showreel-widget-6s.mp4            # 5–6s Silent seamless teaser loop (no bottom-left text)
-├── 02-micro-loops/                       # 5–8s Silent 60fps seamless loops (Stage 1 Priority)
-│   ├── project-1-loop.mp4
-│   ├── project-2-loop.mp4
-│   └── project-3-loop.mp4
-├── 03-walkthroughs/                      # 90–150s Voice-Over Case Studies (Completed in Stage 2)
-│   ├── project-1-walkthrough.mp4
-│   ├── project-1-walkthrough.vtt
-│   ├── project-2-walkthrough.mp4
-│   └── project-2-walkthrough.vtt
-└── 04-raw-60fps-captures/                # Clean unedited desktop + mobile captures per URL
-    ├── project-1/
-    ├── project-2/
-    └── project-3/
+│   ├── showreel-full.mp4                       # 38–42s Master Showreel (Music + SFX, -14 LUFS)
+│   └── showreel-widget-6s.mp4                  # 5.5–6.0s Silent seamless teaser (bottom-left clear)
+├── 02-micro-loops/                             # 5 Silent 60fps seamless loops (Stage 1 Priority)
+│   ├── zentris-loop.mp4                        # ~6.5s Forge Studio voice-to-ELKjs beat loop
+│   ├── integri-ai-loop.mp4                     # ~6.5s 4-column Multi-Chat concurrent stream loop
+│   ├── autonexa-loop.mp4                       # ~6.5s Dealer Floor PostGIS + SealedBidSlip loop
+│   ├── ride-with-pals-loop.mp4                 # ~6.5s Clustered Club Map → Cornisas GPX loop
+│   └── conversion-motion-lab-loop.mp4          # 6.60s Rhythmic 5-beat montage (DB10→Nexar→Lotessa→MrDentist→Saif)
+├── 03-walkthroughs/                            # Top 3 Flagships ONLY (Stage 2 w/ Awais VO + .vtt)
+│   ├── zentris-walkthrough.mp4                 # ~120s VO Case Study (see 06-tier3-vo-scripts.md)
+│   ├── zentris-walkthrough.vtt
+│   ├── integri-ai-walkthrough.mp4              # ~135s VO Case Study (see 06-tier3-vo-scripts.md)
+│   ├── integri-ai-walkthrough.vtt
+│   ├── autonexa-walkthrough.mp4                # ~120s VO Case Study (see 06-tier3-vo-scripts.md)
+│   └── autonexa-walkthrough.vtt
+└── 04-raw-60fps-captures/                      # Provided upfront by Awais (Desktop 16:9 + Mobile 402x874 + Logos)
+    ├── zentris/
+    ├── integri-ai/
+    ├── autonexa/
+    ├── ride-with-pals/
+    └── conversion-motion-lab/
 ```

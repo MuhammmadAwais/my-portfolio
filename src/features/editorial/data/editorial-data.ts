@@ -129,73 +129,91 @@ export const EDITORIAL_CLIENT_REVIEWS: readonly EditorialClientReview[] = [
   },
 ];
 
-const DEFAULT_PROJECT_TAGS: readonly EditorialProjectTag[] = [
-  { id: 1, name: "React 19", path: "/editorial/assets/react.svg" },
-  { id: 2, name: "Tailwind CSS", path: "/editorial/assets/tailwindcss.png" },
-  { id: 3, name: "TypeScript", path: "/editorial/assets/typescript.png" },
-  { id: 4, name: "Motion / GSAP", path: "/editorial/assets/framer.png" },
-];
-
 export const EDITORIAL_PROJECTS: readonly EditorialProject[] = [
   {
-    title: "Integri AI — 3-App SaaS Ecosystem",
-    desc: "Multi-model AI productivity ecosystem spanning the main web client (28 models across 9 providers, 6 concurrent WebSocket lanes, 29 locales), an 8-scene WebGL/GSAP marketing site, and a 31k-LOC virtualized admin console.",
+    title: "Integri AI — 3-App Multi-LLM Ecosystem",
+    desc: "Multi-model AI SaaS ecosystem uniting a 32-route React 19 web client (28 models across 9 providers, up to 6 concurrent WebSocket lanes, 29 locales), a 9-scene 3D/GSAP marketing site, and a 34k-LOC virtualized operations admin console.",
     subdesc:
-      "Engineered dual-token auth (Firebase + JWT), a 1M-token Web Worker GitHub Repo Packer, 16kHz PCM bidirectional voice over WebSockets, and a 7-slice Redux Toolkit architecture.",
+      "Engineered Firebase + single-flight JWT auth, a 1M-token Transferable ArrayBuffer Web Worker GitHub Repo Packer, 16kHz PCM voice with RMS VAD barge-in, 4-step S3 OCR, and 7 isolated Redux Toolkit slices across 63 combined routes.",
     href: "/projects/integri-ai",
     texture: "/assets/projects/integri-ai/app-multichat.webp",
     logo: "/editorial/assets/project-logo1.png",
     logoClassName: "editorial-logo-1",
     spotlight: "/editorial/assets/spotlight1.png",
-    tags: DEFAULT_PROJECT_TAGS,
+    tags: [
+      { id: 1, name: "React 19", path: "/assets/skills/reactjs.png" },
+      { id: 2, name: "TypeScript", path: "/assets/skills/typescript.png" },
+      { id: 3, name: "Redux Toolkit", path: "/assets/skills/redux.png" },
+      { id: 4, name: "Three.js", path: "/assets/skills/threejs.svg" },
+    ],
   },
   {
     title: "Ride With Pals — Endurance Club Platform",
-    desc: "Dual-application geospatial sports & community platform (Web App + merged landing + Admin Panel) supporting interactive club mapping, GPX route elevation/slope telemetry, real-time Socket.IO chat, and Stripe Connect payouts.",
+    desc: "Dual-application geospatial sports & community platform (Web App + merged landing + Admin Panel) supporting clustered club discovery maps, 0ms browser GPX route telemetry, real-time Socket.IO chat, and Stripe Connect payouts.",
     subdesc:
-      "Scaled across 302 TypeScript modules, 156 routes, 158 RTK Query endpoints, 17 Lingui locales, a zero-dependency DOMParser GPX 1.1 engine, Strava OAuth, and 5-flag RBAC.",
+      "Scaled across 319 TypeScript modules (76,955 LOC), 156 routes, 158 RTK Query endpoints, 17 Lingui locales, a zero-dependency DOMParser GPX 1.1 engine, 7-stage fallback geocoder, Strava OAuth, HTTP 402 recovery, and 5-flag RBAC.",
     href: "/projects/ride-with-pals",
     texture: "/assets/projects/ride-with-pals/map-clubs.webp",
     logo: "/editorial/assets/project-logo2.png",
     logoClassName: "editorial-logo-2",
     spotlight: "/editorial/assets/spotlight2.png",
-    tags: DEFAULT_PROJECT_TAGS,
+    tags: [
+      { id: 1, name: "React 19", path: "/assets/skills/reactjs.png" },
+      { id: 2, name: "TypeScript", path: "/assets/skills/typescript.png" },
+      { id: 3, name: "Redux Toolkit", path: "/assets/skills/redux.png" },
+      { id: 4, name: "Tailwind CSS", path: "/assets/skills/tailwind.png" },
+    ],
   },
   {
     title: "Zentris — Full-Stack Multimodal AI Platform",
-    desc: "Personal flagship AI learning suite uniting a real-time Gemini Live PCM16 voice tutor synchronized with an ELKjs live whiteboard compiler, browser WASM MediaPipe proctored oral exams, and a deterministic career risk simulator.",
+    desc: "Solo flagship AI learning suite uniting a real-time Gemini Live PCM16 voice tutor synchronized with a 9-grammar ELKjs whiteboard compiler, local browser WASM MediaPipe proctored oral exams, and a deterministic 8-factor career risk simulator.",
     subdesc:
-      "Built solo end-to-end with Next.js 16, React 19, TypeScript, and 13 pgvector + Row-Level Security Supabase tables with 0 KB webcam video uploads.",
+      "Built end-to-end across 21 Next.js 16.3 pages, 21 API routes, and 20 RLS-protected Supabase PostgreSQL tables (3 HNSW pgvector indexes) with 0 KB webcam video uploads and <5ms client-side financial modeling.",
     href: "/projects/zentris",
     texture: "/assets/projects/zentris/forge-whiteboard.webp",
     logo: "/editorial/assets/project-logo3.png",
     logoClassName: "editorial-logo-3",
     spotlight: "/editorial/assets/spotlight3.png",
-    tags: DEFAULT_PROJECT_TAGS,
+    tags: [
+      { id: 1, name: "Next.js", path: "/assets/skills/nextjs.svg" },
+      { id: 2, name: "TypeScript", path: "/assets/skills/typescript.png" },
+      { id: 3, name: "Supabase", path: "/assets/skills/supabase.svg" },
+      { id: 4, name: "Tailwind CSS", path: "/assets/skills/tailwind.png" },
+    ],
   },
   {
     title: "AutoNexa — 24h Sealed-Bid Vehicle Exchange",
-    desc: "Full-stack bilingual (EN/FR) Canadian automotive marketplace bridging a luxury consumer VIN appraisal funnel with a 3-portal B2B exchange for sellers, OMVIC-verified dealers, and compliance moderators.",
+    desc: "Full-stack bilingual (EN/FR) Canadian automotive marketplace bridging a luxury consumer VIN appraisal funnel with a 3-portal B2B exchange for sellers, OMVIC/AMVIC/VSA/OPC dealers, and compliance moderators.",
     subdesc:
-      "Architected across 36 pages, 57 API routes, 23 PostGIS/RLS Supabase tables, an atomic FOR UPDATE sealed-bid Postgres RPC in bigint CAD cents, AAL2 TOTP MFA, and a Law-25 SHA-256 audit chain.",
+      "Architected across 36 pages, 57 API routes, 23 PostGIS/RLS Supabase tables, 159 Canadian FSA centroids, an atomic FOR UPDATE sealed-bid Postgres RPC in bigint CAD cents, AAL2 TOTP MFA, and a Law-25 erasure-safe SHA-256 audit chain.",
     href: "/projects/autonexa",
     texture: "/assets/projects/autonexa/hero-valuation.webp",
     logo: "/editorial/assets/project-logo4.png",
     logoClassName: "editorial-logo-4",
     spotlight: "/editorial/assets/spotlight4.png",
-    tags: DEFAULT_PROJECT_TAGS,
+    tags: [
+      { id: 1, name: "Next.js", path: "/assets/skills/nextjs.svg" },
+      { id: 2, name: "TypeScript", path: "/assets/skills/typescript.png" },
+      { id: 3, name: "Supabase", path: "/assets/skills/supabase.svg" },
+      { id: 4, name: "Tailwind CSS", path: "/assets/skills/tailwind.png" },
+    ],
   },
   {
-    title: "Conversion & Motion Lab — Selected Client Builds",
-    desc: "Curated anthology of high-conversion, editorial-grade client builds: DB10 (Dennis Bergkamp tribute), Nexar Dispatch (400vh MotionPath logistics showcase), Lotessa (UK GLP-1 healthtech + zero-cookie telemetry), and Mr. Dentist.",
+    title: "Conversion & Motion Lab — 5 High-Converting Pages",
+    desc: "Five-industry commercial & editorial anthology spanning sports heritage (DB10), US freight logistics (Nexar Dispatch), UK GLP-1 healthtech (Lotessa), luxury cosmetic dentistry (Mr. Dentist), and DaVinci Resolve cinema (Saif Portfolio).",
     subdesc:
-      "Demonstrates UI/UX conversion psychology, Lenis-in-GSAP-ticker 60fps choreography, custom SVG masking, and clean Supabase lead pipelines across four distinct industries.",
+      "Engineered across 311 verified core modules (39,176 LOC) with single-ticker GSAP/Lenis choreography, viewport-gated React Three Fiber 3D desks, a 10-table Supabase zero-cookie telemetry CMS, and an Edge private Vercel Blob video proxy.",
     href: "/projects/conversion-motion-lab",
     texture: "/assets/projects/conversion-motion-lab/db10-journey.webp",
     logo: "/editorial/assets/project-logo5.png",
     logoClassName: "editorial-logo-5",
     spotlight: "/editorial/assets/spotlight5.png",
-    tags: DEFAULT_PROJECT_TAGS,
+    tags: [
+      { id: 1, name: "Next.js", path: "/assets/skills/nextjs.svg" },
+      { id: 2, name: "GSAP", path: "/assets/skills/gsap.svg" },
+      { id: 3, name: "Three.js", path: "/assets/skills/threejs.svg" },
+      { id: 4, name: "Supabase", path: "/assets/skills/supabase.svg" },
+    ],
   },
 ];
 
@@ -243,9 +261,9 @@ export const EDITORIAL_WORK_EXPERIENCES: readonly EditorialWorkExperience[] = [
     id: 1,
     name: "Lead Frontend Engineer",
     pos: "Nexar Solutions · Frontend Architecture & Delivery",
-    duration: "Sep 2025 - Present",
+    duration: "Sep 2025 – Dec 2026",
     title:
-      "Directing frontend architecture and delivery pipelines across client products, cutting production regression bugs by 35% through standardized code review while mentoring junior engineers.",
+      "Directed frontend architecture and delivery pipelines across multi-app client products, cutting production regression bugs by 35% through standardized code review while mentoring junior engineers.",
     icon: "/editorial/assets/exp-lead.svg",
     animation: "victory",
     borderDurationMs: 12000,

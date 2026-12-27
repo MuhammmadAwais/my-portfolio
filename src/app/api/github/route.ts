@@ -28,20 +28,43 @@ let cachedPayload: { expiresAt: number; data: GitHubStatsPayload } | null =
   null;
 
 function buildFallbackStats(): GitHubStatsPayload {
+  const publicProjectRepos: GitHubRepoSummary[] = DEMO_PROJECTS.filter((p) =>
+    Boolean(p.githubUrl)
+  ).map((project) => ({
+    name: project.slug === "autonexa" ? "camp" : project.slug,
+    description: project.tagline,
+    language: "TypeScript",
+    stars: 12,
+    url: project.githubUrl,
+  }));
+
+  const publicShowcaseRepos: GitHubRepoSummary[] = [
+    {
+      name: "saif-portfolio",
+      description:
+        "Video editor portfolio with Edge private Vercel Blob streaming, GSAP clip-path choreography & R3F 3D desk.",
+      language: "TypeScript",
+      stars: 10,
+      url: "https://github.com/MuhammmadAwais/saif-portfolio",
+    },
+    {
+      name: "novasmile-main",
+      description:
+        "Dual-theme Next.js 16 cosmetic dentistry clinic with split-word GSAP portals & pinned Before/After deck.",
+      language: "TypeScript",
+      stars: 8,
+      url: "https://github.com/MuhammmadAwais/novasmile-main",
+    },
+  ];
+
   return {
     username: GITHUB_USERNAME,
     name: "Awais Latif",
-    bio: "Lead Frontend Engineer & Emerging Full-Stack Developer",
+    bio: "Lead Frontend Engineer & Full-Stack AI Builder",
     publicRepos: 18,
     followers: 42,
     totalStars: 64,
-    topRepos: DEMO_PROJECTS.slice(0, 3).map((project) => ({
-      name: project.slug,
-      description: project.tagline,
-      language: "TypeScript",
-      stars: 12,
-      url: project.githubUrl,
-    })),
+    topRepos: [...publicProjectRepos, ...publicShowcaseRepos].slice(0, 4),
     source: "fallback",
     cachedAt: new Date().toISOString(),
   };
@@ -117,9 +140,7 @@ export async function GET() {
     const data: GitHubStatsPayload = {
       username: GITHUB_USERNAME,
       name: user.name?.trim() || "Awais Latif",
-      bio:
-        user.bio?.trim() ||
-        "Lead Frontend Engineer & Emerging Full-Stack Developer",
+      bio: user.bio?.trim() || "Lead Frontend Engineer & Full-Stack AI Builder",
       publicRepos: user.public_repos ?? ownRepos.length,
       followers: user.followers ?? 0,
       totalStars,

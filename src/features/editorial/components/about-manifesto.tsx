@@ -139,11 +139,11 @@ const FULL_MANIFESTO_TEXT = WORD_TOKENS.map((t) => t.word).join(" ");
 const ABOUT_META_ITEMS: readonly { label: string; value: string }[] = [
   {
     label: "Currently",
-    value: "Lead Frontend Engineer, Nexar Solutions",
+    value: "Independent Lead Frontend & AI Builder",
   },
   {
     label: "Previously",
-    value: "Independent Full-Stack & UI Engineer",
+    value: "Lead Frontend Engineer, Nexar Solutions",
   },
   {
     label: "Based in",

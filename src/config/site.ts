@@ -3,9 +3,9 @@ const rawSiteUrl =
 
 export const SITE_CONFIG = {
   name: "Awais Latif",
-  title: "Awais Latif — Lead Frontend Engineer",
+  title: "Awais Latif — Lead Frontend Engineer & Full-Stack AI Builder",
   description:
-    "Portfolio of Awais Latif — Lead Frontend Engineer building high-performance React, Next.js, and GSAP/3D web experiences that convert. Emerging full-stack developer based in Rawalpindi/Islamabad, available for remote work.",
+    "Portfolio of Awais Latif — Lead Frontend Engineer & Full-Stack AI Builder crafting high-performance React 19, Next.js 16, Supabase, and 60fps GSAP/3D web experiences that convert. Based in Rawalpindi/Islamabad, available for global remote roles.",
   url: rawSiteUrl.endsWith("/") ? rawSiteUrl.slice(0, -1) : rawSiteUrl,
   email: "contact@awais-latif.dev",
   github: "https://github.com/MuhammmadAwais",

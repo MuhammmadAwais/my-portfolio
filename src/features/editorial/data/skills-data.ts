@@ -85,7 +85,7 @@ export const SKILL_ORBS: readonly SkillOrbItem[] = [
     domainId: "front-end",
     category: "State Architecture",
     summary:
-      "Decoupled multi-slice state containers sustaining concurrent real-time streaming workloads.",
+      "Decoupled multi-slice stores and 158-endpoint RTK Query caches sustaining concurrent real-time workloads.",
   },
   {
     id: "nodejs",
@@ -101,9 +101,9 @@ export const SKILL_ORBS: readonly SkillOrbItem[] = [
     name: "Supabase",
     icon: "/assets/skills/supabase.svg",
     domainId: "back-end-tools",
-    category: "Postgres & Auth",
+    category: "Postgres, PostGIS & pgvector",
     summary:
-      "Row-Level Security, real-time Postgres subscriptions, custom telemetry, and relational schemas.",
+      "Row-Level Security, PostGIS geospatial RPCs, HNSW pgvector RAG, atomic SQL locks, and zero-cookie telemetry.",
   },
   {
     id: "firebase",
@@ -212,17 +212,17 @@ export const SKILL_DOMAIN_CARDS: readonly SkillDomainCard[] = [
     imageAlt: "Backend servers and cloud infrastructure",
     tools: [
       "Node.js",
-      "Supabase (PostgreSQL + RLS)",
+      "Supabase (Postgres · PostGIS · pgvector)",
       "Firebase Auth & Firestore",
       "MongoDB",
-      "Native WebSockets",
-      "Stripe & RevenueCat",
-      "Docker & Vercel",
+      "WebSockets & Socket.IO",
+      "Stripe Connect & RevenueCat",
+      "Docker & Vercel Edge",
     ],
     principles: [
-      "Design zero-trust database policies with Supabase RLS and dual-token JWT verification at API boundaries.",
-      "Favor resilient singleton WebSocket queues, idempotent mutations, and clean server-side validation.",
-      "Optimize unit economics with lean $0–low-ops cloud stacks, edge caching, and automated health checks.",
+      "Design zero-trust database policies with Supabase RLS, atomic FOR UPDATE RPCs, and single-flight JWT auth.",
+      "Favor isolated per-lane WebSocket queues, idempotent mutations, and strict Zod server-side validation.",
+      "Optimize unit economics with lean $0–low-ops cloud stacks, browser WASM, edge proxies, and automated health checks.",
     ],
     caseStudyHref: "/projects/ride-with-pals/case-study",
     caseStudyLabel: "Inspect full-stack architecture in Ride With Pals",

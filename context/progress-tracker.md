@@ -8,9 +8,9 @@
 
 ## Live Status
 
-- **Active Phase:** Phase `7.1b` Active (`content/dossiers-and-career-sync`) — Forensic Dossiers, Luxury Video Brief & Career Sync (ahead of `7.2` Media Drop, `8.1` QA, `9.1` Deploy & Final Post-Polish Perf Regression Check)
-- **Last Completed:** `content-05` — Parallel `/swarm` Forensic Dossier for **Five High-Converting Pages** (`docs/project-dossiers/05-five-high-converting-pages.md` + `05a`–`05e`: verified **`311` core app source files (`39,176` LOC)** across 5 builds — DB10, Lotessa, Nexar Dispatch, Mr. Dentist / NovaSmile [Public GH], and Saif's Video Editor Portfolio [Public GH · new 5th tab], `10` Supabase tables, `1` Deno Resend Edge Function, `1` Vercel Blob Edge video proxy, `2` R3F 3D desks, `4` live `i18next` locales, `5`-beat `6.60s` Tier 2 montage blueprint)
-- **Next Command to Run:** **`Execute content-06`** (Synthesis: Luxury `video-brief-for-saif.md`, Tier 3 VO Scripts, Awais `60fps` Capture Runbook, `my-portfolio` Data/Copy Sync & LinkedIn/Resume Career Pack)
+- **Active Phase:** Phase `7.1b` Complete (`content/dossiers-and-career-sync`) — Ready for Awais's Local `60fps` Capture & WebP Drop → Saif Handover → Phase `7.2` Media Drop (ahead of `8.1` QA, `9.1` Deploy & Final Post-Polish Perf Regression Check)
+- **Last Completed:** `content-06` — Full Synthesis Complete: finalized raw-vault luxury `docs/references/video-brief-for-saif.md` (5 showcase groups, 5 Tier 2 loops, 3 Tier 3 flagships, per-project rim-lighting hexes), timed Tier 3 VO scripts (`06-tier3-vo-scripts.md`), Awais's 12-repo `60fps` + missing-WebP capture runbook (`06-asset-capture-checklist.md`), ATS-clean LinkedIn + 1-page `resume.pdf` career pack (`06-linkedin-resume-sync.md`), and zero-404 dossier-verified data sync across `src/` (`site.ts`, `portfolio-data.ts`, `editorial-data.ts`, `skills-data.ts`, `about-manifesto.tsx`, `portfolio-context.ts`, `api/github/route.ts`)
+- **Next Action:** Execute Awais's capture runbook (`docs/project-dossiers/06-asset-capture-checklist.md`) → hand raw vault + `video-brief-for-saif.md` + `06-tier3-vo-scripts.md` to Saif → proceed to **Phase `7.2` Media Drop**
 
 ---
 
@@ -61,7 +61,7 @@
 - [x] `content-03` **`Execute content-03`** (`context/prompts/content-03.md` | branch `content/dossiers-and-career-sync`) — Strictly Read-Only Forensic Dossier: **AutoNexa / Camp** (Tier 3 Flagship · Public GitHub → `docs/project-dossiers/03-autonexa-camp.md`)
 - [x] `content-04` **`Execute content-04`** (`context/prompts/content-04.md` | branch `content/dossiers-and-career-sync`) — Strictly Read-Only Forensic Dossier: **Ride With Pals Ecosystem** (2 Repos · Tier 2 + Showreel · Private → `docs/project-dossiers/04-ride-with-pals.md`)
 - [x] `content-05` **`/swarm Execute content-05`** (`context/prompts/content-05.md` | branch `content/dossiers-and-career-sync`) — Parallel `/swarm` Forensic Dossier: **Five High-Converting Pages** (`DB10`, `Lotessa`, `NexarDispatch`, `Mr. Dentist` [Public GH], `Saif Portfolio` [Public GH · New 5th Tab] → `05a`–`05e` merged into `docs/project-dossiers/05-five-high-converting-pages.md`)
-- [ ] `content-06` **`Execute content-06`** (`context/prompts/content-06.md` | branch `content/dossiers-and-career-sync`) — Synthesis: Luxury `video-brief-for-saif.md`, Tier 3 VO Scripts, Awais `60fps` Capture Runbook, `my-portfolio` Data/Copy Sync & LinkedIn/Resume Career Pack
+- [x] `content-06` **`Execute content-06`** (`context/prompts/content-06.md` | branch `content/dossiers-and-career-sync`) — Synthesis: Luxury `video-brief-for-saif.md`, Tier 3 VO Scripts, Awais `60fps` Capture Runbook, `my-portfolio` Data/Copy Sync & LinkedIn/Resume Career Pack
 - [ ] `7.2` **`[JIT — Media Drop]`** — Drop in Saif's Cloudinary Showreel/walkthrough video URLs, newly captured WebPs (Saif Portfolio / Integri Admin / AutoNexa Dealer), updated `resume.pdf` (`awais-latif.dev`, Next.js 16), portrait photo, and real client testimonials when collected
 
 ### Phase 8 — Full-App Bug Hunt, Cross-Mode QA & Fixes
