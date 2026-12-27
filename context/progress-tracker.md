@@ -9,8 +9,8 @@
 ## Live Status
 
 - **Active Phase:** Phase `7.1b` Active (`content/dossiers-and-career-sync`) — Forensic Dossiers, Luxury Video Brief & Career Sync (ahead of `7.2` Media Drop, `8.1` QA, `9.1` Deploy & Final Post-Polish Perf Regression Check)
-- **Last Completed:** `content-01` — Forensic Dossier for **Zentris** (`docs/project-dossiers/01-zentris.md`: verified `next@16.3.6`, `21` pages, `21` API routes, **`20` RLS tables · `3` HNSW `pgvector`**, public repo `github.com/MuhammmadAwais/zentris`, Tier 3 flagship beat sheet)
-- **Next Command to Run:** **`Execute content-02`** (Integri AI 3-App Ecosystem forensic dossier)
+- **Last Completed:** `content-02` — Forensic Dossier for **Integri AI Ecosystem** (`docs/project-dossiers/02-integri-ai.md`: verified `63` routes across 3 apps [`32` Web + `26` Admin + `5` Landing], `28` models/`9` providers, `6` max WS lanes, `7` Redux slices, `29` locales [4 RTL], `34,290` JS/TS Admin LOC, `9` 3D scenes, `23`-card ring, `6,000px` ScrollTrigger, PII-safe Admin screenshot gaps)
+- **Next Command to Run:** **`Execute content-03`** (AutoNexa / Camp forensic dossier)
 
 ---
 
@@ -57,7 +57,7 @@
 
 - [x] `7.1` **Real 5-Project Showcase, `16:10` WebP Pipeline & 3-Act Case Study Page** — Replaced all placeholders across macOS + Editorial + Mobile iOS with code-verified `Integri AI`, `Ride With Pals`, `Zentris`, `AutoNexa`, and `Conversion & Motion Lab` + upgraded `/projects/[slug]` (`3D Carousel`, `DB10 Sticky Split`, `Horizontal Lightbox Modal`)
 - [x] `content-01` **`Execute content-01`** (`context/prompts/content-01.md` | branch `content/dossiers-and-career-sync`) — Strictly Read-Only Forensic Dossier: **Zentris** (Tier 3 Flagship · Public GitHub → `docs/project-dossiers/01-zentris.md`)
-- [ ] `content-02` **`Execute content-02`** (`context/prompts/content-02.md` | branch `content/dossiers-and-career-sync`) — Strictly Read-Only Forensic Dossier: **Integri AI Ecosystem** (3 Repos · Tier 3 Flagship · Private → `docs/project-dossiers/02-integri-ai.md`)
+- [x] `content-02` **`Execute content-02`** (`context/prompts/content-02.md` | branch `content/dossiers-and-career-sync`) — Strictly Read-Only Forensic Dossier: **Integri AI Ecosystem** (3 Repos · Tier 3 Flagship · Private → `docs/project-dossiers/02-integri-ai.md`)
 - [ ] `content-03` **`Execute content-03`** (`context/prompts/content-03.md` | branch `content/dossiers-and-career-sync`) — Strictly Read-Only Forensic Dossier: **AutoNexa / Camp** (Tier 3 Flagship · Public GitHub → `docs/project-dossiers/03-autonexa-camp.md`)
 - [ ] `content-04` **`Execute content-04`** (`context/prompts/content-04.md` | branch `content/dossiers-and-career-sync`) — Strictly Read-Only Forensic Dossier: **Ride With Pals Ecosystem** (2 Repos · Tier 2 + Showreel · Private → `docs/project-dossiers/04-ride-with-pals.md`)
 - [ ] `content-05` **`/swarm Execute content-05`** (`context/prompts/content-05.md` | branch `content/dossiers-and-career-sync`) — Parallel `/swarm` Forensic Dossier: **Five High-Converting Pages** (`DB10`, `Lotessa`, `NexarDispatch`, `Mr. Dentist` [Public GH], `Saif Portfolio` [Public GH · New 5th Tab] → `05a`–`05e` merged into `docs/project-dossiers/05-five-high-converting-pages.md`)
