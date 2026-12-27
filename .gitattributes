@@ -1,0 +1,18 @@
+# Enforce LF line endings across Windows/macOS/Linux to match Prettier
+* text=auto eol=lf
+
+# Explicit binary assets (never normalize line endings)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.gif binary
+*.mp4 binary
+*.webm binary
+*.glb binary
+*.fbx binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
