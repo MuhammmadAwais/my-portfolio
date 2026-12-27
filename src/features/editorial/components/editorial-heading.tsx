@@ -36,10 +36,10 @@ export function EditorialHeading({
 
   return (
     <MotionTag
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+      initial={prefersReducedMotion ? false : { opacity: 0.96, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
         "text-editorial-text text-3xl leading-[1.12] font-semibold tracking-[-0.03em] sm:text-5xl",
         align === "center" && "text-center",

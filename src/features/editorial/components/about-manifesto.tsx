@@ -53,7 +53,7 @@ function ThemeAwarePortrait() {
       <img
         {...activeImg}
         alt={alt}
-        loading="lazy"
+        loading="eager"
         decoding="async"
         className="h-full w-full object-cover object-top"
       />

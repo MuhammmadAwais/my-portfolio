@@ -50,7 +50,7 @@ function HeroPosterLayer({
     width: 1920,
     height: 1200,
     sizes: "(max-width: 768px) 1200px, 100vw",
-    quality: 82,
+    quality: 75,
   };
 
   const { props: darkImg } = getImageProps({
@@ -172,7 +172,10 @@ export function EditorialHero() {
   }, [shouldMountCanvas]);
 
   return (
-    <section className="relative flex min-h-screen w-full flex-col" id="home">
+    <section
+      className="relative flex min-h-[min(100svh,880px)] w-full flex-col sm:min-h-[min(100svh,1080px)]"
+      id="home"
+    >
       {/* Full-bleed Backdrop: Volumetric Dark-Room Beams (Dark) + Daylight Architectural Studio (Light) */}
       <div
         aria-hidden="true"
@@ -181,29 +184,29 @@ export function EditorialHero() {
         <div className="block dark:hidden">
           <div className="editorial-hero-studio-light absolute inset-0" />
           <EditorialSpotlight
-            className="-top-36 -left-16 h-screen md:-top-20 md:-left-28"
+            className="-top-36 -left-16 h-full md:-top-20 md:-left-28"
             tone="daylight-sun"
           />
           <EditorialSpotlight
-            className="top-12 left-full h-[78vh] w-[52vw]"
+            className="top-12 left-full h-[78%] w-[52vw]"
             tone="daylight-petrol"
           />
           <EditorialSpotlight
-            className="top-32 left-72 h-[72vh] w-[46vw]"
+            className="top-32 left-72 h-[72%] w-[46vw]"
             tone="daylight-petrol"
           />
         </div>
         <div className="hidden dark:block">
           <EditorialSpotlight
-            className="-top-40 -left-10 h-screen md:-top-20 md:-left-32"
+            className="-top-40 -left-10 h-full md:-top-20 md:-left-32"
             tone="white"
           />
           <EditorialSpotlight
-            className="top-10 left-full h-[80vh] w-[50vw]"
+            className="top-10 left-full h-[80%] w-[50vw]"
             tone="accent"
           />
           <EditorialSpotlight
-            className="top-28 left-80 h-[80vh] w-[50vw]"
+            className="top-28 left-80 h-[80%] w-[50vw]"
             tone="slate"
           />
         </div>
