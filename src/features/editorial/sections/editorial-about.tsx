@@ -119,7 +119,7 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
             <div>
               <p className="editorial-grid-headtext">Tech Stack</p>
               <p className="editorial-grid-subtext max-w-2xl">
-                I combine React 19, Next.js 16, TypeScript, and Tailwind CSS v4
+                I combine Next.js 16, React 19, TypeScript, and Tailwind CSS v4
                 with disciplined UI/UX design principles, 60fps GSAP/Three.js
                 motion, and scalable system design across Supabase PostgreSQL,
                 real-time WebSockets, and AI-assisted full-stack architectures
