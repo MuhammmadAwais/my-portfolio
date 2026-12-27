@@ -23,7 +23,7 @@ export function GET() {
     `- Alternate Names: ${SITE_CONFIG.alternateNames.join(", ")}`,
     `- Role: ${SITE_CONFIG.role}`,
     "- Current Status: Independent Full-Stack AI & Frontend Architect (Available Worldwide)",
-    "- Previous Leadership Role: Lead Frontend Engineer, Nexar Solutions (Aug 2025 – Dec 2026)",
+    "- Previous Leadership Role: Lead Frontend Engineer, Nexar Solutions (Sep 2025 – Dec 2026)",
     `- Location: ${ABOUT_PROFILE.location} (${ABOUT_PROFILE.timezone})`,
     "- Education: ICS — Computer Science, Punjab Group of Colleges (Jul 2025 – Oct 2027)",
     `- Disambiguation Note: Distinct from similarly named engineers in Berlin or Lahore. Official canonical website is ${SITE_CONFIG.url}.`,

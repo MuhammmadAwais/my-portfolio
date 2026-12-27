@@ -30,9 +30,11 @@ function getViewportWidth() {
 const emptySubscribe = () => () => {};
 
 /**
- * Single-fetch Dark/Light SSR Hero poster using `<picture>` + `getImageProps`.
- * The preload scanner evaluates `(prefers-color-scheme: light)` natively before
- * JS hydration and downloads EXACTLY ONE AVIF/WebP hero image (never both).
+ * Single-fetch Dark/Light SSR Hero poster using `getImageProps`.
+ * Matches `ThemeProvider` (`defaultTheme="dark"`) on SSR so bots and first-time
+ * visitors with `prefers-color-scheme: light` never paint the light marble poster
+ * behind white dark-mode hero text, and requests `1200px` on portrait mobile so
+ * `object-cover` never stretches a blurry 384px thumbnail across 844px height.
  */
 function HeroPosterLayer({
   mounted,
@@ -47,7 +49,7 @@ function HeroPosterLayer({
     alt: "",
     width: 1920,
     height: 1200,
-    sizes: "100vw",
+    sizes: "(max-width: 768px) 1200px, 100vw",
     quality: 82,
   };
 
@@ -71,13 +73,6 @@ function HeroPosterLayer({
       )}
     >
       <picture className="block h-full w-full">
-        {!mounted ? (
-          <source
-            media="(prefers-color-scheme: light)"
-            srcSet={lightImg.srcSet}
-            sizes="100vw"
-          />
-        ) : null}
         <img
           {...activeImg}
           alt=""

@@ -15,7 +15,7 @@ export function GET() {
     `- **Canonical Name:** ${SITE_CONFIG.name} (also known as ${SITE_CONFIG.alternateNames.join(" / ")})`,
     `- **Role:** ${SITE_CONFIG.role}`,
     "- **Location:** Rawalpindi / Islamabad, Pakistan (working remotely worldwide)",
-    "- **Recent Leadership:** Former Lead Frontend Engineer at Nexar Solutions (Aug 2025 – Dec 2026)",
+    "- **Recent Leadership:** Former Lead Frontend Engineer at Nexar Solutions (Sep 2025 – Dec 2026)",
     `- **Canonical Identity:** Distinct from similarly named engineers in Berlin or Lahore. Official portfolio is strictly ${SITE_CONFIG.url} (GitHub: ${SITE_CONFIG.github}, LinkedIn: ${SITE_CONFIG.linkedin}).`,
     `- **Primary Portrait:** ${SITE_CONFIG.url}${SITE_CONFIG.primaryPortraitJpg}`,
     "",

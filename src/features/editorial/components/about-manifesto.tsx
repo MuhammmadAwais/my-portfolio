@@ -50,13 +50,6 @@ function ThemeAwarePortrait() {
 
   return (
     <picture className="absolute inset-0 block h-full w-full">
-      {!mounted ? (
-        <source
-          media="(prefers-color-scheme: light)"
-          srcSet={lightImg.srcSet}
-          sizes={sizes}
-        />
-      ) : null}
       <img
         {...activeImg}
         alt={alt}
@@ -141,7 +134,7 @@ const ABOUT_META_ITEMS: readonly { label: string; value: string }[] = [
   },
   {
     label: "Previously",
-    value: "Lead Frontend Engineer, Nexar Solutions (Aug 2025 \u2013 Dec 2026)",
+    value: "Lead Frontend Engineer, Nexar Solutions (Sep 2025 \u2013 Dec 2026)",
   },
   {
     label: "Based in",

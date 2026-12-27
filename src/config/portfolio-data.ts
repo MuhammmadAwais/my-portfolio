@@ -137,7 +137,7 @@ export const DEMO_PROJECTS = [
     shortName: "Integri AI",
     tagline:
       "Multi-model AI web client, 3D/GSAP marketing funnel & 34k-LOC virtualized operations admin console",
-    role: "Lead Frontend Engineer (Nexar Solutions · Aug 2025 – Dec 2026)",
+    role: "Lead Frontend Engineer (Nexar Solutions · Sep 2025 – Dec 2026)",
     year: "2025–2026",
     icon: "/assets/apps/folder.png",
     posterImage: "/assets/projects/integri-ai/app-multichat.webp",
@@ -632,7 +632,7 @@ export const DEMO_PROJECTS = [
     shortName: "Ride With Pals",
     tagline:
       "Dual-app cycling & endurance club platform (Web App + Landing + Admin) with GPX telemetry & Stripe Connect",
-    role: "Lead Frontend Engineer (Nexar Solutions · Aug 2025 – Dec 2026)",
+    role: "Lead Frontend Engineer (Nexar Solutions · Sep 2025 – Dec 2026)",
     year: "2025–2026",
     icon: "/assets/apps/folder.png",
     posterImage: "/assets/projects/ride-with-pals/map-clubs.webp",
@@ -1589,7 +1589,7 @@ export const DEMO_PROJECTS = [
     shortName: "AutoNexa",
     tagline:
       "Bilingual (EN/FR) Canadian automotive marketplace: 57 API routes, 23 PostGIS/RLS tables & atomic sealed-bid RPCs",
-    role: "Lead Frontend & Full-Stack Engineer (Nexar Solutions · Aug 2025 – Dec 2026)",
+    role: "Lead Frontend & Full-Stack Engineer (Nexar Solutions · Sep 2025 – Dec 2026)",
     year: "2026",
     icon: "/assets/apps/folder.png",
     posterImage: "/assets/projects/autonexa/hero-valuation.webp",
@@ -2849,11 +2849,11 @@ export const ABOUT_PROFILE = {
   avatarImage: "/assets/icons/logo.svg",
   bio: [
     "I'm a Lead Frontend Engineer & Full Stack Developer with 3 years of experience and 15+ shipped websites and web apps — blending editorial UI/UX design craft, fluid 60fps GSAP/Three.js motion, and scalable system design built for 95+ Core Web Vitals.",
-    "Previously, I directed frontend architecture and delivery pipelines at Nexar Solutions (Aug 2025 – Dec 2026), cutting production regression bugs by 35% through standardized code review while mentoring junior engineers across multi-surface React 19 and Next.js 16 ecosystems.",
+    "Previously, I directed frontend architecture and delivery pipelines at Nexar Solutions (Sep 2025 – Dec 2026), cutting production regression bugs by 35% through standardized code review while mentoring junior engineers across multi-surface React 19 and Next.js 16 ecosystems.",
     "Today I work independently as a Full-Stack AI & Frontend Architect (available worldwide), building end-to-end systems spanning multi-lane WebSockets, Transferable ArrayBuffer Web Workers, browser WASM computer vision, and Supabase PostgreSQL / PostGIS / pgvector backends.",
   ],
   highlights: [
-    "Former Lead Frontend Engineer at Nexar Solutions (Aug 2025 – Dec 2026) — 35% fewer regressions & 15+ shipped websites",
+    "Former Lead Frontend Engineer at Nexar Solutions (Sep 2025 – Dec 2026) — 35% fewer regressions & 15+ shipped websites",
     "UI/UX design principles & 60fps GSAP / Three.js motion engineered for 95+ Core Web Vitals",
     "System design & AI-assisted full-stack: Supabase RLS / PostGIS / pgvector, atomic SQL RPCs, Gemini Live PCM16 & Stripe Connect",
   ],
@@ -2883,7 +2883,7 @@ export const RESUME_DATA = {
     {
       role: "Lead Frontend Engineer",
       company: "Nexar Solutions",
-      period: "Aug 2025 – Dec 2026",
+      period: "Sep 2025 – Dec 2026",
       highlights: [
         "Directed frontend architecture and delivery pipelines across multi-app client ecosystems (Integri AI, Ride With Pals, AutoNexa, and B2B launches).",
         "Cut production regression bugs by 35% through standardized PR code-review protocols and strict TypeScript contracts.",

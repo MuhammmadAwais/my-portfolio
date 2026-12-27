@@ -266,7 +266,7 @@ export const EDITORIAL_WORK_EXPERIENCES: readonly EditorialWorkExperience[] = [
     id: 1,
     name: "Lead Frontend Engineer",
     pos: "Nexar Solutions · Frontend Architecture & Delivery",
-    duration: "Aug 2025 – Dec 2026",
+    duration: "Sep 2025 – Dec 2026",
     title:
       "Directed frontend architecture and delivery pipelines across multi-app client products, cutting production regression bugs by 35% through standardized code review while mentoring junior engineers.",
     icon: "/editorial/assets/exp-lead.svg",

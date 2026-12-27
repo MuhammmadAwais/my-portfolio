@@ -1,8 +1,10 @@
-import { DEMO_PROJECTS, TECH_STACK } from "@/config/portfolio-data";
+import { DEMO_PROJECTS } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
 import type { PortfolioProject } from "@/types";
 
-export const SITE_LAST_MODIFIED = "2026-12-27";
+export const SITE_DATE_CREATED = "2026-12-01T00:00:00+05:00";
+export const SITE_DATE_PUBLISHED = "2026-12-22T00:00:00+05:00";
+export const SITE_LAST_MODIFIED = "2026-12-27T00:00:00+05:00";
 
 export const SEO_IDS = {
   website: `${SITE_CONFIG.url}/#website`,
@@ -11,33 +13,30 @@ export const SEO_IDS = {
   profilePage: `${SITE_CONFIG.url}/#profilepage`,
 } as const;
 
-const PERSON_KNOWS_ABOUT: readonly string[] = Array.from(
-  new Set([
-    "Frontend Architecture",
-    "Full Stack Web Development",
-    "UI/UX Design Principles",
-    "System Design",
-    "Web Performance Engineering",
-    "Core Web Vitals",
-    "React 19",
-    "Next.js 16",
-    "TypeScript",
-    "Tailwind CSS",
-    "GSAP",
-    "Three.js",
-    "React Three Fiber",
-    "Supabase",
-    "PostgreSQL",
-    "PostGIS",
-    "pgvector",
-    "Redux Toolkit",
-    "WebSockets",
-    "Socket.IO",
-    "Stripe Connect",
-    "Gemini Live API",
-    ...TECH_STACK.flatMap((group) => [...group.items]),
-  ])
-);
+/**
+ * Deduplicated, canonical skill & architecture taxonomy for `#person.knowsAbout`.
+ */
+const PERSON_KNOWS_ABOUT: readonly string[] = [
+  "Frontend Architecture",
+  "Full Stack Web Development",
+  "UI/UX Design Systems",
+  "System Design",
+  "Web Performance & Core Web Vitals",
+  "React 19",
+  "Next.js 16",
+  "TypeScript",
+  "Tailwind CSS v4",
+  "GSAP Animation",
+  "Three.js & React Three Fiber",
+  "Supabase",
+  "PostgreSQL",
+  "PostGIS",
+  "pgvector",
+  "Redux Toolkit",
+  "WebSockets & Socket.IO",
+  "Stripe Connect",
+  "Gemini Live API",
+];
 
 const PRIMARY_PORTRAIT_NODE = {
   "@type": "ImageObject",
@@ -98,17 +97,12 @@ const FULL_PERSON_NODE = {
     "@type": "EducationalOrganization",
     name: "Punjab Group of Colleges",
   },
-  worksFor: {
-    "@type": "Organization",
-    name: "Independent Full-Stack AI & Frontend Architect",
-    url: SITE_CONFIG.url,
-  },
   affiliation: [
     {
       "@type": "Organization",
       name: "Nexar Solutions",
       description:
-        "Former Lead Frontend Engineer (Aug 2025 – Dec 2026), directing frontend architecture across Integri AI, Ride With Pals, and AutoNexa.",
+        "Former Lead Frontend Engineer (Sep 2025 – Dec 2026), directing frontend architecture across Integri AI, Ride With Pals, and AutoNexa.",
     },
   ],
   hasOccupation: {
@@ -173,7 +167,7 @@ export function buildHomeJsonLd() {
         name: SITE_CONFIG.title,
         description: SITE_CONFIG.description,
         inLanguage: "en-US",
-        dateCreated: "2026-12-01",
+        dateCreated: SITE_DATE_CREATED,
         dateModified: SITE_LAST_MODIFIED,
         isPartOf: {
           "@id": SEO_IDS.website,
@@ -234,6 +228,7 @@ export function buildSubpageJsonLd({
         name,
         description,
         inLanguage: "en-US",
+        dateCreated: SITE_DATE_CREATED,
         dateModified: SITE_LAST_MODIFIED,
         isPartOf: {
           "@id": SEO_IDS.website,
@@ -260,42 +255,31 @@ export function buildSubpageJsonLd({
   };
 }
 
-function getApplicationCategory(slug: string): string {
-  switch (slug) {
-    case "integri-ai":
-      return "BusinessApplication";
-    case "ride-with-pals":
-      return "SocialNetworkingApplication";
-    case "zentris":
-      return "EducationalApplication";
-    case "autonexa":
-      return "ShoppingApplication";
-    default:
-      return "WebApplication";
-  }
-}
-
 /**
  * Project Showcase (`/projects/[slug]`):
- * WebPage + SoftwareApplication/CreativeWork (never emits empty codeRepository or invalid VideoObject) + BreadcrumbList.
+ * WebPage + CreativeWork (or SoftwareSourceCode when public repo exists — avoiding
+ * SoftwareApplication `offers`/`aggregateRating` warnings) + BreadcrumbList.
  */
 export function buildProjectShowcaseJsonLd(project: PortfolioProject) {
   const pageUrl = `${SITE_CONFIG.url}/projects/${project.slug}`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
-  const softwareId = `${pageUrl}#software`;
+  const workId = `${pageUrl}#work`;
   const imageUrl = `${SITE_CONFIG.url}${project.posterImage}`;
   const ogImageUrl = `${SITE_CONFIG.url}/og/projects/${project.slug}.png`;
+  const hasPublicRepo = Boolean(
+    project.githubUrl && project.githubUrl.startsWith("https://")
+  );
 
-  const softwareNode: Record<string, unknown> = {
-    "@type": ["SoftwareApplication", "CreativeWork"],
-    "@id": softwareId,
+  const workNode: Record<string, unknown> = {
+    "@type": hasPublicRepo
+      ? ["SoftwareSourceCode", "CreativeWork"]
+      : "CreativeWork",
+    "@id": workId,
     name: project.name,
     alternateName: project.shortName,
     description: project.caseStudy.summary,
     url: project.liveUrl || pageUrl,
     mainEntityOfPage: pageUrl,
-    applicationCategory: getApplicationCategory(project.slug),
-    operatingSystem: "Web",
     image: [imageUrl, ogImageUrl],
     keywords: [...project.stack].join(", "),
     author: {
@@ -304,12 +288,14 @@ export function buildProjectShowcaseJsonLd(project: PortfolioProject) {
     creator: {
       "@id": SEO_IDS.person,
     },
+    dateCreated: SITE_DATE_PUBLISHED,
     dateModified: SITE_LAST_MODIFIED,
   };
 
-  // Strictly emit codeRepository ONLY for verified public GitHub repositories
-  if (project.githubUrl && project.githubUrl.startsWith("https://")) {
-    softwareNode.codeRepository = project.githubUrl;
+  // Strictly emit codeRepository & programmingLanguage ONLY for verified public repos
+  if (hasPublicRepo) {
+    workNode.codeRepository = project.githubUrl;
+    workNode.programmingLanguage = "TypeScript";
   }
 
   const graph: Record<string, unknown>[] = [
@@ -322,12 +308,13 @@ export function buildProjectShowcaseJsonLd(project: PortfolioProject) {
       name: `${project.shortName} — Project Showcase | ${SITE_CONFIG.name}`,
       description: project.tagline,
       inLanguage: "en-US",
+      dateCreated: SITE_DATE_PUBLISHED,
       dateModified: SITE_LAST_MODIFIED,
       isPartOf: {
         "@id": SEO_IDS.website,
       },
       mainEntity: {
-        "@id": softwareId,
+        "@id": workId,
       },
       primaryImageOfPage: {
         "@type": "ImageObject",
@@ -337,7 +324,7 @@ export function buildProjectShowcaseJsonLd(project: PortfolioProject) {
         "@id": breadcrumbId,
       },
     },
-    softwareNode,
+    workNode,
     buildBreadcrumbList(breadcrumbId, [
       { name: "Home", path: "/" },
       { name: project.shortName, path: `/projects/${project.slug}` },
@@ -354,7 +341,7 @@ export function buildProjectShowcaseJsonLd(project: PortfolioProject) {
       name: `${project.shortName} Walkthrough Showcase`,
       description: project.tagline,
       thumbnailUrl: imageUrl,
-      uploadDate: `${SITE_LAST_MODIFIED}T00:00:00.000Z`,
+      uploadDate: SITE_LAST_MODIFIED,
       contentUrl: project.walkthroughUrl,
     });
   }
@@ -375,21 +362,25 @@ export function buildCaseStudyJsonLd(project: PortfolioProject) {
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const imageUrl = `${SITE_CONFIG.url}${project.posterImage}`;
   const ogImageUrl = `${SITE_CONFIG.url}/og/projects/${project.slug}.png`;
+  const hasPublicRepo = Boolean(
+    project.githubUrl && project.githubUrl.startsWith("https://")
+  );
 
   const aboutWork: Record<string, unknown> = {
-    "@type": ["SoftwareApplication", "CreativeWork"],
-    "@id": `${projectUrl}#software`,
+    "@type": hasPublicRepo
+      ? ["SoftwareSourceCode", "CreativeWork"]
+      : "CreativeWork",
+    "@id": `${projectUrl}#work`,
     name: project.name,
     url: project.liveUrl || projectUrl,
-    applicationCategory: getApplicationCategory(project.slug),
-    operatingSystem: "Web",
     author: {
       "@id": SEO_IDS.person,
     },
   };
 
-  if (project.githubUrl && project.githubUrl.startsWith("https://")) {
+  if (hasPublicRepo) {
     aboutWork.codeRepository = project.githubUrl;
+    aboutWork.programmingLanguage = "TypeScript";
   }
 
   return {
@@ -406,7 +397,7 @@ export function buildCaseStudyJsonLd(project: PortfolioProject) {
         url: pageUrl,
         mainEntityOfPage: pageUrl,
         inLanguage: "en-US",
-        datePublished: "2026-12-22",
+        datePublished: SITE_DATE_PUBLISHED,
         dateModified: SITE_LAST_MODIFIED,
         keywords: [...project.stack].join(", "),
         proficiencyLevel: "Expert",

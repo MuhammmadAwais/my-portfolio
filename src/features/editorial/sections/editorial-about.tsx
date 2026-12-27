@@ -67,13 +67,6 @@ function ThemeAwareIllustration({
 
   return (
     <picture className="absolute inset-0 block h-full w-full">
-      {!mounted ? (
-        <source
-          media="(prefers-color-scheme: light)"
-          srcSet={lightImg.srcSet}
-          sizes={sizes}
-        />
-      ) : null}
       <img
         {...activeImg}
         alt={alt}
