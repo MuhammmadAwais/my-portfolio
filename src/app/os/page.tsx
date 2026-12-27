@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ABOUT_PROFILE, DEMO_PROJECTS } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
+import { buildSubpageJsonLd } from "@/lib/seo/structured-data";
 import { OsViewportGate } from "./os-viewport-gate";
 
 /**
@@ -197,16 +198,50 @@ function StaticMacosHeroShell() {
 }
 
 export const metadata: Metadata = {
-  title: `Awais OS — Interactive macOS & iOS Portfolio`,
-  description: `Interactive macOS Sequoia desktop and iOS mobile portfolio replica by ${SITE_CONFIG.name}.`,
+  title: "Awais OS — Interactive macOS & iOS Portfolio",
+  description: `Interactive macOS Sequoia desktop and iOS mobile portfolio replica engineered by ${SITE_CONFIG.name} (${SITE_CONFIG.role}) with Liquid Glass windows, live Finder, Safari case studies, and Terminal.`,
   alternates: {
     canonical: "/os",
   },
+  openGraph: {
+    type: "website",
+    url: `${SITE_CONFIG.url}/os`,
+    title: `Awais OS — Interactive macOS & iOS Portfolio | ${SITE_CONFIG.name}`,
+    description: `Interactive macOS Sequoia desktop and iOS mobile portfolio replica engineered by ${SITE_CONFIG.name}.`,
+    images: [
+      {
+        url: "/og/os.png",
+        width: 1200,
+        height: 630,
+        alt: "Awais OS — Interactive macOS & iOS Portfolio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Awais OS — Interactive macOS & iOS Portfolio | ${SITE_CONFIG.name}`,
+    description: `Interactive macOS Sequoia desktop and iOS mobile portfolio replica engineered by ${SITE_CONFIG.name}.`,
+    images: ["/og/os.png"],
+  },
 };
+
+const OS_JSON_LD = buildSubpageJsonLd({
+  path: "/os",
+  name: `Awais OS — Interactive macOS & iOS Portfolio | ${SITE_CONFIG.name}`,
+  description: `Interactive macOS Sequoia desktop and iOS mobile portfolio replica engineered by ${SITE_CONFIG.name}.`,
+  breadcrumbName: "Awais OS",
+  imagePath: "/og/os.png",
+});
 
 export default function AwaisOsPage() {
   return (
     <main className="bg-canvas relative h-dvh w-dvw overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(OS_JSON_LD),
+        }}
+      />
       {/* Semantic Crawlability & Accessibility Index for Search/AI Bots */}
       <section className="sr-only" aria-label="Awais OS Portfolio Overview">
         <h2>

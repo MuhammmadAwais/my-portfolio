@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DEMO_PROJECTS, getProjectBySlug } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
 import { ProjectDetailShowcase } from "@/features/safari";
+import { buildProjectShowcaseJsonLd } from "@/lib/seo/structured-data";
 
 export function generateStaticParams() {
   return DEMO_PROJECTS.map((project) => ({
@@ -23,11 +24,34 @@ export async function generateMetadata({
     };
   }
 
+  const pageTitle = `${project.shortName} — Project Showcase`;
+  const ogImage = `/og/projects/${project.slug}.png`;
+
   return {
-    title: `${project.shortName} — Project Showcase`,
+    title: pageTitle,
     description: project.tagline,
     alternates: {
       canonical: `/projects/${project.slug}`,
+    },
+    openGraph: {
+      type: "website",
+      url: `${SITE_CONFIG.url}/projects/${project.slug}`,
+      title: `${pageTitle} | ${SITE_CONFIG.name}`,
+      description: project.tagline,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: `${project.name} screenshot preview`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${pageTitle} | ${SITE_CONFIG.name}`,
+      description: project.tagline,
+      images: [ogImage],
     },
   };
 }
@@ -51,33 +75,7 @@ export default async function ProjectDetailPage({
   const nextProject =
     DEMO_PROJECTS[(currentIndex + 1) % DEMO_PROJECTS.length] ?? null;
 
-  const projectJsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareSourceCode",
-        name: project.name,
-        description: project.caseStudy.summary,
-        codeRepository: project.githubUrl,
-        programmingLanguage: [...project.stack],
-        author: {
-          "@type": "Person",
-          name: SITE_CONFIG.name,
-          url: SITE_CONFIG.url,
-        },
-      },
-      {
-        "@type": "VideoObject",
-        name: `${project.shortName} Walkthrough Showcase`,
-        description: project.tagline,
-        thumbnailUrl: `${SITE_CONFIG.url}${project.posterImage}`,
-        uploadDate: "2026-12-01T00:00:00.000Z",
-        contentUrl:
-          project.walkthroughUrl ??
-          `${SITE_CONFIG.url}/projects/${project.slug}`,
-      },
-    ],
-  };
+  const projectJsonLd = buildProjectShowcaseJsonLd(project);
 
   return (
     <>

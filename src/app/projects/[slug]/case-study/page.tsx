@@ -6,6 +6,7 @@ import { DEMO_PROJECTS, getProjectBySlug } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
 import { EditorialFooter } from "@/features/editorial";
 import { CaseStudyNavbar, CaseStudyReader } from "@/features/safari";
+import { buildCaseStudyJsonLd } from "@/lib/seo/structured-data";
 
 export function generateStaticParams() {
   return DEMO_PROJECTS.map((project) => ({
@@ -26,11 +27,35 @@ export async function generateMetadata({
     };
   }
 
+  const pageTitle = `${project.shortName} — Technical Case Study`;
+  const ogImage = `/og/projects/${project.slug}.png`;
+
   return {
-    title: `${project.shortName} — Technical Case Study`,
+    title: pageTitle,
     description: project.caseStudy.summary,
     alternates: {
       canonical: `/projects/${project.slug}/case-study`,
+    },
+    openGraph: {
+      type: "article",
+      url: `${SITE_CONFIG.url}/projects/${project.slug}/case-study`,
+      title: `${pageTitle} | ${SITE_CONFIG.name}`,
+      description: project.caseStudy.summary,
+      authors: [SITE_CONFIG.name],
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: `${project.name} — Technical Case Study`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${pageTitle} | ${SITE_CONFIG.name}`,
+      description: project.caseStudy.summary,
+      images: [ogImage],
     },
   };
 }
@@ -51,19 +76,7 @@ export default async function ProjectCaseStudyArticlePage({
     DEMO_PROJECTS[(currentIndex + 1) % DEMO_PROJECTS.length] ?? null;
   const otherProjects = DEMO_PROJECTS.filter((p) => p.slug !== project.slug);
 
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "TechArticle",
-    headline: `${project.name} — Technical Case Study`,
-    description: project.caseStudy.summary,
-    image: `${SITE_CONFIG.url}${project.posterImage}`,
-    author: {
-      "@type": "Person",
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.url,
-    },
-    url: `${SITE_CONFIG.url}/projects/${project.slug}/case-study`,
-  };
+  const articleJsonLd = buildCaseStudyJsonLd(project);
 
   return (
     <div className="bg-showcase-bg text-showcase-ink relative min-h-dvh overflow-x-clip transition-colors duration-300">

@@ -2841,14 +2841,14 @@ export const SOCIAL_LINKS = [
 
 export const ABOUT_PROFILE = {
   name: "Awais Latif",
-  role: "Lead Frontend Engineer & AI-Assisted Full-Stack Developer",
+  role: "Lead Frontend Engineer & Full Stack Developer",
   headline:
     "Uniting UI/UX design craft, scalable system design, and 95+ performance.",
   location: "Islamabad / Rawalpindi, Pakistan (Remote Worldwide)",
   timezone: "PKT (UTC+5)",
   avatarImage: "/assets/icons/logo.svg",
   bio: [
-    "I'm a Lead Frontend Engineer & AI-Assisted Full-Stack Developer with 3 years of experience and 15+ shipped websites and web apps — blending editorial UI/UX design craft, fluid 60fps GSAP/Three.js motion, and scalable system design built for 95+ Core Web Vitals.",
+    "I'm a Lead Frontend Engineer & Full Stack Developer with 3 years of experience and 15+ shipped websites and web apps — blending editorial UI/UX design craft, fluid 60fps GSAP/Three.js motion, and scalable system design built for 95+ Core Web Vitals.",
     "Previously, I directed frontend architecture and delivery pipelines at Nexar Solutions (Aug 2025 – Dec 2026), cutting production regression bugs by 35% through standardized code review while mentoring junior engineers across multi-surface React 19 and Next.js 16 ecosystems.",
     "Today I work independently as a Full-Stack AI & Frontend Architect (available worldwide), building end-to-end systems spanning multi-lane WebSockets, Transferable ArrayBuffer Web Workers, browser WASM computer vision, and Supabase PostgreSQL / PostGIS / pgvector backends.",
   ],
@@ -2861,12 +2861,12 @@ export const ABOUT_PROFILE = {
 
 export const RESUME_DATA = {
   name: "Awais Latif",
-  title: "Lead Frontend Engineer & AI-Assisted Full-Stack Developer",
+  title: "Lead Frontend Engineer & Full Stack Developer",
   location: "Islamabad / Rawalpindi · Remote Worldwide · PKT (UTC+5)",
   email: "contact@awais-latif.dev",
   website: "https://awais-latif.dev",
   summary:
-    "Lead Frontend Engineer & AI-Assisted Full-Stack Developer (3 years, 15+ shipped websites) uniting editorial UI/UX design principles, scalable system design, 95+ Core Web Vitals performance engineering, React 19 / Next.js 16, 60fps GSAP/Three.js motion, and Supabase PostgreSQL / PostGIS / pgvector backends.",
+    "Lead Frontend Engineer & Full Stack Developer (3 years, 15+ shipped websites) uniting editorial UI/UX design principles, scalable system design, 95+ Core Web Vitals performance engineering, React 19 / Next.js 16, 60fps GSAP/Three.js motion, and Supabase PostgreSQL / PostGIS / pgvector backends.",
   pdfUrl: "/assets/resume.pdf",
   skills: [
     "TypeScript",

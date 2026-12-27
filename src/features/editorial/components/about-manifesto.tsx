@@ -30,7 +30,7 @@ function ThemeAwarePortrait() {
   const isLight = mounted && resolvedTheme === "light";
 
   const alt =
-    "Monochrome studio portrait of Awais Latif, Lead Frontend Engineer";
+    "Awais Latif — Lead Frontend Engineer & Full Stack Developer studio portrait";
   const sizes = "(max-width: 640px) 92vw, (max-width: 1024px) 380px, 42vw";
   const common = {
     alt,
@@ -40,11 +40,11 @@ function ThemeAwarePortrait() {
 
   const { props: darkImg } = getImageProps({
     ...common,
-    src: "/editorial/assets/black-theme-my-image.jpg",
+    src: "/assets/portrait/awais-latif-lead-frontend-full-stack-developer.webp",
   });
   const { props: lightImg } = getImageProps({
     ...common,
-    src: "/editorial/assets/white-theme-my-image.jpg",
+    src: "/assets/portrait/awais-latif-lead-frontend-full-stack-developer-light.webp",
   });
   const activeImg = mounted ? (isLight ? lightImg : darkImg) : darkImg;
 

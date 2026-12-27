@@ -1,47 +1,42 @@
 import type { Metadata } from "next";
-import {
-  ABOUT_PROFILE,
-  SOCIAL_LINKS,
-  TECH_STACK,
-} from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
 import { EditorialExperience } from "@/features/editorial";
+import { buildHomeJsonLd } from "@/lib/seo/structured-data";
 
 export const metadata: Metadata = {
-  title: SITE_CONFIG.title,
+  title: {
+    absolute: SITE_CONFIG.title,
+  },
   description: SITE_CONFIG.description,
   alternates: {
     canonical: "/",
   },
+  openGraph: {
+    type: "profile",
+    url: SITE_CONFIG.url,
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    firstName: "Awais",
+    lastName: "Latif",
+    username: "MuhammmadAwais",
+    images: [
+      {
+        url: SITE_CONFIG.ogImage,
+        width: 1200,
+        height: 630,
+        alt: SITE_CONFIG.title,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_CONFIG.title,
+    description: SITE_CONFIG.description,
+    images: [SITE_CONFIG.ogImage],
+  },
 };
 
-const PORTFOLIO_JSON_LD = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${SITE_CONFIG.url}/#person`,
-      name: SITE_CONFIG.name,
-      jobTitle: ABOUT_PROFILE.role,
-      description: SITE_CONFIG.description,
-      url: SITE_CONFIG.url,
-      email: `mailto:${SITE_CONFIG.email}`,
-      sameAs: SOCIAL_LINKS.map((s) => s.href).filter((h) =>
-        h.startsWith("https://")
-      ),
-      knowsAbout: TECH_STACK.flatMap((group) => [...group.items]),
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": `${SITE_CONFIG.url}/#profile-page`,
-      url: SITE_CONFIG.url,
-      name: SITE_CONFIG.title,
-      mainEntity: {
-        "@id": `${SITE_CONFIG.url}/#person`,
-      },
-    },
-  ],
-};
+const HOME_JSON_LD = buildHomeJsonLd();
 
 export default function HomePage() {
   return (
@@ -49,7 +44,7 @@ export default function HomePage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(PORTFOLIO_JSON_LD),
+          __html: JSON.stringify(HOME_JSON_LD),
         }}
       />
       <EditorialExperience />
