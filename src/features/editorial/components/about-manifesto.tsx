@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { getImageProps } from "next/image";
+import { useTheme } from "next-themes";
 import {
   m,
   useReducedMotion,
@@ -11,6 +13,60 @@ import {
   type MotionValue,
 } from "motion/react";
 import { cn } from "@/lib/utils";
+
+const emptySubscribe = () => () => {};
+
+/**
+ * Single-fetch Dark/Light studio portrait using `<picture>` + Next.js `getImageProps`
+ * so only the active theme image downloads lazily and swaps seamlessly on theme toggle.
+ */
+function ThemeAwarePortrait() {
+  const { resolvedTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const isLight = mounted && resolvedTheme === "light";
+
+  const alt =
+    "Monochrome studio portrait of Awais Latif, Lead Frontend Engineer";
+  const sizes = "(max-width: 640px) 92vw, (max-width: 1024px) 380px, 42vw";
+  const common = {
+    alt,
+    fill: true,
+    sizes,
+  };
+
+  const { props: darkImg } = getImageProps({
+    ...common,
+    src: "/editorial/assets/black-theme-my-image.jpg",
+  });
+  const { props: lightImg } = getImageProps({
+    ...common,
+    src: "/editorial/assets/white-theme-my-image.jpg",
+  });
+  const activeImg = mounted ? (isLight ? lightImg : darkImg) : darkImg;
+
+  return (
+    <picture className="absolute inset-0 block h-full w-full">
+      {!mounted ? (
+        <source
+          media="(prefers-color-scheme: light)"
+          srcSet={lightImg.srcSet}
+          sizes={sizes}
+        />
+      ) : null}
+      <img
+        {...activeImg}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover object-top"
+      />
+    </picture>
+  );
+}
 
 export interface AboutManifestoProps {
   /** Optional scroll container ref when Editorial is mounted inside the `/` fixed overlay. */
@@ -186,8 +242,9 @@ function ManifestoWord({
 
 /**
  * Extreme minimalist luxury `About` manifesto section:
- * - Zero boxes, zero badges, zero borders — purely asymmetric Swiss placement
- *   and typography (`lg:col-span-3` quiet heading + `lg:col-span-9` oversized statement)
+ * - Asymmetric 12-column editorial spread pairing the theme-aware monochrome
+ *   studio portrait (`lg:col-span-5`) flush alongside the kinetic typographic
+ *   manifesto and segmented 3-column metadata strip (`lg:col-span-7`).
  * - Combines scroll-scrubbed word-by-word ink reveal with cursor proximity spotlight
  *   illumination and italic `Instrument Serif` highlight phrase hover sweeps.
  */
@@ -216,21 +273,25 @@ export function AboutManifesto({ scrollContainerRef }: AboutManifestoProps) {
   };
 
   return (
-    <div className="pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-36">
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10">
-        {/* Left: Quiet, Restrained Editorial Heading (Zero Box / Zero Badge) */}
-        <div className="lg:col-span-3 lg:pt-3.5">
-          <h2 className="text-editorial-text-500 text-xs font-medium tracking-[0.22em] uppercase">
-            About
-          </h2>
+    <div className="pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
+      <h2 className="text-editorial-text-500 mb-8 text-xs font-medium tracking-[0.22em] uppercase sm:mb-10">
+        About
+      </h2>
+
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12 xl:gap-14">
+        {/* Left: Theme-Aware Editorial Studio Portrait (Dark & Light variants) */}
+        <div className="lg:col-span-5">
+          <div className="border-editorial-elevated bg-editorial-stage relative mx-auto aspect-[6/7] w-full max-w-[380px] overflow-hidden rounded-2xl border lg:mx-0 lg:max-w-none">
+            <ThemeAwarePortrait />
+          </div>
         </div>
 
         {/* Right: Oversized Luxury Manifesto + Segmented 3-Column Hairline Meta Strip */}
-        <div className="lg:col-span-9">
+        <div className="flex flex-col justify-between lg:col-span-7">
           <p
             ref={manifestoRef}
             onPointerLeave={() => handleHoverWord(null, undefined)}
-            className="text-editorial-text max-w-[34ch] font-sans text-2xl leading-[1.36] font-normal tracking-[-0.025em] sm:text-3xl sm:leading-[1.32] md:text-4xl lg:text-[2.6rem] lg:leading-[1.28]"
+            className="text-editorial-text max-w-[30ch] font-sans text-2xl leading-[1.34] font-normal tracking-[-0.025em] sm:text-3xl sm:leading-[1.3] md:text-[2.1rem] lg:text-[2.15rem] lg:leading-[1.27] xl:text-[2.45rem] xl:leading-[1.25]"
           >
             <span className="sr-only">{FULL_MANIFESTO_TEXT}</span>
             <span aria-hidden="true">
@@ -250,37 +311,39 @@ export function AboutManifesto({ scrollContainerRef }: AboutManifestoProps) {
             </span>
           </p>
 
-          {/* Segmented Horizontal Rules + 3-Column Metadata Strip */}
-          <dl className="mt-14 grid grid-cols-1 gap-8 sm:mt-16 sm:grid-cols-3 sm:gap-10">
-            {ABOUT_META_ITEMS.map((item) => (
-              <div
-                key={item.label}
-                className="border-editorial-elevated border-t pt-4 sm:pt-5"
-              >
-                <dt className="text-editorial-text-500 text-xs font-normal tracking-wide">
-                  {item.label}
-                </dt>
-                <dd className="text-editorial-text mt-2 text-sm leading-relaxed sm:text-[15px]">
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-12 sm:mt-14 lg:mt-10">
+            {/* Segmented Horizontal Rules + 3-Column Metadata Strip */}
+            <dl className="grid grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-7">
+              {ABOUT_META_ITEMS.map((item) => (
+                <div
+                  key={item.label}
+                  className="border-editorial-elevated border-t pt-4 sm:pt-5"
+                >
+                  <dt className="text-editorial-text-500 text-xs font-normal tracking-wide">
+                    {item.label}
+                  </dt>
+                  <dd className="text-editorial-text mt-2 text-sm leading-relaxed">
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
-          {/* Quiet Editorial Anchor Link */}
-          <div className="mt-10 sm:mt-12">
-            <a
-              href="#work"
-              className="group text-editorial-text hover:text-editorial-accent-bright inline-flex items-center gap-2 text-sm font-medium transition-colors"
-            >
-              <span>More about me</span>
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+            {/* Quiet Editorial Anchor Link */}
+            <div className="mt-9 sm:mt-10">
+              <a
+                href="#work"
+                className="group text-editorial-text hover:text-editorial-accent-bright inline-flex items-center gap-2 text-sm font-medium transition-colors"
               >
-                &rarr;
-              </span>
-            </a>
+                <span>More about me</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  &rarr;
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -398,15 +398,16 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 ### AboutManifesto & Cohesive EditorialCta
 
 - **Files:** `src/features/editorial/components/about-manifesto.tsx`, `src/features/editorial/sections/editorial-about.tsx`, `src/features/editorial/sections/editorial-cta.tsx`
-- **Last updated:** 2026-12-23
-- **Role:** Box-free, badge-free asymmetric 12-column luxury `About` manifesto above the refactored 4-card bento grid (`Tech Stack` expanded `xl:col-span-2`), combining continuous `motion/react` word-by-word scroll ink scrubbing with a GPU cursor-proximity spotlight overlay and italic `Instrument Serif` highlight phrase underline sweeps; paired with `EditorialCta` using verified `.webp` heavily blurred texture hints and silver-ink + Petrol italic `Flagship` typography.
+- **Last updated:** 2026-12-27
+- **Role:** Asymmetric 12-column editorial spread above the 4-card bento grid pairing a single-fetch theme-aware monochrome studio portrait (`lg:col-span-5`, `black-theme-my-image.jpg` dark / `white-theme-my-image.jpg` light, `aspect-[6/7]`) flush alongside the kinetic `AboutManifesto` (`lg:col-span-7`, scroll-scrubbed word ink reveal + cursor spotlight + italic `Instrument Serif` highlight sweeps + 3-column hairline metadata strip); paired with `EditorialCta`.
 
-| Property          | Classes                                                                                                                                      |
-| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------- |
-| Manifesto Split   | `grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-10` (`lg:col-span-3` quiet `About` + `lg:col-span-9` oversized display paragraph) |
-| Highlight Phrase  | `font-display text-editorial-accent-bright text-[1.12em] font-normal tracking-[-0.01em] italic` + `scale-x-0 -> scale-x-100` underline       |
-| Meta Rule Strip   | `mt-14 grid grid-cols-1 gap-8 sm:mt-16 sm:grid-cols-3 sm:gap-10` + `border-editorial-elevated border-t pt-4 sm:pt-5` + `"More about me →"`   |
-| CTA Highlight Box | `border-editorial-accent/40 bg-editorial-accent/10 dark:border-editorial-accent-bright/35` + `font-display text-editorial-accent-bright`     |
+| Property          | Classes                                                                                                                                            |
+| :---------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Manifesto Split   | `grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12 xl:gap-14` (`lg:col-span-5` portrait + `lg:col-span-7` copy)       |
+| Portrait Frame    | `border-editorial-elevated bg-editorial-stage relative mx-auto aspect-[6/7] w-full max-w-[380px] overflow-hidden rounded-2xl border lg:max-w-none` |
+| Highlight Phrase  | `font-display text-editorial-accent-bright text-[1.12em] font-normal tracking-[-0.01em] italic` + `scale-x-0 -> scale-x-100` underline             |
+| Meta Rule Strip   | `grid grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-7` + `border-editorial-elevated border-t pt-4 sm:pt-5` + `"More about me →"`                         |
+| CTA Highlight Box | `border-editorial-accent/40 bg-editorial-accent/10 dark:border-editorial-accent-bright/35` + `font-display text-editorial-accent-bright`           |
 
 ### Luxury FullscreenImageInspector
 
@@ -504,3 +505,16 @@ Living component pattern registry for `my-portfolio`. Read this file before crea
 | Concentric Rings  | `absolute top-1/2 left-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border` (`w-[42rem]` / `w-[29rem]` / `w-[17.5rem]`) |
 | Framing SideLines | `absolute top-0 left-5 h-full w-px` & `absolute top-0 right-5 h-full w-px` (`bg-editorial-elevated/80` or `bg-showcase-border`)             |
 | Monumental Links  | `inline-block px-6 py-3 font-sans text-2xl font-medium tracking-[-0.025em] sm:text-3xl`                                                     |
+
+### LegalReader (Luxury Minimal Legal Dossier)
+
+- **Files:** `src/components/layout/legal-reader.tsx`, `src/app/(legal)/privacy/page.tsx`, `src/app/(legal)/terms/page.tsx`
+- **Last updated:** 2026-12-27
+- **Role:** Cardless Swiss architectural legal reader for `/privacy` and `/terms` matching the Warm Alabaster / Obsidian Dark editorial design system: unified sibling transparent-to-frosted 3-zone navbar with left-to-right Matte Petrol reading progress hairline (`--legal-read-progress`) and `FullscreenMobileMenu`, cross-document switcher, 4-column hairline metadata ledger, 3-column At-a-Glance commitments strip, sticky left-rail TOC using native CSS `scroll-target-group: auto` (`:is(:target-current, .target-current)`) with `IntersectionObserver` + `aria-current` fallback, mobile native `<details>` TOC, `@media print` clean printout support, and full-bleed `EditorialFooter`.
+
+| Property         | Classes                                                                                                                                     |
+| :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------ |
+| Shell & Scroll   | `bg-editorial-bg text-editorial-text min-h-dvh w-full overflow-x-clip font-sans transition-colors duration-300`                             |
+| Reader Split     | `grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16` (`lg:sticky lg:top-28 lg:col-span-4 xl:col-span-3` TOC + clauses) |
+| Native Scrollspy | `.legal-toc` (`scroll-target-group: auto`) + `.legal-toc-link:is(:target-current, .target-current)` (`border-l-2`, Petrol accent + weight)  |
+| Clause Section   | `border-editorial-elevated scroll-mt-28 border-t py-10 outline-none first:border-t-0 first:pt-0 sm:py-12` (`tabIndex={-1}`, `max-w-[65ch]`) |

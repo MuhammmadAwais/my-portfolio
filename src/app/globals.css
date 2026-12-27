@@ -1873,3 +1873,34 @@ body {
   background-position: bottom;
   background-repeat: no-repeat;
 }
+
+/* ── Luxury Legal Dossier Native Scrollspy + Print Styles ────────────────── */
+.legal-toc {
+  scroll-target-group: auto;
+}
+
+.legal-toc-link[aria-current="true"],
+.legal-toc-link.target-current {
+  border-left-color: var(--editorial-accent-bright);
+  color: var(--editorial-text);
+  font-weight: 500;
+}
+
+.legal-toc-link[aria-current="true"] .legal-toc-num,
+.legal-toc-link.target-current .legal-toc-num {
+  color: var(--editorial-accent-bright);
+}
+
+.legal-progress-bar {
+  transform: scaleX(var(--legal-read-progress, 0));
+}
+
+@media print {
+  .legal-print-hide {
+    display: none !important;
+  }
+
+  .legal-print-main {
+    padding-top: 0 !important;
+  }
+}
