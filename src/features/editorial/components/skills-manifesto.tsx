@@ -64,7 +64,6 @@ const WORD_TOKENS: readonly WordToken[] = (() => {
 })();
 
 const TOTAL_WORDS = WORD_TOKENS.length;
-const FULL_MANIFESTO_TEXT = WORD_TOKENS.map((t) => t.word).join(" ");
 
 const SKILLS_META_ITEMS: readonly { label: string; value: string }[] = [
   {
@@ -110,6 +109,8 @@ function SkillsManifestoWord({
   const distance =
     hoveredIndex !== null ? Math.abs(token.index - hoveredIndex) : null;
 
+  const isOverlayVisible =
+    isPhraseHovered || (distance !== null && distance <= 2);
   const hoverOverlayClass =
     isPhraseHovered || distance === 0
       ? "opacity-100"
@@ -136,22 +137,25 @@ function SkillsManifestoWord({
         {token.word}
       </m.span>
 
-      <span
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out select-none",
-          isHighlight
-            ? isPhraseHovered
-              ? "text-editorial-text"
-              : "text-editorial-accent-bright"
-            : distance === 0
-              ? "text-editorial-accent-bright"
-              : "text-editorial-text",
-          hoverOverlayClass
-        )}
-      >
-        {token.word}
-      </span>
+      {isOverlayVisible ? (
+        <span
+          aria-hidden="true"
+          data-nosnippet=""
+          className={cn(
+            "pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out select-none",
+            isHighlight
+              ? isPhraseHovered
+                ? "text-editorial-text"
+                : "text-editorial-accent-bright"
+              : distance === 0
+                ? "text-editorial-accent-bright"
+                : "text-editorial-text",
+            hoverOverlayClass
+          )}
+        >
+          {token.word}
+        </span>
+      ) : null}
 
       {isHighlight ? (
         <span
@@ -212,22 +216,19 @@ export function SkillsManifesto() {
             onPointerLeave={() => handleHoverWord(null, undefined)}
             className="text-editorial-text max-w-[49rem] font-sans text-2xl leading-[1.36] font-normal tracking-[-0.025em] sm:text-3xl sm:leading-[1.32] md:text-4xl lg:text-[2.6rem] lg:leading-[1.28]"
           >
-            <span className="sr-only">{FULL_MANIFESTO_TEXT}</span>
-            <span aria-hidden="true">
-              {WORD_TOKENS.map((token, idx) => (
-                <React.Fragment key={`${token.word}-${token.index}`}>
-                  <SkillsManifestoWord
-                    token={token}
-                    progress={smoothProgress}
-                    reducedMotion={prefersReducedMotion}
-                    hoveredIndex={hoveredIndex}
-                    hoveredPhrase={hoveredPhrase}
-                    onHoverWord={handleHoverWord}
-                  />
-                  {idx < WORD_TOKENS.length - 1 ? " " : null}
-                </React.Fragment>
-              ))}
-            </span>
+            {WORD_TOKENS.map((token, idx) => (
+              <React.Fragment key={`${token.word}-${token.index}`}>
+                <SkillsManifestoWord
+                  token={token}
+                  progress={smoothProgress}
+                  reducedMotion={prefersReducedMotion}
+                  hoveredIndex={hoveredIndex}
+                  hoveredPhrase={hoveredPhrase}
+                  onHoverWord={handleHoverWord}
+                />
+                {idx < WORD_TOKENS.length - 1 ? " " : null}
+              </React.Fragment>
+            ))}
           </p>
 
           <dl className="mt-14 grid grid-cols-1 gap-8 sm:mt-16 sm:grid-cols-3 sm:gap-10">

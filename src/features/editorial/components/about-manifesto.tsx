@@ -125,7 +125,6 @@ const WORD_TOKENS: readonly WordToken[] = (() => {
 })();
 
 const TOTAL_WORDS = WORD_TOKENS.length;
-const FULL_MANIFESTO_TEXT = WORD_TOKENS.map((t) => t.word).join(" ");
 
 const ABOUT_META_ITEMS: readonly { label: string; value: string }[] = [
   {
@@ -172,6 +171,8 @@ function ManifestoWord({
     hoveredIndex !== null ? Math.abs(token.index - hoveredIndex) : null;
 
   // Pure CSS GPU proximity overlay opacity so MotionValue scroll scrub never flickers
+  const isOverlayVisible =
+    isPhraseHovered || (distance !== null && distance <= 2);
   const hoverOverlayClass =
     isPhraseHovered || distance === 0
       ? "opacity-100"
@@ -199,23 +200,26 @@ function ManifestoWord({
         {token.word}
       </m.span>
 
-      {/* Layer 2: Smooth cursor proximity spotlight + highlight ink shift */}
-      <span
-        aria-hidden="true"
-        className={cn(
-          "pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out select-none",
-          isHighlight
-            ? isPhraseHovered
-              ? "text-editorial-text"
-              : "text-editorial-accent-bright"
-            : distance === 0
-              ? "text-editorial-accent-bright"
-              : "text-editorial-text",
-          hoverOverlayClass
-        )}
-      >
-        {token.word}
-      </span>
+      {/* Layer 2: Smooth cursor proximity spotlight + highlight ink shift (mounted only on hover) */}
+      {isOverlayVisible ? (
+        <span
+          aria-hidden="true"
+          data-nosnippet=""
+          className={cn(
+            "pointer-events-none absolute inset-0 transition-opacity duration-300 ease-out select-none",
+            isHighlight
+              ? isPhraseHovered
+                ? "text-editorial-text"
+                : "text-editorial-accent-bright"
+              : distance === 0
+                ? "text-editorial-accent-bright"
+                : "text-editorial-text",
+            hoverOverlayClass
+          )}
+        >
+          {token.word}
+        </span>
+      ) : null}
 
       {/* Tactile Hairline Underline Sweep on Highlight Phrase Hover */}
       {isHighlight && (
@@ -284,22 +288,19 @@ export function AboutManifesto({ scrollContainerRef }: AboutManifestoProps) {
             onPointerLeave={() => handleHoverWord(null, undefined)}
             className="text-editorial-text max-w-[30ch] font-sans text-2xl leading-[1.34] font-normal tracking-[-0.025em] sm:text-3xl sm:leading-[1.3] md:text-[2.1rem] lg:text-[2.15rem] lg:leading-[1.27] xl:text-[2.45rem] xl:leading-[1.25]"
           >
-            <span className="sr-only">{FULL_MANIFESTO_TEXT}</span>
-            <span aria-hidden="true">
-              {WORD_TOKENS.map((token, idx) => (
-                <React.Fragment key={`${token.word}-${token.index}`}>
-                  <ManifestoWord
-                    token={token}
-                    progress={smoothProgress}
-                    reducedMotion={prefersReducedMotion}
-                    hoveredIndex={hoveredIndex}
-                    hoveredPhrase={hoveredPhrase}
-                    onHoverWord={handleHoverWord}
-                  />
-                  {idx < WORD_TOKENS.length - 1 ? " " : null}
-                </React.Fragment>
-              ))}
-            </span>
+            {WORD_TOKENS.map((token, idx) => (
+              <React.Fragment key={`${token.word}-${token.index}`}>
+                <ManifestoWord
+                  token={token}
+                  progress={smoothProgress}
+                  reducedMotion={prefersReducedMotion}
+                  hoveredIndex={hoveredIndex}
+                  hoveredPhrase={hoveredPhrase}
+                  onHoverWord={handleHoverWord}
+                />
+                {idx < WORD_TOKENS.length - 1 ? " " : null}
+              </React.Fragment>
+            ))}
           </p>
 
           <div className="mt-12 sm:mt-14 lg:mt-10">

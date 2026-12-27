@@ -1,9 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import { Quote } from "lucide-react";
 import type { EditorialClientReview } from "@/features/editorial/data/editorial-data";
+
+const emptySubscribe = () => () => {};
 
 export interface FogReviewPocketProps {
   reviews: readonly EditorialClientReview[];
@@ -82,6 +85,11 @@ function VerticalMarqueeColumn({
   const animationRef = React.useRef<Animation | null>(null);
   const hoveredRef = React.useRef(false);
   const inViewRef = React.useRef(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   React.useEffect(() => {
     const container = containerRef.current;
@@ -172,11 +180,17 @@ function VerticalMarqueeColumn({
             <ReviewMarqueeCard key={`${prefix}-a-${item.id}`} item={item} />
           ))}
         </div>
-        <div className="flex shrink-0 flex-col gap-5 pb-5" aria-hidden="true">
-          {items.map((item) => (
-            <ReviewMarqueeCard key={`${prefix}-b-${item.id}`} item={item} />
-          ))}
-        </div>
+        {mounted ? (
+          <div
+            className="flex shrink-0 flex-col gap-5 pb-5"
+            aria-hidden="true"
+            data-nosnippet=""
+          >
+            {items.map((item) => (
+              <ReviewMarqueeCard key={`${prefix}-b-${item.id}`} item={item} />
+            ))}
+          </div>
+        ) : null}
       </div>
     </div>
   );

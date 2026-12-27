@@ -5,7 +5,7 @@
 > - Replaced outdated Website URL `https://awaisportfolio-ten.vercel.app` → **`https://awais-latif.dev`**
 > - Removed broken HTML entities (`&amp;` → `&`) and ATS-hostile Unicode bold glyphs (`𝗪𝗵𝗮𝘁 𝗜 𝗔𝗿𝗰𝗵𝗶𝘁𝗲𝗰𝘁` → clean plain text)
 > - Unified role title across LinkedIn, Portfolio, and Resume: **`Lead Frontend Engineer & AI-Assisted Full-Stack Developer`** (dropped `"Emerging"` everywhere)
-> - Updated **Nexar Solutions** tenure to **`Aug 2025 – Dec 2026`** (past tense everywhere; removed stale `"Currently directing... at Nexar Solutions"`)
+> - Updated **Nexar Solutions** tenure to **`Sep 2025 – Dec 2026`** (past tense everywhere; removed stale `"Currently directing... at Nexar Solutions"`)
 > - Retained verified personal metrics (`35% fewer regressions`, `15+ shipped websites`); zero invented business KPIs (`[NEEDS AWAIS METRIC]` flagged where optional)
 > - Enforced authoritative GitHub visibility matrix: public repo URLs ONLY for **AutoNexa / Camp**, **Mr. Dentist (`novasmile-main`)**, and **Saif's Portfolio (`saif-portfolio`)** — **Zentris** (`MuhammmadAwais/zentris`), **Integri AI**, **Ride With Pals**, **DB10**, **Lotessa**, and **Nexar Dispatch** are **Private** (`githubUrl: ""`)
 
@@ -32,7 +32,7 @@
 ```text
 I am a Lead Frontend Engineer & AI-Assisted Full-Stack Developer with 3 years of experience and 15+ shipped websites and production web applications uniting editorial UI/UX design craft, scalable system design, and 95+ Core Web Vitals performance engineering.
 
-Previously, I directed frontend architecture and delivery pipelines at Nexar Solutions (Aug 2025 – Dec 2026), cutting production regression bugs by 35% through standardized TypeScript and code-review protocols while mentoring junior engineers across multi-surface React 19 and Next.js 16 products.
+Previously, I directed frontend architecture and delivery pipelines at Nexar Solutions (Sep 2025 – Dec 2026), cutting production regression bugs by 35% through standardized TypeScript and code-review protocols while mentoring junior engineers across multi-surface React 19 and Next.js 16 products.
 
 I focus on engineering systems that pair editorial visual craft with strict runtime and database discipline:
 
@@ -56,12 +56,12 @@ GitHub: https://github.com/MuhammmadAwais
 
 ### 4. Experience Entries (Plain Text — Past Tense for Nexar Solutions)
 
-#### Role 1 — Lead Frontend Engineer · Nexar Solutions (`Aug 2025 – Dec 2026`)
+#### Role 1 — Lead Frontend Engineer · Nexar Solutions (`Sep 2025 – Dec 2026`)
 
 - **Title:** `Lead Frontend Engineer`
 - **Company:** `Nexar Solutions`
 - **Employment Type:** `Full-time`
-- **Dates:** `Aug 2025 – Dec 2026`
+- **Dates:** `Sep 2025 – Dec 2026`
 - **Location:** `Rawalpindi, Punjab, Pakistan`
 - **Description:**
 
@@ -206,7 +206,7 @@ TECHNICAL SKILLS
 
 EXPERIENCE
 
-Lead Frontend Engineer — Nexar Solutions | Aug 2025 – Dec 2026
+Lead Frontend Engineer — Nexar Solutions | Sep 2025 – Dec 2026
 - Directed frontend architecture, TypeScript conventions, and delivery pipelines across multi-application client products while mentoring junior engineers; cut production regression bugs by 35% via standardized code-review protocols.
 - Architected Integri AI's 3-app multi-LLM SaaS ecosystem (63 routes: 32-route React 19 web client, 9-scene Three.js/GSAP funnel, 34,290-LOC ops admin) supporting 28 models across 9 providers, up to 6 isolated Multi-Chat WebSocket lanes, a 1M-token Transferable ArrayBuffer Web Worker Repo Packer, 16kHz PCM voice w/ VAD barge-in, 4-step presigned S3 OCR, 29 locales (4 RTL), TanStack Virtual tables, and single-flight Firebase + JWT auth.
 - Engineered Ride With Pals' dual-app geospatial endurance platform (319 TypeScript modules, 76,955 LOC, 156 routes, 158 RTK Query endpoints, 17 Lingui locales) with a 0ms zero-dependency browser DOMParser GPX 1.1 + Haversine engine, 7-stage fallback geocoder, 8s ACK Socket.IO chat, 5-flag RBAC, deterministic HTTP 402 billing recovery, Strava OAuth, and Stripe Connect payouts.
