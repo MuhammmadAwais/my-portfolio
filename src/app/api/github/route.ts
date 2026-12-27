@@ -60,11 +60,11 @@ function buildFallbackStats(): GitHubStatsPayload {
   return {
     username: GITHUB_USERNAME,
     name: "Awais Latif",
-    bio: "Lead Frontend Engineer & Full-Stack AI Builder",
+    bio: "Lead Frontend Engineer & AI-Assisted Full-Stack Developer",
     publicRepos: 18,
     followers: 42,
     totalStars: 64,
-    topRepos: [...publicProjectRepos, ...publicShowcaseRepos].slice(0, 4),
+    topRepos: [...publicProjectRepos, ...publicShowcaseRepos].slice(0, 3),
     source: "fallback",
     cachedAt: new Date().toISOString(),
   };
@@ -140,7 +140,9 @@ export async function GET() {
     const data: GitHubStatsPayload = {
       username: GITHUB_USERNAME,
       name: user.name?.trim() || "Awais Latif",
-      bio: user.bio?.trim() || "Lead Frontend Engineer & Full-Stack AI Builder",
+      bio:
+        user.bio?.trim() ||
+        "Lead Frontend Engineer & AI-Assisted Full-Stack Developer",
       publicRepos: user.public_repos ?? ownRepos.length,
       followers: user.followers ?? 0,
       totalStars,

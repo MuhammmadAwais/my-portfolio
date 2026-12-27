@@ -137,7 +137,7 @@ export const DEMO_PROJECTS = [
     shortName: "Integri AI",
     tagline:
       "Multi-model AI web client, 3D/GSAP marketing funnel & 34k-LOC virtualized operations admin console",
-    role: "Lead Frontend Engineer (Nexar Solutions · Sep 2025 – Dec 2026)",
+    role: "Lead Frontend Engineer (Nexar Solutions · Aug 2025 – Dec 2026)",
     year: "2025–2026",
     icon: "/assets/apps/folder.png",
     posterImage: "/assets/projects/integri-ai/app-multichat.webp",
@@ -570,14 +570,14 @@ export const DEMO_PROJECTS = [
         {
           id: "client",
           label: "React 19 Web Client",
-          sublabel: "32 Routes · 7 Slices · 29 i18n",
+          sublabel: "32 Routes · 29 Locales",
           column: 0,
           row: 0,
         },
         {
           id: "worker",
           label: "Web Worker + Voice",
-          sublabel: "1M-Tok Packer · 16kHz PCM",
+          sublabel: "1M-Tok ZIP · 16kHz PCM",
           column: 0,
           row: 1,
         },
@@ -590,15 +590,15 @@ export const DEMO_PROJECTS = [
         },
         {
           id: "admin",
-          label: "34k-LOC Ops Admin",
-          sublabel: "26 Routes · Virtual · Calib",
+          label: "34.3k-LOC Ops Admin",
+          sublabel: "26 Routes · TanStack",
           column: 1,
           row: 1,
         },
         {
           id: "auth",
           label: "Firebase + JWT + S3",
-          sublabel: "Dual-Token · RevenueCat",
+          sublabel: "Single-Flight · Stripe",
           column: 2,
           row: 0,
         },
@@ -632,7 +632,7 @@ export const DEMO_PROJECTS = [
     shortName: "Ride With Pals",
     tagline:
       "Dual-app cycling & endurance club platform (Web App + Landing + Admin) with GPX telemetry & Stripe Connect",
-    role: "Lead Frontend Engineer (Nexar Solutions · Sep 2025 – Dec 2026)",
+    role: "Lead Frontend Engineer (Nexar Solutions · Aug 2025 – Dec 2026)",
     year: "2025–2026",
     icon: "/assets/apps/folder.png",
     posterImage: "/assets/projects/ride-with-pals/map-clubs.webp",
@@ -1119,7 +1119,7 @@ export const DEMO_PROJECTS = [
     walkthroughUrl: null,
     walkthroughCaptionsUrl: null,
     liveUrl: "https://zentris-beige.vercel.app",
-    githubUrl: "https://github.com/MuhammmadAwais/zentris",
+    githubUrl: "",
     stack: [
       "Next.js 16.3",
       "React 19",
@@ -1161,13 +1161,6 @@ export const DEMO_PROJECTS = [
         icon: "/assets/apps/safari.png",
         fileType: "url",
         href: "https://zentris-beige.vercel.app",
-      },
-      {
-        id: "zentris-github",
-        name: "GitHub-Zentris",
-        icon: "/assets/apps/safari.png",
-        fileType: "url",
-        href: "https://github.com/MuhammmadAwais/zentris",
       },
       {
         id: "zentris-case-study",
@@ -1541,14 +1534,14 @@ export const DEMO_PROJECTS = [
         {
           id: "wasm",
           label: "MediaPipe WASM",
-          sublabel: "Face + Object · 0 KB Video",
+          sublabel: "Face+Obj · 0 KB Video",
           column: 0,
           row: 1,
         },
         {
           id: "gemini",
           label: "Gemini Live PCM16",
-          sublabel: "24-Tok CueMatcher · ELKjs",
+          sublabel: "24-Tok Cue · 9-Gram ELK",
           column: 1,
           row: 0,
         },
@@ -1596,7 +1589,7 @@ export const DEMO_PROJECTS = [
     shortName: "AutoNexa",
     tagline:
       "Bilingual (EN/FR) Canadian automotive marketplace: 57 API routes, 23 PostGIS/RLS tables & atomic sealed-bid RPCs",
-    role: "Lead Frontend & Full-Stack Engineer (Nexar Solutions · Sep 2025 – Dec 2026)",
+    role: "Lead Frontend & Full-Stack Engineer (Nexar Solutions · Aug 2025 – Dec 2026)",
     year: "2026",
     icon: "/assets/apps/folder.png",
     posterImage: "/assets/projects/autonexa/hero-valuation.webp",
@@ -2016,21 +2009,21 @@ export const DEMO_PROJECTS = [
         {
           id: "portals",
           label: "3 Bilingual Portals",
-          sublabel: "36 EN/FR Pages · Next 16.3",
+          sublabel: "36 EN/FR · Next 16.3",
           column: 0,
           row: 0,
         },
         {
           id: "mfa",
           label: "AAL2 TOTP MFA",
-          sublabel: "OMVIC / AMVIC / VSA / OPC",
+          sublabel: "OMVIC·AMVIC·VSA·OPC",
           column: 0,
           row: 1,
         },
         {
           id: "apis",
           label: "57 BFF API Routes",
-          sublabel: "Zod · Idempotency · Stripe",
+          sublabel: "Zod · Idempotency",
           column: 1,
           row: 0,
         },
@@ -2044,7 +2037,7 @@ export const DEMO_PROJECTS = [
         {
           id: "pg",
           label: "PostGIS + RLS Core",
-          sublabel: "23 Tables · 159 FSAs · SHA",
+          sublabel: "23 RLS · 159 FSAs · SHA",
           column: 2,
           row: 0,
         },
@@ -2105,7 +2098,7 @@ export const DEMO_PROJECTS = [
         fileType: "txt",
         paragraphs: [
           "A curated anthology of five shipped commercial and editorial web builds (311 core source modules, 39,176 LOC across 3 Next.js 16 apps and 2 Vite React SPAs) pairing single-ticker GSAP/Lenis motion craft and viewport-gated React Three Fiber 3D desks with lean serverless lead, video, and telemetry pipelines.",
-          "Includes: DB10 (Dennis Bergkamp tribute with Lenis-in-GSAP-ticker + scrollerProxy, quadratic-Bézier Hero SVG cutout & live 4-locale i18next), Nexar Dispatch (3× 400vh GSAP MotionPath freight journey & on-demand /contact R3F Desk), Lotessa (UK GLP-1 healthtech with 10 Supabase tables, zero-cookie UUID telemetry & 11-tab Recharts CMS), Mr. Dentist (dual-theme Next.js 16 clinic with 8 split-word GSAP portals & pinned Before/After deck — public code: https://github.com/MuhammmadAwais/novasmile-main), and Saif Latif (DaVinci Resolve video portfolio with Edge private Vercel Blob streaming, 7 JSON-LD schemas & bandwidth-gated R3F desk — live: https://saiflatif.me/ · public code: https://github.com/MuhammmadAwais/saif-portfolio).",
+          "Includes: DB10 (Dennis Bergkamp tribute with Lenis-in-GSAP-ticker + scrollerProxy, quadratic-Bézier Hero SVG cutout & live 4-locale i18next), Nexar Dispatch (3× 400vh GSAP MotionPath freight journey & on-demand /contact R3F Desk), Lotessa (UK GLP-1 healthtech with 10 Supabase tables, zero-cookie UUID telemetry & 11-tab Recharts CMS), Mr. Dentist (dual-theme Next.js 16 clinic with 8 split-word GSAP portals & pinned Before/After deck — live: https://novasmile-main.vercel.app · public code: https://github.com/MuhammmadAwais/novasmile-main), and Saif Latif (DaVinci Resolve video portfolio with Edge private Vercel Blob streaming, 7 JSON-LD schemas & bandwidth-gated R3F desk — live: https://saiflatif.me/ · public code: https://github.com/MuhammmadAwais/saif-portfolio).",
         ],
       },
       {
@@ -2136,6 +2129,13 @@ export const DEMO_PROJECTS = [
         icon: "/assets/apps/safari.png",
         fileType: "url",
         href: "https://saiflatif.me/",
+      },
+      {
+        id: "lab-mrdentist-url",
+        name: "novasmile-main.vercel.app",
+        icon: "/assets/apps/safari.png",
+        fileType: "url",
+        href: "https://novasmile-main.vercel.app",
       },
       {
         id: "lab-saif-github",
@@ -2445,7 +2445,7 @@ export const DEMO_PROJECTS = [
           id: "mrdentist",
           label: "Mr. Dentist (NovaSmile)",
           summary:
-            "Next.js 16.3 dual-theme hospitality clinic (61 app files, 7,775 LOC) featuring 8 split-word GSAP procedure portals, a desktop-pinned BeforeAfterSlider deck, and a context-aware 3-step booking modal (public GitHub: novasmile-main).",
+            "Next.js 16.3 dual-theme hospitality clinic (61 app files, 7,775 LOC) featuring 8 split-word GSAP procedure portals, a desktop-pinned BeforeAfterSlider deck, and a 3-step booking modal (live: novasmile-main.vercel.app · public GitHub: novasmile-main).",
         },
         {
           id: "saif",
@@ -2608,28 +2608,28 @@ export const DEMO_PROJECTS = [
         {
           id: "gsap-lenis",
           label: "GSAP 3.15 + Lenis",
-          sublabel: "Single Ticker · 400vh Pin",
+          sublabel: "Single Ticker · 400vh",
           column: 0,
           row: 0,
         },
         {
           id: "motion-r3f",
           label: "Framer + R3F WebGL",
-          sublabel: "3D Tilt · On-Demand Desks",
+          sublabel: "3D Tilt · /contact Desk",
           column: 0,
           row: 1,
         },
         {
           id: "media-i18n",
           label: "Edge Blob & 4x i18n",
-          sublabel: "Byte-Range MP4 · Dual CSS",
+          sublabel: "Byte-Range MP4 · Dual",
           column: 1,
           row: 0,
         },
         {
           id: "telemetry-leads",
-          label: "UUID Telemetry & Mail",
-          sublabel: "0-Cookie · EmailJS/Resend",
+          label: "UUID Telemetry",
+          sublabel: "0-Cookie · EmailJS",
           column: 1,
           row: 1,
         },
@@ -2678,24 +2678,47 @@ export function getProjectBySlug(slug: string): PortfolioProject | undefined {
 
 export const TECH_STACK = [
   {
-    category: "Frontend",
-    items: ["React 19", "Next.js 16", "TypeScript", "Tailwind CSS v4"],
+    category: "Frontend & UI/UX",
+    items: [
+      "React 19",
+      "Next.js 16",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Design Systems",
+    ],
   },
   {
-    category: "Motion & 3D",
-    items: ["Motion", "GSAP ScrollTrigger", "Lenis", "React Three Fiber"],
+    category: "Motion, 3D & Perf",
+    items: [
+      "GSAP 3.15",
+      "Lenis",
+      "Framer Motion",
+      "React Three Fiber",
+      "95+ Core Web Vitals",
+    ],
   },
   {
-    category: "AI & Full-Stack",
-    items: ["Vercel AI SDK", "Gemini Live", "Node.js", "Zod", "WebSockets"],
+    category: "AI & System Design",
+    items: [
+      "Gemini Live PCM16",
+      "Vercel AI SDK",
+      "WebSockets / Socket.IO",
+      "Web Workers",
+      "MediaPipe WASM",
+    ],
   },
   {
-    category: "Data & Cloud",
-    items: ["Supabase", "PostgreSQL / PostGIS", "Firebase", "Vercel"],
+    category: "Data, Auth & Billing",
+    items: [
+      "Supabase (RLS · PostGIS · pgvector)",
+      "PostgreSQL RPCs",
+      "Firebase Auth",
+      "Stripe Connect",
+    ],
   },
   {
-    category: "Craft & Tooling",
-    items: ["Redux Toolkit", "RTK Query", "Figma", "Git"],
+    category: "State & Tooling",
+    items: ["Redux Toolkit", "RTK Query", "TanStack Virtual", "Figma", "Git"],
   },
 ] as const satisfies readonly TechStackGroup[];
 
@@ -2818,52 +2841,53 @@ export const SOCIAL_LINKS = [
 
 export const ABOUT_PROFILE = {
   name: "Awais Latif",
-  role: "Lead Frontend Engineer & Full-Stack AI Builder",
-  headline: "Award-caliber web experiences that load fast and convert.",
-  location: "Rawalpindi / Islamabad, Pakistan (Remote Worldwide)",
+  role: "Lead Frontend Engineer & AI-Assisted Full-Stack Developer",
+  headline:
+    "Uniting UI/UX design craft, scalable system design, and 95+ performance.",
+  location: "Islamabad / Rawalpindi, Pakistan (Remote Worldwide)",
   timezone: "PKT (UTC+5)",
   avatarImage: "/assets/icons/logo.svg",
   bio: [
-    "I'm a Lead Frontend Engineer & Full-Stack AI Builder with 3 years of experience shipping 15+ production websites and web apps — high-performance React 19 and Next.js 16 systems, fluid 60fps GSAP motion, and 3D/WebGL experiences built to convert.",
-    "Most recently, I directed frontend architecture and delivery pipelines at Nexar Solutions (Sep 2025 – Dec 2026), cutting production regression bugs by 35% through standardized code review while mentoring junior engineers across multi-surface React and Next.js ecosystems.",
-    "I engineer products end-to-end across interfaces and infrastructure: multi-lane WebSockets, Transferable ArrayBuffer Web Workers, browser WASM computer vision, and Supabase PostgreSQL / PostGIS / pgvector backends — available now for global remote roles and B2B engineering engagements.",
+    "I'm a Lead Frontend Engineer & AI-Assisted Full-Stack Developer with 3 years of experience and 15+ shipped websites and web apps — blending editorial UI/UX design craft, fluid 60fps GSAP/Three.js motion, and scalable system design built for 95+ Core Web Vitals.",
+    "Previously, I directed frontend architecture and delivery pipelines at Nexar Solutions (Aug 2025 – Dec 2026), cutting production regression bugs by 35% through standardized code review while mentoring junior engineers across multi-surface React 19 and Next.js 16 ecosystems.",
+    "Today I work independently as a Full-Stack AI & Frontend Architect (available worldwide), building end-to-end systems spanning multi-lane WebSockets, Transferable ArrayBuffer Web Workers, browser WASM computer vision, and Supabase PostgreSQL / PostGIS / pgvector backends.",
   ],
   highlights: [
-    "Former Lead Frontend Engineer at Nexar Solutions (Sep 2025 – Dec 2026) — 35% fewer regressions & 15+ shipped websites",
-    "React 19, Next.js 16 & TypeScript with 60fps GSAP / Three.js motion built to convert",
-    "Full-stack AI & data pipelines: Gemini Live PCM16, browser WASM, Supabase RLS / PostGIS / pgvector & Stripe Connect",
+    "Former Lead Frontend Engineer at Nexar Solutions (Aug 2025 – Dec 2026) — 35% fewer regressions & 15+ shipped websites",
+    "UI/UX design principles & 60fps GSAP / Three.js motion engineered for 95+ Core Web Vitals",
+    "System design & AI-assisted full-stack: Supabase RLS / PostGIS / pgvector, atomic SQL RPCs, Gemini Live PCM16 & Stripe Connect",
   ],
 } as const satisfies AboutProfile;
 
 export const RESUME_DATA = {
   name: "Awais Latif",
-  title: "Lead Frontend Engineer & Full-Stack AI Builder",
-  location: "Rawalpindi / Islamabad · Remote · PKT (UTC+5)",
+  title: "Lead Frontend Engineer & AI-Assisted Full-Stack Developer",
+  location: "Islamabad / Rawalpindi · Remote Worldwide · PKT (UTC+5)",
   email: "contact@awais-latif.dev",
   website: "https://awais-latif.dev",
   summary:
-    "Lead Frontend Engineer & Full-Stack AI Builder (3 years, 15+ shipped websites) specializing in React 19, Next.js 16, strict TypeScript, 60fps GSAP/Three.js motion, real-time WebSocket/WASM pipelines, and Supabase PostgreSQL / PostGIS / pgvector backends.",
+    "Lead Frontend Engineer & AI-Assisted Full-Stack Developer (3 years, 15+ shipped websites) uniting editorial UI/UX design principles, scalable system design, 95+ Core Web Vitals performance engineering, React 19 / Next.js 16, 60fps GSAP/Three.js motion, and Supabase PostgreSQL / PostGIS / pgvector backends.",
   pdfUrl: "/assets/resume.pdf",
   skills: [
     "TypeScript",
     "React 19",
     "Next.js 16",
-    "Tailwind CSS v4",
-    "GSAP / Motion",
-    "React Three Fiber",
+    "UI/UX Design Systems",
+    "System Design & APIs",
+    "GSAP / Three.js (60fps)",
     "Supabase · PostGIS · pgvector",
-    "Redux Toolkit · RTK Query",
-    "WebSockets · Web Workers",
+    "Core Web Vitals (95+)",
+    "Gemini Live · WebSockets",
   ],
   experience: [
     {
       role: "Lead Frontend Engineer",
       company: "Nexar Solutions",
-      period: "Sep 2025 – Dec 2026",
+      period: "Aug 2025 – Dec 2026",
       highlights: [
         "Directed frontend architecture and delivery pipelines across multi-app client ecosystems (Integri AI, Ride With Pals, AutoNexa, and B2B launches).",
         "Cut production regression bugs by 35% through standardized PR code-review protocols and strict TypeScript contracts.",
-        "Mentored junior engineers on React 19, Next.js 16, RTK Query, and 60fps motion engineering.",
+        "Mentored junior engineers on React 19, Next.js 16, RTK Query, system design, and 60fps motion engineering.",
       ],
     },
     {
@@ -2871,7 +2895,7 @@ export const RESUME_DATA = {
       company: "Independent B2B Clients · Fiverr & Direct",
       period: "Feb 2024 – Present",
       highlights: [
-        "Shipped 15+ production websites and full-stack AI / editorial web applications consistently ahead of deadline.",
+        "Shipped 15+ production websites and AI-assisted full-stack web applications consistently ahead of deadline.",
         "Engineered Zentris solo (21 pages, 20 RLS/pgvector tables, Gemini Live PCM16, 0 KB WASM proctoring) and Saif's Edge-streamed video portfolio.",
       ],
     },

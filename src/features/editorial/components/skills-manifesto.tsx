@@ -24,17 +24,15 @@ interface WordToken {
 }
 
 const SKILLS_MANIFESTO_SEGMENTS: readonly ManifestoSegment[] = [
-  { text: "Every tool in my stack serves one standard \u2014 turning" },
-  { text: "complex systems", phraseId: "systems" },
-  { text: "into" },
-  { text: "tactile, resilient interfaces", phraseId: "interfaces" },
-  {
-    text: "that feel effortless at 60fps. From React 19 and Next.js to",
-  },
-  { text: "WebGL physics", phraseId: "webgl" },
-  { text: ", real-time sockets, and" },
-  { text: "production databases", phraseId: "databases" },
-  { text: ", craft and architecture move as one." },
+  { text: "Every tool in my stack serves one standard \u2014 pairing" },
+  { text: "UI/UX design craft", phraseId: "uiux" },
+  { text: "with" },
+  { text: "scalable system design", phraseId: "systems" },
+  { text: "to ship" },
+  { text: "AI-assisted full-stack", phraseId: "fullstack" },
+  { text: "products at 60fps. From React 19 and Next.js 16 to" },
+  { text: "95+ performance", phraseId: "performance" },
+  { text: "databases and sockets, craft and architecture move as one." },
 ];
 
 const WORD_TOKENS: readonly WordToken[] = (() => {
@@ -71,15 +69,15 @@ const FULL_MANIFESTO_TEXT = WORD_TOKENS.map((t) => t.word).join(" ");
 const SKILLS_META_ITEMS: readonly { label: string; value: string }[] = [
   {
     label: "Core Discipline",
-    value: "React 19, Next.js & Strict TypeScript",
+    value: "UI/UX Craft, React 19 & Next.js 16",
   },
   {
-    label: "Motion & 3D",
-    value: "GSAP, Motion Springs & Single-Canvas R3F",
+    label: "System & AI Stack",
+    value: "System Design, Supabase RLS & AI Pipelines",
   },
   {
-    label: "Systems & Data",
-    value: "Supabase RLS, WebSockets & Node.js APIs",
+    label: "Motion & Speed",
+    value: "60fps GSAP/R3F & 95+ Core Web Vitals",
   },
 ];
 

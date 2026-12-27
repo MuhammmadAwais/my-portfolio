@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <circle cx="128" cy="128" r="108" fill="#111114"/>
+  <path d="M128 38C134 86 170 122 218 128C170 134 134 170 128 218C122 170 86 134 38 128C86 122 122 86 128 38Z" fill="url(#geminiGrad)"/>
+  <defs>
+    <linearGradient id="geminiGrad" x1="48" y1="54" x2="208" y2="202" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="0.52" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+  </defs>
+</svg>

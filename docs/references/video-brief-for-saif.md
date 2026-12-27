@@ -1,6 +1,6 @@
 # Master Luxury Video Production & Raw-Vault Handover Brief — For Saif
 
-> **Client / Engineer:** Muhammad Awais Latif — _Lead Frontend Engineer & Full-Stack AI Builder_ (`https://awais-latif.dev`)  
+> **Client / Engineer:** Muhammad Awais Latif — _Lead Frontend Engineer & AI-Assisted Full-Stack Developer_ (`https://awais-latif.dev`)  
 > **Project:** Flagship Interactive Portfolio (`my-portfolio` — Dual-Mode Editorial + macOS/iOS Shell)  
 > **Visual Benchmark:** Apple WWDC Product Films · Linear.app Launch Reels · Screen Studio / Raycast Demos  
 > **Production Model:** **Raw-Vault Handover** — Awais captures **100% of raw `60fps` desktop & mobile screen recordings locally** across all 12 repositories into `04-raw-60fps-captures/<slug>/` (plus brand logo files), so you focus **100% on Apple-grade luxury editing, compositing, pacing, motion graphics, and sound design.**
@@ -19,7 +19,7 @@ All five portfolio showcase groups live inside `04-raw-60fps-captures/<slug>/`. 
 | **4** | **Ride With Pals** (`ride-with-pals`)                                           | `04-raw-60fps-captures/ride-with-pals/` · `dark-theme-logo.png` + `short-logo.png`                                                                   |                                                    **`#EB712B`** _(Endurance Tangerine)_ · **`#10B981`** _(Telemetry Emerald)_                                                     | Clustered dark club map filter sweep zooming into Cornisas GPX route polyline & elevation profile                             |            `ride-with-pals-loop.mp4` (`~6.5s`)            |        `No` _(Tier 2 + Showreel)_        | `https://ride-with-pals.vercel.app`                                  |
 | **5** | **Conversion & Motion Lab — 5 High-Converting Pages** (`conversion-motion-lab`) | `04-raw-60fps-captures/conversion-motion-lab/` · `db10-logo.svg`, `nexar-logo-white.png`, `lotessa-logo.png`, `mr-dentist-logo.png`, `saif-logo.png` | **DB10:** `#4C0E12` / `#9C824A` · **Nexar:** `#50C878` / `#0B3D2E` · **Lotessa:** `#2FB4A5` / `#FF8A73` · **Mr. Dentist:** `#1488CC` / `#C4A96A` · **Saif:** `#6366F1` / `#F59E0B` | Single rhythmic **5-beat montage (`6.60s`)** cutting `DB10` → `Nexar Dispatch` → `Lotessa` → `Mr. Dentist` → `Saif Portfolio` | `conversion-motion-lab-loop.mp4` (`6.60s` 5-beat montage) |    `No` _(Tier 2 5-beat + Showreel)_     | `https://saiflatif.me/` _(Saif Portfolio live; all 5 in raw vault)_  |
 
-> **NDA & Privacy Rule:** `Integri AI`, `Ride With Pals`, `DB10`, `Lotessa`, and `Nexar Dispatch` are private client/office builds. Never show private GitHub URLs, `.env` values, browser DevTools panels, or personal user emails anywhere in final renders.
+> **NDA & Privacy Rule:** `Zentris`, `Integri AI`, `Ride With Pals`, `DB10`, `Lotessa`, and `Nexar Dispatch` are private repositories. Never show private GitHub URLs, `.env` values, browser DevTools panels, or personal user emails anywhere in final renders. Only `AutoNexa (camp)`, `Mr. Dentist (novasmile-main)`, and `Saif Portfolio (saif-portfolio)` are public repos.
 
 ---
 
@@ -85,7 +85,7 @@ Because Awais hands over the complete pre-recorded `60fps` raw vault upfront, yo
      - `5.25s–6.60s` **Beat 5 · Saif Portfolio** (`saif-01-hero-reel-desktop.mp4`): GSAP `power4.out` per-character clip-path hero snap whip-scrolling into the live Edge-streamed `16:9` inline showreel (`#6366F1` / `#F59E0B`), matching velocity back to `0.00s`.
 3. **Deliver Tier 1A (`showreel-full.mp4`, `38–42s`) + Tier 1B (`showreel-widget-6s.mp4`, `5.5–6.0s`):**
    - **Recommended Tier 1A Beat Architecture (`~40s` matching `SHOWREEL_CONFIG.chapters`):**
-     - `0:00–0:08` **Intro Hook:** Deep Obsidian studio slate → `Muhammad Awais Latif` · `Lead Frontend Engineer & Full-Stack AI Builder` → crisp kinetic flash of `awais-latif.dev` editorial + macOS glass chrome.
+     - `0:00–0:08` **Intro Hook:** Deep Obsidian studio slate → `Muhammad Awais Latif` · `Lead Frontend Engineer & AI-Assisted Full-Stack Developer` → crisp kinetic flash of `awais-latif.dev` editorial + macOS glass chrome.
      - `0:08–0:14` **Zentris (`5.5s`):** Tilted Obsidian Forge whiteboard live beat illumination + dark titanium iPhone (`zentris-05`) overlay.
      - `0:14–0:20` **Integri AI (`5.5s`):** 4-column Multi-Chat simultaneous streaming speed-ramping into rotating 23-card 3D feature ring (`integri-03`) + mobile iPhone (`integri-05`).
      - `0:20–0:25` **AutoNexa (`5.0s`):** Warm Autumn VIN entry (`autonexa-01`) hard-matching into dark Dealer Trading Floor `SealedBidSlip` (`autonexa-02`) + mobile iPhone (`autonexa-04`).
@@ -94,7 +94,7 @@ Because Awais hands over the complete pre-recorded `60fps` raw vault upfront, yo
      - `0:36–0:40` **Clean Close (`4.0s`):** Calm resolve to `#07080D` studio slate: **`Muhammad Awais Latif`** · **`awais-latif.dev`** · **`contact@awais-latif.dev`**.
    - **Verified Stage-1 Text Strings ONLY (Zero Invented Copy):**
      - Name: **`Muhammad Awais Latif`**
-     - Title: **`Lead Frontend Engineer & Full-Stack AI Builder`**
+     - Title: **`Lead Frontend Engineer & AI-Assisted Full-Stack Developer`**
      - URL / Email: **`awais-latif.dev`** · **`contact@awais-latif.dev`**
      - Exact Project Names: **`Zentris`**, **`Integri AI`**, **`AutoNexa`**, **`Ride With Pals`**, **`Conversion & Motion Lab`** (`DB10`, `Nexar Dispatch`, `Lotessa`, `Mr. Dentist`, `Saif Portfolio`)
    - **Tier 1B (`showreel-widget-6s.mp4`):** Trim the single most kinetic `5.5–6.0s` dark-studio medley (`Zentris` whiteboard → `Integri AI` 4-lane stream → `AutoNexa` dark `SealedBidSlip` → `Nexar` highway hairpin), keep bottom-left clean, disable audio.

@@ -11,10 +11,11 @@ import { SITE_CONFIG } from "@/config/site";
  * so Gemini answers strictly about Awais's engineering background and projects.
  */
 export function buildPortfolioSystemPrompt(): string {
-  const projectSummary = DEMO_PROJECTS.map(
-    (p) =>
-      `- ${p.name} (${p.year}, Role: ${p.role}): ${p.caseStudy.summary} Stack: ${p.stack.join(", ")}. Key metrics: ${p.caseStudy.metrics.map((m) => `${m.label} ${m.value}`).join("; ")}.`
-  ).join("\n");
+  const projectSummary = DEMO_PROJECTS.map((p) => {
+    const repoPart = p.githubUrl ? ` Public GitHub: ${p.githubUrl}.` : "";
+    const livePart = p.liveUrl ? ` Live: ${p.liveUrl}.` : "";
+    return `- ${p.name} (${p.year}, Role: ${p.role}): ${p.caseStudy.summary} Stack: ${p.stack.join(", ")}. Key metrics: ${p.caseStudy.metrics.map((m) => `${m.label} ${m.value}`).join("; ")}.${livePart}${repoPart}`;
+  }).join("\n");
 
   const stackSummary = TECH_STACK.map(
     (g) => `- ${g.category}: ${g.items.join(", ")}`
@@ -83,7 +84,7 @@ export function buildOfflinePortfolioAnswer(query: string): string {
     q.includes("contact") ||
     q.includes("email")
   ) {
-    return `${ABOUT_PROFILE.name} is based in ${ABOUT_PROFILE.location} (${ABOUT_PROFILE.timezone}) and is available for global remote Lead Frontend Engineer and Full-Stack AI Builder roles. You can reach him at ${RESUME_DATA.email} or open Contact.app from the Dock.`;
+    return `${ABOUT_PROFILE.name} is based in ${ABOUT_PROFILE.location} (${ABOUT_PROFILE.timezone}) and is available for global remote Lead Frontend Engineer and AI-Assisted Full-Stack Developer roles. You can reach him at ${RESUME_DATA.email} or open Contact.app from the Dock.`;
   }
 
   if (

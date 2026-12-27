@@ -103,7 +103,7 @@ Before recording any clip or screenshot:
   - [ ] Copy `integri-web-chatbot/public/dark-theme-logo.png` & `light-theme-logo.png` (and verify if `datta-able-free-react-admin-template/src/assets/images/logo-white.svg` carries the real Integri mark) → `04-raw-60fps-captures/integri-ai/`
 - **Raw `60fps` Clips:**
   - [ ] `integri-01-multichat-stream.mp4` (`Desktop 16:9`, `12–15s` · **Tier 2 Primary + 1A/1B/3**) — `/playground` with 4 columns (`GPT-5.2`, `Claude Haiku 4.5`, `Gemini 3`, `Grok 4`) → type `"Compare WebSockets vs Server-Sent Events for multi-LLM token streaming in 3 concise bullets."` → send → capture all 4 lanes streaming live + clean Light/Dark toggle.
-  - [ ] `integri-02-repopacker-voice.mp4` (`Desktop 16:9`, `10–12s` · `Tier 3`) — `ImportCodeModal` → paste `"https://github.com/MuhammmadAwais/zentris"` → show `"Packing Logic… → Counting Tokens…"` completing smoothly → quick cut to `/voice` waveform or Light-theme `/imageGen`.
+  - [ ] `integri-02-repopacker-voice.mp4` (`Desktop 16:9`, `10–12s` · `Tier 3`) — `ImportCodeModal` → paste public repo `"https://github.com/MuhammmadAwais/camp"` _(or `"https://github.com/MuhammmadAwais/saif-portfolio"`)_ → show `"Packing Logic… → Counting Tokens…"` completing smoothly → quick cut to `/voice` waveform or Light-theme `/imageGen`.
   - [ ] `integri-03-landing-3d-ring.mp4` (`Desktop 16:9`, `10–12s` · `Tier 1A/3`) — `Integri-Landing` `/` hero scroll → `/features` smoothly drag/scroll the **23-card 3D WebGL Feature Ring**.
   - [ ] `integri-04-admin-ops-virtual.mp4` (`Desktop 16:9`, `12–15s` · `Tier 3`) — Ops Admin `/personalization/calibration` (hover bins, click across 5 tabs) → `/system/usage` charts → smooth scroll on virtualized `/blogs` table (**zero user emails/UIDs visible!**).
   - [ ] `integri-05-mobile-chat.mp4` (`Mobile 402×874 DPR=3`, `10s` · `Tier 1A`) — Web Client mobile streaming (`"Summarize today's top AI engineering trends"`) + 29-locale picker + Light/Dark toggle.
@@ -169,7 +169,7 @@ Before recording any clip or screenshot:
 - [ ] `lotessa-03-contact-footer-desktop.mp4` (`Desktop 16:9`, `~5s` · `Tier 1A`) — `ContactSection` teal underline input (`Claire Bennett` / `claire.bennett@example.co.uk` / `"Interested in publishing UK clinician guidance in the Lotessa Library."`, no submit) + kinetic footer.
 - [ ] `lotessa-04-mobile-flow.mp4` (`Mobile 402×874`, `~6s` · `Tier 1A`) — Mobile hero → teal drawer → stacked Library cards → tap `ArticleDialog`.
 
-#### 5D. Mr. Dentist / NovaSmile (`Office Projects\novasmile` → `npm run dev` → `http://localhost:3000`, 100% offline)
+#### 5D. Mr. Dentist / NovaSmile (`Office Projects\novasmile` → `npm run dev` → `http://localhost:3000`, or live `https://novasmile-main.vercel.app`)
 
 - [ ] `novasmile-01-hero-to-metrics-desktop.mp4` (`Desktop 16:9`, `5–6s` · `Tier 1A`) — Fresh `/` GSAP hero stagger → Lenis scroll into dark-navy `TrustMetricsSection` & marquee.
 - [ ] `novasmile-02-accordion-portal-desktop.mp4` (`Desktop 16:9`, `6–8s` · **Tier 2 Beat #4 + 1A/1B**) — Dark-navy `ServicesRowAccordion` hover sweep across `/01 Crowns & Bridges` → `/02 Dental Implants` → `/08 Porcelain Veneers` showing split-word `260px` photo portals, halo pop & SVG wireframes.

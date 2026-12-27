@@ -87,19 +87,17 @@ interface WordToken {
 }
 
 const MANIFESTO_SEGMENTS: readonly ManifestoSegment[] = [
-  { text: "I\u2019m Awais \u2014 a Lead Frontend Engineer crafting" },
-  { text: "flagship web interfaces", phraseId: "interfaces" },
-  { text: "and" },
-  { text: "scalable systems", phraseId: "systems" },
+  { text: "I\u2019m Awais \u2014 a Lead Frontend Engineer and" },
+  { text: "AI-assisted full-stack", phraseId: "fullstack" },
+  { text: "builder uniting" },
+  { text: "UI/UX design craft", phraseId: "uiux" },
+  { text: "with" },
+  { text: "scalable system design", phraseId: "systems" },
   {
-    text: "for ambitious teams worldwide. Across 15+ shipped products, I blend",
+    text: ". Across 15+ shipped products, I engineer 60fps motion, resilient APIs, and",
   },
-  { text: "editorial precision", phraseId: "precision" },
-  {
-    text: ", fluid 60fps motion, and full-stack architecture into experiences built to",
-  },
-  { text: "convert and endure", phraseId: "endure" },
-  { text: "." },
+  { text: "95+ performance", phraseId: "performance" },
+  { text: "web platforms built to convert." },
 ];
 
 const WORD_TOKENS: readonly WordToken[] = (() => {
@@ -139,15 +137,15 @@ const FULL_MANIFESTO_TEXT = WORD_TOKENS.map((t) => t.word).join(" ");
 const ABOUT_META_ITEMS: readonly { label: string; value: string }[] = [
   {
     label: "Currently",
-    value: "Independent Lead Frontend & AI Builder",
+    value: "Independent Full-Stack AI & Frontend Architect",
   },
   {
     label: "Previously",
-    value: "Lead Frontend Engineer, Nexar Solutions",
+    value: "Lead Frontend Engineer, Nexar Solutions (Aug 2025 \u2013 Dec 2026)",
   },
   {
     label: "Based in",
-    value: "Islamabad, working worldwide",
+    value: "Islamabad / Rawalpindi, working worldwide",
   },
 ];
 

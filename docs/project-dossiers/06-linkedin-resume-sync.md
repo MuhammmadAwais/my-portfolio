@@ -4,10 +4,10 @@
 >
 > - Replaced outdated Website URL `https://awaisportfolio-ten.vercel.app` → **`https://awais-latif.dev`**
 > - Removed broken HTML entities (`&amp;` → `&`) and ATS-hostile Unicode bold glyphs (`𝗪𝗵𝗮𝘁 𝗜 𝗔𝗿𝗰𝗵𝗶𝘁𝗲𝗰𝘁` → clean plain text)
-> - Unified role title across LinkedIn, Portfolio, and Resume: **`Lead Frontend Engineer & Full-Stack AI Builder`** (dropped `"Emerging"` everywhere)
-> - Updated **Nexar Solutions** tenure to **`Sep 2025 – Dec 2026`** (past tense everywhere; removed stale `"Currently directing... at Nexar Solutions"`)
+> - Unified role title across LinkedIn, Portfolio, and Resume: **`Lead Frontend Engineer & AI-Assisted Full-Stack Developer`** (dropped `"Emerging"` everywhere)
+> - Updated **Nexar Solutions** tenure to **`Aug 2025 – Dec 2026`** (past tense everywhere; removed stale `"Currently directing... at Nexar Solutions"`)
 > - Retained verified personal metrics (`35% fewer regressions`, `15+ shipped websites`); zero invented business KPIs (`[NEEDS AWAIS METRIC]` flagged where optional)
-> - Enforced public-only GitHub matrix: public repo URLs ONLY for **Zentris**, **AutoNexa / Camp**, **Mr. Dentist (`novasmile-main`)**, and **Saif's Portfolio (`saif-portfolio`)**
+> - Enforced authoritative GitHub visibility matrix: public repo URLs ONLY for **AutoNexa / Camp**, **Mr. Dentist (`novasmile-main`)**, and **Saif's Portfolio (`saif-portfolio`)** — **Zentris** (`MuhammmadAwais/zentris`), **Integri AI**, **Ride With Pals**, **DB10**, **Lotessa**, and **Nexar Dispatch** are **Private** (`githubUrl: ""`)
 
 ---
 
@@ -22,17 +22,17 @@
 
 ### 2. Headline Options (Pick One — Under 220 Characters, ATS-Clean)
 
-- **Option A (Recommended — Lead + AI Systems Balance):**
-  `Lead Frontend Engineer & Full-Stack AI Builder | React 19, Next.js 16, TypeScript & Supabase | Multi-LLM WebSockets, 60fps GSAP/Three.js Motion & High-Conversion Web Products`
+- **Option A (Recommended — Lead + UI/UX + System Design + AI Balance):**
+  `Lead Frontend Engineer & AI-Assisted Full-Stack Developer | UI/UX Craft, System Design & 95+ Performance | React 19, Next.js 16, TypeScript, GSAP/Three.js & Supabase`
 - **Option B (Compact / Executive Scan):**
-  `Lead Frontend Engineer & Full-Stack AI Builder | Architecting High-Performance Next.js 16, React 19, TypeScript, Supabase & 3D/GSAP Web Experiences`
+  `Lead Frontend Engineer & AI-Assisted Full-Stack Developer | Architecting High-Performance Next.js 16, React 19, TypeScript, Supabase & 60fps GSAP/3D Web Experiences`
 
 ### 3. About Section (Plain Text — Ready to Paste Directly Into LinkedIn)
 
 ```text
-I am a Lead Frontend Engineer & Full-Stack AI Builder with 3 years of experience and 15+ shipped websites and production web applications spanning multi-LLM AI platforms, bilingual B2B marketplaces, geospatial endurance ecosystems, and high-converting editorial builds.
+I am a Lead Frontend Engineer & AI-Assisted Full-Stack Developer with 3 years of experience and 15+ shipped websites and production web applications uniting editorial UI/UX design craft, scalable system design, and 95+ Core Web Vitals performance engineering.
 
-Most recently, I led frontend architecture and delivery pipelines at Nexar Solutions (Sep 2025 – Dec 2026), cutting production regression bugs by 35% through standardized TypeScript and code-review protocols while mentoring junior engineers across multi-surface React and Next.js products.
+Previously, I directed frontend architecture and delivery pipelines at Nexar Solutions (Aug 2025 – Dec 2026), cutting production regression bugs by 35% through standardized TypeScript and code-review protocols while mentoring junior engineers across multi-surface React 19 and Next.js 16 products.
 
 I focus on engineering systems that pair editorial visual craft with strict runtime and database discipline:
 
@@ -56,12 +56,12 @@ GitHub: https://github.com/MuhammmadAwais
 
 ### 4. Experience Entries (Plain Text — Past Tense for Nexar Solutions)
 
-#### Role 1 — Lead Frontend Engineer · Nexar Solutions (`Sep 2025 – Dec 2026`)
+#### Role 1 — Lead Frontend Engineer · Nexar Solutions (`Aug 2025 – Dec 2026`)
 
 - **Title:** `Lead Frontend Engineer`
 - **Company:** `Nexar Solutions`
 - **Employment Type:** `Full-time`
-- **Dates:** `Sep 2025 – Dec 2026`
+- **Dates:** `Aug 2025 – Dec 2026`
 - **Location:** `Rawalpindi, Punjab, Pakistan`
 - **Description:**
 
@@ -99,7 +99,7 @@ Design and deliver high-performance React, Next.js, TypeScript, and AI-assisted 
 
 - **Title:** `Zentris — Full-Stack Multimodal AI Tutoring, WASM Oral Exam & Career OS Platform`
 - **Dates:** `2026` · **Associated with:** `Independent / Personal Flagship`
-- **URL:** `https://github.com/MuhammmadAwais/zentris` (Live: `https://zentris-beige.vercel.app`)
+- **URL:** `https://zentris-beige.vercel.app` _(Private Repository — Live Demo URL Only)_
 - **Description:**
 
 ```text
@@ -167,7 +167,7 @@ Engineered deterministic HTTP 402 subscription retry recovery (token-scoped x-su
 
 - **Title:** `Conversion & Motion Lab — Five High-Converting Web Experiences (DB10, Nexar Dispatch, Lotessa, Mr. Dentist, Saif Portfolio)`
 - **Dates:** `2025 – 2026` · **Associated with:** `Nexar Solutions & Independent Commissions`
-- **URL:** `https://saiflatif.me/` _(Public code: `https://github.com/MuhammmadAwais/novasmile-main` & `https://github.com/MuhammmadAwais/saif-portfolio`; DB10, Lotessa & Nexar Dispatch private under NDA)_
+- **URL:** `https://saiflatif.me/` _(Live Mr. Dentist: `https://novasmile-main.vercel.app` · Public code: `https://github.com/MuhammmadAwais/novasmile-main` & `https://github.com/MuhammmadAwais/saif-portfolio`; DB10, Lotessa & Nexar Dispatch private under NDA)_
 - **Description:**
 
 ```text
@@ -192,12 +192,12 @@ Delivered lean production backends where needed: a 10-table Supabase PostgreSQL 
 
 ```text
 MUHAMMAD AWAIS LATIF
-Lead Frontend Engineer & Full-Stack AI Builder
-Rawalpindi / Islamabad, Pakistan (Global Remote · PKT UTC+5)
+Lead Frontend Engineer & AI-Assisted Full-Stack Developer
+Islamabad / Rawalpindi, Pakistan (Global Remote · PKT UTC+5)
 contact@awais-latif.dev  |  https://awais-latif.dev  |  github.com/MuhammmadAwais  |  linkedin.com/in/awais-latif-05893b381
 
 SUMMARY
-Lead Frontend Engineer & Full-Stack AI Builder (3 years experience, 15+ shipped websites and production web apps) specializing in React 19, Next.js 16, strict TypeScript, 60fps GSAP/Three.js motion engineering, real-time WebSocket/WASM interfaces, and Supabase PostgreSQL/PostGIS/pgvector backends. Proven track record directing multi-app frontend architecture, eliminating production regressions (-35%), and shipping 95+ Core Web Vitals products end-to-end.
+Lead Frontend Engineer & AI-Assisted Full-Stack Developer (3 years experience, 15+ shipped websites and production web apps) uniting editorial UI/UX design craft, scalable system design, React 19 / Next.js 16, strict TypeScript, 60fps GSAP/Three.js motion, real-time WebSocket/WASM interfaces, and Supabase PostgreSQL/PostGIS/pgvector backends. Proven track record directing multi-app frontend architecture, cutting production regressions by 35%, and shipping 95+ Core Web Vitals products end-to-end.
 
 TECHNICAL SKILLS
 - Frontend & State: React 19, Next.js 16 (App Router, Edge Runtime), TypeScript, Tailwind CSS v4, Redux Toolkit, RTK Query, Zustand, TanStack Query & Virtual, Zod, next-intl, Lingui, i18next
@@ -206,7 +206,7 @@ TECHNICAL SKILLS
 
 EXPERIENCE
 
-Lead Frontend Engineer — Nexar Solutions | Sep 2025 – Dec 2026
+Lead Frontend Engineer — Nexar Solutions | Aug 2025 – Dec 2026
 - Directed frontend architecture, TypeScript conventions, and delivery pipelines across multi-application client products while mentoring junior engineers; cut production regression bugs by 35% via standardized code-review protocols.
 - Architected Integri AI's 3-app multi-LLM SaaS ecosystem (63 routes: 32-route React 19 web client, 9-scene Three.js/GSAP funnel, 34,290-LOC ops admin) supporting 28 models across 9 providers, up to 6 isolated Multi-Chat WebSocket lanes, a 1M-token Transferable ArrayBuffer Web Worker Repo Packer, 16kHz PCM voice w/ VAD barge-in, 4-step presigned S3 OCR, 29 locales (4 RTL), TanStack Virtual tables, and single-flight Firebase + JWT auth.
 - Engineered Ride With Pals' dual-app geospatial endurance platform (319 TypeScript modules, 76,955 LOC, 156 routes, 158 RTK Query endpoints, 17 Lingui locales) with a 0ms zero-dependency browser DOMParser GPX 1.1 + Haversine engine, 7-stage fallback geocoder, 8s ACK Socket.IO chat, 5-flag RBAC, deterministic HTTP 402 billing recovery, Strava OAuth, and Stripe Connect payouts.
@@ -218,7 +218,7 @@ Web Developer (Freelance) — Independent B2B Clients (Fiverr & Direct) | Feb 20
 
 SELECTED SHIPPED PROJECTS
 
-Zentris — Full-Stack Multimodal AI Learning & Oral Exam Platform | 2026 | github.com/MuhammmadAwais/zentris
+Zentris — Full-Stack Multimodal AI Learning & Oral Exam Platform | 2026 | zentris-beige.vercel.app
 - Solo-engineered 21 Next.js 16.3 pages, 21 API routes, and 20 RLS Supabase PostgreSQL tables (3 HNSW pgvector indexes, 296 modules) uniting voice tutoring, proctored oral exams, and deterministic career modeling.
 - Decoupled bidirectional 16/24kHz Gemini Live PCM16 voice from a 9-grammar ELKjs + RoughJS whiteboard compiler via a non-blocking <35-token Director, 3-tier visual cache, and 24-token StreamingCueMatcher.
 - Eliminated cloud proctoring bandwidth and GPU costs (0 KB webcam upload, $0 GPU) by running MediaPipe FaceLandmarker (10 FPS) and EfficientDet (2.5 FPS) locally in browser WASM alongside <5ms Shannon-entropy and 8-factor ROI simulators.

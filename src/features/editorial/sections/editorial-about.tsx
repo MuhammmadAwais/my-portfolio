@@ -119,10 +119,11 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
             <div>
               <p className="editorial-grid-headtext">Tech Stack</p>
               <p className="editorial-grid-subtext max-w-2xl">
-                I specialize in React 19, Next.js, TypeScript, and Tailwind CSS
-                v4 — pairing high-craft GSAP and Three.js motion engineering
-                with resilient Supabase, Firebase, and Node.js architectures
-                built to scale smoothly from prototype to production.
+                I combine React 19, Next.js 16, TypeScript, and Tailwind CSS v4
+                with disciplined UI/UX design principles, 60fps GSAP/Three.js
+                motion, and scalable system design across Supabase PostgreSQL,
+                real-time WebSockets, and AI-assisted full-stack architectures
+                built for 95+ Core Web Vitals.
               </p>
               <div className="mt-5">
                 <Link
@@ -187,9 +188,10 @@ export function EditorialAbout({ scrollContainerRef }: EditorialAboutProps) {
             <div>
               <p className="editorial-grid-headtext">My Passion for Coding</p>
               <p className="editorial-grid-subtext">
-                I love solving problems and building things through code.
-                Programming isn&apos;t just my profession—it&apos;s my passion.
-                I enjoy exploring new technologies and enhancing my skills.
+                I bridge editorial UI/UX craft and backend system design —
+                turning complex product requirements into fast, tactile
+                interfaces backed by strict TypeScript contracts, clean API
+                boundaries, and measurable Core Web Vitals.
               </p>
             </div>
           </div>
