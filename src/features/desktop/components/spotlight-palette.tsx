@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { DEMO_PROJECTS } from "@/config/portfolio-data";
 import { APPLE_SPRING, useWindowStore } from "@/features/window-manager";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 interface SpotlightAction {
@@ -164,6 +165,14 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
       setAiError("Please type a question (at least 2 characters).");
       return;
     }
+
+    trackEvent("ai_prompt_sent", {
+      surface: "spotlight",
+      promptLength: cleanPrompt.length,
+      isSuggested: (SUGGESTED_AI_PROMPTS as readonly string[]).includes(
+        cleanPrompt
+      ),
+    });
 
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -384,10 +393,19 @@ function SpotlightDialogContent({ onClose }: { onClose: () => void }) {
     }
     if (action.special === "editorial") {
       onClose();
+      trackEvent("mode_switched", {
+        from: "os",
+        to: "editorial",
+        surface: "spotlight",
+      });
       router.push("/");
       return;
     }
     if (action.projectSlug) {
+      trackEvent("project_opened", {
+        slug: action.projectSlug,
+        surface: "spotlight",
+      });
       openWindow(
         "safari",
         { kind: "project", slug: action.projectSlug },

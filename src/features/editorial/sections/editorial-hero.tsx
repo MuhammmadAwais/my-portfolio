@@ -8,6 +8,7 @@ import { useTheme } from "next-themes";
 import { calculateEditorialHeroSizes } from "@/features/editorial/data/editorial-data";
 import { EditorialButton } from "@/features/editorial/components/editorial-ui";
 import { EditorialSpotlight } from "@/features/editorial/components/editorial-spotlight";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const HeroCanvasStage = dynamic(
@@ -255,7 +256,17 @@ export function EditorialHero() {
       ) : null}
 
       <div className="editorial-c-space absolute right-0 bottom-7 left-0 z-20 w-full">
-        <a href="#about" className="mx-auto block w-fit">
+        <a
+          href="#about"
+          onClick={() =>
+            trackEvent("cta_clicked", {
+              cta: "lets_work_together",
+              location: "editorial_hero",
+              destination: "#about",
+            })
+          }
+          className="mx-auto block w-fit"
+        >
           <EditorialButton name="Let's work together" isBeam />
         </a>
       </div>

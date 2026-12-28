@@ -138,9 +138,9 @@ export default function PrivacyPage() {
         titleAccent="Policy"
         documentLabel="Legal & Governance"
         summary="This portfolio is engineered privacy-first: cookieless analytics, memory-only optional telemetry, irreversible SHA-256 IP hashing for abuse protection, and personal data storage strictly limited to messages you explicitly choose to send."
-        lastUpdated="December 27, 2026"
+        lastUpdated="December 28, 2026"
         effectiveDate="December 2026"
-        version="v1.2"
+        version="v1.3"
         activePage="privacy"
         sections={PRIVACY_SECTIONS}
         highlights={PRIVACY_HIGHLIGHTS}
@@ -293,13 +293,16 @@ export default function PrivacyPage() {
                 <strong className="text-editorial-text font-medium">
                   Optional Memory-Only PostHog Telemetry:
                 </strong>{" "}
-                Only when an environment key is explicitly configured, PostHog
-                loads lazily after idle with{" "}
-                <LegalCode>persistence: &quot;memory&quot;</LegalCode> and{" "}
-                <LegalCode>autocapture: false</LegalCode>. Events live solely in
-                volatile page memory for the active tab session (such as opening
-                an OS window, playing a showreel, or viewing a case study) and
-                leave zero cookies or local identifiers behind.
+                Only when an environment key is explicitly configured in
+                production, PostHog loads lazily after idle through a
+                first-party <LegalCode>/ingest</LegalCode> proxy with{" "}
+                <LegalCode>persistence: &quot;memory&quot;</LegalCode>,{" "}
+                <LegalCode>autocapture: false</LegalCode>, and session
+                recording, surveys, and heatmaps explicitly disabled. Anonymous
+                events live solely in volatile page memory for the active tab
+                session (such as viewing a case study, opening an OS window,
+                downloading a resume, or submitting a contact form) and leave
+                zero cookies or local identifiers behind.
               </>,
             ]}
           />

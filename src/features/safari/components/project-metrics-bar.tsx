@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useEffect, useState } from "react";
 import { Eye, Heart } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 export interface ProjectMetricsBarProps {
@@ -65,6 +66,7 @@ export function ProjectMetricsBar({ slug }: ProjectMetricsBarProps) {
     setLiking(true);
     setLiked(true);
     setLikesCount((c) => (c ?? 0) + 1);
+    trackEvent("project_appreciated", { slug });
 
     try {
       const res = await fetch(`/api/projects/${slug}/metrics`, {

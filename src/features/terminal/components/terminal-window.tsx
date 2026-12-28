@@ -11,6 +11,7 @@ import {
   TECH_STACK,
 } from "@/config/portfolio-data";
 import { WindowFrame, useWindowStore } from "@/features/window-manager";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 type TerminalEntry =
@@ -132,6 +133,8 @@ export function TerminalWindow() {
     if (!trimmed) return;
 
     const lower = trimmed.toLowerCase();
+    const commandVerb = lower.split(/\s+/)[0] ?? "unknown";
+    trackEvent("terminal_command_run", { command: commandVerb });
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 
     setCommandHistory((prev) => [trimmed, ...prev.slice(0, 39)]);
@@ -205,6 +208,10 @@ export function TerminalWindow() {
         return;
       }
 
+      trackEvent("project_opened", {
+        slug: target.slug,
+        surface: "terminal",
+      });
       openWindow(
         "casestudy",
         { kind: "project", slug: target.slug },

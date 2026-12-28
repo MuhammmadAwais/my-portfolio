@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 interface FloatingThumb {
@@ -170,6 +171,13 @@ export function EditorialCta() {
 
         <Link
           href="/contact"
+          onClick={() =>
+            trackEvent("cta_clicked", {
+              cta: "get_started_today",
+              location: "editorial_cta",
+              destination: "/contact",
+            })
+          }
           className="editorial-cta-glow bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover focus-visible:outline-ring group relative inline-flex w-full items-center justify-center gap-2.5 rounded-full px-8 py-4 text-sm font-semibold tracking-[-0.01em] transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 sm:w-auto md:px-9 md:py-4 md:text-base"
         >
           <span>Get Started Today</span>

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,6 +19,7 @@ import {
   getOptimizedVideoUrl,
   getVideoPosterUrl,
 } from "@/lib/media/cloudinary";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import type { ArchitectureNode, PortfolioProject } from "@/types";
 
@@ -93,6 +94,13 @@ export function CaseStudyReader({
     initialIndex: number;
     key: number;
   }>({ open: false, initialIndex: 0, key: 0 });
+
+  useEffect(() => {
+    trackEvent("case_study_viewed", {
+      slug: project.slug,
+      view: "deep_dive",
+    });
+  }, [project.slug]);
 
   const narrative = project.caseStudy.narrative;
   const walkthroughSrc = getOptimizedVideoUrl(project.walkthroughUrl);
@@ -375,6 +383,13 @@ export function CaseStudyReader({
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent("outbound_link_clicked", {
+                            target: "live_demo",
+                            location: "case_study_reader",
+                            slug: project.slug,
+                          })
+                        }
                         className="group text-showcase-ink hover:text-showcase-accent inline-flex items-center gap-1.5 font-medium transition-colors"
                       >
                         <span>Visit Live Site</span>
@@ -390,6 +405,13 @@ export function CaseStudyReader({
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() =>
+                          trackEvent("outbound_link_clicked", {
+                            target: "source_repo",
+                            location: "case_study_reader",
+                            slug: project.slug,
+                          })
+                        }
                         className="group text-showcase-ink-secondary hover:text-showcase-ink inline-flex items-center gap-1.5 transition-colors"
                       >
                         <span>Source on GitHub</span>

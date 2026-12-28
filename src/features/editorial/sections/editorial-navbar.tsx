@@ -10,6 +10,7 @@ import type { MobileMenuNavItem } from "@/components/ui/fullscreen-mobile-menu";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { SITE_CONFIG } from "@/config/site";
 import { EDITORIAL_NAV_LINKS } from "@/features/editorial/data/editorial-data";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const FullscreenMobileMenu = dynamic(
@@ -154,6 +155,11 @@ export function EditorialNavbar({
               aria-label="Switch to Awais OS"
               onClick={() => {
                 setIsOpen(false);
+                trackEvent("mode_switched", {
+                  from: "editorial",
+                  to: "os",
+                  surface: "navbar",
+                });
                 onSwitchToOs();
               }}
               className="text-editorial-text-600 hover:text-editorial-text hover:bg-editorial-elevated/60 focus-visible:outline-ring inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-2"
@@ -164,6 +170,13 @@ export function EditorialNavbar({
 
             <Link
               href="/contact"
+              onClick={() =>
+                trackEvent("cta_clicked", {
+                  cta: "lets_talk",
+                  location: "editorial_navbar",
+                  destination: "/contact",
+                })
+              }
               className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover focus-visible:outline-ring hidden items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold tracking-[-0.01em] focus-visible:outline-2 sm:inline-flex"
             >
               <span>Let&apos;s Talk</span>
@@ -198,7 +211,14 @@ export function EditorialNavbar({
           primaryAction={
             <Link
               href="/contact"
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                setIsOpen(false);
+                trackEvent("cta_clicked", {
+                  cta: "lets_talk",
+                  location: "editorial_mobile_menu",
+                  destination: "/contact",
+                });
+              }}
               className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
             >
               <span>Let&apos;s Talk</span>
@@ -209,6 +229,12 @@ export function EditorialNavbar({
             <div className="flex flex-col items-center gap-2">
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
+                onClick={() =>
+                  trackEvent("outbound_link_clicked", {
+                    target: "email",
+                    location: "editorial_mobile_menu",
+                  })
+                }
                 className="text-editorial-text-500 hover:text-editorial-text font-mono text-xs transition-colors"
               >
                 {SITE_CONFIG.email}
@@ -217,6 +243,11 @@ export function EditorialNavbar({
                 type="button"
                 onClick={() => {
                   setIsOpen(false);
+                  trackEvent("mode_switched", {
+                    from: "editorial",
+                    to: "os",
+                    surface: "mobile_menu",
+                  });
                   onSwitchToOs();
                 }}
                 className="text-editorial-text-600 hover:text-editorial-accent-bright inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium transition-colors"

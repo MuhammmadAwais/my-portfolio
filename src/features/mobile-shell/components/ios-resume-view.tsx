@@ -17,6 +17,7 @@ import {
 import { RESUME_DATA } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
 import { IosNavBar } from "@/features/mobile-shell/components/ios-ui";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const ZOOM_STEPS = [75, 90, 100, 115, 130, 150] as const;
@@ -257,6 +258,12 @@ export function IosResumeView({ onClose }: IosResumeViewProps) {
           <a
             href={pdfUrl}
             download="Awais-Latif-Resume.pdf"
+            onClick={() =>
+              trackEvent("resume_interaction", {
+                action: "downloaded",
+                surface: "ios",
+              })
+            }
             aria-label="Download Resume.pdf"
             className="text-os-accent flex size-9 items-center justify-center rounded-full active:opacity-60"
           >
@@ -267,6 +274,12 @@ export function IosResumeView({ onClose }: IosResumeViewProps) {
             href={pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackEvent("resume_interaction", {
+                action: "opened_tab",
+                surface: "ios",
+              })
+            }
             aria-label="Open Resume.pdf in new tab"
             className="text-os-accent flex size-9 items-center justify-center rounded-full active:opacity-60"
           >

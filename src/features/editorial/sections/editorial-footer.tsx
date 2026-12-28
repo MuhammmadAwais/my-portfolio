@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { BrandWordmark } from "@/components/ui/brand-wordmark";
 import { SITE_CONFIG } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
 
 export interface EditorialFooterProps {
   /** Prefix for in-page anchor links (e.g. "/" when rendered on /contact or case studies). */
@@ -223,6 +224,12 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
         <a
           href={`mailto:${SITE_CONFIG.email}`}
           aria-label={`Email ${SITE_CONFIG.email}`}
+          onClick={() =>
+            trackEvent("outbound_link_clicked", {
+              target: "email",
+              location: "footer_kinetic_email",
+            })
+          }
           className="text-editorial-text focus-visible:outline-ring inline-flex items-baseline font-sans text-[clamp(1.2rem,4.6vw,3.5rem)] leading-none font-medium tracking-[-0.025em] whitespace-nowrap transition-opacity hover:opacity-95 focus-visible:outline-2"
         >
           {Array.from(SITE_CONFIG.email).map((char, idx) => (
@@ -257,6 +264,12 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
+              onClick={() =>
+                trackEvent("outbound_link_clicked", {
+                  target: "github",
+                  location: "footer_socials",
+                })
+              }
               className="hover:text-editorial-text transition-colors"
             >
               <svg
@@ -281,6 +294,12 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
+              onClick={() =>
+                trackEvent("outbound_link_clicked", {
+                  target: "linkedin",
+                  location: "footer_socials",
+                })
+              }
               className="hover:text-editorial-text transition-colors"
             >
               <svg
@@ -306,6 +325,12 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
+              onClick={() =>
+                trackEvent("outbound_link_clicked", {
+                  target: "instagram",
+                  location: "footer_socials",
+                })
+              }
               className="hover:text-editorial-text transition-colors"
             >
               <svg
@@ -331,6 +356,12 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
+              onClick={() =>
+                trackEvent("outbound_link_clicked", {
+                  target: "whatsapp",
+                  location: "footer_socials",
+                })
+              }
               className="hover:text-editorial-text transition-colors"
             >
               <svg
@@ -353,6 +384,12 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
             <a
               href={`mailto:${SITE_CONFIG.email}`}
               aria-label="Email Awais"
+              onClick={() =>
+                trackEvent("outbound_link_clicked", {
+                  target: "email",
+                  location: "footer_socials",
+                })
+              }
               className="hover:text-editorial-text transition-colors"
             >
               <svg
@@ -406,6 +443,13 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
             </Link>
             <Link
               href="/os"
+              onClick={() =>
+                trackEvent("mode_switched", {
+                  from: "editorial",
+                  to: "os",
+                  surface: "navbar",
+                })
+              }
               className="text-editorial-text-600 hover:text-editorial-text text-sm transition-colors"
             >
               Awais OS
@@ -476,12 +520,25 @@ export function EditorialFooter({ sectionPrefix = "" }: EditorialFooterProps) {
             </p>
             <a
               href={`mailto:${SITE_CONFIG.email}`}
+              onClick={() =>
+                trackEvent("outbound_link_clicked", {
+                  target: "email",
+                  location: "footer_contact_col",
+                })
+              }
               className="text-editorial-text-600 hover:text-editorial-text text-sm break-all transition-colors"
             >
               {SITE_CONFIG.email}
             </a>
             <Link
               href="/contact"
+              onClick={() =>
+                trackEvent("cta_clicked", {
+                  cta: "open_contact_page",
+                  location: "footer_contact_col",
+                  destination: "/contact",
+                })
+              }
               className="text-os-accent hover:text-editorial-text mt-1 inline-flex items-center gap-1 text-sm font-medium transition-colors"
             >
               Open Contact Page &rarr;

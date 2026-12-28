@@ -22,6 +22,7 @@ import {
   SOCIAL_LINKS,
 } from "@/config/portfolio-data";
 import { WindowFrame, useWindowStore } from "@/features/window-manager";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const DynamicContactGlobeScene = dynamic(
@@ -222,12 +223,20 @@ export function ContactWindow() {
       } | null;
 
       if (!res.ok) {
+        trackEvent("contact_submitted", {
+          surface: "os_window",
+          status: "error",
+        });
         setErrorMsg(
           json?.error?.message ?? "Could not send message. Please try again."
         );
         return;
       }
 
+      trackEvent("contact_submitted", {
+        surface: "os_window",
+        status: "success",
+      });
       setDeliveryMeta({
         savedToDatabase: Boolean(json?.data?.savedToDatabase),
         deliveryStatus: json?.data?.deliveryStatus ?? "pending",
@@ -235,6 +244,10 @@ export function ContactWindow() {
       });
       setSubmitted(true);
     } catch {
+      trackEvent("contact_submitted", {
+        surface: "os_window",
+        status: "error",
+      });
       setErrorMsg("Network error submitting your message. Please try again.");
     } finally {
       setIsSubmitting(false);

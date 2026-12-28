@@ -9,6 +9,7 @@ import { X } from "lucide-react";
 import { NAV_LINKS } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
 import { useWindowStore } from "@/features/window-manager";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import type { AppWindowId } from "@/types";
 
@@ -220,6 +221,13 @@ export function MenuBar() {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <Link
             href="/"
+            onClick={() =>
+              trackEvent("mode_switched", {
+                from: "os",
+                to: "editorial",
+                surface: "menu_bar",
+              })
+            }
             className="border-glass-border bg-surface-elevated/55 text-text-primary hover:border-glass-highlight focus-visible:outline-ring rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors focus-visible:outline-2"
           >
             Portfolio
@@ -351,7 +359,14 @@ export function MenuBar() {
           <Link
             href="/"
             role="menuitem"
-            onClick={() => setAppleMenuOpen(false)}
+            onClick={() => {
+              setAppleMenuOpen(false);
+              trackEvent("mode_switched", {
+                from: "os",
+                to: "editorial",
+                surface: "menu_bar",
+              });
+            }}
             className="hover:bg-os-accent hover:text-os-accent-foreground focus-visible:outline-ring flex w-full items-center rounded-xl px-3 py-1.5 text-left transition-colors focus-visible:outline-2"
           >
             Switch to Portfolio

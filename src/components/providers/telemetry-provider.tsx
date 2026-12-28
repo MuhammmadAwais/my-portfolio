@@ -1,47 +1,35 @@
 "use client";
 
 import { useEffect } from "react";
+import {
+  attachPostHogClient,
+  isAnalyticsDebugEnabled,
+  shouldEnablePostHog,
+} from "@/lib/analytics";
 import { getPublicEnv } from "@/lib/env";
 
-export type OsTelemetryEvent =
-  | "window_opened"
-  | "showreel_played"
-  | "case_study_viewed"
-  | "terminal_command"
-  | "ai_prompt_sent"
-  | "contact_submitted"
-  | "editorial_toggled";
-
-type PostHogClient = typeof import("posthog-js").default;
-
-let posthogInstance: PostHogClient | null = null;
 let initialized = false;
 
 /**
- * Emits a cookieless, memory-only custom portfolio telemetry event when
- * PostHog is initialized. Safe no-op locally or when `NEXT_PUBLIC_POSTHOG_KEY`
- * is unset.
- */
-export function trackOsEvent(
-  event: OsTelemetryEvent,
-  properties?: Record<string, string | number | boolean>
-): void {
-  try {
-    posthogInstance?.capture(event, properties);
-  } catch {
-    // Non-blocking telemetry
-  }
-}
-
-/**
- * Lazy-loaded, zero-TBT telemetry boundary. Imports `posthog-js` inside
- * `requestIdleCallback` strictly when `NEXT_PUBLIC_POSTHOG_KEY` is provided.
+ * Lazy-loaded, zero-TBT telemetry boundary.
+ * - Strictly initializes `posthog-js` inside `requestIdleCallback` on the
+ *   production hostname when `NEXT_PUBLIC_POSTHOG_KEY` is configured.
+ * - Routes events through the first-party `/ingest` Next.js rewrite proxy.
+ * - Runs 100% cookieless (`persistence: "memory"`), event-only, with zero
+ *   external script chunks (`disable_external_dependency_loading: true`).
  */
 export function TelemetryProvider() {
   useEffect(() => {
     if (initialized) return;
-    const { posthogKey, posthogHost } = getPublicEnv();
-    if (!posthogKey) return;
+
+    if (isAnalyticsDebugEnabled()) {
+      console.info(
+        "[analytics] Debug mode active — events will log to console (PostHog network disabled on non-production hosts)."
+      );
+    }
+
+    const { posthogKey } = getPublicEnv();
+    if (!posthogKey || !shouldEnablePostHog()) return;
 
     let cancelled = false;
     let idleId: number | null = null;
@@ -52,13 +40,20 @@ export function TelemetryProvider() {
       void import("posthog-js").then(({ default: posthog }) => {
         if (cancelled || initialized) return;
         posthog.init(posthogKey, {
-          api_host: posthogHost,
+          api_host: "/ingest",
+          ui_host: "https://us.posthog.com",
           persistence: "memory",
           autocapture: false,
-          capture_pageview: true,
+          capture_pageview: "history_change",
+          capture_pageleave: "if_capture_pageview",
+          disable_session_recording: true,
+          disable_surveys: true,
+          disable_external_dependency_loading: true,
+          advanced_disable_feature_flags: true,
+          enable_heatmaps: false,
         });
-        posthogInstance = posthog;
         initialized = true;
+        attachPostHogClient(posthog);
       });
     };
 

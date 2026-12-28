@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { INITIAL_WINDOWS } from "@/config/portfolio-data";
+import { trackEvent } from "@/lib/analytics";
 import type {
   AppWindowId,
   WallpaperId,
@@ -187,6 +188,12 @@ export const useWindowStore = create<WindowStoreState>((set) => ({
   openWindow: (id, payload, titleOverride) =>
     set((state) => {
       const target = state.windows[id];
+      if (!target.isOpen) {
+        trackEvent("os_window_opened", {
+          appId: id,
+          surface: "desktop",
+        });
+      }
       const { nextTopZ, normalizedZMap } = allocateNextZIndex(
         state.windows,
         state.topZIndex,
@@ -469,7 +476,13 @@ export const useWindowStore = create<WindowStoreState>((set) => ({
   closeSpotlight: () => set({ spotlightOpen: false }),
   toggleSpotlight: () =>
     set((state) => ({ spotlightOpen: !state.spotlightOpen })),
-  openShowreel: () => set({ showreelOpen: true }),
+  openShowreel: () => {
+    trackEvent("video_played", {
+      videoId: "showreel",
+      surface: "showreel_widget",
+    });
+    set({ showreelOpen: true });
+  },
   closeShowreel: () => set({ showreelOpen: false }),
   setQuicktimeFullscreen: (next) =>
     set((state) => {

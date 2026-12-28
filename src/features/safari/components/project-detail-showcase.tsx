@@ -22,6 +22,7 @@ import {
   getOptimizedVideoUrl,
   getVideoPosterUrl,
 } from "@/lib/media/cloudinary";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import type { PortfolioProject, ProjectFeatureGroup } from "@/types";
 
@@ -143,6 +144,13 @@ export function ProjectDetailShowcase({
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [reelIndex, setReelIndex] = useState(0);
   const [reelPaused, setReelPaused] = useState(false);
+
+  useEffect(() => {
+    trackEvent("case_study_viewed", {
+      slug: project.slug,
+      view: "showcase",
+    });
+  }, [project.slug]);
 
   const [inspectorState, setInspectorState] = useState<{
     open: boolean;
@@ -464,6 +472,13 @@ export function ProjectDetailShowcase({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("outbound_link_clicked", {
+                      target: "live_demo",
+                      location: "project_showcase",
+                      slug: project.slug,
+                    })
+                  }
                   className="hover:text-showcase-ink transition-colors"
                 >
                   Live ↗
@@ -474,6 +489,13 @@ export function ProjectDetailShowcase({
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent("outbound_link_clicked", {
+                      target: "source_repo",
+                      location: "project_showcase",
+                      slug: project.slug,
+                    })
+                  }
                   className="hover:text-showcase-ink transition-colors"
                 >
                   GitHub ↗

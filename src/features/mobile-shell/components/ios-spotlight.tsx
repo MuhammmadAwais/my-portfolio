@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { DEMO_PROJECTS } from "@/config/portfolio-data";
 import { APPLE_SPRING } from "@/features/window-manager";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 export type IosSpotlightTarget =
@@ -117,6 +118,12 @@ export function IosSpotlight({
       setAiError("Enter at least 2 characters.");
       return;
     }
+
+    trackEvent("ai_prompt_sent", {
+      surface: "ios_spotlight",
+      promptLength: cleanPrompt.length,
+      isSuggested: false,
+    });
 
     abortRef.current?.abort();
     const controller = new AbortController();

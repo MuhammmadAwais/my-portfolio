@@ -9,6 +9,7 @@ import type { DeveloperAnimationName } from "@/features/editorial/data/editorial
 import type { AvatarReactionMood } from "@/features/editorial/components/developer-avatar";
 import { EditorialAlert } from "@/features/editorial/components/editorial-ui";
 import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
+import { trackEvent } from "@/lib/analytics";
 
 const DynamicContactAvatarStage = dynamic(
   () =>
@@ -277,6 +278,10 @@ export function EditorialContact() {
       if (!response.ok) {
         const message =
           payload.error?.message ?? "Unable to send your message.";
+        trackEvent("contact_submitted", {
+          surface: "editorial_page",
+          status: "error",
+        });
         triggerStatusOverride(
           "error",
           4500,
@@ -290,6 +295,10 @@ export function EditorialContact() {
         return;
       }
 
+      trackEvent("contact_submitted", {
+        surface: "editorial_page",
+        status: "success",
+      });
       triggerStatusOverride("success", 5800);
       showTimedAlert(
         {
@@ -301,6 +310,10 @@ export function EditorialContact() {
       );
       setForm({ name: "", email: "", message: "", website: "" });
     } catch {
+      trackEvent("contact_submitted", {
+        surface: "editorial_page",
+        status: "error",
+      });
       triggerStatusOverride(
         "error",
         4500,

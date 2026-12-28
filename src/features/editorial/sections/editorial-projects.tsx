@@ -10,6 +10,7 @@ import { useTheme } from "next-themes";
 import { EDITORIAL_PROJECTS } from "@/features/editorial/data/editorial-data";
 import { EditorialHeading } from "@/features/editorial/components/editorial-heading";
 import { InViewMount } from "@/features/editorial/components/in-view-mount";
+import { trackEvent } from "@/lib/analytics";
 
 const ProjectDemoStage = dynamic(
   () =>
@@ -141,6 +142,14 @@ export function EditorialProjects() {
               <Link
                 className="group unified-nav-cta bg-cta-primary-bg text-cta-primary-fg hover:bg-cta-primary-hover inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4.5 py-2 text-xs font-semibold"
                 href={currentProject.href}
+                onClick={() =>
+                  trackEvent("project_opened", {
+                    slug:
+                      currentProject.href.replace(/^\/projects\//, "") ||
+                      currentProject.title,
+                    surface: "editorial",
+                  })
+                }
               >
                 <span>View Project in Detail</span>
                 <span className="classic-arrow-swap" aria-hidden="true">
@@ -154,6 +163,13 @@ export function EditorialProjects() {
                 href={currentProject.href}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() =>
+                  trackEvent("outbound_link_clicked", {
+                    target: "live_demo",
+                    location: "editorial_projects",
+                    slug: currentProject.title,
+                  })
+                }
               >
                 <span>Check Live Site</span>
                 <span className="classic-arrow-swap" aria-hidden="true">

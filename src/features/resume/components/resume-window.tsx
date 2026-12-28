@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { RESUME_DATA } from "@/config/portfolio-data";
 import { WindowFrame, useWindowStore } from "@/features/window-manager";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 const ZOOM_STEPS = [75, 90, 100, 115, 130, 150] as const;
@@ -199,6 +200,12 @@ export function ResumeWindow() {
         <a
           href={pdfUrl}
           download="Awais-Latif-Resume.pdf"
+          onClick={() =>
+            trackEvent("resume_interaction", {
+              action: "downloaded",
+              surface: "os_resume_app",
+            })
+          }
           aria-label="Download Resume.pdf"
           title="Download PDF"
           className="hover:bg-surface-elevated/75 hover:text-text-primary focus-visible:outline-ring rounded-md p-1.5 transition-colors focus-visible:outline-2"
@@ -210,6 +217,12 @@ export function ResumeWindow() {
           href={pdfUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            trackEvent("resume_interaction", {
+              action: "opened_tab",
+              surface: "os_resume_app",
+            })
+          }
           aria-label="Open Resume.pdf in new tab"
           title="Open in New Tab"
           className="hover:bg-surface-elevated/75 hover:text-text-primary focus-visible:outline-ring rounded-md p-1.5 transition-colors focus-visible:outline-2"

@@ -8,6 +8,9 @@ function readTrimmed(value: string | undefined): string {
  */
 export function getPublicEnv() {
   return {
+    siteUrl:
+      readTrimmed(process.env.NEXT_PUBLIC_SITE_URL) ||
+      "https://awais-latif.dev",
     supabaseUrl: readTrimmed(process.env.NEXT_PUBLIC_SUPABASE_URL),
     supabasePublishableKey: readTrimmed(
       process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY

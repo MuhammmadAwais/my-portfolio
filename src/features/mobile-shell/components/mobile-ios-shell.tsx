@@ -21,6 +21,7 @@ import type {
   ContactTab,
   MobileAppId,
 } from "@/features/mobile-shell/components/mobile-app-views";
+import { trackEvent } from "@/lib/analytics";
 
 const DynamicIosSpringSheet = dynamic(
   () =>
@@ -297,6 +298,10 @@ export function MobileIosShell() {
   const openApp = (app: MobileAppId) => {
     setSheetMounted(true);
     setActiveApp(app);
+    trackEvent("os_window_opened", {
+      appId: app,
+      surface: "ios",
+    });
   };
 
   const openSafari = (slug: string | null = null) => {
