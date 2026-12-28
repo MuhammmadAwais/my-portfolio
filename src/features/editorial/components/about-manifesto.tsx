@@ -12,6 +12,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { SITE_CONFIG } from "@/config/site";
 import { cn } from "@/lib/utils";
 
 const emptySubscribe = () => () => {};
@@ -34,26 +35,34 @@ function ThemeAwarePortrait() {
   const sizes = "(max-width: 640px) 92vw, (max-width: 1024px) 380px, 42vw";
   const common = {
     alt,
-    fill: true,
+    width: SITE_CONFIG.primaryPortraitWidth,
+    height: SITE_CONFIG.primaryPortraitHeight,
     sizes,
   };
 
-  const { props: darkImg } = getImageProps({
+  const { props: darkOptimized } = getImageProps({
     ...common,
-    src: "/assets/portrait/awais-latif-lead-frontend-full-stack-developer.webp",
+    src: SITE_CONFIG.primaryPortraitWebp,
   });
-  const { props: lightImg } = getImageProps({
+  const { props: lightOptimized } = getImageProps({
     ...common,
-    src: "/assets/portrait/awais-latif-lead-frontend-full-stack-developer-light.webp",
+    src: SITE_CONFIG.primaryPortraitLightWebp,
   });
-  const activeImg = mounted ? (isLight ? lightImg : darkImg) : darkImg;
+  const activeSource = mounted
+    ? isLight
+      ? lightOptimized
+      : darkOptimized
+    : darkOptimized;
 
   return (
     <picture className="absolute inset-0 block h-full w-full">
+      <source srcSet={activeSource.srcSet} sizes={sizes} />
       <img
-        {...activeImg}
+        src={SITE_CONFIG.primaryPortraitJpg}
+        width={SITE_CONFIG.primaryPortraitWidth}
+        height={SITE_CONFIG.primaryPortraitHeight}
         alt={alt}
-        loading="eager"
+        loading="lazy"
         decoding="async"
         className="h-full w-full object-cover object-top"
       />

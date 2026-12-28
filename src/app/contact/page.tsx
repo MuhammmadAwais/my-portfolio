@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/config/site";
 import { EditorialContactPage } from "@/features/editorial";
-import { buildSubpageJsonLd } from "@/lib/seo/structured-data";
+import {
+  buildSubpageJsonLd,
+  PORTRAIT_ROUTES_LAST_MODIFIED,
+} from "@/lib/seo/structured-data";
 
 const CONTACT_DESCRIPTION = `Start a project or connect with ${SITE_CONFIG.name} (${SITE_CONFIG.role}) for frontend architecture, full-stack web engineering, UI/UX design craft, and 60fps 3D/motion builds worldwide.`;
 
@@ -40,6 +43,7 @@ const CONTACT_JSON_LD = buildSubpageJsonLd({
   breadcrumbName: "Contact",
   pageType: "ContactPage",
   imagePath: "/og/contact.png",
+  dateModified: PORTRAIT_ROUTES_LAST_MODIFIED,
 });
 
 export default function ContactPage() {

@@ -5,6 +5,7 @@ import type { PortfolioProject } from "@/types";
 export const SITE_DATE_CREATED = "2026-12-01T00:00:00+05:00";
 export const SITE_DATE_PUBLISHED = "2026-12-22T00:00:00+05:00";
 export const SITE_LAST_MODIFIED = "2026-12-27T00:00:00+05:00";
+export const PORTRAIT_ROUTES_LAST_MODIFIED = "2026-12-28T00:00:00+05:00";
 
 export const SEO_IDS = {
   website: `${SITE_CONFIG.url}/#website`,
@@ -127,7 +128,6 @@ const LINKED_PERSON_STUB = {
   alternateName: [...SITE_CONFIG.alternateNames],
   jobTitle: SITE_CONFIG.role,
   url: SITE_CONFIG.url,
-  image: `${SITE_CONFIG.url}${SITE_CONFIG.primaryPortraitJpg}`,
   sameAs: [...SITE_CONFIG.sameAs],
 };
 
@@ -168,7 +168,7 @@ export function buildHomeJsonLd() {
         description: SITE_CONFIG.description,
         inLanguage: "en-US",
         dateCreated: SITE_DATE_CREATED,
-        dateModified: SITE_LAST_MODIFIED,
+        dateModified: PORTRAIT_ROUTES_LAST_MODIFIED,
         isPartOf: {
           "@id": SEO_IDS.website,
         },
@@ -198,6 +198,7 @@ export interface SubpageJsonLdOptions {
   breadcrumbName: string;
   pageType?: "WebPage" | "ContactPage" | "CollectionPage";
   imagePath?: string;
+  dateModified?: string;
 }
 
 /**
@@ -211,6 +212,7 @@ export function buildSubpageJsonLd({
   breadcrumbName,
   pageType = "WebPage",
   imagePath = SITE_CONFIG.ogImage,
+  dateModified = SITE_LAST_MODIFIED,
 }: SubpageJsonLdOptions) {
   const pageUrl = `${SITE_CONFIG.url}${path}`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
@@ -229,7 +231,7 @@ export function buildSubpageJsonLd({
         description,
         inLanguage: "en-US",
         dateCreated: SITE_DATE_CREATED,
-        dateModified: SITE_LAST_MODIFIED,
+        dateModified,
         isPartOf: {
           "@id": SEO_IDS.website,
         },
@@ -478,7 +480,6 @@ export const PROJECT_SITEMAP_IMAGES: Record<string, readonly string[]> = {
 
 export const HOME_SITEMAP_IMAGES: readonly string[] = [
   SITE_CONFIG.primaryPortraitJpg,
-  SITE_CONFIG.primaryPortraitWebp,
   SITE_CONFIG.ogImage,
   ...DEMO_PROJECTS.map((p) => p.posterImage),
 ];

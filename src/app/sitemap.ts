@@ -3,6 +3,7 @@ import { DEMO_PROJECTS } from "@/config/portfolio-data";
 import { SITE_CONFIG } from "@/config/site";
 import {
   HOME_SITEMAP_IMAGES,
+  PORTRAIT_ROUTES_LAST_MODIFIED,
   PROJECT_SITEMAP_IMAGES,
   SITE_LAST_MODIFIED,
 } from "@/lib/seo/structured-data";
@@ -17,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: SITE_CONFIG.url,
-      lastModified: SITE_LAST_MODIFIED,
+      lastModified: PORTRAIT_ROUTES_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 1.0,
       images: toAbsoluteImages(HOME_SITEMAP_IMAGES),
@@ -44,13 +45,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${SITE_CONFIG.url}/contact`,
-      lastModified: SITE_LAST_MODIFIED,
+      lastModified: PORTRAIT_ROUTES_LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.8,
-      images: toAbsoluteImages([
-        "/og/contact.png",
-        SITE_CONFIG.primaryPortraitJpg,
-      ]),
+      images: toAbsoluteImages(["/og/contact.png"]),
     },
     {
       url: `${SITE_CONFIG.url}/privacy`,
